@@ -22,14 +22,16 @@ maps.classroom={art:'assets/world/classroom-s1-v1.webp',spawn:'gate',goal:'s03'}
 maps.play={art:'assets/world/playground-p-v1.webp',spawn:'gate',goal:'p2'};
 maps.cooperation={art:'assets/world/cooperation-p2-v1.webp',spawn:'gate',goal:'p08'};
 const homeKeys={play:['p1','p2'],cooperation:['p05','p06','p07','p08'],school:['s1','s2','s3','s4','s5'],classroom:['s01','s02','s03','s04'],market:['q1','q2','q3','q4'],giving:['q11','q12','q13'],home:['h1','h2','h3','h4','h5','h6'],bedroom:['h10','h11','h12','h13'],kitchen:['h05','h06','h07','h08','h09'],library:['l1','l2','l3','l4','l5'],knowledge:['l01','l02','l03','l04'],faith:['l05','l06','l07','l08','l09']};
+const bedroomStages=window.HUDHUDH11?.playable || [];
+const availableHomeTargets=['h2','h3','h06','l1','l2','l3','l04','l05','q4','q13','s1','s03','p2','p08',...bedroomStages];
 const homeNames={
  ar:{home:'البيت',kitchen:'المطبخ والمائدة',h1:'المدخل وممر الغرف',h2:'المطبخ والمائدة',h3:'غرفة النوم والملابس',h4:'مكان النظافة',h5:'غرفة الأسرة',h6:'ركن العناية والزيارة',h05:'قبل الطعام وبعده',h06:'آداب المائدة',h07:'آخذ بقدر حاجتي',h08:'أحفظ الطعام',h09:'أساعد في إعداد المائدة',gate:'رجوع'},
  de:{home:'Zuhause',kitchen:'Küche und Esstisch',h1:'Eingang und Flur',h2:'Küche und Esstisch',h3:'Schlafzimmer und Kleidung',h4:'Waschraum',h5:'Familienzimmer',h6:'Pflege und Besuch',h05:'Vor und nach dem Essen',h06:'Am Esstisch',h07:'Nur so viel, wie ich brauche',h08:'Lebensmittel aufbewahren',h09:'Den Tisch decken',gate:'Zurück'},
  en:{home:'Home',kitchen:'Kitchen and dining',h1:'Entrance and hallway',h2:'Kitchen and dining',h3:'Bedroom and clothes',h4:'Washroom',h5:'Family room',h6:'Care and visits',h05:'Before and after eating',h06:'Table manners',h07:'Take only what I need',h08:'Store food carefully',h09:'Help set the table',gate:'Back'}
 };
-Object.assign(homeNames.ar,{bedroom:'غرفة النوم والملابس',h10:'أستعد للنوم',h11:'أذكار النوم والاستيقاظ',h12:'أرتدي ملابسي وأعتني بها',h13:'ذكر اللباس'});
-Object.assign(homeNames.de,{bedroom:'Schlafzimmer und Kleidung',h10:'Ich mache mich bettfertig',h11:'Gedenken beim Schlafen und Aufwachen',h12:'Ich ziehe mich an und pflege meine Kleidung',h13:'Bittgebet beim Anziehen'});
-Object.assign(homeNames.en,{bedroom:'Bedroom and clothes',h10:'I get ready for bed',h11:'Remembrance before sleep and on waking',h12:'I get dressed and care for my clothes',h13:'Supplication when getting dressed'});
+Object.assign(homeNames.ar,{bedroom:'غرفة النوم والملابس',h10:'أستعد للنوم',h11:'أذكار النوم والاستيقاظ',h12:'أعتني بملابسي',h13:'ذكر اللباس'});
+Object.assign(homeNames.de,{bedroom:'Schlafzimmer und Kleidung',h10:'Ich mache mich bettfertig',h11:'Gedenken beim Schlafen und Aufwachen',h12:'Ich pflege meine Kleidung',h13:'Bittgebet beim Anziehen'});
+Object.assign(homeNames.en,{bedroom:'Bedroom and clothes',h10:'I get ready for bed',h11:'Remembrance before sleep and on waking',h12:'I care for my clothes',h13:'Supplication when getting dressed'});
 Object.assign(homeNames.ar,{knowledge:'جناح معرفة الله',l01:'نعم الله',l02:'العبادة لله',l03:'الدعاء والأخذ بالأسباب',l04:'أسماء الله ومعانيها',"library": "المكتبة", "faith": "جناح الإيمان", "l1": "معرفة الله", "l2": "الإيمان", "l3": "القرآن", "l4": "التمييز والفهم", "l5": "القصص والقيم", "l05": "أركان الإيمان", "l06": "الإيمان بالملائكة", "l07": "الكتب والرسل", "l08": "اليوم الآخر", "l09": "القدر"});
 Object.assign(homeNames.de,{knowledge:'Allah kennenlernen',l01:'Allahs Gaben',l02:'Allah anbeten',l03:'Bittgebet und eigenes Handeln',l04:'Allahs Namen und ihre Bedeutungen',"library": "Bibliothek", "faith": "Glaubensbereich", "l1": "Allah kennenlernen", "l2": "Glaube", "l3": "Koran", "l4": "Unterscheiden und verstehen", "l5": "Geschichten und Werte", "l05": "Säulen des Glaubens", "l06": "Glaube an die Engel", "l07": "Bücher und Gesandte", "l08": "Der Jüngste Tag", "l09": "Vorherbestimmung"});
 Object.assign(homeNames.en,{knowledge:'Knowing Allah wing',l01:'Allah’s blessings',l02:'Worship Allah',l03:'Prayer and taking action',l04:'Allah’s names and their meanings',"library": "Library", "faith": "Faith wing", "l1": "Knowing Allah", "l2": "Faith", "l3": "Quran", "l4": "Discernment and understanding", "l5": "Stories and values", "l05": "Pillars of faith", "l06": "Belief in angels", "l07": "Books and messengers", "l08": "The Last Day", "l09": "Divine decree"});
@@ -76,7 +78,7 @@ occlusionLayer.id='world-occlusion';occlusionLayer.setAttribute('aria-hidden','t
 let occlusionItems=[];
 function buildOcclusion(){
  occlusionLayer.replaceChildren();occlusionItems=[];
- for(const mask of navigation.masks[scene]){
+ for(const mask of (navigation.masks[scene]||[])){
   const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('viewBox','0 0 1536 1024');svg.setAttribute('width','1536');svg.setAttribute('height','1024');
   const defs=document.createElementNS(svgNS,'defs'),clip=document.createElementNS(svgNS,'clipPath'),shape=document.createElementNS(svgNS,'path'),picture=document.createElementNS(svgNS,'image');
   const id='hudhud-depth-'+scene+'-'+mask.id;clip.id=id;clip.setAttribute('clipPathUnits','userSpaceOnUse');shape.setAttribute('d',mask.d);clip.append(shape);defs.append(clip);
@@ -98,17 +100,17 @@ function travel(key){
 if(scene==='world'&&key==='play'){move(maps.world.nodes.play,()=>setScene('play',maps.play.nodes.gate,'entry'),homeNames[lang].play);return;}
 if(scene==='play'&&key==='p2'){move(maps.play.nodes.p2,()=>setScene('cooperation',maps.cooperation.nodes.gate,'entry'),homeNames[lang].cooperation);return;}
 if((scene==='play'||scene==='cooperation')&&key==='gate'){const from=scene;move(maps[from].nodes.gate,()=>from==='cooperation'?setScene('play',maps.play.nodes.p2,'fork'):setScene('world',maps.world.nodes.play,'playFront'),homeNames[lang].gate);return;}
-if(scene==='cooperation'&&key==='p08'){move(maps.cooperation.nodes.p08,()=>window.HUDHUDP08.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}}),homeNames[lang].p08);return;}
+if(scene==='cooperation'&&key==='p08'){move(maps.cooperation.nodes.p08,()=>window.HUDHUDP08.open({lang,character:profile.character,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}}),homeNames[lang].p08);return;}
 
 if(scene==='world'&&key==='school'){move(maps.world.nodes.school,()=>setScene('school',maps.school.nodes.gate,'entry'),homeNames[lang].school);return;}
 if(scene==='school'&&key==='s1'){move(maps.school.nodes.s1,()=>setScene('classroom',maps.classroom.nodes.gate,'entry'),homeNames[lang].classroom);return;}
 if((scene==='school'||scene==='classroom')&&key==='gate'){const from=scene;move(maps[from].nodes.gate,()=>from==='classroom'?setScene('school',maps.school.nodes.s1,'classFront'):setScene('world',maps.world.nodes.school,'schoolFront'),homeNames[lang].gate);return;}
-if(scene==='classroom'&&key==='s03'){move(maps.classroom.nodes.s03,()=>window.HUDHUDS03.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}}),homeNames[lang].s03);return;}
+if(scene==='classroom'&&key==='s03'){move(maps.classroom.nodes.s03,()=>window.HUDHUDS03.open({lang,character:profile.character,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}}),homeNames[lang].s03);return;}
 
 if(scene==='world'&&key==='south'){move(maps.world.nodes.south,()=>setScene('market',maps.market.nodes.gate,'entry'),homeNames[lang].market);return;}
 if(scene==='market'&&key==='q4'){move(maps.market.nodes.q4,()=>setScene('giving',maps.giving.nodes.gate,'entry'),homeNames[lang].giving);return;}
 if((scene==='market'||scene==='giving')&&key==='gate'){const from=scene;move(maps[from].nodes.gate,()=>from==='giving'?setScene('market',maps.market.nodes.q4,'east'):setScene('world',maps.world.nodes.south),homeNames[lang].gate);return;}
-if(scene==='giving'&&key==='q13'){move(maps.giving.nodes.q13,()=>window.HUDHUDQ13.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}}),homeNames[lang].q13);return;}
+if(scene==='giving'&&key==='q13'){move(maps.giving.nodes.q13,()=>window.HUDHUDQ13.open({lang,character:profile.character,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}}),homeNames[lang].q13);return;}
 
 if(scene==='world'&&key==='library'){move(maps.world.nodes.library,()=>setScene('library',maps.library.nodes.gate,'entry'),homeNames[lang].library);return;}
 if(scene==='library'&&key==='l2'){move(maps.library.nodes.l2,()=>setScene('faith',maps.faith.nodes.gate,'entry'),homeNames[lang].faith);return;}
@@ -120,11 +122,11 @@ if(scene==='world'&&key==='home'){move(maps.world.nodes.home,()=>setScene('home'
 if(homeKeys[scene]){if(!maps[scene].nodes[key])return;let action=null;
 if(key==='gate')action=()=>scene==='kitchen'?setScene('home',maps.home.nodes.h2,'kitchenFront'):scene==='bedroom'?setScene('home',maps.home.nodes.h3,'bedFront'):setScene('world',maps.world.nodes.home,'homeFront');
 if(scene==='home'&&key==='h3')action=()=>setScene('bedroom',maps.bedroom.nodes.gate,'entry');
-if(scene==='bedroom'&&key==='h11')action=()=>window.HUDHUDH11.open({lang,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
-if(scene==='home'&&['h2','h3'].includes(key))action=()=>setScene('kitchen',maps.kitchen.nodes.gate,'entry');
+if(scene==='bedroom'&&bedroomStages.includes(key))action=()=>window.HUDHUDH11.open({stage:key,lang,character:profile.character,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
+if(scene==='home'&&key==='h2')action=()=>setScene('kitchen',maps.kitchen.nodes.gate,'entry');
 if(scene==='kitchen'&&key==='h06')action=openH06;
 if(scene==='library'&&key==='l3')action=()=>window.HUDHUDL10.open({lang,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
-if(scene==='knowledge'&&key==='l04')action=()=>window.HUDHUDL04.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});},onComplete:()=>{window.HUDHUDProgress?.mark?.('l04');updateLabels();}});
+if(scene==='knowledge'&&key==='l04')action=()=>window.HUDHUDL04.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});},onComplete:updateLabels});
 if(scene==='faith'&&key==='l05')action=()=>window.HUDHUDL05.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}});
 move(maps[scene].nodes[key],action,homeNames[lang][key]);return;}
 
@@ -133,6 +135,7 @@ if(mosqueKeys[scene]){if(!maps[scene].nodes[key])return;let action=null;
 if(key==='gate')action=()=>scene==='wudu'?setScene('mosque',maps.mosque.nodes.m2,'wuduInside'):setScene('world',maps.world.nodes.mosque,'mosqueApproach');
 if(scene==='mosque'&&key==='m2')action=()=>setScene('wudu',maps.wudu.nodes.gate,'gateInside');
 if(scene==='wudu'&&key==='m04')action=openM04;
+if(scene==='mosque'&&key==='m3')action=()=>window.HUDHUDPrayerHall.open({lang});
 move(maps[scene].nodes[key],action,mosqueNames[lang][key]);return;}travelBase(key);}
 function setScene(next,point,arrivalNode=null){scene=next;route=[];onArrival=null;pos=nearestForScene(point);$('world-art').src=maps[scene].art;buildOcclusion();$('world-target').hidden=true;following=true;updateLabels();resize();if(arrivalNode)move(maps[scene].nodes[arrivalNode]);save();}
 function nearestForScene(point){return nearest(point).p;}
@@ -148,7 +151,7 @@ function faceMovement(dx,dy){
 function tick(now){
  const dt=Math.min((now-last)/1000,.05);last=now;
  if(active){
-  const blocked=!!document.querySelector('.world-dialog[open], .g04-dialog[open], .g01-dialog[open], .m04-dialog[open], .h06-dialog[open], .hc-dialog[open], .l05-dialog[open], .q13-dialog[open], .s03-dialog[open], .p08-dialog[open]');
+  const blocked=!!document.querySelector('dialog[open]');
   if(route.length&&!blocked){
    let budget=dt*235;
    while(route.length&&budget>0){
@@ -160,11 +163,19 @@ function tick(now){
    }
    if(!route.length){const action=onArrival;onArrival=null;$('world-target').hidden=true;$('world-hint').textContent=scene==='garden'&&done?t().explore:t().walk;save();action?.();}
   }
-  const walking=route.length>0&&!document.querySelector('.world-dialog[open], .g04-dialog[open], .g01-dialog[open], .m04-dialog[open], .h06-dialog[open], .hc-dialog[open], .l05-dialog[open], .q13-dialog[open], .s03-dialog[open], .p08-dialog[open]');
+  const walking=route.length>0&&!document.querySelector('dialog[open]');
   $('world-avatar').classList.toggle('walking',walking);
   if(walking)walkFrame=Math.floor(now/145)%4;
   const key=profile.character+':'+facing+':'+walkFrame;
-  if(!smoothReady&&key!==lastFrame){$('world-avatar-image').src=walkFrames[profile.character==='girl'?'girl':'boy'][facing][walkFrame];lastFrame=key;}
+  const dressed=$('world-avatar').classList.contains('world-avatar-dressed');
+  const frameKey=key+':'+walking;
+  if((dressed||!smoothReady)&&frameKey!==lastFrame){
+    const wardrobe=window.HUDHUDWardrobe;
+    const art=wardrobe?.walkArt(profile.character,facing,walking?walkFrame:undefined);
+    $('world-avatar').classList.toggle('world-avatar-step-bob',Boolean(art)&&walking&&!wardrobe.hasWalkFrames(profile.character,facing));
+    $('world-avatar-image').src=art||walkFrames[profile.character][facing][walkFrame];
+    lastFrame=frameKey;
+  }
   $('world-avatar').dataset.facing=facing;
   if(smoothReady)drawSmooth(walking);updateContext();renderCamera();
  }
@@ -193,14 +204,14 @@ function trainM04(){window.HUDHUDM04.open({lang,muted,onMute:value=>{if(muted!==
 function openH06(){window.HUDHUDChallenges.choose('h06',lang,trainH06);}
 function trainH06(){window.HUDHUDH06.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
 const mosqueEntry=document.createElement('button');mosqueEntry.type='button';mosqueEntry.className='mosque-stage-marker';mosqueEntry.onclick=()=>travel('mosque');$('world-stage').append(mosqueEntry);
-const mosqueMarkers=[];for(const area of Object.keys(mosqueKeys)){for(const key of mosqueKeys[area]){const b=document.createElement('button');b.type='button';b.className='mosque-stage-marker'+(['m2','m04'].includes(key)?'':' is-planned');b.dataset.area=area;b.dataset.stage=key;b.onclick=()=>travel(key);$('world-stage').append(b);mosqueMarkers.push(b);}}
+const mosqueMarkers=[];for(const area of Object.keys(mosqueKeys)){for(const key of mosqueKeys[area]){const b=document.createElement('button');b.type='button';b.className='mosque-stage-marker'+(['m2','m3','m04'].includes(key)?'':' is-planned');b.dataset.area=area;b.dataset.stage=key;b.onclick=()=>travel(key);$('world-stage').append(b);mosqueMarkers.push(b);}}
 const homeEntry=document.createElement('button');homeEntry.type='button';homeEntry.className='mosque-stage-marker';homeEntry.id='home-entry';homeEntry.onclick=()=>travel('home');$('world-stage').append(homeEntry);
 const libraryEntry=document.createElement('button');libraryEntry.type='button';libraryEntry.id='library-entry';libraryEntry.className='mosque-stage-marker';libraryEntry.onclick=()=>travel('library');$('world-stage').append(libraryEntry);
 const marketEntry=document.createElement('button');marketEntry.type='button';marketEntry.id='market-entry';marketEntry.className='mosque-stage-marker';marketEntry.onclick=()=>travel('south');$('world-stage').append(marketEntry);
 const playEntry=document.createElement('button');playEntry.type='button';playEntry.id='play-entry';playEntry.className='mosque-stage-marker';playEntry.onclick=()=>travel('play');$('world-stage').append(playEntry);
 const gardenEntry=document.createElement('button');gardenEntry.type='button';gardenEntry.id='garden-entry';gardenEntry.className='mosque-stage-marker';gardenEntry.onclick=()=>travel('garden');$('world-stage').append(gardenEntry);
 const schoolEntry=document.createElement('button');schoolEntry.type='button';schoolEntry.id='school-entry';schoolEntry.className='mosque-stage-marker';schoolEntry.onclick=()=>travel('school');$('world-stage').append(schoolEntry);
-const homeMarkers=[];for(const area of Object.keys(homeKeys))for(const key of homeKeys[area]){const b=document.createElement('button');b.type='button';b.className='mosque-stage-marker home-stage-marker'+(['h2','h3','h06','h11','l1','l2','l3','l04','l05','q4','q13','s1','s03','p2','p08'].includes(key)?'':' is-planned');b.dataset.area=area;b.dataset.stage=key;b.onclick=()=>travel(key);$('world-stage').append(b);homeMarkers.push(b);}
+const homeMarkers=[];for(const area of Object.keys(homeKeys))for(const key of homeKeys[area]){const b=document.createElement('button');b.type='button';b.className='mosque-stage-marker home-stage-marker'+(availableHomeTargets.includes(key)?'':' is-planned');b.dataset.area=area;b.dataset.stage=key;b.onclick=()=>travel(key);$('world-stage').append(b);homeMarkers.push(b);}
 function updateHomeLabels(){
 playEntry.hidden=scene!=='world';playEntry.textContent=homeNames[lang].play;playEntry.style.left=maps.world.nodes.play[0]+'px';playEntry.style.top=(maps.world.nodes.play[1]-80)+'px';
 gardenEntry.hidden=scene!=='world';gardenEntry.textContent=t().garden;gardenEntry.style.left=maps.world.nodes.garden[0]+'px';gardenEntry.style.top=(maps.world.nodes.garden[1]-80)+'px';
@@ -208,10 +219,10 @@ schoolEntry.hidden=scene!=='world';schoolEntry.textContent=homeNames[lang].schoo
 marketEntry.hidden=scene!=='world';marketEntry.textContent=homeNames[lang].market;marketEntry.style.left=maps.world.nodes.south[0]+'px';marketEntry.style.top=(maps.world.nodes.south[1]-85)+'px';
 libraryEntry.hidden=scene!=='world';libraryEntry.textContent=homeNames[lang].library;libraryEntry.style.left=maps.world.nodes.library[0]+'px';libraryEntry.style.top=(maps.world.nodes.library[1]-85)+'px';
 homeEntry.hidden=scene!=='world';homeEntry.textContent=homeNames[lang].home;homeEntry.style.left=maps.world.nodes.home[0]+'px';homeEntry.style.top=(maps.world.nodes.home[1]-85)+'px';
-for(const b of homeMarkers){const key=b.dataset.stage,p=maps[b.dataset.area].nodes[key];b.hidden=scene!==b.dataset.area;b.style.left=p[0]+'px';b.style.top=(p[1]-28)+'px';b.textContent=homeNames[lang][key]+(['h2','h3','h06','h11','l1','l2','l3','l04','l05','q4','q13','s1','s03','p2','p08'].includes(key)?'':' · '+orchardNames[lang].planned);}
+for(const b of homeMarkers){const key=b.dataset.stage,p=maps[b.dataset.area].nodes[key];b.hidden=scene!==b.dataset.area;b.style.left=p[0]+'px';b.style.top=(p[1]-28)+'px';b.textContent=homeNames[lang][key]+(availableHomeTargets.includes(key)?'':' · '+orchardNames[lang].planned);}
 if(homeKeys[scene]){$('world-title').textContent=homeNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(scene==='faith'||scene==='knowledge')?homeNames[lang].library:(scene==='kitchen'||scene==='bedroom')?homeNames[lang].home:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=maps[scene].nodes.gate[0]+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}
 }
-function updateLabels(){updateLabelsBase();updateHomeLabels();mosqueEntry.hidden=scene!=='world';mosqueEntry.textContent=mosqueNames[lang].mosque;mosqueEntry.style.left=maps.world.nodes.mosque[0]+'px';mosqueEntry.style.top=(maps.world.nodes.mosque[1]-85)+'px';for(const b of mosqueMarkers){const area=b.dataset.area,key=b.dataset.stage,p=maps[area].nodes[key];b.hidden=scene!==area;b.style.left=p[0]+'px';b.style.top=(p[1]-25)+'px';b.textContent=mosqueNames[lang][key]+(['m2','m04'].includes(key)?'':' · '+orchardNames[lang].planned);}
+function updateLabels(){updateLabelsBase();updateHomeLabels();mosqueEntry.hidden=scene!=='world';mosqueEntry.textContent=mosqueNames[lang].mosque;mosqueEntry.style.left=maps.world.nodes.mosque[0]+'px';mosqueEntry.style.top=(maps.world.nodes.mosque[1]-85)+'px';for(const b of mosqueMarkers){const area=b.dataset.area,key=b.dataset.stage,p=maps[area].nodes[key];b.hidden=scene!==area;b.style.left=p[0]+'px';b.style.top=(p[1]-25)+'px';b.textContent=mosqueNames[lang][key]+(['m2','m3','m04'].includes(key)?'':' · '+orchardNames[lang].planned);}
 if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='wudu'?mosqueNames[lang].mosque:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=maps[scene].nodes.gate[0]+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang);}
 function nearbyPlace(){
 if(scene==='world'&&!route.length&&distance(pos,maps.world.nodes.play)<80)return 'play';
@@ -225,19 +236,29 @@ if(scene==='world'&&nearbyPlace()==='play'){$('world-go').hidden=false;$('world-
 if(scene==='world'&&nearbyPlace()==='school'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].school;$('world-hint').hidden=true;return;}
 if(scene==='world'&&nearbyPlace()==='south'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].market;$('world-hint').hidden=true;return;}
 if(scene==='world'&&nearbyPlace()==='library'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].library;$('world-hint').hidden=true;return;}
-if(homeKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint'),ready=key==='gate'||(scene==='play'&&key==='p2')||(scene==='cooperation'&&key==='p08')||(scene==='home'&&['h2','h3'].includes(key))||(scene==='kitchen'&&key==='h06')||(scene==='bedroom'&&key==='h11')||(scene==='library'&&['l1','l2','l3'].includes(key))||(scene==='knowledge'&&key==='l04')||(scene==='faith'&&key==='l05')||(scene==='market'&&key==='q4')||(scene==='giving'&&key==='q13')||(scene==='school'&&key==='s1')||(scene==='classroom'&&key==='s03');b.hidden=!ready;if(ready)b.textContent=key==='gate'?(scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(scene==='faith'||scene==='knowledge')?homeNames[lang].library:(scene==='kitchen'||scene==='bedroom')?homeNames[lang].home:t().world):homeNames[lang][key];h.hidden=!key||ready;if(!h.hidden)h.textContent=homeNames[lang][key]+' · '+orchardNames[lang].planned;return;}
+if(homeKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint'),ready=key==='gate'||(scene==='play'&&key==='p2')||(scene==='cooperation'&&key==='p08')||(scene==='home'&&['h2','h3'].includes(key))||(scene==='kitchen'&&key==='h06')||(scene==='bedroom'&&bedroomStages.includes(key))||(scene==='library'&&['l1','l2','l3'].includes(key))||(scene==='knowledge'&&key==='l04')||(scene==='faith'&&key==='l05')||(scene==='market'&&key==='q4')||(scene==='giving'&&key==='q13')||(scene==='school'&&key==='s1')||(scene==='classroom'&&key==='s03');b.hidden=!ready;if(ready)b.textContent=key==='gate'?(scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(scene==='faith'||scene==='knowledge')?homeNames[lang].library:(scene==='kitchen'||scene==='bedroom')?homeNames[lang].home:t().world):homeNames[lang][key];h.hidden=!key||ready;if(!h.hidden)h.textContent=homeNames[lang][key]+' · '+orchardNames[lang].planned;return;}
 if(scene==='world'&&nearbyPlace()==='home'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].home;$('world-hint').hidden=true;return;}
-if(mosqueKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint');b.hidden=!['gate','m2','m04'].includes(key);if(key)b.textContent=mosqueNames[lang][key];h.hidden=!key||['gate','m2','m04'].includes(key);if(!h.hidden)h.textContent=mosqueNames[lang][key]+' · '+orchardNames[lang].planned;return;}updateContextBase();if(scene==='world'&&nearbyPlace()==='mosque'){$('world-go').hidden=false;$('world-go').textContent=mosqueNames[lang].mosque;}}
-function enter(event){profile=event.detail;lang=texts[profile.language]?profile.language:'de';muted=profile.muted;const d=read();done=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('plant');watered=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('watering');$('opening-screen').hidden=true;$('game-shell').hidden=true;$('world-screen').hidden=false;document.body.classList.remove('opening-active');document.body.classList.add('world-active');facing=['front','right','back','left'].includes(d?.facing)?d.facing:'front';walkFrame=1;lastFrame='';displayDirection=directions.indexOf(facing)*2;strideDistance=0;loadSmooth(profile.character==='girl'?'girl':'boy');
+if(mosqueKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint');b.hidden=!['gate','m2','m3','m04'].includes(key);if(key)b.textContent=mosqueNames[lang][key];h.hidden=!key||['gate','m2','m3','m04'].includes(key);if(!h.hidden)h.textContent=mosqueNames[lang][key]+' · '+orchardNames[lang].planned;return;}updateContextBase();if(scene==='world'&&nearbyPlace()==='mosque'){$('world-go').hidden=false;$('world-go').textContent=mosqueNames[lang].mosque;}}
+function enter(event){profile={...event.detail,character:window.HUDHUDPlayer.resolve(event.detail.character)};lang=texts[profile.language]?profile.language:'de';muted=profile.muted;const d=read();done=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('plant');watered=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('watering');$('opening-screen').hidden=true;$('game-shell').hidden=true;$('world-screen').hidden=false;document.body.classList.remove('opening-active');document.body.classList.add('world-active');facing=['front','right','back','left'].includes(d?.facing)?d.facing:'front';walkFrame=1;lastFrame='';displayDirection=directions.indexOf(facing)*2;strideDistance=0;loadSmooth(profile.character==='girl'?'girl':'boy');
 const characterFrames=walkFrames[profile.character==='girl'?'girl':'boy'];
 $('world-avatar-image').src=characterFrames[facing][walkFrame];
 
-active=true;if(!tutorialShown){try{tutorialShown=localStorage.getItem('hudhud-map-help-v1')==='seen';}catch{}}if(!tutorialShown){tutorialUntil=Date.now()+6500;tutorialShown=true;try{localStorage.setItem('hudhud-map-help-v1','seen');}catch{}}const s=d&&maps[d.scene]?d.scene:'world';scene=s;const v=s==='garden'&&d?.gardenLayout!==2?maps.garden.nodes.gate:Array.isArray(d?.position)&&d.position.length===2&&d.position.every(Number.isFinite)?d.position:maps[s].nodes[maps[s].spawn];setScene(s,v);$('world-view').focus({preventScroll:true});}
+applyWardrobe();active=true;if(!tutorialShown){try{tutorialShown=localStorage.getItem('hudhud-map-help-v1')==='seen';}catch{}}if(!tutorialShown){tutorialUntil=Date.now()+6500;tutorialShown=true;try{localStorage.setItem('hudhud-map-help-v1','seen');}catch{}}const s=d&&maps[d.scene]?d.scene:'world';scene=s;const v=s==='garden'&&d?.gardenLayout!==2?maps.garden.nodes.gate:Array.isArray(d?.position)&&d.position.length===2&&d.position.every(Number.isFinite)?d.position:maps[s].nodes[maps[s].spawn];setScene(s,v);$('world-view').focus({preventScroll:true});}
+function applyWardrobe(){
+ if(!profile)return;
+ const avatar=$('world-avatar'),art=window.HUDHUDWardrobe?.walkArt(profile.character,facing);
+ avatar.classList.toggle('world-avatar-dressed',Boolean(art));
+ $('world-avatar-image').src=art||walkFrames[profile.character][facing][walkFrame];
+ lastFrame='';
+}
+window.addEventListener('hudhud:wardrobe-change',applyWardrobe);
+window.addEventListener('hudhud:rename',e=>{if(profile)profile.name=e.detail.name;});
+for(const id of ['bird','sky'])window.addEventListener('hudhud:'+id+'-progress',()=>window.HUDHUDProgress?.mark(id));
 window.addEventListener('hudhud:profile-ready',enter);window.addEventListener('hudhud:resume',enter);
 $('world-return').onclick=()=>{if(scene==='world')return;drag=null;travel('gate');$('world-view').focus({preventScroll:true});};
 $('world-go').onclick=()=>{const key=nearbyPlace();if(key)travel(key);};$('world-hotspot').onclick=()=>travel(maps[scene].goal);
-$('world-map').onclick=()=>{$('overview-art').src=maps[scene].art;const keys=homeKeys[scene]?['gate',...homeKeys[scene]]:scene==='world'?['home','library','mosque','school','south','play','plaza','garden']:scene==='orchard'?['gate','g01','g02','g03','g04']:mosqueKeys[scene]?['gate',...mosqueKeys[scene]]:['gate',...regionKeys];$('destinations').replaceChildren(...keys.map(key=>{const b=document.createElement('button');b.type='button';b.textContent=homeKeys[scene]?homeNames[lang][key]+(key!=='gate'&&key!=='h2'&&key!=='h3'&&key!=='h06'&&key!=='h11'&&key!=='l1'&&key!=='l2'&&key!=='l3'&&key!=='l04'&&key!=='l05'&&key!=='q4'&&key!=='q13'&&key!=='s1'&&key!=='s03'&&key!=='p2'&&key!=='p08'?' · '+orchardNames[lang].planned:''):scene==='orchard'?orchardNames[lang][key]:mosqueKeys[scene]?mosqueNames[lang][key]:t()[key];b.dataset.destination=key;b.onclick=()=>{$('world-overview').close();travel(key);};return b;}));$('world-overview').showModal();};
-$('world-menu').onclick=()=>{updateLabels();$('world-settings').showModal();};document.querySelectorAll('.close-world-dialog').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('world-map').onclick=()=>{$('overview-art').src=maps[scene].art;const keys=homeKeys[scene]?['gate',...homeKeys[scene]]:scene==='world'?['home','library','mosque','school','south','play','plaza','garden']:scene==='orchard'?['gate','g01','g02','g03','g04']:mosqueKeys[scene]?['gate',...mosqueKeys[scene]]:['gate',...regionKeys];$('destinations').replaceChildren(...keys.map(key=>{const b=document.createElement('button');b.type='button';b.textContent=homeKeys[scene]?homeNames[lang][key]+(key!=='gate'&&!availableHomeTargets.includes(key)?' · '+orchardNames[lang].planned:''):scene==='orchard'?orchardNames[lang][key]:mosqueKeys[scene]?mosqueNames[lang][key]:t()[key];b.dataset.destination=key;b.onclick=()=>{$('world-overview').close();travel(key);};return b;}));$('world-overview').showModal();};
+$('world-menu').onclick=()=>{const wardrobe=$('world-wardrobe');if(wardrobe)wardrobe.textContent={ar:'ركن اللاعب',de:'Spielerecke',en:'Player corner'}[lang];updateLabels();$('world-settings').showModal();};document.querySelectorAll('.close-world-dialog').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('[data-world-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.worldLang;document.querySelector('[data-lang="'+lang+'"]').click();updateLabels();});
 $('world-sound').onclick=()=>{muted=!muted;document.querySelector('#mute').click();updateLabels();if(!muted)ping();};
 $('world-home').onclick=()=>{save();active=false;route=[];onArrival=null;$('world-settings').close();$('world-screen').hidden=true;document.body.classList.remove('world-active');document.body.classList.add('opening-active');$('opening-screen').hidden=false;$('game-shell').hidden=true;document.querySelector('[data-opening-lang="'+lang+'"]').click();window.scrollTo(0,0);};
@@ -250,7 +271,7 @@ const discoveryText={
 };
 const plantArt=['assets/plant/seed.webp','assets/plant/sprout.webp','assets/plant/flower.webp'];
 let plantStage=0,plantBusy=false,plantTimer=0,plantSession=0;
-function chapterOptions(){return {watered,seedDone:done,onWater:()=>{watered=true;save();updateLabels();},onSeed:()=>openPlant(true)};}
+function chapterOptions(){return {watered,seedDone:done,onWater:()=>{watered=true;save();window.HUDHUDProgress?.mark('watering');updateLabels();},onSeed:()=>openPlant(true)};}
 function openWatering(){window.HUDHUDPlantChapter.start(lang,'water',chapterOptions());}
 window.addEventListener('hudhud:plant-progress',()=>{if(active)updateLabels();});
 function openPlant(replay=false){
@@ -293,7 +314,7 @@ function advancePlant(){
  plantTimer=setTimeout(()=>{
   if(session!==plantSession||!$('plant-dialog').open)return;
   plantBusy=false;
-  if(plantStage===2){done=true;save();updateLabels();}
+  if(plantStage===2){done=true;save();window.HUDHUDProgress?.mark('plant');updateLabels();}
   renderPlant();
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:950);
 }

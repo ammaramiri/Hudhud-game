@@ -19,7 +19,7 @@ steps:[
 ['أختار مكاناً مناسباً','اضغط على موضع الوقوف ولا تضغط على الممر.','أقف في موضع لا يعيق الآخرين.'],
 ['من يتجه إلى القبلة؟','شاهد الشخصيتين واضغط على التي تواجه المحراب.','الشخص الصحيح يتجه بجسمه إلى المحراب.'],
 ['المكان والاتجاه','عندما أنتقل إلى صف آخر، ماذا أفعل؟','أحافظ على توجهي إلى القبلة.',['أظل متجهاً نحو المحراب','أدير ظهري إلى المحراب']],
-['أساعد صديقي','صديقي ملتفت إلى اليمين. أدره حتى يقف متجهاً إلى المحراب.','ساعدت صديقي على معرفة الاتجاه.'],
+['أعيد توجيه شخصيتي','أدير شخصيتي حتى تتجه نحو المحراب.','أصبحت شخصيتي تتجه نحو المحراب.'],
 ['إذا كنت خارج المسجد','ولا أرى محراباً، كيف أعرف القبلة؟','أسأل شخصاً موثوقاً أو أستخدم وسيلة موثوقة لمعرفة القبلة.',['أتحقق من جهة القبلة بمصدر موثوق','أختار الاتجاه عشوائياً']],
 ['أطبّق بنفسي','أولاً المس المحراب، ثم أدر شخصيتك نحوه، ثم ضعها في مكان الوقوف.','وجدت جهة القبلة ووقفت مواجهًا لها دون سد الطريق.']
 ],last:['1 من 3: المس المحراب.','2 من 3: وجّه شخصيتك نحو المحراب.','3 من 3: انقل الشخصية إلى مكان الوقوف.'],relocateFirst:'أولاً: انقل شخصيتك إلى الموضع الجديد.',thenFace:'الآن: أدر شخصيتك لتواجه المحراب.',one:'الشخصية الأولى',two:'الشخصية الثانية'},
@@ -36,7 +36,7 @@ steps:[
 ['Geeigneter Platz','Wähle einen freien Platz, nicht den Durchgang.','Ich blockiere niemanden.'],
 ['Wer schaut zum Mihrab?','Wähle die Figur, die zum Mihrab zeigt.','Diese Figur schaut richtig.'],
 ['Richtung behalten','Was tue ich in einer anderen Gebetsreihe?','Ich bleibe zur Qibla ausgerichtet.',['Ich richte mich weiter zum Mihrab','Ich drehe ihm den Rücken zu']],
-['Hilf einem Freund','Drehe deinen Freund so, dass er zum Mihrab schaut.','Du hast den richtigen Weg gezeigt.'],
+['Richte deine Figur aus','Drehe deine Figur zum Mihrab.','Deine Figur schaut zum Mihrab.'],
 ['Ohne Mihrab','Wie finde ich die Qibla außerhalb einer Moschee?','Mit einer zuverlässigen Auskunft oder Hilfe.',['Mit einer zuverlässigen Quelle','Ich rate die Richtung']],
 ['Abschlussübung','Finde den Mihrab, drehe dich zu ihm und gehe zu einem freien Platz.','Du hast dich richtig ausgerichtet.']
 ],last:['1/3: Tippe auf den Mihrab.','2/3: Richte deine Figur aus.','3/3: Gehe zu einem freien Platz.'],relocateFirst:'Erst: Wähle den neuen Platz.',thenFace:'Jetzt: Dreh dich zum Mihrab.',one:'Erste Figur',two:'Zweite Figur'},
@@ -53,12 +53,12 @@ steps:[
 ['Choose a place','Tap a clear standing spot, not the doorway.','You left a clear walkway.'],
 ['Who faces the Qibla?','Tap the person facing the mihrab.','That person faces the correct way.'],
 ['Keep facing it','If you move to another row, what should you do?','Keep facing the Qibla.',['I face the mihrab again','I turn my back to the mihrab']],
-['Help a friend','Turn your friend until they face the mihrab.','You helped them face the right way.'],
+['Turn my character again','Turn your character toward the mihrab.','Your character faces the mihrab.'],
 ['Away from a mosque','How do I find the Qibla with no mihrab?','Check a reliable source or ask someone trustworthy.',['Check a reliable source','Guess any direction']],
 ['Final activity','Find the mihrab, face it, and move to a suitable place.','You found the direction and left the walkway clear.']
 ],last:['1/3: Tap the mihrab.','2/3: Face your character toward it.','3/3: Move your character to a clear spot.'],relocateFirst:'First: move to the new place.',thenFace:'Now: face the mihrab.',one:'First character',two:'Second character'}
 };
-const KINDS=['choice','find','choice','turn','turn','move','choice','relocate','spot','compare','choice','turnFriend','choice','final'];
+const KINDS=['choice','find','choice','turn','turn','move','choice','relocate','spot','compare','choice','turnAgain','choice','final'];
 const START={3:90,4:180,7:90,11:90,13:180};
 const DIR={0:'back',90:'right',180:'front',270:'left'};
 const $=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
@@ -96,11 +96,11 @@ if(kind==='move'){mihrab(scene,false);moveCharacter(scene,panel,72,8,45,73);hots
 if(kind==='relocate'){mihrab(scene,false);if(sub===0){panel.querySelector('.m10-prompt').textContent=T().relocateFirst;moveCharacter(scene,panel,67,10,36,68,changeSub)}else{panel.querySelector('.m10-prompt').textContent=T().thenFace;activeCharacter.style.left='36%';turns(panel,activeCharacter)}}
 if(kind==='spot'){mihrab(scene,false);hotspot(scene,45,72,'m10-floor-target',T().space,success);hotspot(scene,46,93,'m10-walkway',T().door,wrong);label(scene,T().space,'m10-label-space')}
 if(kind==='compare'){mihrab(scene,false);const correct=character(scene,player,0,31,10,'m10-compare');const bad=character(scene,player,180,66,10,'m10-compare');correct.tabIndex=0;correct.setAttribute('role','button');correct.setAttribute('aria-label',T().one);correct.classList.add('m10-controllable');correct.addEventListener('click',success);correct.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();success()}});bad.classList.add('m10-controllable');bad.tabIndex=0;bad.setAttribute('role','button');bad.setAttribute('aria-label',T().two);bad.addEventListener('click',wrong);bad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wrong()}});const g=$('div','m10-turns');g.append(btn(T().one,success,'m10-turn'),btn(T().two,wrong,'m10-turn'));panel.append(g)}
-if(kind==='turnFriend'){mihrab(scene,false);const friend=player==='girl'?'boy':'girl';activeCharacter?.remove();activeCharacter=character(scene,friend,angle,45,12);turns(panel,activeCharacter)}
+if(kind==='turnAgain'){mihrab(scene,false);turns(panel,activeCharacter)}
 if(kind==='final'){panel.querySelector('.m10-prompt').textContent=T().last[sub];if(sub===0)mihrab(scene,true,changeSub);if(sub===1){mihrab(scene,false);turns(panel,activeCharacter)}if(sub===2){mihrab(scene,false);moveCharacter(scene,panel,72,8,45,73,success)}}
 return scene}
-function render(){if(!dialog)return;dialog.replaceChildren();const t=T();const h=$('header','m10-head');h.append(btn(t.back,close,'m10-back'),$('strong','m10-title',t.title),$('span','m10-count',complete?`${TOTAL}/${TOTAL}`:`${phase+1}/${TOTAL}`));dialog.append(h);if(complete){const e=$('section','m10-finish');e.append($('h2','',t.done),$('p','',t.doneText),btn(t.again,replay,'m10-replay'));dialog.append(e);return}
+function render(){if(!dialog)return;dialog.replaceChildren();const t=T();const h=$('header','m10-head');h.append(btn(t.back,close,'m10-back'),$('strong','m10-title',t.title),$('span','m10-count',complete?`${TOTAL}/${TOTAL}`:`${phase+1}/${TOTAL}`));dialog.append(h);if(complete){const e=$('section','m10-finish');e.append($('h2','',t.done),$('p','',t.doneText),btn(t.back,close,'m10-back'),btn(t.again,replay,'m10-replay'));dialog.append(e);return}
 const layout=$('div','m10-layout'),view=$('div','m10-view'),panel=$('section','m10-panel');panel.append($('h2','m10-heading',t.steps[phase][0]),$('p','m10-prompt',t.steps[phase][1]));build(view,panel);panel.append($('p','m10-feedback',status));const next=btn(t.next,advance,'m10-next');next.disabled=!solved;panel.append(next);layout.append(view,panel);dialog.append(layout);if(solved)dialog.querySelector('.m10-stage')?.classList.add('is-complete')}
-function open(o={}){if(dialog)close();opts=o;lang=L[o.lang]?o.lang:'ar';let p={};try{p=JSON.parse(localStorage.getItem('hudhud-home-profile-v1')||'{}')||{}}catch{}player=['boy','girl'].includes(o.character)?o.character:p.character==='boy'?'boy':'girl';let s={};try{s=JSON.parse(localStorage.getItem(SAVE)||'{}')||{}}catch{}complete=!!s.complete;phase=complete?TOTAL:Math.min(TOTAL-1,Math.max(0,Number(s.phase)||0));solved=!!s.solved;sub=Math.max(0,Math.min(2,Number(s.sub)||0));if(phase!==7&&phase!==13)sub=0;angle=[0,90,180,270].includes(Number(s.angle))?Number(s.angle):START[phase]??0;if((phase===3||phase===4||phase===7||phase===11||phase===13)&&!solved&&angle===0&&sub!==2)angle=START[phase];status='';locked=false;ticket++;const d=$('dialog','m10-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
+function open(o={}){if(dialog)close();opts=o;lang=L[o.lang]?o.lang:'ar';player=window.HUDHUDPlayer.resolve(o.character);let s={};try{s=JSON.parse(localStorage.getItem(SAVE)||'{}')||{}}catch{}complete=!!s.complete;phase=complete?TOTAL:Math.min(TOTAL-1,Math.max(0,Number(s.phase)||0));solved=!!s.solved;sub=Math.max(0,Math.min(2,Number(s.sub)||0));if(phase!==7&&phase!==13)sub=0;angle=[0,90,180,270].includes(Number(s.angle))?Number(s.angle):START[phase]??0;if((phase===3||phase===4||phase===7||phase===11||phase===13)&&!solved&&angle===0&&sub!==2)angle=START[phase];status='';locked=false;ticket++;const d=$('dialog','m10-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
 window.HUDHUDM10={open,close,getState:state,version:'0.34.7'};
 })();

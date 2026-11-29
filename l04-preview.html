@@ -3,13 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>هدهد | أسماء الله ومعانيها</title>
-<link rel="stylesheet" href="css/l05.css?v=0.36.3">
-<link rel="stylesheet" href="css/l04.css?v=0.36.3">
-<link rel="stylesheet" href="css/child-readable.css?v=0.35.7">
-<style>body{margin:0;background:#fff6e5;color:#322b26}.preview{max-width:840px;margin:auto;padding:16px;text-align:center}.preview img{display:block;width:100%;border-radius:18px}.preview button{margin:12px;padding:10px 20px;background:#237d6b;color:white;border:0;border-radius:12px}.preview a{color:#237d6b}</style>
+<title>هدهد | جناح معرفة الله</title>
+<link rel="stylesheet" href="css/l05.css?v=0.31.3">
+<link rel="stylesheet" href="css/l04.css?v=0.37.4">
+<link rel="stylesheet" href="css/child-readable.css?v=0.36.1">
+<style>
+body{margin:0;background:#fff6e5;color:#322b26}
+.preview{width:min(100% - 24px,820px);margin:12px auto;text-align:center}
+.preview h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}
+.room-map{position:relative}
+.room-map img{display:block;width:100%;height:auto;border-radius:16px}
+.room-mark{position:absolute;transform:translate(-50%,-75%);display:grid;place-items:center;width:clamp(26px,8vw,44px);height:clamp(26px,8vw,44px);border:2px solid #fff6e5;border-radius:50%;background:#237d6b;color:white;font:inherit;font-weight:bold;box-shadow:0 2px 4px #322b2655}
+.room-mark[aria-disabled=true]{background:#fff6e5;color:#655b50}
+.room-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:10px 0}
+.room-list button,.room-list .planned{box-sizing:border-box;width:100%;min-height:52px;display:grid;place-content:center;padding:5px;border:1px solid #93a87e;border-radius:12px;background:#e9eedc;color:#263e3a;font:inherit;font-weight:bold}
+.room-list .planned{background:#fff6e5;color:#655b50}
+.preview button:not([aria-disabled=true]){cursor:pointer}
+.preview button:focus-visible{outline:3px solid #F0A95C;outline-offset:2px}
+.preview a{color:#235f52}
+</style>
 </head>
-<body><main class="preview"><h1>جناح معرفة الله</h1><img src="assets/world/knowledge-l1-v1.webp" width="1536" height="1024" style="height:auto" alt="جناح معرفة الله في المكتبة"><button id="start" type="button">أسماء الله ومعانيها</button><a href="index.html">إلى هدهد</a></main>
-<script src="js/l04.js?v=0.36.3"></script>
-<script>const language=new URLSearchParams(location.search).get('lang')||'ar';document.querySelector('#start').onclick=()=>HUDHUDL04.open({lang:language});</script>
-</body></html>
+<body>
+<main class="preview">
+  <h1>جناح معرفة الله</h1>
+  <div class="room-map" id="room-map"><img src="assets/world/knowledge-l1-v1.webp" width="1536" height="1024" alt="جناح معرفة الله في المكتبة، بمدخل جانبي"></div>
+  <ul class="room-list" id="room-list"></ul>
+  <a href="index.html">إلى خريطة هدهد</a>
+</main>
+<script src="js/l04.js?v=0.37.4"></script>
+<script src="js/world-navigation.js?v=0.37.4"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const lang = params.get('lang') || 'ar';
+const names = {l01:'نِعم الله',l02:'العبادة لله',l03:'الدعاء والأخذ بالأسباب',l04:'أسماء الله ومعانيها'};
+const numbers = new Intl.NumberFormat('ar-u-nu-arab');
+for (const [index,stage] of Object.keys(names).entries()) {
+  const ready = stage === 'l04';
+  const number = numbers.format(index + 1);
+  const [x,y] = HUDHUDNavigation.layouts.knowledge.nodes[stage];
+  const title = names[stage];
+  const pin = document.createElement(ready ? 'button' : 'span');
+  pin.className = 'room-mark';
+  pin.style.left = 100*x/1536+'%';
+  pin.style.top = 100*y/1024+'%';
+  pin.textContent = number;
+  const item = document.createElement('li');
+  const label = document.createElement(ready ? 'button' : 'span');
+  label.textContent = ready ? number + '. ' + title : number + '. ' + title + ' · قيد الإعداد';
+  if (ready) {
+    pin.type = label.type = 'button';
+    pin.setAttribute('aria-label',title);
+    for (const target of [pin,label]) target.onclick = () => HUDHUDL04.open({lang,onClose:()=>target.focus()});
+  } else {
+    pin.setAttribute('aria-hidden','true');
+    pin.setAttribute('aria-disabled','true');
+    label.className = 'planned';
+  }
+  item.append(label);
+  document.querySelector('#room-list').append(item);
+  document.querySelector('#room-map').append(pin);
+}
+</script>
+</body>
+</html>

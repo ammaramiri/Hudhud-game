@@ -116,7 +116,7 @@
         }
         panel.append(el('h1','',heading),el('p','l05-text',prompt),actions,feedback);
       } else {
-        panel.append(el('h1','',t.done),button(t.again,()=>go(0),'l05-primary'));
+        panel.append(el('h1','',t.done),button(t.back,()=>dialog.close(),'l05-back'),button(t.again,()=>go(0),'l05-primary'));
       }
       main.append(art,panel);
       shell.append(header,main);

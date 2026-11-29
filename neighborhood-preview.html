@@ -5,4 +5,4 @@
 <section id="world-screen"><div id="world-view"><div id="world-stage"><img id="world-art" src="assets/world/neighborhood-v3.webp" alt="خريطة الحي"></div></div></section>
 <dialog id="world-overview"><p>مناطق الحي</p><div id="destinations"></div><button onclick="this.closest('dialog').close()">إغلاق</button></dialog>
 <script>window.HUDHUDWorld={getState:()=>({active:true,scene:'world'})};function fit(){const v=document.getElementById('world-view'),s=document.getElementById('world-stage');const z=Math.min(v.clientWidth/1536,v.clientHeight/1024);s.style.transform=`translate(${(v.clientWidth-1536*z)/2}px,${(v.clientHeight-1024*z)/2}px) scale(${z})`};window.addEventListener('resize',fit);fit();</script>
-<script src="js/n02.js?v=0.34.1"></script><script src="js/neighborhood-hubs.js?v=0.34.1"></script></body></html>
+<script src="js/player-character.js?v=0.36.7"></script><script src="js/n02.js?v=0.37.1"></script><script src="js/neighborhood-hubs.js?v=0.34.1"></script></body></html>

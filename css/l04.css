@@ -33,5 +33,18 @@
 .l10-dialog .l05-actions{grid-template-columns:1fr}
 
 .h11-dialog .l05-actions{grid-template-columns:1fr}
-.h11-night img{filter:brightness(.60) saturate(.75);background:#4e5d68}
+.h11-dialog .h11-art img{width:min(100%,730px);margin-inline:auto}
+.h11-dialog .l05-shell button:disabled{opacity:.65}
+.h11-dialog .l05-shell .l05-right:disabled{opacity:1}
+@media(max-width:700px),(orientation:portrait){
+  .h11-dialog .h11-art img{width:auto;max-width:100%;max-height:clamp(125px,28dvh,300px)}
+  .h11-dialog .l05-panel h1{font-size:clamp(23px,6vw,30px);line-height:1.3}
+  .h11-dialog .l05-feedback{font-size:1rem;line-height:1.4}
+  .h11-dialog .h11-words{font-size:clamp(21px,5.5vw,28px);line-height:1.5}
+}
 .h11-words{margin:0;border-radius:12px;background:#e9eedc;padding:8px 12px;font-size:clamp(23px,4vw,32px);line-height:1.65;text-align:center;color:#27584e}
+
+@media(max-width:700px),(orientation:portrait){
+  .l04-dialog:not(.h11-dialog,.l10-dialog) .l04-art img{max-height:clamp(120px,27dvh,270px)}
+  .l04-dialog:not(.h11-dialog,.l10-dialog) .l05-panel h1{font-size:clamp(23px,6vw,30px);line-height:1.3}
+}

@@ -10,20 +10,20 @@ const VER='0.36.1',FAT=[
 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ\nغَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'];
 const lessons=[
-['الباب خلفي والقبلة أمامي','تعلمت جهة القبلة في الدرس السابق. أقف الآن للصلاة وظهري إلى باب المسجد؛ نشاهد حركات يديّ من الأمام.','review','rest'],
-['أنوي الصلاة بقلبي','أستحضر الصلاة التي سأصليها دون أن أُلزم نفسي بنطق نية مخصوصة.','choice','rest'],
+['الباب خلفي والقبلة أمامي','أقف متّجهاً نحو القبلة.','review','rest'],
+['أنوي الصلاة بقلبي','أنوي في قلبي الصلاة التي سأصلّيها.','choice','rest'],
 ['أقف معتدلاً','أقف في موضعي بسكينة قبل التكبير.','choice','rest'],
-['إلى أي ارتفاع أرفع يديّ؟','اختر هيئة وردت في السنة. لرفع اليدين إلى الكتفين أو الأذنين أصل صحيح.','height','up'],
-['أختار هيئة الرفع في التدريب','اختر الهيئة التي نتدرّب عليها: أرفع اليدين معاً، لا يد واحدة ولا أكتفي بتحريكهما قرب الخصر.','posechoice','mid'],
+['إلى أي ارتفاع أرفع يديّ؟','أرفع يديّ إلى الكتفين أو الأذنين.','height','up'],
+['أختار هيئة الرفع في التدريب','أرفع يديّ معاً. اختر الصورة المناسبة.','posechoice','mid'],
 ['أقول: الله أكبر','كبّر عند رفع اليدين. شاهد ارتفاعهما في اللقطة المتتابعة.','motion','rest'],
 ['أنزل يدي بعد التكبير','أكمل الحركة إلى الوقوف بهدوء ثم ضمّ اليدين.','motion','mid'],
 ['أي يد تكون فوق الأخرى؟','في هيئة القبض تكون اليد اليمنى فوق اليسرى.','hand','fold'],
-['أين أضع اليدين؟','الصدر وفوق السرة من الهيئات الفقهية المشهورة. لا نضع اختلاف المذاهب ضمن الأخطاء.','placement','fold2'],
+['أين أضع اليدين؟','في هذا التدريب أضع يديّ على صدري أو فوق سرّتي.','placement','fold2'],
 ['أقف بخشوع','لا أعبث بثيابي أو يديّ أثناء القيام، وأنظر بهدوء.','choice','fold'],
-['أبدأ بقراءة الفاتحة','راجع الكلمات واقرأها مع معلّم أو قارئ متقن. هذه اللعبة لا تفحص صحة التلاوة.','fat1','fold'],
+['أبدأ بقراءة الفاتحة','أقرأ الفاتحة مع معلّمي.','fat1','fold'],
 ['أتابع الفاتحة','أقرأ آيات الفاتحة بتأنٍّ دون استعجال.','fat2','fold'],
 ['أختم الفاتحة','بعد آخر آية أقول آمين، ثم أقرأ ما تيسّر من القرآن.','fat3','fold'],
-['أتدرّب من البداية','أطبّق خطوات بداية الصلاة بالترتيب: نية القلب، التكبير والرفع، إنزال اليدين، وضع اليمنى فوق اليسرى، القراءة.','sequence','rest']
+['أتدرّب من البداية','أرتّب خطوات بداية الصلاة.','sequence','rest']
 ];
 const choices={
 1:[['أنوي الصلاة في قلبي',true,'صحيح، النية محلها القلب.'],['أتلفّظ بجملة محددة أعتقد أن الصلاة لا تصح بدونها',false,'ليس مطلوباً التلفظ بنية مخصوصة.']],
@@ -93,13 +93,13 @@ function renderCurrent(scene,panel){
  else if(p===13){hero.src=sceneSrc(['rest','up','lower','fold','fold'][Math.min(4,sub)]);const box=$('div','m11v-answers');seq.forEach((name,i)=>{const b=btn(name,()=>{if(i!==sub){wrong('حاول ترتيب البداية بالخطوات الصحيحة.');return}sub++;status='';solved=sub===seq.length;save();draw()},'m11v-answer'+(i<sub?' done':''));b.disabled=i<sub;box.append(b)});panel.append($('div','m11v-sequence-count',`الخطوة ${Math.min(sub+1,5)} من 5`),box)}
 }
 function draw(){if(!dlg)return;if(animationId){clearInterval(animationId);animationId=0}dlg.replaceChildren();const head=$('header','m11v-head');head.append(btn('إلى تعليم الصلاة',back,'m11v-back'),$('strong','m11v-title','أبدأ صلاتي'),$('span','m11v-count',complete?'14 / 14':`${stage+1} / ${TOTAL}`));dlg.append(head);
- if(complete){const end=$('section','m11v-finished');end.append($('h2','','أتممت درس بداية الصلاة'),$('p','','تدرّبت على النية، ورفع اليدين عند التكبير، ووضع اليمنى فوق اليسرى، وقراءة الفاتحة. بقي الركوع والسجود في الدروس التالية.'),btn('أعيد الدرس من البداية',()=>{complete=false;stage=0;solved=false;sub=0;status='';save();draw()},'m11v-next'));dlg.append(end);return}
+ if(complete){const end=$('section','m11v-finished');end.append($('h2','','أتممت درس بداية الصلاة'),$('p','','تدرّبت على النية، ورفع اليدين عند التكبير، ووضع اليمنى فوق اليسرى، وقراءة الفاتحة. بقي الركوع والسجود في الدروس التالية.'),btn('العودة إلى قاعة الصلاة',back,'m11v-next'),btn('أعيد الدرس من البداية',()=>{complete=false;stage=0;solved=false;sub=0;status='';save();draw()},'m11v-next'));dlg.append(end);return}
  const [title,prompt]=lessons[stage], layout=$('div','m11v-layout'),scene=[3,4,7,8].includes(stage)?null:$('div','m11v-scene'),panel=$('section','m11v-panel');
  panel.append($('h2','',title),$('p','m11v-prompt',prompt));renderCurrent(scene,panel);const feed=$('p','m11v-feedback',status);panel.append(feed);
  const nextBtn=btn(stage===TOTAL-1?'إنهاء الدرس':'أكمل',next,'m11v-next');nextBtn.disabled=!solved;panel.append(nextBtn);if(scene)layout.append(scene);else layout.classList.add('m11v-layout-choices');layout.append(panel);dlg.append(layout);
 }
-function open(o={}){close();opts=o;lang=o.lang||'ar';let profile={};try{profile=JSON.parse(localStorage.getItem('hudhud-home-profile-v1')||'{}')||{}}catch{}
- character=(o.character||profile.character)==='girl'?'girl':'boy';POSES.forEach(pose=>{const frame=new Image();frame.src=sceneSrc(pose)});let saved={};try{saved=JSON.parse(localStorage.getItem(SAVE)||'{}')||{}}catch{}
+function open(o={}){close();opts=o;lang=o.lang||'ar';
+ character=window.HUDHUDPlayer.resolve(o.character);POSES.forEach(pose=>{const frame=new Image();frame.src=sceneSrc(pose)});let saved={};try{saved=JSON.parse(localStorage.getItem(SAVE)||'{}')||{}}catch{}
  complete=!!saved.complete;stage=Math.min(TOTAL-1,Math.max(0,Number(saved.part)||0));solved=!!saved.solved;sub=Math.min(5,Math.max(0,Number(saved.sub)||0));status='';
  dlg=$('dialog','m11v-dialog');dlg.lang='ar';dlg.dir='rtl';dlg.setAttribute('aria-label','أبدأ صلاتي');dlg.addEventListener('cancel',e=>{e.preventDefault();back()});document.body.append(dlg);dlg.showModal();draw();return getState()}
 function getState(){return {stage,sub,solved,complete,open:!!dlg,version:VER}}

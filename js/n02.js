@@ -38,7 +38,7 @@ if(inside){source.style.removeProperty('--dx');source.style.removeProperty('--dy
 source.addEventListener('pointercancel',()=>{pointer=null;source.style.removeProperty('--dx');source.style.removeProperty('--dy')})}
 function buildScene(host){const scene=$('div','hn02-stage');host.append(scene);scene.append(img(ASSET+'n02-scene-v1.webp','hn02-background',''));
 const t=T(),lab=t.labels;
-const playerSrc=AVATAR+(player==='boy'?'BOY':'GIRL')+'_CUTOUT_v001.webp';scene.append(img(playerSrc,'hn02-player'));
+const playerSrc=window.HUDHUDWardrobe?.activeArt(player)||AVATAR+(player==='boy'?'BOY':'GIRL')+'_CUTOUT_v001.webp';scene.append(img(playerSrc,'hn02-player'));
 // Scene details must match the individual teaching situation.
 const neighbour=step>=3&&step<=8&&step!==7?sprite(scene,(step===4||step===6)?'carry':'neighbor','hn02-neighbor'+((step===4||step===6)?' hn02-carry':''),{}):null;
 if(neighbour)neighbour.alt=lab.neighbour;
@@ -57,7 +57,7 @@ if(step===9){prop.classList.add('hn02-small');const tidy=sprite(scene,'trashbag'
 return scene}
 function next(){if(!solved||disabled)return;token++;if(step===MAX-1){complete=true;step=MAX;persist();options.onComplete?.();window.HUDHUDProgress?.mark('n02');render();return;}step++;solved=false;lastStatus='';persist();render()}
 function render(){if(!dialog)return;const t=T();dialog.replaceChildren();const header=$('header','hn02-header');header.append(btn(t.back,close,'hn02-back'),$('strong','hn02-title',t.title),$('span','hn02-counter',complete?`${MAX}/${MAX}`:`${step+1}/${MAX}`));dialog.append(header);
-if(complete){const done=$('section','hn02-finish');done.append($('h2','',t.done),$('p','',t.end));done.append(btn(t.again,()=>{step=0;solved=false;complete=false;errors=0;persist();render()},'hn02-replay'));dialog.append(done);return}
+if(complete){const done=$('section','hn02-finish');done.append($('h2','',t.done),$('p','',t.end));done.append(btn(t.back,close,'hn02-back'),btn(t.again,()=>{step=0;solved=false;complete=false;errors=0;persist();render()},'hn02-replay'));dialog.append(done);return}
 const layout=$('div','hn02-layout'),picture=$('div','hn02-picture'),panel=$('section','hn02-panel');buildScene(picture);const question=$('h2','hn02-question',t.questions[step]);question.tabIndex=-1;panel.append(question);
 const optionsWrap=$('div','hn02-choices');let opts=t.answers[step];
 // Stage 0/2 offer a useful action button as an accessible alternative to drag and drop.
@@ -68,8 +68,7 @@ panel.append(optionsWrap,$('p','hn02-feedback',lastStatus));
 const nextButton=btn(t.next,next,'hn02-next');nextButton.disabled=!solved;panel.append(nextButton);
 layout.append(picture,panel);dialog.append(layout);
 }
-function open(opts={}){if(dialog)close();options=opts;lang=L[opts.lang]?opts.lang:'ar';let p=null;try{p=JSON.parse(localStorage.getItem('hudhud-home-profile-v1')||'null')}catch{}
-player=opts.character==='boy'||opts.character==='girl'?opts.character:(p?.character==='boy'?'boy':'girl');const old=saved();complete=old?.complete===true;step=complete?MAX:Math.max(0,Math.min(MAX-1,Number.isInteger(old?.step)?old.step:0));solved=!!old?.solved;errors=Number(old?.errors)||0;disabled=false;lastStatus='';token++;
+function open(opts={}){if(dialog)close();options=opts;lang=L[opts.lang]?opts.lang:'ar';player=window.HUDHUDPlayer.resolve(opts.character);const old=saved();complete=old?.complete===true;step=complete?MAX:Math.max(0,Math.min(MAX-1,Number.isInteger(old?.step)?old.step:0));solved=!!old?.solved;errors=Number(old?.errors)||0;disabled=false;lastStatus='';token++;
 const d=$('dialog','hn02-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
 window.HUDHUDN02={open,close,getState:state,version:'0.34.2'};
 })();

@@ -27,7 +27,6 @@
   const kneeling = pose('wrong','m29');
   const finger = pose('finger','m29');
   const fatiha = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ';
-  const refuge = 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ';
   const reading = [
     scene('أقرأ الفاتحة', 'أقرأ سورة الفاتحة وأنا قائم.', shared.standing, fatiha),
     scene('آمين', 'أقول آمين بعد الفاتحة.', shared.standing, 'آمِين'),
@@ -52,14 +51,15 @@
     'السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ',
     'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ'
   ];
+  const shahada = words => ({...scene('أقول الشهادتين','أقبض أصابعي وأرفع سبّابتي اليمنى.',finger,words),pointing:true});
   const salawat = [
     'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',
     'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ'
   ];
   const lessons = {
     m23: [
-      scene('أنزل إلى الركوع', 'بعد القراءة في القيام، أبدأ الانحناء نحو الركوع بهدوء.', shared.rising, 'الله أكبر'),
-      scene('أضع كفّيّ على ركبتيّ', 'أنحني من الوركين، وأضع كل كفّ على ركبة. أبسط ظهري وأجعل رأسي على امتداده.', shared.bow),
+      scene('أنزل إلى الركوع', 'أنحني للركوع بعد القراءة.', shared.rising, 'الله أكبر'),
+      scene('أضع كفّيّ على ركبتيّ', 'أضع كفّيّ على ركبتيّ وأبسط ظهري.', shared.bow),
       quiz('أيّ صورة تُظهر الركوع؟', 'انظر إلى الظهر وموضع الكفّين.', [
         option('الصورة الأولى', false, 'هذا انحناء قليل، والكفّان ما زالتا على الفخذين.', pose('shallow','m23')),
         option('الصورة الثانية', true, 'الظهر مبسوط والكفّان على الركبتين.', shared.bow),
@@ -69,7 +69,7 @@
       quiz('ماذا أقول في الركوع؟', 'اختر الذكر المناسب لهذه الهيئة.', [
         option('سبحان ربّي الأعلى', false, 'هذا ذكر السجود.'), option('سبحان ربّي العظيم', true, 'هذا ذكر الركوع. نردّده ثلاث مرات في هذا التدريب.')
       ], shared.bow),
-      scene('أرفع من الركوع', 'أرفع رأسي وجذعي حتى أعود إلى الوقوف. هذا تدريب على الصلاة منفرداً.', shared.rising, 'سمع الله لمن حمده'),
+      scene('أرفع من الركوع', 'أرفع من الركوع حتى أستقيم.', shared.rising, 'سمع الله لمن حمده'),
       scene('أعتدل قائماً', 'أقف باستقامة وأطمئنّ قبل النزول إلى السجود.', shared.upright, 'ربّنا ولك الحمد'),
       quiz('متى أنزل للسجود؟', 'تذكّر ما يأتي بعد رفع الرأس من الركوع.', [
         option('بعد أن أعتدل وأطمئنّ قائماً', true, 'أستقرّ في القيام أولاً.'), option('قبل أن أستقيم', false, 'أرفع حتى أعتدل قائماً أولاً.')
@@ -79,12 +79,12 @@
       ], shared.rising)
     ],
     m24: [
-      scene('أنزل إلى السجود', 'بعد أن أعتدل من الركوع وأطمئنّ، أهبط نحو الأرض بهدوء.', shared.lower, 'الله أكبر'),
+      scene('أنزل إلى السجود', 'أعتدل ثم أنزل للسجود بهدوء.', shared.lower, 'الله أكبر'),
       scene('أسجد على سبعة أعضاء', 'الجبهة مع الأنف، والكفّان، والركبتان، وأطراف أصابع القدمين. نعدّ الجبهة مع الأنف موضعاً واحداً.', shared.prostrate),
       contact('الجبهة مع الأنف', 'أضع الجبهة والأنف على الأرض برفق. هذا موضع واحد من السبعة.', 'head'),
-      contact('الكفّان', 'أضع الكفّ اليمنى واليسرى على الأرض قرب الرأس، وأرفع المرفقين والساعدَين عن الأرض. أترك مساحة للذي يصلي بجانبي.', 'hands'),
+      contact('الكفّان', 'أضع كفّيّ قرب رأسي، وأرفع ساعديّ عن الأرض.', 'hands'),
       contact('الركبتان', 'أضع الركبة اليمنى واليسرى على الأرض وأستقرّ.', 'knees'),
-      contact('أطراف القدمين', 'أضع أطراف أصابع القدم اليمنى واليسرى على الأرض. أتجه بها نحو القبلة بقدر استطاعتي.', 'feet'),
+      contact('أطراف القدمين', 'أضع أطراف أصابع قدميّ على الأرض نحو القبلة.', 'feet'),
       quiz('أيّ صورة تُظهر هيئة السجود؟', 'انتبه إلى الساعدين وأطراف القدمين.', [
         option('الصورة الأولى', false, 'الساعدان ممدودان على الأرض. أرفعُهما وأُبقي الكفّين عليها.', pose('arms','m24')),
         option('الصورة الثانية', false, 'القدمان مرفوعتان. أضع أطراف أصابع القدمين على الأرض.', pose('feet','m24')),
@@ -101,7 +101,7 @@
       scene('أسجد السجدة الثانية', 'أنزل قائلاً «الله أكبر». أستقرّ في السجدة الثانية كما فعلت في الأولى.', shared.prostrate, 'سبحان ربّي الأعلى', 'ثلاث مرات')
     ],
     m25: [
-      scene('من القيام إلى الركوع', 'هذه مراجعة للركعة الأولى. بعد القراءة وأنا قائم، أنزل إلى الركوع.', shared.standing, 'الله أكبر'),
+      scene('من القيام إلى الركوع', 'بعد القراءة، أنزل للركوع.', shared.standing, 'الله أكبر'),
       scene('أستقرّ في الركوع', 'أضع كفّيّ على ركبتيّ وأطمئنّ.', shared.bow, 'سبحان ربّي العظيم', 'ثلاث مرات'),
       quiz('ما الحركة التالية؟', 'أتممت الركوع. اختر ما تفعله الآن.', [
         option('أنزل إلى السجود فوراً', false, 'قبل السجود أرفع من الركوع وأعتدل قائماً.'),
@@ -139,42 +139,41 @@
       ], shared.sit)
     ],
     m29: [
-      scene('أنظر إلى الجلسة من الخلف','هذه هيئة الافتراش: أجلس على قدمي اليسرى المفروشة، وأنصب اليمنى وأوجّه أصابعها إلى القبلة بقدر استطاعتي.',iftirash),
-      scene('أتعرّف إلى التورّك','في هذه الصفة من التورّك أجلس على الأرض وأُخرج اليسرى من تحت ساقي اليمنى. تفاصيل موضع التورّك تختلف باختلاف الصفة والمذهب.',tawarruk),
+      scene('أنظر إلى الجلسة من الخلف','أجلس على قدمي اليسرى، وأنصب اليمنى وأوجّه أصابعها نحو القبلة.',iftirash),
+      scene('أتعرّف إلى التورّك','أجلس على الأرض. أنصب قدمي اليمنى، وأُخرج اليسرى من تحت ساقي اليمنى.',tawarruk),
       quiz('أيّ صورة فيها جلوس مستقر؟','انظر إلى موضع الوركين. اختر هيئة الجلوس في الصورتين.',[
-        option('الصورة الأولى',false,'ما زالت الشخصية على ركبتيها ووركاها مرفوعين. اجلس حتى تطمئنّ.',kneeling),
+        option('الصورة الأولى',false,'أنزل وركيّ وأستقرّ جالساً.',kneeling),
         option('الصورة الثانية',true,'هنا استقرّت الشخصية في الجلوس.',iftirash)
       ]),
-      scene('أشير بالسبّابة','أضع يدي اليمنى على فخذي أو ركبتي، وأشير بسبّابة اليمنى في التشهّد. وردت صفات للإشارة، فلا نحكم على الصلاة من وقت حركة الإصبع وحده.',finger),
+      {...scene('أشير بالسبّابة','أقبض أصابع يدي اليمنى وأرفع سبّابتي.',finger),pointing:true},
       quiz('أيّ إصبع أستخدم؟','انظر إلى اليد اليمنى في الصورة.',[
         option('السبّابة',true,'السبّابة هي الإصبع المجاورة للإبهام.'),
         option('الخنصر',false,'الخنصر هو الإصبع الصغيرة. الإشارة بالسبّابة.')
       ],finger)
     ],
     m30: [
-      scene('أجلس للتشهّد الأول','في صلاة المغرب أو صلاة رباعية في الإقامة، أجلس بعد الركعة الثانية. نتدرّب هنا على صلاة المغرب. أقول التحيات هنا وفي التشهّد الأخير.',iftirash),
-      ...tahiyyat.map((words,i)=>scene(['أبدأ التحيات','أكمل السلام','أقول الشهادتين'][i],'أقرأ وأنا جالس مطمئنّاً.',shared.sit,words)),
+      scene('أجلس للتشهّد الأول','في مثالنا، أصلي المغرب. أجلس بعد الركعة الثانية.',iftirash),
+      ...tahiyyat.map((words,i)=>i===2 ? shahada(words) : scene(['أبدأ التحيات','أكمل السلام'][i],'أقرأ وأنا جالس.',shared.sit,words)),
       quiz('إلى أين بعد التشهّد الأول؟','أنا في صلاة المغرب. فرغت من التشهّد الأول.',[
         option('أسلّم الآن',false,'بقيت ركعة في المغرب.'),
-        option('أقوم للركعة الثالثة',true,'أقول الله أكبر وأنا أنهض لإكمال الصلاة.')
+        option('أقوم للركعة الثالثة',true,'أقول الله أكبر وأنا أقوم.')
       ],iftirash)
     ],
     m27: [
-      scene('أجلس للتشهّد', 'أجلس بطمأنينة بعد السجدة الثانية من الركعة الثانية. نتدرّب على الجلوس الأخير في صلاة الفجر، ونستعمل الافتراش في هذا المثال.', iftirash),
+      scene('أجلس للتشهّد', 'بعد السجدة الثانية من الركعة الأخيرة، أجلس للتشهّد.', iftirash),
       scene('أبدأ التحيات', 'اقرأ هذا الجزء بهدوء وأنت جالس.', shared.sit, 'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ'),
       scene('أتابع التشهّد', 'أكمل التحيات بهذا الجزء.', shared.sit, 'السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ'),
-      scene('أنطق بالشهادتين', 'أختم التشهّد بالشهادتين.', shared.sit, 'أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ'),
-      scene('أصلّي على النبي ﷺ', 'في التشهّد الأخير أقرأ الصلاة الإبراهيمية. ابدأ بهذا الجزء.', shared.sit, 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ'),
-      scene('أكمل الصلاة الإبراهيمية', 'أقرأ الجزء الثاني قبل التسليم.', shared.sit, 'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ'),
-      scene('أستعيذ بالله قبل التسليم','بعد التشهّد والصلاة الإبراهيمية أقرأ هذا الدعاء.',shared.sit,refuge),
-      quiz('متى أسلّم؟', 'تذكّر الفرق بين التشهّد الأول والأخير.', [
-        option('بعد التشهّد الأول في صلاة المغرب', false, 'بعد التشهّد الأول في المغرب أقوم للركعة الثالثة.'),
-        option('في ختام الصلاة، بعد التشهّد الأخير', true, 'التسليم في ختام الصلاة.')
-      ], shared.sit),
+      shahada(tahiyyat[2]),
+      scene('أصلّي على النبي ﷺ', 'أبدأ الصلاة الإبراهيمية.', shared.sit, 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ'),
+      scene('أكمل الصلاة الإبراهيمية', 'أكمل الصلاة الإبراهيمية.', shared.sit, 'اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ'),
       scene('أسلّم إلى يميني', 'ألتفت برأسي إلى يميني وأنا جالس.', salamRight, salam),
       scene('أسلّم إلى يساري', 'ثم ألتفت برأسي إلى يساري.', salamLeft, salam),
+      quiz('متى أسلّم؟', 'اختر وقت التسليم.', [
+        option('بعد التشهّد الأول', false, 'أُكمل صلاتي بعد التشهّد الأول.'),
+        option('بعد التشهّد الأخير', true, 'التسليم في ختام الصلاة.')
+      ], shared.sit),
       quiz('أتذكّر ترتيب التسليم', 'أيّ جهة أبدأ بها؟', [
-        option('يميني ثم يساري', true, 'صحيح، اليمين ثم اليسار.'),
+        option('يميني ثم يساري', true, 'اليمين ثم اليسار.'),
         option('يساري ثم يميني', false, 'ابدأ بالتسليم إلى يمينك.')
       ], shared.sit)
     ],
@@ -184,17 +183,15 @@
       checkMove('أتممت الركعة الأولى',shared.prostrate,'أقوم للركعة الثانية','أسلّم','أقوم مكبّراً وأقرأ الفاتحة في الركعة الثانية.','بقيت الركعة الثانية.',false),
       ...practiceUnit,
       checkMove('أتممت الركعة الثانية من الفجر',shared.prostrate,'أجلس للتشهّد الأخير','أقف للركعة الثالثة','أجلس وأقرأ التشهّد والصلاة الإبراهيمية.','صلاة الفجر ركعتان.'),
-      ...tahiyyat.map(words=>scene('أقرأ التشهّد','أقرأ وأنا جالس مطمئنّاً.',shared.sit,words)),
+      ...tahiyyat.map((words,i)=>i===2 ? shahada(words) : scene('أقرأ التشهّد','أقرأ وأنا جالس.',shared.sit,words)),
       ...salawat.map(words=>scene('أقرأ الصلاة الإبراهيمية','أقرأ هذا الجزء قبل التسليم.',shared.sit,words)),
-      scene('أستعيذ بالله','أدعو قبل التسليم.',shared.sit,refuge),
-      checkMove('بعد التشهّد الأخير',shared.sit,'أسلّم إلى يميني أولاً','أقوم مرة أخرى','أقول: '+salam+' إلى يميني.','الآن أختم الصلاة بالتسليم.',false),
       scene('أسلّم إلى يميني','ألتفت إلى يميني وأنا جالس.',salamRight,salam),
       checkMove('بعد التسليم إلى اليمين',salamRight,'أسلّم إلى يساري','أعود إلى الركوع','أقول: '+salam+' إلى يساري. انتهت الصلاة.','بقي التسليم إلى اليسار.'),
       scene('أسلّم إلى يساري', 'ألتفت إلى يساري وأنا جالس.', salamLeft, salam),
       scene('أتممت صلاة الفجر', 'صلّيت ركعتين بالترتيب، وختمت الصلاة بالتشهّد الأخير والتسليم.', salamLeft)
     ]
   };
-  const root = document.querySelector('[data-prayer-lesson]');
+  function mount(root, options={}) {
   const id = root.dataset.prayerLesson;
   const steps = lessons[id];
   const key = 'hudhud-' + id + '-v1';
@@ -202,14 +199,19 @@
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
     catch { return {}; }
   }
-  const character = read('hudhud-home-profile-v1').character === 'girl' ? 'girl' : 'boy';
+  const character = window.HUDHUDPlayer.resolve(new URLSearchParams(location.search).get('character'));
   const saved = read(key);
-  if (saved.revision !== 2 && ['m27','m28'].includes(id) && !saved.complete) saved.step=0;
+  if (['m27','m28'].includes(id)) {
+    if (saved.revision === 2 && Number.isInteger(saved.step)) {
+      if (id==='m27' && saved.step>=6) saved.step=[6,8,6,7,9][Math.min(saved.step-6,4)];
+      if (id==='m28' && saved.step>=36) saved.step=Math.max(36,saved.step-2);
+    } else if (saved.revision !== 3 && !saved.complete) saved.step=0;
+  }
   let index = Number.isInteger(saved.step) ? Math.min(steps.length - 1, Math.max(0, saved.step)) : 0;
   let complete = saved.complete === true && saved.replaying !== true;
   const imageUrl = image => 'assets/' + image.source + '/' + character + '-' + image.name + '.webp';
   function save() {
-    try { localStorage.setItem(key, JSON.stringify({revision:2,step:index, complete:complete || saved.complete === true, replaying:!complete && saved.complete === true})); }
+    try { localStorage.setItem(key, JSON.stringify({revision:3,step:index, complete:complete || saved.complete === true, replaying:!complete && saved.complete === true})); }
     catch {}
   }
   const create = (tag, className, text) => {
@@ -220,7 +222,7 @@
   };
   function makeImage(image, alt) {
     const img = create('img');
-    img.src = imageUrl(image);
+    img.src = window.HUDHUDWardrobe?.sceneArt(character,image.source,image.name) || imageUrl(image);
     img.alt = alt;
     img.width = 1448;
     img.height = 1086;
@@ -243,14 +245,14 @@
         saved.complete = true;
         complete = false;
         index = 0;
-      } else if (index === steps.length - 1) complete = true;
+      } else if (index === steps.length - 1) {complete = true;window.HUDHUDProgress?.mark(id);}
       else index++;
       save();
       render(true);
     };
     content.append(heading);
     if (complete) {
-      body.append(create('p','','يمكنك مراجعة الدرس أو العودة إلى اللعبة.'));
+      body.append(create('p','','يمكنك مراجعة الدرس أو العودة إلى قاعة الصلاة.'));
       const following = {
         m25: ['m26','أُكمل الركعة الثانية'],
         m26: ['m29','جلسة التشهّد والإشارة بالسبّابة'],
@@ -260,7 +262,11 @@
       }[id];
       if (following) {
         const nextLesson = create('a','',following[1]);
-        nextLesson.href = following[0] + '-stage-preview.html';
+        nextLesson.href = following[0] + '-stage-preview.html?character=' + character;
+        if (options.follow) nextLesson.onclick = event => {
+          event.preventDefault();
+          options.follow(following[0],following[1]);
+        };
         body.append(nextLesson);
       }
     } else {
@@ -271,7 +277,44 @@
         if (step.repeat) words.append(create('span','prayer-repeat',step.repeat));
         body.append(words);
       }
-      if (step.image) {
+      if (step.pointing) {
+        const figure = create('figure','prayer-scene prayer-pointing');
+        const img = create('img');
+        img.alt = 'اليد اليمنى على الفخذ ثم ترتفع السبّابة';
+        const prefix='assets/m29/'+character+'-shahada-';
+        const raised = new Image();
+        raised.src = prefix + 'raised.webp';
+        const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        img.src = motion?.matches ? raised.src : prefix + 'closed.webp';
+        const replay = create('button','prayer-pointing-replay','أعيد الحركة');
+        replay.type = 'button';
+        let run = 0;
+        async function play() {
+          const currentRun = ++run;
+          figure.classList.remove('is-raised');
+          if (motion?.matches) {
+            img.src = raised.src;
+            return;
+          }
+          img.src = prefix + 'closed.webp';
+          await Promise.all([
+            img.decode().catch(() => {}),
+            raised.decode().catch(() => {})
+          ]);
+          setTimeout(() => {
+            if (!img.isConnected || currentRun !== run) return;
+            img.src = raised.src;
+            figure.classList.add('is-raised');
+          }, 520);
+        }
+        replay.onclick = play;
+        figure.append(img);
+        body.append(figure);
+        if (!motion?.matches) {
+          body.append(replay);
+          requestAnimationFrame(play);
+        }
+      } else if (step.image) {
         const figure = create('figure','prayer-scene');
         figure.append(makeImage(step.image,step.title));
         if (step.region) {
@@ -305,10 +348,52 @@
         body.append(choices);
       }
     }
+    if (complete) {
+      const back = create(options.back?'button':'a','prayer-return','العودة إلى قاعة الصلاة');
+      if (options.back) {back.type='button';back.onclick=options.back;}
+      else back.href='m09-stage-preview.html?room=hall&character='+character;
+      body.append(back);
+    }
     foot.append(feedback,next);
     content.append(body,foot);
     root.replaceChildren(content);
     if (focus) heading.focus({preventScroll:true});
   }
   render();
+  }
+
+  function open(id, options={}) {
+    if (!Object.hasOwn(lessons,id)) return;
+    const dialog=document.createElement('dialog');
+    dialog.className='prayer-lesson-dialog';
+    dialog.dir='rtl';
+    dialog.lang='ar';
+    const page=document.createElement('main');
+    page.className='prayer-page';
+    const header=document.createElement('header');
+    const heading=document.createElement('h1');
+    heading.textContent=options.title||'تعليم الصلاة';
+    dialog.setAttribute('aria-label',heading.textContent);
+    const back=document.createElement('button');
+    back.type='button';
+    back.textContent='العودة إلى قاعة الصلاة';
+    back.onclick=()=>dialog.close();
+    header.append(heading,back);
+    const root=document.createElement('div');
+    root.dataset.prayerLesson=id;
+    root.style.display='contents';
+    page.append(header,root);
+    dialog.append(page);
+    dialog.addEventListener('close',()=>{dialog.remove();options.onClose?.();},{once:true});
+    document.body.append(dialog);
+    const controls={
+      back:()=>dialog.close(),
+      follow:(next,title)=>{root.dataset.prayerLesson=next;heading.textContent=title;dialog.setAttribute('aria-label',title);mount(root,controls);}
+    };
+    mount(root,controls);
+    dialog.showModal();
+  }
+  const standalone=document.querySelector('[data-prayer-lesson]');
+  if (standalone) mount(standalone);
+  window.HUDHUDPrayerLesson={open};
 })();

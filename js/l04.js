@@ -4,6 +4,7 @@
   const names = ['السَّمِيع','البَصِير','الغَفُور','الرَّزَّاق'];
   const order = [2,0,3,1];
   const artwork = ['hear-v1','see-v1','forgive-v2','provide-v1'];
+  const sceneArtwork = ['quiet-dua','return-book','apology','wheat'];
   const verses = ['42/11','42/11','39/53','51/58'];
   const references = {
     ar:['الشورى ١١','الشورى ١١','الزمر ٥٣','الذاريات ٥٨'],
@@ -33,7 +34,7 @@
       title:'أسماء الله ومعانيها', back:'إلى جناح معرفة الله', intro:'نتعرّف اليوم إلى أربعةٍ من أسماء الله الحسنى.', choose:'أيّ اسم يدلّ على هذا المعنى؟',
       next:'أكمل', start:'أبدأ التحدّي', retry:'حاول مرة أخرى. فكّر في المعنى الذي يذكره السؤال.', done:'تعلّمتَ أربعة أسماء من أسماء الله الحسنى.', again:'أُعيد الدرس',
       lines:['الله يسمع كلَّ شيء، حتى الدعاء بصوت خافت.','الله يرى كلَّ شيء، حتى ما لا يراه الناس.','الله كثير المغفرة. يغفر لمن تاب إليه.','الله يرزق مخلوقاته، ومن رزقه لنا الطعام والماء.'],
-      clues:['دعت طفلة ربّها بصوت خافت. أيّ اسم يدلّ على أن الله يسمع دعاءها؟','أعادت طفلة كتاباً إلى مكانه ولم يرها أحد. أيّ اسم يدلّ على أن الله يرى عملها؟','أساء طفل إلى صديقه. اعتذر إليه وتاب إلى الله. أيّ اسم يدلّ على مغفرة الله؟','زرعت أسرة القمح وسقته ثم حصدته. أيّ اسم يدلّ على أن الله يرزقنا الطعام؟']
+      clues:['دعت طفلة بصوت خافت. أيّ اسم يدلّ على أن الله يسمعها؟','أعادت طفلة الكتاب ولم يرها أحد. أيّ اسم يدلّ على أن الله يراها؟','اعتذر طفل لصديقه وتاب إلى الله. أيّ اسم يدلّ على المغفرة؟','حصدت أسرة القمح. أيّ اسم يدلّ على أن الله يرزقنا الطعام؟']
     },
     en: {
       title:'Allah’s names and their meanings',back:'Back to the library wing',intro:'Today we will learn four of Allah’s beautiful names.',choose:'Which name matches this meaning?',
@@ -68,7 +69,7 @@
   }
   function open(options={}) {
     if(document.querySelector('.l04-dialog[open]'))return;
-    const lang=copy[options.lang]?options.lang:'ar';
+    const lang=Object.hasOwn(copy,options.lang)?options.lang:'ar';
     const t=copy[lang];
     const label=i=>lang==='ar'?names[i]:labels[lang][i];
     const state=read();
@@ -86,16 +87,19 @@
         if (state.complete) localStorage.setItem('hudhud-l04-v1',JSON.stringify({step:8,complete:true}));
       } catch {}
     }
-    function close(){dialog.close();dialog.remove();options.onClose?.();}
+    function close(){dialog.close();}
     function advance(){state.step++;if(state.step===finish)state.complete=true;save();if(state.step===finish)options.onComplete?.();render();}
     function render(){
       const shell=el('div','l05-shell'), head=el('header'), main=el('main'), art=el('div','l04-art'), panel=el('section','l05-panel');
       const progress=el('progress','l04-progress');progress.max=finish;progress.value=state.step;progress.setAttribute('aria-label',t.title);
       head.append(button(t.back,close,'l05-back'),el('strong','',t.title),progress);
       const i = state.step < 4 ? state.step : order[state.step - 4];
-      if (i !== undefined) {
+      const application = state.step >= 8 && state.step < finish ? state.step - 8 : undefined;
+      const answer = application === undefined ? i : [2,3][application];
+      const picture = state.step < 4 ? artwork[i] : sceneArtwork[answer];
+      if (picture) {
         const image = el('img');
-        image.src = 'assets/l04/' + artwork[i] + '.webp';
+        image.src = 'assets/l04/' + picture + '.webp';
         image.alt = '';
         image.width = 1200;
         image.height = 800;
@@ -110,7 +114,7 @@
           card.append(el('strong','',label(name)),el('p','',t.lines[name]));
           cards.append(card);
         }
-        panel.append(el('h1','',t.done),cards,button(t.again,()=>{state.step=0;save();render();},'l05-primary'));
+        panel.append(el('h1','',t.done),cards,button(t.back,close,'l05-primary'),button(t.again,()=>{state.step=0;save();render();},'l05-back'));
       }else if(state.step<4){
         if(i===0)panel.append(el('p','l05-eyebrow',t.intro));
         panel.append(el('h1','',names[i]));
@@ -121,13 +125,13 @@
         verse.rel = 'noopener';
         panel.append(el('p','l05-text',t.lines[i]),verse,button(i===3?t.start:t.next,advance,'l05-primary'));
       }else{
-        const application = state.step >= 8 ? state.step - 8 : undefined;
-        const answer = application === undefined ? i : [2,3][application];
         const actions = el('div','l05-actions'), feedback = el('p','l05-feedback');
         feedback.setAttribute('role','status');
         const heading = application === undefined ? t.choose : recall[lang].prompt;
         const clue = application === undefined ? t.clues[answer] : recall[lang].questions[application];
-        panel.append(el('h1','',heading),el('p','l05-text',clue),actions,feedback);
+        const next=button(t.next,advance,'l05-primary');
+        next.disabled=true;
+        panel.append(el('h1','',heading),el('p','l05-text',clue),actions,feedback,next);
         const distractor=[1,0,3,2][answer];
         const choices=state.step%2===0?[distractor,answer]:[answer,distractor];
         for(const choice of choices){
@@ -137,8 +141,7 @@
             for(const action of actions.children)action.disabled=true;
             b.classList.add('l05-right');
             feedback.textContent = application === undefined ? t.lines[answer] : recall[lang].responses[application];
-            const next=button(t.next,advance,'l05-primary');
-            panel.append(next);
+            next.disabled=false;
             next.focus();
           },'l04-choice');
           actions.append(b);
@@ -154,7 +157,7 @@
         heading.focus({preventScroll:true});
       }
     }
-    dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+    dialog.addEventListener('close',()=>{dialog.remove();options.onClose?.();},{once:true});
     document.body.append(dialog);render();dialog.showModal();dialog.querySelector('.l05-panel button')?.focus();
   }
   window.HUDHUDL04={open,isComplete:()=>read().complete};

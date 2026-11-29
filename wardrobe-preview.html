@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>هدهد | ركن اللاعب</title><link rel="stylesheet" href="css/wardrobe.css?v=0.37.0"><style>body{margin:0;background:#fff6e5;color:#322b26;font:1.1rem system-ui}main{max-width:560px;margin:12vh auto;padding:20px;text-align:center}main button{font:inherit;border:1px solid #27584e;border-radius:12px;padding:10px 14px;color:#27584e;background:#fff;margin:5px}a{color:#27584e}#appearance-frame{object-fit:contain}.demo-bob{animation:wardrobe-step-bob .26s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){.demo-bob{animation:none}}</style></head>
+<body><main><h1>ركن اللاعب</h1><button id="world-feathers" type="button"></button><p>أكمل مرحلة تجريبية لتجميع الريش، ثم افتح المتجر.</p><button id="demo-earn" type="button">إنهاء مرحلة تجريبية</button><div><button type="button" data-preview="boy">ركن الولد</button><button type="button" data-preview="girl">ركن البنت</button></div><div id="appearance-demo" hidden>
+<img id="appearance-frame" width="154" height="210" alt="المظهر المختار">
+<div><button type="button" data-facing="front">أمام</button><button type="button" data-facing="right">يمين</button><button type="button" data-facing="back">خلف</button><button type="button" data-facing="left">يسار</button></div>
+<button type="button" id="walk-demo">خطوات المشي</button>
+</div><a href="m23-stage-preview.html?character=girl">تجربة القيام في درس الركوع</a> · <a href="index.html">إلى اللعبة</a></main>
+<script src="js/player-character.js?v=0.37.0"></script><script src="js/progress.js?v=0.37.1"></script><script src="js/appearance-art.js?v=0.37.0"></script><script src="js/wardrobe.js?v=0.37.0"></script>
+<script>
+const demo=['m28','q13','s03','h06','g01','p08','m04','m11','m27'];
+const earn=document.querySelector('#demo-earn');
+earn.onclick=()=>{
+ const stage=demo.find(id=>!HUDHUDProgress.isCompleted(id));
+ if(stage)HUDHUDProgress.mark(stage);
+ earn.disabled=demo.every(id=>HUDHUDProgress.isCompleted(id));
+};
+let character='boy',facing='front',walkTimer;
+const illustration=document.querySelector('#appearance-frame');
+const demoBox=document.querySelector('#appearance-demo');
+function showLook(){
+ illustration.classList.remove('demo-bob');
+ const src=HUDHUDWardrobe.walkArt(character,facing);
+ demoBox.hidden=!src;
+ if(src)illustration.src=src;
+}
+window.addEventListener('hudhud:wardrobe-change',showLook);
+for(const button of document.querySelectorAll('[data-preview]')){
+ button.onclick=()=>{character=button.dataset.preview;showLook();HUDHUDWardrobe.open({character,lang:'ar'});};
+}
+for(const button of document.querySelectorAll('[data-facing]')){
+ button.onclick=()=>{clearInterval(walkTimer);facing=button.dataset.facing;showLook();};
+}
+document.querySelector('#walk-demo').onclick=()=>{
+ clearInterval(walkTimer);
+ let step=0;
+ illustration.classList.toggle('demo-bob',!HUDHUDWardrobe.hasWalkFrames(character,facing));
+ walkTimer=setInterval(()=>{
+  if(step===8){clearInterval(walkTimer);showLook();return;}
+  illustration.src=HUDHUDWardrobe.walkArt(character,facing,step++);
+ },145);
+};
+showLook();
+</script>
+</body></html>

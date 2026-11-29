@@ -14,7 +14,6 @@ function image(src,cls,alt=''){const n=E('img',cls);n.src=src;n.alt=alt;n.dragga
 function btn(label,fn,cls=''){const b=E('button',cls,label);b.type='button';b.onclick=fn;return b}
 function read(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
 function write(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{saveFail=true}}
-function getCharacter(){const p=read('hudhud-home-profile-v1');return opts.character==='boy'||opts.character==='girl'?opts.character:p?.character==='boy'?'boy':'girl'}
 function init(){const o=read(KEY),old=read(LEGACY);s=o&&Number.isInteger(o.step)&&o.step>=0&&o.step<=9&&['base','challenge','offer','finish'].includes(o.mode)?o:{mode:'base',step:0,solved:false,stars:0,best:Number(old?.best)||0,wrong:[],phone:'idle',baseDone:!!old?.baseDone};s.wrong??=[];s.phone??='idle';write()}
 function fresh(challenge=false){rev++;busy=false;const best=Number(s?.best)||0,baseDone=!!s?.baseDone;s={mode:challenge?'challenge':'base',step:0,solved:false,stars:0,best,wrong:[],phone:'idle',baseDone};status='';selected='';write();render()}
 function isChallenge(){return s.mode==='challenge'}
@@ -37,11 +36,11 @@ function cameraRaise(){if(busy||s.solved||s.phone!=='idle')return;busy=true;cons
 function cameraLower(){if(busy||s.solved||s.phone!=='raised')return;busy=true;const token=++rev;const phone=d.querySelector('.hud-phone-button');phone?.classList.add('is-lowered');const label=d.querySelector('.hud-dialogue');if(label)label.textContent=t().lowered;setTimeout(()=>{if(token!==rev||!d)return;busy=false;s.phone='lowered';write();complete()},720)}
 function cameraWrong(){wrong('wrongPhotoHint')}
 function close(){rev++;busy=false;write();d?.close();d?.remove();d=null;opts.onClose?.()}
-function finishScreen(){const end=E('section','hud-end');end.append(image('assets/q13/'+(s.mode==='finish'?'blanket-blue':'bag-teal')+'.webp','hud-end-image'),E('h1','',t().done),E('p','',t().ending));if(s.mode==='finish')end.append(E('p','hud-stars',t().score+': '+s.stars+' / 3 · '+t().best+': '+s.best+' / 3'));const row=E('div','hud-end-buttons');if(s.mode==='offer')row.append(btn(t().challenge,()=>fresh(true),'hud-primary'));row.append(btn(t().again,()=>fresh(false)));end.append(row);d.append(end)}
+function finishScreen(){const end=E('section','hud-end');end.append(image('assets/q13/'+(s.mode==='finish'?'blanket-blue':'bag-teal')+'.webp','hud-end-image'),E('h1','',t().done),E('p','',t().ending));if(s.mode==='finish')end.append(E('p','hud-stars',t().score+': '+s.stars+' / 3 · '+t().best+': '+s.best+' / 3'));const row=E('div','hud-end-buttons');if(s.mode==='offer')row.append(btn(t().challenge,()=>fresh(true),'hud-primary'));row.append(btn(t().back,close),btn(t().again,()=>fresh(false)));end.append(row);d.append(end)}
 function render(){if(!d)return;d.replaceChildren();d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';const header=E('header','hud-header');header.append(btn(t().back,close),E('strong','',t().title));d.append(header);if(s.mode==='offer'||s.mode==='finish'){finishScreen();return}const k=task(),ch=isChallenge();const page=E('main','hud-layout'),stage=E('section','hud-stage'),panel=E('section','hud-panel');if(['choice','blanketChoice','place','blanketPlace','give'].includes(k))stage.dataset.drop=k==='place'||k==='blanketPlace'?'quiet':'item';
  stage.append(image('assets/world/giving-q4-v1.webp','hud-bg'));
  const needy=image(asset(ch?'visitor-woman-v1':'visitor-man-v1'),'hud-needy',t().visitor);stage.append(needy);
- const player=image('assets/HUDHUD_HOME_'+(character==='girl'?'GIRL':'BOY')+'_CUTOUT_v001.webp','hud-player',t().you);stage.append(player);
+ const player=image(window.HUDHUDWardrobe?.activeArt(character)||'assets/HUDHUD_HOME_'+(character==='girl'?'GIRL':'BOY')+'_CUTOUT_v001.webp','hud-player',t().you);stage.append(player);
  if(k==='choice'||k==='blanketChoice'||k==='place'||k==='blanketPlace'||k==='give'){const obj=image(asset(ch?'blanket-blue':'bag-teal'),'hud-placed');if(k==='choice'||k==='blanketChoice')obj.style.opacity='.22';if(s.solved&&k==='give')obj.classList.add('hud-transferred');stage.append(obj)}
  if(k==='camera'){
   const phone=btn('',cameraRaise,'hud-phone-button');phone.setAttribute('aria-label',t().cameraIcon);phone.append(image(asset('phone-v1'),'hud-phone'));if(s.phone!=='idle')phone.classList.add('is-raised');if(s.phone==='lowered'||s.solved)phone.classList.add('is-lowered');phone.disabled=s.phone!=='idle'||s.solved;stage.append(phone);
@@ -118,6 +117,6 @@ const STYLE=`
 }
 
 `;
-function open(options={}){if(d)return;opts=options;lang=L[options.lang]?options.lang:'ar';character=getCharacter();init();status='';busy=false;saveFail=false;selected='';if(!document.getElementById('hud-q13-style')){const style=E('style');style.id='hud-q13-style';style.textContent=STYLE;document.head.append(style)}d=E('dialog','q13-dialog hud-q13');d.setAttribute('aria-label',t().title);document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();close()});d.showModal();render()}
+function open(options={}){if(d)return;opts=options;lang=L[options.lang]?options.lang:'ar';character=window.HUDHUDPlayer.resolve(options.character);init();status='';busy=false;saveFail=false;selected='';if(!document.getElementById('hud-q13-style')){const style=E('style');style.id='hud-q13-style';style.textContent=STYLE;document.head.append(style)}d=E('dialog','q13-dialog hud-q13');d.setAttribute('aria-label',t().title);document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();close()});d.showModal();render()}
 window.HUDHUDQ13={open,version:'0.32.1'};
 })();
