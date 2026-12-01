@@ -20,10 +20,19 @@
 .wardrobe-profile label{display:grid;gap:3px}
 .wardrobe-profile input{font:inherit;width:min(210px,45vw);padding:8px;border:1px solid #bfb49f;border-radius:8px}
 .wardrobe-status{margin:0}
-.wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;margin-block-start:12px}
-.wardrobe-grid article{display:grid;justify-items:center;text-align:center;padding:8px;border-radius:14px;background:#f2dfc0}
+.wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:10px;margin-block-start:12px}
+.wardrobe-grid article{display:grid;justify-items:center;min-width:0;text-align:center;padding:8px;border-radius:14px;background:#f2dfc0}
 .wardrobe-grid img{height:142px;width:100%;object-fit:contain}
-.wardrobe-grid h2{font-size:1rem}
+.wardrobe-dialog .wardrobe-grid h2{
+ min-width:0;max-width:100%;margin-block:8px;font-size:clamp(.87rem,3.8vw,1.05rem);
+ line-height:1.25;hyphens:auto;overflow-wrap:anywhere;
+}
+.wardrobe-dialog :is(header,.wardrobe-tabs,.wardrobe-grid,.wardrobe-profile) > *{min-inline-size:0;max-inline-size:100%}
+.wardrobe-dialog :is(button,h1,h2,small,label,.wardrobe-status){overflow-wrap:anywhere;white-space:normal}
+.wardrobe-dialog .wardrobe-grid button{font-size:clamp(.8rem,3.5vw,.95rem);padding-inline:6px;max-inline-size:100%;line-height:1.25}
+.wardrobe-profile label,.wardrobe-profile input{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:480px){.wardrobe-dialog{box-sizing:border-box;padding:12px}.wardrobe-profile{gap:8px}.wardrobe-grid{gap:8px}}
+
 .feather-award{position:fixed;z-index:9999;inset-block-start:12px;inset-inline-end:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);box-sizing:border-box;overflow-wrap:anywhere;border-radius:24px;padding:8px 14px;background:#fff6e5;color:#322b26;box-shadow:0 3px 14px #322b2650;pointer-events:none;font:700 1rem system-ui}
 .feather-award strong{color:#27584e;animation:feather-collect .72s cubic-bezier(.2,.75,.3,1) both}
 @keyframes feather-collect{from{transform:translateY(40dvh) scale(1.8);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}

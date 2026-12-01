@@ -69,3 +69,9 @@
 @media(max-height:520px) and (orientation:landscape){
   :root{--child-copy:17px;--child-button:16px;--child-heading:21px}
 }
+
+/* Keep long compound words and translated labels inside narrow grid cells. */
+:is(dialog,.prayer-page) :is(button,h1,h2,h3,p,strong,figcaption,label,small){
+ overflow-wrap:anywhere;
+}
+:is(dialog,.prayer-page) :is(button,h1,h2,h3,figcaption){hyphens:auto}

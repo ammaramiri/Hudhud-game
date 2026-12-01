@@ -78,9 +78,9 @@ function drawDressed(walking){
  const visibleFacing=turning?directions[Math.round(displayDirection/2)%directions.length]:facing;
  const phase=Math.floor(strideDistance/20)%8;
  const moving=walking&&!turning;
- const frameKey=visibleFacing+':'+(moving?phase:'idle');
+ const frameKey=visibleFacing+':'+(moving?phase:'idle-'+displayDirection);
  if(!dressedWalk||lastDressedFrame===frameKey)return;
- dressedWalk.draw(dressedCanvas,visibleFacing,phase,moving);
+ dressedWalk.draw(dressedCanvas,visibleFacing,phase,moving,displayDirection);
  lastDressedFrame=frameKey;
 }
 function loadSmooth(character){smoothReady=false;smoothCharacter=character;$('world-avatar').classList.remove('smooth-ready');const img=new Image();img.src='assets/walk-directional/'+character+'-smooth-v1.webp';img.decode().then(()=>{if(smoothCharacter!==character)return;smoothSprite.style.backgroundImage='url("'+img.src+'")';smoothReady=true;$('world-avatar').classList.add('smooth-ready');}).catch(()=>{});}
