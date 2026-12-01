@@ -38,3 +38,7 @@
 #world-screen #world-target{z-index:2}
 
 #world-avatar{transform-origin:50% 93%}
+
+#world-dressed-sprite{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#world-avatar.world-avatar-dressed-ready #world-dressed-sprite{display:block}
+#world-avatar.world-avatar-dressed-ready #world-avatar-image{visibility:hidden}

@@ -28,7 +28,8 @@
     return node;
   };
   const t = () => labels[lang];
-  const feathers = amount => '🪶 '+new Intl.NumberFormat(lang==='ar'?'ar-u-nu-arab':lang).format(amount);
+  const formatNumber = amount => new Intl.NumberFormat(lang==='ar'?'ar-u-nu-arab':lang).format(amount);
+  const feathers = amount => '🪶 '+formatNumber(amount);
   const state = () => {
     const saved = read(key);
     return {owned:saved.owned || {}, equipped:saved.equipped || {}};
@@ -65,7 +66,15 @@
   }
   function updateCount() {
     const count = document.getElementById('world-feathers');
-    if (count) { count.textContent=feathers(balance()); count.setAttribute('aria-label',t().balance+' '+balance()); }
+    if (!count) return;
+    const value = formatNumber(balance());
+    const icon = el('span','world-feathers-icon','🪶');
+    icon.setAttribute('aria-hidden','true');
+    const number = el('bdi','world-feathers-value',value);
+    number.dir = 'ltr';
+    count.lang = lang;
+    count.replaceChildren(icon,number);
+    count.setAttribute('aria-label',t().balance+' '+value);
   }
   function reward(event) {
     const amount = rewards[event.detail?.id];
@@ -77,7 +86,7 @@
       host.querySelector('.feather-award')?.remove();
       const note = el('div','feather-award');
       note.setAttribute('role','status');
-      note.append(el('strong','', '+'+amount+' 🪶'),el('span','',t().balance+' '+feathers(balance())));
+      note.append(el('strong','', '+'+formatNumber(amount)+' 🪶'),el('span','',t().balance+' '+feathers(balance())));
       host.append(note);
       setTimeout(()=>note.remove(),2600);
     });

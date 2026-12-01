@@ -5,3 +5,5 @@
 @media(max-width:420px){.hc-dialog header{padding:8px;gap:4px}.hc-dialog header strong{font-size:21px}.hc-panel{padding:14px 15px 18px}.hc-choice{font-size:21px!important;flex-basis:95px}.hc-thumb{width:65px}.hc-visual{height:min(100vw,48dvh);min-height:260px}.hc-board{width:min(100vw,48dvh);min-width:260px}.hc-panel h2{font-size:27px}.hc-feedback{font-size:22px}}
 @media(max-height:500px) and (orientation:landscape){.hc-layout{display:grid;grid-template-columns:52% 48%}.hc-visual{height:100%;min-height:280px}.hc-panel{margin:0}.hc-dialog{height:100dvh}.hc-board{width:100%}.hc-hand-pick img{height:85px}}
 @media(prefers-reduced-motion:reduce){.hc-dialog *{animation:none!important;transition:none!important}}
+
+.hc-count{flex:0 0 auto;unicode-bidi:isolate;font-variant-numeric:tabular-nums}

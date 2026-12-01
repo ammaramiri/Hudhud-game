@@ -141,10 +141,11 @@ function sceneSrc(key){
  const pose=POSES.includes(key)?key:'rest';
  return BASE+'m11-'+character+'-'+pose+'-v4.webp';
 }
-function figure(key='rest',cls=''){
+function setPose(image,src){if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(image,src,character);else image.src=src;}
+function figure(key='rest',cls='',detail=false){
  const main=cls.includes('m11v-main-avatar');
  const img=$('img',main?'m11v-scene-pose '+cls:'m11v-avatar '+cls);
- img.src=sceneSrc(key);
+ setPose(img,detail?sceneSrc(key).replace('-v4.webp','-detail-v5.webp'):sceneSrc(key));
  img.alt=main?translate('وضعية بداية الصلاة',lang):'';
  img.draggable=false;
  return img;
@@ -158,11 +159,11 @@ function close(){if(animationId){clearInterval(animationId);animationId=0}if(!dl
 function makeChoiceList(panel,items){const box=$('div','m11v-answers');items.forEach(([label,ok,msg])=>{box.append(btn(label,()=>ok?good(msg):wrong(msg),'m11v-answer'))});panel.append(box)}
 function gallery(panel,items){const row=$('div','m11v-gallery');items.forEach(x=>{
  const b=btn('',()=>x.ok?good(x.message||'صحيح. هذه هيئة مقبولة.'):wrong(x.message||'هذه ليست الهيئة التي نتدرّب عليها.'),'m11v-gallery-card');
- const img=figure(x.pose);img.src=sceneSrc(x.pose).replace('-v4.webp','-detail-v5.webp');b.append(img,$('span','',x.name));row.append(b)
+ const img=figure(x.pose,'',true);b.append(img,$('span','',x.name));row.append(b)
 });panel.append(row)}
 function showMotion(scene,panel,key){const hero=scene.querySelector('.m11v-main-avatar');let running=false;const frames=key==='raise'?['rest','lower','mid','shoulder','up']:['up','shoulder','mid','lower','rest'];
- const control=btn(key==='raise'?'شاهد رفع اليدين عند التكبير':'شاهد خفض اليدين إلى الجانبين',()=>{if(running)return;running=true;control.disabled=true;let i=0;hero.src=sceneSrc(frames[0]);
-  animationId=setInterval(()=>{i++;if(i<frames.length){hero.src=sceneSrc(frames[i]);}
+ const control=btn(key==='raise'?'شاهد رفع اليدين عند التكبير':'شاهد خفض اليدين إلى الجانبين',()=>{if(running)return;running=true;control.disabled=true;let i=0;setPose(hero,sceneSrc(frames[0]));
+  animationId=setInterval(()=>{i++;if(i<frames.length){setPose(hero,sceneSrc(frames[i]));}
    else{clearInterval(animationId);animationId=0;control.disabled=false;running=false;good(key==='raise'?'ارتفعت اليدان مع قول: الله أكبر.':'بعد التكبير خفضت اليدين إلى جانبيّ.')}} ,510)
  },'m11v-motion-button');
  panel.append(control)
@@ -207,9 +208,13 @@ function renderCurrent(scene,panel){
  {name:'فوق السرّة',pose:'fold',ok:true,message:'توجد هيئات فقهية معتبرة في موضع اليدين.'},
  {name:'أشبك أصابعي وأعبث بها',pose:'rest',ok:false,message:'لا نعبث باليدين أثناء القيام.'}]);
  else if(p>=10&&p<=12){const verses=$('div','m11v-verses',FAT[p-10]);verses.lang='ar';verses.dir='rtl';panel.append(verses);panel.append(btn('قرأت المقطع وراجعته',()=>good('أحسنت. تعلّم التلاوة الصحيحة على معلّم متقن.'),'m11v-motion-button'))}
- else if(p===13){hero.src=sceneSrc(['rest','rest','up','rest','fold','fold'][sub]);const box=$('div','m11v-answers');seq.forEach((name,i)=>{const b=btn(name,()=>{if(i!==sub){wrong('حاول ترتيب البداية بالخطوات الصحيحة.');return}sub++;status='';solved=sub===seq.length;save();draw()},'m11v-answer'+(i<sub?' done':''));b.disabled=i<sub;box.append(b)});panel.append($('div','m11v-sequence-count',`${translate('الخطوة ',lang)}${Math.min(sub+1,5)}${translate(' من 5',lang)}`),box)}
+ else if(p===13){setPose(hero,sceneSrc(['rest','rest','up','rest','fold','fold'][sub]));const box=$('div','m11v-answers');seq.forEach((name,i)=>{const b=btn(name,()=>{if(i!==sub){wrong('حاول ترتيب البداية بالخطوات الصحيحة.');return}sub++;status='';solved=sub===seq.length;save();draw()},'m11v-answer'+(i<sub?' done':''));b.disabled=i<sub;box.append(b)});panel.append($('div','m11v-sequence-count',`${translate('الخطوة ',lang)}${Math.min(sub+1,5)}${translate(' من 5',lang)}`),box)}
 }
-function draw(){if(!dlg)return;if(animationId){clearInterval(animationId);animationId=0}dlg.replaceChildren();const head=$('header','m11v-head');head.append(btn('إلى تعليم الصلاة',back,'m11v-back'),$('strong','m11v-title','أبدأ صلاتي'),$('span','m11v-count',complete?'14 / 14':`${stage+1} / ${TOTAL}`));dlg.append(head);
+function stepCount(current,total,language){
+ const number=new Intl.NumberFormat(language==='ar'?'ar-u-nu-arab':language);
+ return number.format(current)+'/'+number.format(total);
+}
+function draw(){if(!dlg)return;if(animationId){clearInterval(animationId);animationId=0}dlg.replaceChildren();const head=$('header','m11v-head');head.append(btn('إلى تعليم الصلاة',back,'m11v-back'),$('strong','m11v-title','أبدأ صلاتي'),$('span','m11v-count',stepCount(complete?TOTAL:stage+1,TOTAL,lang)));dlg.append(head);
  if(complete){const end=$('section','m11v-finished');end.append($('h2','','أتممت درس بداية الصلاة'),$('p','','تدرّبت على النية، ورفع اليدين عند التكبير، ووضع اليمنى فوق اليسرى، وقراءة الفاتحة. بقي الركوع والسجود في الدروس التالية.'),btn('العودة إلى قاعة الصلاة',back,'m11v-next'),btn('أعيد الدرس من البداية',()=>{complete=false;stage=0;solved=false;sub=0;status='';save();draw()},'m11v-next'));dlg.append(end);return}
  const [title,prompt]=lessons[stage], layout=$('div','m11v-layout'),scene=[2,3,4,7,8,9].includes(stage)?null:$('div','m11v-scene'),panel=$('section','m11v-panel');
  panel.append($('h2','',title),$('p','m11v-prompt',prompt));renderCurrent(scene,panel);const feed=$('p','m11v-feedback',status);feed.setAttribute('role','status');panel.append(feed);

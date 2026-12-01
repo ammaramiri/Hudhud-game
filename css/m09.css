@@ -39,11 +39,9 @@
 .m09-wudu-card{position:absolute;right:8%;bottom:12%;width:33%;margin:0;overflow:hidden;border:2px solid #d1b889;border-radius:12px;background:#fff6e5;text-align:center;box-shadow:0 3px 12px #322b2640}
 .m09-wudu-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .m09-wudu-card figcaption{font-size:clamp(11px,1.8vw,16px);font-weight:700;padding:3px}
-.m09-paper{position:absolute;z-index:3;width:9%;height:10%;background:#fffbf2;border:2px solid #ddc79f;border-radius:5px;transform:rotate(15deg);box-shadow:0 3px 4px #322b2626}
+.m09-paper{position:absolute;z-index:3;width:11%;aspect-ratio:1.2;padding:0;border:0;background:transparent;touch-action:none;filter:drop-shadow(0 3px 2px #322b2655)}
+.m09-paper-surface{display:block;width:100%;height:100%;pointer-events:none;clip-path:polygon(5% 29%,21% 20%,35% 4%,58% 11%,75% 4%,93% 21%,96% 43%,85% 58%,97% 73%,79% 92%,57% 94%,39% 85%,19% 93%,4% 68%,11% 50%);background:conic-gradient(from 25deg at 52% 48%,#ede0cc 0 15%,#fff9e9 16% 28%,#d6c6ab 29% 42%,#eee5d3 43% 58%,#fffdf4 59% 69%,#d9cdb6 70% 82%,#f4e9d8 83%)}
 .m09-rug{z-index:3}
-.m09-clock{position:absolute;left:62%;top:43%;width:17%;aspect-ratio:1;border-radius:50%;border:6px solid #f0a95c;background:#fff6e5;box-shadow:0 2px 7px #322b2666}
-.m09-clock:before,.m09-clock:after{content:'';position:absolute;left:50%;top:17%;width:3px;height:34%;background:#6d5d48;transform-origin:bottom;transform:rotate(27deg)}
-.m09-clock:after{height:24%;top:27%;transform:rotate(-92deg);background:#9c764f}
 .m09-checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .m09-check{min-height:52px;border:2px solid #dac69e;border-radius:12px;background:#fffdfa;padding:8px;font-size:15px!important}
 .m09-check.checked{background:#d9e9ce;border-color:#6f9064;font-weight:700}
@@ -90,7 +88,7 @@
 /* 0.34.5 / M09: the label is ABOVE the actual target, not covering the shelf or basket.
    The dashed transparent ring stays at the destination for dragging and tapping. */
 .m09-marker.m09-destination{width:54px;height:54px;max-width:none;min-height:0;padding:0;border:2px dashed #bb985f;border-radius:50%;background:#fff6e51c;font-size:0!important;box-shadow:0 0 0 2px #fff6e5a8}
-.m09-marker.m09-destination::before{content:attr(data-label);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);display:block;min-width:86px;max-width:146px;width:max-content;padding:6px 7px;font:650 clamp(11px,1.5vw,14px)/1.35 system-ui,Tahoma,sans-serif;color:#322b26;text-align:center;background:#fff6e5ed;border:1px solid #c49e62;border-radius:12px;box-shadow:0 2px 5px #322b2626;white-space:normal;pointer-events:none}
+.m09-marker.m09-destination::before{content:attr(data-label);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);display:block;min-width:86px;max-width:146px;width:max-content;padding:6px 7px;font:650 clamp(11px,1.5vw,14px)/1.35 system-ui,Tahoma,sans-serif;color:#322b26;text-align:center;background:#fff6e5ed;border:1px solid #c49e62;border-radius:12px;box-shadow:0 2px 5px #322b2626;white-space:normal;pointer-events:none}
 .m09-marker.m09-destination.m09-hit{background:#93a87e38;border-color:#6f9064}
 @media(max-width:730px) and (orientation:portrait){.m09-marker.m09-destination{height:42px;width:42px;min-height:0}.m09-marker.m09-destination::before{font-size:11px;min-width:78px;padding:4px 5px;max-width:108px}}
 
@@ -121,3 +119,12 @@
  .m09-title{min-width:0;overflow-wrap:anywhere}
  .m09-choices button,.m09-checklist button,.m09-action,.m09-turn{overflow-wrap:anywhere}
 }
+
+.m09-timetable{position:absolute;z-index:3;inset:auto 9% 25% auto;width:clamp(115px,30%,230px);margin:0;padding:clamp(5px,1vw,12px);border:2px solid #93a87e;border-radius:10px;background:#fff6e5;color:#322b26;box-shadow:0 3px 8px #322b2644;text-align:center;font-size:clamp(10px,2.4vmin,16px)}
+.m09-timetable figcaption{font-weight:750;line-height:1.2}
+.m09-timetable ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:5px 0 0;padding:0;list-style:none}
+.m09-timetable li{border-radius:3px;background:#e6eedb;padding:1px 3px;overflow-wrap:anywhere}
+
+.m09-header .m09-title{min-width:0;overflow-wrap:anywhere}
+.m09-header .m09-back{max-width:45%;overflow-wrap:anywhere}
+.m09-header .m09-count{flex:0 0 auto;min-width:max-content;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-align:center}

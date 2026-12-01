@@ -447,10 +447,12 @@ function translate(text, language) {
     if (text) element.textContent = t(text);
     return element;
   };
+  function setPose(img,src){if(window.HUDHUDLessonLook)return window.HUDHUDLessonLook.set(img,src,character);img.src=src;}
   function makeImage(image, alt) {
     const img = create('img');
     const revisedSalam = image.source === 'prayer-motion' && image.name.startsWith('salam-');
-    img.src = window.HUDHUDWardrobe?.sceneArt(character,image.source,image.name) || imageUrl(image)+(revisedSalam?'?v=0.37.11':'');
+    img.dataset.poseSource=window.HUDHUDWardrobe?.sceneArt(character,image.source,image.name) || imageUrl(image)+(revisedSalam?'?v=0.37.11':'');
+    img.poseReady=setPose(img,img.dataset.poseSource);
     img.alt = t(alt);
     img.width = 1448;
     img.height = 1086;
@@ -519,7 +521,7 @@ function translate(text, language) {
         const raised = new Image();
         raised.src = prefix + 'raised.webp';
         const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-        img.src = motion?.matches ? raised.src : prefix + 'closed.webp';
+        setPose(img,motion?.matches ? raised.src : prefix + 'closed.webp');
         const replay = create('button','prayer-pointing-replay','أعيد الحركة');
         replay.type = 'button';
         let run = 0;
@@ -527,18 +529,18 @@ function translate(text, language) {
           const currentRun = ++run;
           figure.classList.remove('is-raised');
           if (motion?.matches) {
-            img.src = raised.src;
+            setPose(img,raised.src);
             figure.classList.add('is-raised');
             return;
           }
-          img.src = prefix + 'closed.webp';
+          setPose(img,prefix + 'closed.webp');
           await Promise.all([
             img.decode().catch(() => {}),
             raised.decode().catch(() => {})
           ]);
           setTimeout(() => {
             if (!img.isConnected || currentRun !== run) return;
-            img.src = raised.src;
+            setPose(img,raised.src);
             figure.classList.add('is-raised');
           }, 520);
         }
@@ -563,12 +565,12 @@ function translate(text, language) {
           replay.onclick = async () => {
             replay.disabled = true;
             const sources = frames.map(frame => makeImage(frame,''));
-            await Promise.all(sources.map(frame=>frame.decode().catch(()=>{})));
+            await Promise.all(sources.map(async frame=>{await frame.poseReady;await frame.decode().catch(()=>{});}));
             if (!img.isConnected) return;
             let index = 0;
             function advance() {
               if (!img.isConnected) return;
-              img.src = sources[index++].src;
+              setPose(img,sources[index++].dataset.poseSource);
               if (index < sources.length) setTimeout(advance,260);
               else {replay.disabled = false;replay.textContent = t('أعيد الحركة');}
             }

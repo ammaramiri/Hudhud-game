@@ -85,7 +85,9 @@
       const art = el('div', 'l04-art h11-art');
       const img = el('img');
       const card = cards[step - 1];
-      img.src = card ? `assets/h11/${character}-${card.image}.webp` : room;
+      const src = card ? `assets/h11/${character}-${card.image}.webp` : room;
+      if(card && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
+      else img.src = src;
       img.alt = '';
       img.width = 1200;
       img.height = 800;

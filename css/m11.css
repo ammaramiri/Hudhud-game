@@ -62,3 +62,7 @@
 
 .m11v-motion-scene .m11v-main-avatar{transform:scale(1.45);transform-origin:50% 56%}
 .m11v-back,.m11v-gallery-card span{overflow-wrap:anywhere}
+
+.m11v-head .m11v-title{min-width:0;overflow-wrap:anywhere}
+.m11v-head .m11v-back{max-width:45%;overflow-wrap:anywhere}
+.m11v-head .m11v-count{flex:0 0 auto;min-width:max-content;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-align:center}

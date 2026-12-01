@@ -33,8 +33,8 @@ body.prayer-document,.prayer-lesson-dialog{margin:0;background:#fff6e5;color:#32
 .prayer-lesson-dialog{inset:0;margin:auto;width:min(100%,960px);max-width:100%;height:100dvh;max-height:100dvh;padding:0;border:0;overflow:auto}
 .prayer-lesson-dialog::backdrop{background:#322b2699}
 .prayer-return{justify-self:start;align-self:start;display:inline-block;padding:8px 12px}
-.prayer-pointing img{aspect-ratio:1;max-width:min(78vw,390px);width:min(80cqw,80cqh);transition:transform .32s ease;transform-origin:center}
-.prayer-pointing.is-raised img{transform:scale(1.2)}
+.prayer-pointing img{aspect-ratio:1;max-width:min(78vw,390px);width:min(81cqw,81cqh);transition:transform .32s ease;transform-origin:center}
+.prayer-pointing.is-raised img{transform:scale(1.22)}
 .prayer-pointing-replay{align-self:center}
 @media(prefers-reduced-motion:reduce){.prayer-pointing img{transition:none}}
 @media(max-width:600px){

@@ -26,3 +26,7 @@
  .m10-title{min-width:0;overflow-wrap:anywhere}
  .m10-choices button,.m10-action,.m10-turn{overflow-wrap:anywhere}
 }
+
+.m10-head .m10-title{min-width:0;overflow-wrap:anywhere}
+.m10-head .m10-back{max-width:45%;overflow-wrap:anywhere}
+.m10-head .m10-count{flex:0 0 auto;min-width:max-content;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-align:center}

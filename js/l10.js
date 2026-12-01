@@ -53,10 +53,11 @@
       ? state.exercises
       : artFiles.map((_, index) => index).filter(index => state.complete === true || index + 1 < state.step));
     function saveProgress() {
+      const wasComplete = state.complete === true;
       state.exercises = [...completed];
-      state.complete = state.complete === true || artFiles.every((_, index) => completed.has(index));
+      state.complete = wasComplete || artFiles.every((_, index) => completed.has(index));
       try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
-      onComplete?.();
+      if (state.complete && !wasComplete) onComplete?.();
     }
     const el = (tag, style, content) => {
       const node = document.createElement(tag);
@@ -76,8 +77,6 @@
     dialog.setAttribute('aria-label', t.title);
     function go(next) {
       step = next;
-      state.step = step;
-      saveProgress();
       render();
     }
     function render() {
@@ -109,6 +108,7 @@
         const choices = step % 2 ? [correct, wrong] : [wrong, correct];
         for (const choice of choices) {
           const answer = button(choice, () => {
+            if (answer.disabled) return;
             for (const option of actions.children) option.classList.remove('l05-wrong');
             if (choice !== correct) {
               answer.classList.add('l05-wrong');

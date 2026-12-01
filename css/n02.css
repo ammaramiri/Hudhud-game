@@ -76,3 +76,5 @@
  .hn02-greeting{right:27%;top:30%;font-size:12px}
  .hn02-tidy{left:64%;width:16%;height:21%}
 }
+
+.hn02-header strong{min-width:0;overflow-wrap:anywhere}.hn02-counter{flex:0 0 auto;unicode-bidi:isolate;font-variant-numeric:tabular-nums}

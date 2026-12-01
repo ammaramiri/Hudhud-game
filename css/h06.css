@@ -13,3 +13,5 @@
 .h06-drink-option{display:grid;gap:.2rem;flex:1;min-width:0;max-height:100%;padding:.25rem}
 .h06-drink-option img{width:100%;max-height:36dvh;object-fit:contain;border-radius:.5rem}
 .h06-drink-option.selected{outline:3px solid #237d6b}
+
+.h06-progress{box-sizing:border-box;max-width:calc(100% - 24px);justify-content:center}.h06-progress span{min-width:0;flex-shrink:1}

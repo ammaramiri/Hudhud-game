@@ -57,7 +57,8 @@ node.addEventListener('pointercancel',()=>{p=null;node.style.transform=''}) ;nod
 function choices(panel,entries,correct){const list=create('div','m09-choices');entries.forEach((s,i)=>list.append(button(s,()=>{if(solved||moving)return;i===correct?approve():fail()},'m09-choice')));panel.append(list)}
 function startFinishButton(panel,n){const b=button(txt().next,advance,'m09-next');b.disabled=!solved;panel.append(b)}
 function buildScene(host,panel){const s=create('div','m09-stage');host.append(s);s.append(img('hall-v1.webp','m09-art'));
-const user=img(`assets/prayer-avatars/${character}-front.webp`,'m09-avatar');s.append(user);
+const original=`assets/prayer-avatars/${character}-front.webp`;
+const user=img(original,'m09-avatar');window.HUDHUDLessonLook?.set(user,original,character,'front');s.append(user);
 function addAction(file,cls,x,y,w,tx,ty,text,after){const ob=prop(s,file,cls,x,y,w);const dest=marker(s,tx,ty,text,'m09-destination');const act=()=>put(ob,dest,after||approve);dest.onclick=act;drag(ob,dest,after||approve);panel.append(button(txt().motion[phase===6?4:phase],act,'m09-action'));}
 s.dataset.phase=phase;
 switch(phase){
@@ -69,16 +70,30 @@ switch(phase){
   const putToy=()=>put(ob,target,()=>{if(sub===0){sub=1;cache();draw()}else approve()});target.onclick=putToy;drag(ob,target,()=>{if(sub===0){sub=1;cache();draw()}else approve()});panel.append(button(txt().motion[2]+' ('+(sub+1)+'/2)',putToy,'m09-action'));break;}
  case 3:addAction('bottle-v1.webp','bottle',52,71,12,84,43,txt().move);break;
  case 5:{const tile=create('figure','m09-wudu-card');const station=img('assets/m04/station-wide-v1.webp','');station.alt='';tile.append(station,create('figcaption','',({ar:'مكان الوضوء',de:'Platz für Wudu',en:'Wudu area'})[language]));s.append(tile);choices(panel,txt().options.wudu,0);break;}
- case 6:{const paper=create('button','m09-paper','');paper.type='button';paper.style.left='55%';paper.style.top='69%';s.append(paper);const target=marker(s,84,80,txt().move,'m09-destination');prop(s,'basket-v1.webp','basket',79,73,17);const action=()=>put(paper,target,approve);paper.onclick=action;drag(paper,target,approve);panel.append(button(txt().motion[4],action,'m09-action'));break;}
+ case 6:{const paper=create('button','m09-paper','');paper.type='button';paper.style.left='55%';paper.style.top='72%';paper.append(create('span','m09-paper-surface'));s.append(paper);const target=marker(s,84,80,txt().move,'m09-destination');prop(s,'basket-v1.webp','basket',79,73,17);const action=()=>put(paper,target,approve);paper.onclick=action;drag(paper,target,approve);panel.append(button(txt().motion[4],action,'m09-action'));break;}
  case 7:{prop(s,'rug-rolled-v1.webp','rug',48,72,24);choices(panel,txt().options.mat,0);break;}
  case 8:{const correct=marker(s,43,63,txt().options.place[0],'m09-choice-marker');const wrong=marker(s,48,88,txt().options.place[1],'m09-choice-marker m09-wrong-marker');correct.onclick=()=>{user.classList.add('m09-avatar-ready');approve()};wrong.onclick=fail;choices(panel,txt().options.place,0);break;}
  case 9:{const correct=marker(s,49,29,txt().options.qibla[0],'m09-choice-marker m09-qibla');const wrong=marker(s,79,25,txt().options.qibla[1],'m09-choice-marker m09-wrong-marker');correct.onclick=approve;wrong.onclick=fail;choices(panel,txt().options.qibla,0);break;}
- case 11:{const clock=create('div','m09-clock');clock.append(create('span','m09-clock-hand'));s.append(clock);choices(panel,txt().options.time,0);break;}
+ case 11:{
+  const names={
+    ar:['جدول مواقيت المسجد','الفجر','الظهر','العصر','المغرب','العشاء'],
+    en:['Mosque prayer timetable','Fajr','Dhuhr','Asr','Maghrib','Isha'],
+    de:['Gebetszeiten der Moschee','Fadschr','Dhuhr','Asr','Maghrib','Ischa']
+  }[language];
+  const board=create('figure','m09-timetable'), list=create('ul','');
+  board.append(create('figcaption','',names[0]),list);
+  names.slice(1).forEach(name=>list.append(create('li','',name)));
+  s.append(board);choices(panel,txt().options.time,0);break;
+ }
  case 12:choices(panel,txt().options.intent,0);break;
  case 13:{const group=create('div','m09-checklist');const selected=new Set();txt().options.check.forEach((item,i)=>{const b=button(item,()=>{if(selected.has(i))return;selected.add(i);b.classList.add('checked');b.setAttribute('aria-pressed','true');cache();if(selected.size===5)approve()},'m09-check');b.setAttribute('aria-pressed','false');group.append(b)});panel.append(group);break;}
 }
 return s}
-function draw(){if(!dlg)return;dlg.replaceChildren();const t=txt();const head=create('header','m09-header');head.append(button(t.back,close,'m09-back'),create('strong','m09-title',t.title),create('span','m09-count',complete?`${TOTAL}/${TOTAL}`:`${PHASES.indexOf(phase)+1}/${TOTAL}`));dlg.append(head);
+function stepCount(current,total,language){
+ const number=new Intl.NumberFormat(language==='ar'?'ar-u-nu-arab':language);
+ return number.format(current)+'/'+number.format(total);
+}
+function draw(){if(!dlg)return;dlg.replaceChildren();const t=txt();const head=create('header','m09-header');head.append(button(t.back,close,'m09-back'),create('strong','m09-title',t.title),create('span','m09-count',stepCount(complete?TOTAL:PHASES.indexOf(phase)+1,TOTAL,language)));dlg.append(head);
 if(complete){const fin=create('section','m09-finish');fin.append(create('h2','',t.end),create('p','',t.endDetail),button(t.back,close,'m09-back'),button(t.again,reset,'m09-replay'));dlg.append(fin);return;}
 const wrap=create('div','m09-layout'),view=create('div','m09-view'),panel=create('section','m09-panel');const [name,prompt]=t.steps[phase];panel.append(create('h2','m09-subtitle',name),create('p','m09-prompt',prompt));buildScene(view,panel);const feedback=create('p','m09-feedback',status);feedback.setAttribute('role','status');panel.append(feedback);startFinishButton(panel);wrap.append(view,panel);dlg.append(wrap);
 if(solved){dlg.querySelector('.m09-next').disabled=false;dlg.querySelector('.m09-stage')?.classList.add('is-done');}

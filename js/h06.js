@@ -25,9 +25,13 @@ function allow(msg){ready=true;next.disabled=false;feedback(msg);}
 async function animate(el,frames,duration){const a=el.animate(frames,{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?100:duration,fill:'forwards',easing:'ease-in-out'});animations.push(a);try{await a.finished;}catch{}return a;}
 async function scoop(target){if(busy||ready)return;busy=true;scene.classList.add('is-eating');next.disabled=true;const token=epoch;const sr=scene.getBoundingClientRect(),hr=hand.getBoundingClientRect(),tr=target.getBoundingClientRect();const dx=tr.left+tr.width/2-(hr.left+hr.width*.22),dy=tr.top+tr.height/2-(hr.top+hr.height*.23);const at=`translate(${dx}px,${dy}px) rotate(-8deg)`;const a=await animate(hand,[{transform:'translate(0,0)'},{transform:at}],850);if(closed||token!==epoch)return;bite.style.opacity='1';food.classList.add('eaten');await animate(hand,[{transform:at},{transform:`translate(${dx}px,${dy+12}px) rotate(-3deg)`},{transform:`translate(${sr.width*.08}px,${sr.height*.52}px) rotate(8deg) scale(1.12)`}],1300);if(closed||token!==epoch)return;bite.style.opacity='0';await animate(hand,[{transform:`translate(${sr.width*.08}px,${sr.height*.52}px) rotate(8deg) scale(1.12)`},{transform:'translate(0,0)'}],600);if(closed||token!==epoch)return;animations.forEach(x=>x.cancel());animations=[];busy=false;scene.classList.remove('is-eating');allow(t.goodNear);}
 function layout(){const r=scene.getBoundingClientRect();const size=Math.min(r.width*(step===4?.76:.84),r.height*.95);food.style.width=size+'px';food.style.left=(r.width-size)/2+'px';const top=Math.max(12,Math.min(r.height*.23,r.height-size*.9-16));food.style.top=top+'px';for(const b of q('.h06-targets').children){const xy=b.classList.contains('near')?[.5,.72]:b.classList.contains('far')?[.5,.34]:[.24,.52];b.style.left=((r.width-size)/2+size*xy[0])+'px';b.style.top=(top+size*xy[1])+'px';}}
+function setDrink(img,pose){
+ const src=base+'drink-'+character+'-'+pose+'.webp?v=0.37.11';
+ if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,src,character);else img.src=src;
+}
 function drinkImage(pose){
  const img=document.createElement('img');
- img.src=base+'drink-'+character+'-'+pose+'.webp?v=0.37.11';
+ setDrink(img,pose);
  img.alt='';
  return img;
 }
@@ -37,8 +41,8 @@ function drinkSequence(){
  const action=btn(drink.sip,takeSip);
  let count=0,pausing=false;
  function takeSip(){
-  if(pausing){pausing=false;picture.src=drinkImage('pause').src;action.textContent=drink.sip;return;}
-  picture.src=drinkImage('seated').src;
+  if(pausing){pausing=false;setDrink(picture,'pause');action.textContent=drink.sip;return;}
+  setDrink(picture,'seated');
   count++;
   feedback(new Intl.NumberFormat(lang).format(count)+' / '+new Intl.NumberFormat(lang).format(3));
   if(count===3){action.disabled=true;allow(drink.done);return;}
