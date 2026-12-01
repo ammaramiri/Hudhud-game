@@ -21,8 +21,6 @@
 .feather-award strong{color:#27584e;animation:feather-collect .72s cubic-bezier(.2,.75,.3,1) both}
 @keyframes feather-collect{from{transform:translateY(40dvh) scale(1.8);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.feather-award strong{animation:none}}
-.world-avatar-dressed #world-avatar-image{display:block!important}
-.world-avatar-dressed #world-walk-sprite{display:none!important}
 .world-top #world-feathers{width:auto;min-width:52px;padding-inline:6px;font-size:1rem}
 #world-avatar.world-avatar-step-bob img{animation:wardrobe-step-bob .26s ease-in-out infinite alternate}
 @keyframes wardrobe-step-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}

@@ -114,3 +114,10 @@
 .m11-route-list button:disabled{background:#f4ead8;color:#655843}
 .m11-route-list button:focus-visible{outline:3px solid #F0A95C;outline-offset:2px}
 @media(max-width:450px){.m11-route-list{grid-template-columns:1fr}}
+
+.m09-feedback:empty{display:none}
+@media(max-width:730px) and (orientation:portrait){
+ .m09-header{flex:0 0 auto;gap:6px}
+ .m09-title{min-width:0;overflow-wrap:anywhere}
+ .m09-choices button,.m09-checklist button,.m09-action,.m09-turn{overflow-wrap:anywhere}
+}

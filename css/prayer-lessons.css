@@ -33,7 +33,17 @@ body.prayer-document,.prayer-lesson-dialog{margin:0;background:#fff6e5;color:#32
 .prayer-lesson-dialog{inset:0;margin:auto;width:min(100%,960px);max-width:100%;height:100dvh;max-height:100dvh;padding:0;border:0;overflow:auto}
 .prayer-lesson-dialog::backdrop{background:#322b2699}
 .prayer-return{justify-self:start;align-self:start;display:inline-block;padding:8px 12px}
-.prayer-pointing img{aspect-ratio:1;max-width:min(77vw,360px);width:min(92cqw,92cqh);transition:transform .32s ease;transform-origin:center}
-.prayer-pointing.is-raised img{transform:scale(1.08)}
+.prayer-pointing img{aspect-ratio:1;max-width:min(78vw,390px);width:min(80cqw,80cqh);transition:transform .32s ease;transform-origin:center}
+.prayer-pointing.is-raised img{transform:scale(1.2)}
 .prayer-pointing-replay{align-self:center}
 @media(prefers-reduced-motion:reduce){.prayer-pointing img{transition:none}}
+@media(max-width:600px){
+  .prayer-page .prayer-instruction,.prayer-page .prayer-feedback{font-size:16px;line-height:1.4}
+}
+.prayer-motion-scene img{aspect-ratio:auto;width:auto;max-width:100%;max-height:100%;object-fit:contain}
+
+.prayer-arabic,.prayer-meaning{display:block}
+.prayer-meaning{font-size:.85em;font-weight:500;line-height:1.35;margin-block-start:.2em}
+.m11v-verses .prayer-meaning:lang(en),.m11v-verses .prayer-meaning:lang(de){direction:ltr}
+.prayer-repeat{display:inline-block;margin-block-start:.25em;padding:0 .55em;border-radius:1em;background:#fff6e5;font-size:.75em}
+.prayer-choice span{overflow-wrap:anywhere}

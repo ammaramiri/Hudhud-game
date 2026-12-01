@@ -6,3 +6,10 @@
 @media(max-width:400px){.h06-dialog header{padding:8px 10px;gap:5px}.h06-dialog header strong{font-size:22px}.h06-dialog header button{padding:8px 10px}.h06-panel{padding:14px 18px 19px}}
 @media(max-height:550px) and (orientation:landscape){.h06-panel{margin-top:0;border-radius:0;padding:12px 16px}.h06-heading h2{font-size:25px}.h06-instruction,.h06-feedback,.h06-choices button{font-size:22px}.h06-dialog [data-next]{font-size:23px}.h06-dialog header{min-height:58px}}
 .h06-dialog .h06-target.guided{border-color:#fffefa;box-shadow:0 0 0 5px #d4a344b0,0 3px 9px #62462140}
+.h06-drink-art{display:none}
+.h06-scene.is-drinking .h06-food{display:none}
+.h06-scene.is-drinking .h06-drink-art{position:absolute;inset:2.2rem .5rem .4rem;z-index:2;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.h06-drink-art>img{max-height:100%;max-width:100%;object-fit:contain;border-radius:.6rem}
+.h06-drink-option{display:grid;gap:.2rem;flex:1;min-width:0;max-height:100%;padding:.25rem}
+.h06-drink-option img{width:100%;max-height:36dvh;object-fit:contain;border-radius:.5rem}
+.h06-drink-option.selected{outline:3px solid #237d6b}
