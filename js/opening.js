@@ -7,7 +7,8 @@ de:{tagline:'Lerne deinen Glauben beim Spielen',story:'Beim Propheten Sulaiman, 
 };
 const $=id=>document.getElementById(id);
 function render(lang){const c=copy[lang]||copy.de;for(const [id,key] of Object.entries({'opening-tagline':'tagline','opening-story-text':'story','opening-invitation':'invite','opening-next-label':'next'}))$(id).textContent=c[key];document.querySelectorAll('[data-opening-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.openingLang===lang)));document.title='HUDHUD — '+c.tagline;}
-document.querySelectorAll('[data-opening-lang]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-lang="'+b.dataset.openingLang+'"]').click();render(b.dataset.openingLang);}));
+document.querySelectorAll('[data-opening-lang]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-lang="'+b.dataset.openingLang+'"]').click();}));
 $('opening-next').addEventListener('click',()=>{$('opening-screen').hidden=true;$('game-shell').hidden=false;document.body.classList.remove('opening-active');window.scrollTo(0,0);const title=$($('returning-screen').hidden?'welcome-title':'returning-title');title.setAttribute('tabindex','-1');title.focus({preventScroll:true});});
+window.addEventListener('hudhud:language-change',event=>{if(!$('opening-screen').hidden)render(event.detail.language);});
 render(document.documentElement.lang);
 })();

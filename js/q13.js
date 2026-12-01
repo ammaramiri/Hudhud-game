@@ -14,7 +14,7 @@ function image(src,cls,alt=''){const n=E('img',cls);n.src=src;n.alt=alt;n.dragga
 function btn(label,fn,cls=''){const b=E('button',cls,label);b.type='button';b.onclick=fn;return b}
 function read(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
 function write(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{saveFail=true}}
-function init(){const o=read(KEY),old=read(LEGACY);s=o&&Number.isInteger(o.step)&&o.step>=0&&o.step<=9&&['base','challenge','offer','finish'].includes(o.mode)?o:{mode:'base',step:0,solved:false,stars:0,best:Number(old?.best)||0,wrong:[],phone:'idle',baseDone:!!old?.baseDone};s.wrong??=[];s.phone??='idle';write()}
+function init(){const old=read(KEY),legacy=read(LEGACY);s={mode:'base',step:0,solved:false,stars:0,best:Math.max(0,Number(old?.best)||0,Number(legacy?.best)||0),wrong:[],phone:'idle',baseDone:!!(old?.baseDone||legacy?.baseDone)};}
 function fresh(challenge=false){rev++;busy=false;const best=Number(s?.best)||0,baseDone=!!s?.baseDone;s={mode:challenge?'challenge':'base',step:0,solved:false,stars:0,best,wrong:[],phone:'idle',baseDone};status='';selected='';write();render()}
 function isChallenge(){return s.mode==='challenge'}
 function task(){return isChallenge()?['blanketChoice','blanketPlace','blanketBye'][s.step]:['welcome','choice','place','give','camera','bye'][s.step]}

@@ -84,7 +84,8 @@
   }
   function open(options={}) {
     if (dialog?.open) return;
-    if(Object.hasOwn(labels,options.lang)) lang=options.lang;
+    const activeLanguage=options.lang||document.documentElement.lang;
+    if(Object.hasOwn(labels,activeLanguage)) lang=activeLanguage;
     character=window.HUDHUDPlayer.resolve(options.character);
     tab='shop';
     kind='outfit';
@@ -167,6 +168,17 @@
   for(const name of ['hudhud:profile-ready','hudhud:resume'])window.addEventListener(name,event=>{
     if(Object.hasOwn(labels,event.detail?.language))lang=event.detail.language;
     updateCount();
+  });
+  window.addEventListener('hudhud:language-change',event=>{
+    if(!Object.hasOwn(labels,event.detail?.language))return;
+    lang=event.detail.language;
+    updateCount();
+    if(dialog?.open){
+      dialog.lang=lang;
+      dialog.dir=lang==='ar'?'rtl':'ltr';
+      dialog.setAttribute('aria-label',t().title);
+      render();
+    }
   });
   window.addEventListener('storage',event=>{if(event.key===key||event.key==='hudhud-completions-v1')updateCount();});
   document.getElementById('world-feathers')?.addEventListener('click',()=>open());

@@ -12,7 +12,7 @@ const t=()=>L[lang],E=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls
 function img(src,cls,alt=''){const n=E('img',cls);n.src=src;n.alt=alt;n.draggable=false;return n}
 function read(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{saveFailed=true}}
-function init(){const old=read(KEY),legacy=read(LEGACY);s=old&&Number.isInteger(old.step)&&old.step>=0&&old.step<=11&&['base','challenge','offer','finish'].includes(old.mode)?old:{mode:'base',step:0,solved:false,stars:0,best:Number(legacy?.best)||0,completed:!!legacy?.complete,misses:[]};s.misses??=[];persist()}
+function init(){const old=read(KEY),legacy=read(LEGACY);s={mode:'base',step:0,solved:false,stars:0,best:Math.max(0,Number(old?.best)||0,Number(legacy?.best)||0),completed:!!(old?.completed||legacy?.complete),misses:[]};}
 function reset(challenge=false){rev++;busy=false;const best=Number(s.best)||0,completed=!!s.completed;s={mode:challenge?'challenge':'base',step:0,solved:false,stars:0,best,completed,misses:[]};feedback='';persist();render()}
 function task(){return s.mode==='challenge'?CHALLENGE[s.step]:STEPS[s.step]}
 function fail(){if(!s.misses.includes(s.step))s.misses.push(s.step);feedback=t().wrong;persist();const el=d.querySelector('.hud-p08-feedback');if(el)el.textContent=feedback}

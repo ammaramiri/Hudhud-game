@@ -72,7 +72,7 @@
     const lang=Object.hasOwn(copy,options.lang)?options.lang:'ar';
     const t=copy[lang];
     const label=i=>lang==='ar'?names[i]:labels[lang][i];
-    const state=read();
+    const state={...read(),step:0};
     const dialog=document.createElement('dialog');
     dialog.className='l05-dialog l04-dialog';
     dialog.lang=lang;

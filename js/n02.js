@@ -20,7 +20,8 @@ function img(src,cls,alt=''){const n=$('img',cls);n.src=src;n.alt=alt;n.draggabl
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{return null}}
 let dialog=null,options={},lang='ar',step=0,solved=false,complete=false,errors=0,disabled=false,lastStatus='',player='girl',token=0;
 const T=()=>L[lang];
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({step,solved,complete,errors,version:1}))}catch{lastStatus=T().save}}
+let earned=false;
+function persist(){earned ||= complete;try{localStorage.setItem(KEY,JSON.stringify({step,solved,complete:earned,errors,version:1}))}catch{lastStatus=T().save}}
 function state(){return {step,solved,complete,errors,lang,open:!!dialog}}
 function close(){token++;if(!dialog)return;const d=dialog;dialog=null;d.close();d.remove();options.onClose?.()}
 function showStatus(message){lastStatus=message;const n=dialog?.querySelector('.hn02-feedback');if(n)n.textContent=message}
@@ -68,7 +69,7 @@ panel.append(optionsWrap,$('p','hn02-feedback',lastStatus));
 const nextButton=btn(t.next,next,'hn02-next');nextButton.disabled=!solved;panel.append(nextButton);
 layout.append(picture,panel);dialog.append(layout);
 }
-function open(opts={}){if(dialog)close();options=opts;lang=L[opts.lang]?opts.lang:'ar';player=window.HUDHUDPlayer.resolve(opts.character);const old=saved();complete=old?.complete===true;step=complete?MAX:Math.max(0,Math.min(MAX-1,Number.isInteger(old?.step)?old.step:0));solved=!!old?.solved;errors=Number(old?.errors)||0;disabled=false;lastStatus='';token++;
+function open(opts={}){if(dialog)close();options=opts;lang=L[opts.lang]?opts.lang:'ar';player=window.HUDHUDPlayer.resolve(opts.character);const old=saved();earned ||= old?.complete===true;complete=false;step=0;solved=false;errors=0;disabled=false;lastStatus='';token++;
 const d=$('dialog','hn02-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
 window.HUDHUDN02={open,close,getState:state,version:'0.34.2'};
 })();

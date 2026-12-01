@@ -32,7 +32,8 @@ const fresh=()=>({version:1,segment:0,marks:[],answer:false,water:false,wet:fals
 let state=fresh(),dialog,opts={},lang='ar',muted=true,loaded=false,busy=false,failed=false,storageOK=true,message='',epoch=0,oldFocus,audio,frameBox,observer,playing=false,motionFrame=0;
 const c=()=>L[lang],current=()=>S[state.segment];
 function syncWater(){const a=current();if(a.g>0&&a.g<7)state.water=a.g!==5;}
-function save(){state.earsRevision=2;try{localStorage.setItem(KEY,JSON.stringify(state));}catch{storageOK=false;}}
+let earned=false;
+function save(){earned ||= state.complete;state.earsRevision=2;try{localStorage.setItem(KEY,JSON.stringify({...state,earned}));}catch{storageOK=false;}}
 function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d||d.version!==1||!Number.isInteger(d.segment)||d.segment<0||d.segment>=S.length||!Array.isArray(d.marks))return;for(const k of ['answer','water','wet','complete'])if(typeof d[k]!=='boolean')return;for(const k of ['mistakes','bestStars'])if(!Number.isInteger(d[k])||d[k]<0||d[k]>(k==='bestStars'?3:1000))return;const n=S[d.segment].points?.length||0;if(d.marks.some(x=>!Number.isInteger(x)||x<0||x>=n)||new Set(d.marks).size!==d.marks.length)return;if(d.segment>13&&!d.wet)return;if(d.complete&&(d.segment!==S.length-1||d.water||!d.answer))return;state={...fresh(),...d};if(S[state.segment].kind==='ears'&&d.earsRevision!==2)state.marks=[];syncWater();}catch{storageOK=false;}}
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function btn(cls,txt,fn){const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b;}
@@ -101,10 +102,17 @@ if(a.points){if(state.segment===1)dock.append(el('p','m04-small',t.hint));a.poin
 const help=el('details','m04-help');help.append(el('summary','',t.more));help.append(el('p','',a.kind==='intro'?t.details.intro+' '+t.details.once:a.kind==='finish'?t.details.continuity:t.details.notes[a.note]));dock.append(help);
 const status=el('p','m04-status',message||(ready()?t.good:''));status.setAttribute('role','status');status.setAttribute('aria-live','polite');dock.append(status);const next=btn('m04-next',a.kind==='finish'?t.finish:t.next,advance);next.disabled=!ready();dock.append(next);if(!storageOK)dock.append(el('p','m04-small',t.saved));}
 if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(fit);observer.observe(scene);}fit();}
-function duaText(){const n=el('p','m04-dua','أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.');n.lang='ar';n.dir='rtl';return n;}
+function duaText(){const n=el('p','m04-dua');const words=el('span','prayer-arabic','أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.');
+words.lang='ar';words.dir='rtl';n.append(words);
+const meaning={
+ en:'I bear witness that none is worthy of worship except Allah alone, with no partner, and that Muhammad is His servant and Messenger.',
+ de:'Ich bezeuge, dass niemand außer Allah anbetungswürdig ist, Er allein und ohne Teilhaber, und dass Muhammad Sein Diener und Gesandter ist.'
+}[lang];
+if(meaning)n.append(el('span','prayer-meaning',meaning));
+return n;}
 function scan(e){const a=current();if(!a.points||a.kind==='ears')return;const r=frameBox.getBoundingClientRect();if(!r.width)return;const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;for(let i=0;i<a.points.length;i++){const p=a.points[i];if(Math.hypot(x-p[0],y-p[1])<10)mark(i);}}
 async function load(){if(busy)return;busy=true;failed=false;render();const id=epoch;try{await Promise.all(['station','hands','arms','head','feet','mouth','nose','ears'].map(name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=resolve;im.onerror=reject;im.src=asset(name);})));if(id!==epoch)return;loaded=true;}catch{if(id===epoch)failed=true;}finally{if(id===epoch){busy=false;render();}}}
-async function open(options={}){opts=options;lang=L[options.lang]?options.lang:'ar';muted=options.muted!==false;message='';read();oldFocus=document.activeElement;if(!dialog){dialog=el('dialog','m04-dialog');document.body.append(dialog);dialog.addEventListener('close',()=>{save();observer?.disconnect();epoch++;cancelAnimationFrame(motionFrame);playing=false;busy=false;opts.onClose?.();oldFocus?.focus?.({preventScroll:true});});}dialog.setAttribute('aria-label',c().title);if(!dialog.open)dialog.showModal();render();if(!loaded)await load();}
+async function open(options={}){opts=options;lang=L[options.lang]?options.lang:'ar';muted=options.muted!==false;message='';read();earned ||= !!state.earned || state.complete || state.bestStars>0;state={...fresh(),bestStars:state.bestStars};oldFocus=document.activeElement;if(!dialog){dialog=el('dialog','m04-dialog');document.body.append(dialog);dialog.addEventListener('close',()=>{save();observer?.disconnect();epoch++;cancelAnimationFrame(motionFrame);playing=false;busy=false;opts.onClose?.();oldFocus?.focus?.({preventScroll:true});});}dialog.setAttribute('aria-label',c().title);if(!dialog.open)dialog.showModal();render();if(!loaded)await load();}
 window.addEventListener?.('resize',()=>{if(dialog?.open)fit();});
 window.HUDHUDM04={open,getState:()=>JSON.parse(JSON.stringify(state))};
 })();

@@ -4,9 +4,9 @@
  * Existing hudhud-m10-v1 progress and m10 achievement are retained.
  */
 (()=>{'use strict';if(window.HUDHUDM10)return;
-const SAVE='hudhud-m10-v1',TOTAL=14;
+const SAVE='hudhud-m10-v1',PHASES=[0, 1, 3, 12, 13], TOTAL=PHASES.length;
 const L={
-ar:{title:'أتعرف إلى القبلة',back:'إلى قاعة الصلاة',next:'أكمل',again:'ألعب مرة أخرى',done:'تعرّفت إلى القبلة',doneText:'القبلة جهة الكعبة المشرفة في مكة. داخل هذه القاعة يدلّ المحراب على جهة القبلة. عندما أغيّر مكاني، أُعيد توجيه نفسي إلى الجهة نفسها.',good:'أحسنت. ',retry:'جرّب مرة أخرى.',left:'أستدير يساراً',right:'أستدير يميناً',move:'أنقل شخصيتي إلى مكان الصلاة',point:'المحراب',window:'النافذة',space:'مكان الوقوف',door:'الممر',player:'شخصيتي',friend:'صديقي',hint:'اسحب الشخصية نحو المكان الصحيح أو اضغط على المكان.',
+ar:{title:'أتعرف إلى القبلة',back:'إلى قاعة الصلاة',next:'أكمل',again:'ألعب مرة أخرى',done:'تعرّفت إلى القبلة',doneText:'القبلة جهة الكعبة المشرفة في مكة. داخل هذه القاعة يدلّ المحراب على جهة القبلة. عندما أغيّر مكاني، أُعيد توجيه نفسي إلى الجهة نفسها.',good:'أحسنت. ',retry:'جرّب مرة أخرى.',left:'أستدير يساراً',right:'أستدير يميناً',move:'أنتقل إلى مكان الصلاة',point:'المحراب',window:'النافذة',space:'مكان الوقوف',door:'الممر',player:'شخصيتي',friend:'صديقي',hint:'اسحب الشخصية نحو المكان الصحيح أو اضغط على المكان.',
 steps:[
 ['ما القبلة؟','إلى أي جهة يتوجه المسلم عند الصلاة؟','القبلة جهة الكعبة المشرفة في مكة.',['جهة الكعبة المشرفة في مكة','أية جهة أختارها']],
 ['أجد المحراب','المس المحراب في جدار قاعة الصلاة، وليس النافذة.','المحراب يدل على جهة القبلة في هذه القاعة.'],
@@ -23,7 +23,7 @@ steps:[
 ['إذا كنت خارج المسجد','ولا أرى محراباً، كيف أعرف القبلة؟','أسأل شخصاً موثوقاً أو أستخدم وسيلة موثوقة لمعرفة القبلة.',['أتحقق من جهة القبلة بمصدر موثوق','أختار الاتجاه عشوائياً']],
 ['أطبّق بنفسي','أولاً المس المحراب، ثم أدر شخصيتك نحوه، ثم ضعها في مكان الوقوف.','وجدت جهة القبلة ووقفت مواجهًا لها دون سد الطريق.']
 ],last:['1 من 3: المس المحراب.','2 من 3: وجّه شخصيتك نحو المحراب.','3 من 3: انقل الشخصية إلى مكان الوقوف.'],relocateFirst:'أولاً: انقل شخصيتك إلى الموضع الجديد.',thenFace:'الآن: أدر شخصيتك لتواجه المحراب.',one:'الشخصية الأولى',two:'الشخصية الثانية'},
-de:{title:'Die Qibla erkennen',back:'Zum Gebetssaal',next:'Weiter',again:'Noch einmal',done:'Du hast die Qibla erkannt',doneText:'Die Qibla ist die Richtung der Kaaba in Mekka. Hier weist der Mihrab den Weg. Nach einem Standortwechsel richte ich mich wieder zur Qibla aus.',good:'Richtig. ',retry:'Versuche es noch einmal.',left:'Nach links drehen',right:'Nach rechts drehen',move:'Meine Figur zum Gebetsplatz bewegen',point:'Mihrab',window:'Fenster',space:'Gebetsplatz',door:'Durchgang',player:'Meine Figur',friend:'Freund',hint:'Ziehe die Figur zum freien Platz oder tippe darauf.',
+de:{title:'Die Qibla erkennen',back:'Zum Gebetssaal',next:'Weiter',again:'Noch einmal',done:'Du hast die Qibla erkannt',doneText:'Die Qibla ist die Richtung der Kaaba in Mekka. Hier weist der Mihrab den Weg. Nach einem Standortwechsel richte ich mich wieder zur Qibla aus.',good:'Richtig. ',retry:'Versuche es noch einmal.',left:'Nach links drehen',right:'Nach rechts drehen',move:'Zur Gebetsstelle gehen',point:'Mihrab',window:'Fenster',space:'Gebetsplatz',door:'Durchgang',player:'Meine Figur',friend:'Freund',hint:'Ziehe die Figur zum freien Platz oder tippe darauf.',
 steps:[
 ['Wohin bete ich?','In welche Richtung wenden sich Muslime beim Gebet?','Zur Kaaba in Mekka.',['Zur Kaaba in Mekka','In eine beliebige Richtung']],
 ['Finde den Mihrab','Tippe auf den Mihrab in der Wand, nicht auf das Fenster.','Der Mihrab weist hier die Richtung.'],
@@ -38,9 +38,9 @@ steps:[
 ['Richtung behalten','Was tue ich in einer anderen Gebetsreihe?','Ich bleibe zur Qibla ausgerichtet.',['Ich richte mich weiter zum Mihrab','Ich drehe ihm den Rücken zu']],
 ['Richte deine Figur aus','Drehe deine Figur zum Mihrab.','Deine Figur schaut zum Mihrab.'],
 ['Ohne Mihrab','Wie finde ich die Qibla außerhalb einer Moschee?','Mit einer zuverlässigen Auskunft oder Hilfe.',['Mit einer zuverlässigen Quelle','Ich rate die Richtung']],
-['Abschlussübung','Finde den Mihrab, drehe dich zu ihm und gehe zu einem freien Platz.','Du hast dich richtig ausgerichtet.']
+['Abschlussübung','Finde den Mihrab, dreh dich zu ihm und geh zu einem freien Platz.','Du hast dich richtig ausgerichtet.']
 ],last:['1/3: Tippe auf den Mihrab.','2/3: Richte deine Figur aus.','3/3: Gehe zu einem freien Platz.'],relocateFirst:'Erst: Wähle den neuen Platz.',thenFace:'Jetzt: Dreh dich zum Mihrab.',one:'Erste Figur',two:'Zweite Figur'},
-en:{title:'Find the Qibla',back:'Back to prayer hall',next:'Continue',again:'Play again',done:'You found the Qibla',doneText:'The Qibla is the direction of the Kaaba in Mecca. In this hall, the mihrab points toward it. If I move, I face that same direction again.',good:'Correct. ',retry:'Try again.',left:'Turn left',right:'Turn right',move:'Move my character to a clear spot',point:'Mihrab',window:'Window',space:'Standing spot',door:'Walkway',player:'My character',friend:'My friend',hint:'Drag the character to the standing spot or tap it.',
+en:{title:'Find the Qibla',back:'Back to prayer hall',next:'Continue',again:'Play again',done:'You found the Qibla',doneText:'The Qibla is the direction of the Kaaba in Mecca. In this hall, the mihrab points toward it. If I move, I face that same direction again.',good:'Correct. ',retry:'Try again.',left:'Turn left',right:'Turn right',move:'Move to a clear spot',point:'Mihrab',window:'Window',space:'Standing spot',door:'Walkway',player:'My character',friend:'My friend',hint:'Drag the character to the standing spot or tap it.',
 steps:[
 ['Where is the Qibla?','Which direction do Muslims face in prayer?','Toward the Kaaba in Mecca.',['Towards the Kaaba in Mecca','Any direction I like']],
 ['Find the mihrab','Tap the mihrab in the wall, not the window.','The mihrab indicates the Qibla here.'],
@@ -55,7 +55,7 @@ steps:[
 ['Keep facing it','If you move to another row, what should you do?','Keep facing the Qibla.',['I face the mihrab again','I turn my back to the mihrab']],
 ['Turn my character again','Turn your character toward the mihrab.','Your character faces the mihrab.'],
 ['Away from a mosque','How do I find the Qibla with no mihrab?','Check a reliable source or ask someone trustworthy.',['Check a reliable source','Guess any direction']],
-['Final activity','Find the mihrab, face it, and move to a suitable place.','You found the direction and left the walkway clear.']
+['Final activity','Find the mihrab, turn towards it, then move to a clear spot.','You found the direction and left the walkway clear.']
 ],last:['1/3: Tap the mihrab.','2/3: Face your character toward it.','3/3: Move your character to a clear spot.'],relocateFirst:'First: move to the new place.',thenFace:'Now: face the mihrab.',one:'First character',two:'Second character'}
 };
 const KINDS=['choice','find','choice','turn','turn','move','choice','relocate','spot','compare','choice','turnAgain','choice','final'];
@@ -64,15 +64,19 @@ const DIR={0:'back',90:'right',180:'front',270:'left'};
 const $=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
 const btn=(txt,fn,cls='')=>{const e=$('button',cls,txt);e.type='button';e.addEventListener('click',fn);return e};
 const img=(src,cls,alt='')=>{const e=$('img',cls);e.src=src;e.alt=alt;e.draggable=false;return e};
-let dialog=null,opts={},lang='ar',phase=0,solved=false,complete=false,sub=0,angle=0,status='',player='girl',activeCharacter=null,locked=false,ticket=0;
+let dialog=null,opts={},lang='ar',phase=0,solved=false,complete=false,sub=0,angle=0,status='',player='girl',activeCharacter=null,locked=false,ticket=0,earned=false;
 const T=()=>L[lang], sprite=(gender,deg)=>`assets/prayer-avatars/${gender}-${DIR[deg]||'back'}.webp`;
-function save(){try{localStorage.setItem(SAVE,JSON.stringify({phase,solved,complete,sub,angle}))}catch{}}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({phase,solved,complete:earned,sub,angle}))}catch{}}
+function hasEarned(){
+ if(window.HUDHUDProgress?.isCompleted?.('m10'))return true;
+ try{return JSON.parse(localStorage.getItem(SAVE)||'null')?.complete===true}catch{return false}
+}
 function state(){return {phase,solved,complete,sub,angle,open:!!dialog,version:'0.34.7'}}
 function message(s){status=s;const p=dialog?.querySelector('.m10-feedback');if(p)p.textContent=s}
 function wrong(){if(locked||solved)return;message(T().retry)}
 function success(){if(solved||locked)return;solved=true;save();message(T().good+T().steps[phase][2]);dialog?.querySelector('.m10-next')?.removeAttribute('disabled');dialog?.querySelector('.m10-stage')?.classList.add('is-complete')}
 function close(){ticket++;if(!dialog)return;const d=dialog;dialog=null;d.close();d.remove();opts.onClose?.()}
-function advance(){if(!solved||locked)return;ticket++;if(phase===TOTAL-1){complete=true;phase=TOTAL;save();window.HUDHUDProgress?.mark?.('m10');opts.onComplete?.();render();return}phase++;sub=0;solved=false;angle=START[phase]??0;status='';save();render()}
+function advance(){if(!solved||locked)return;ticket++;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;save();window.HUDHUDProgress?.mark?.('m10');opts.onComplete?.();render();return}phase=PHASES[PHASES.indexOf(phase)+1];sub=0;solved=false;angle=START[phase]??0;status='';save();render()}
 function replay(){ticket++;phase=0;solved=false;complete=false;sub=0;angle=0;status='';save();render()}
 function choices(panel,items){const g=$('div','m10-choices');items.forEach((x,i)=>g.append(btn(x,()=>i===0?success():wrong(),'m10-choice')));panel.append(g)}
 function hotspot(scene,x,y,cls,label,fn){const e=btn('',fn,'m10-hotspot '+cls);e.style.left=x+'%';e.style.top=y+'%';e.setAttribute('aria-label',label);e.title=label;scene.append(e);return e}
@@ -99,8 +103,8 @@ if(kind==='compare'){mihrab(scene,false);const correct=character(scene,player,0,
 if(kind==='turnAgain'){mihrab(scene,false);turns(panel,activeCharacter)}
 if(kind==='final'){panel.querySelector('.m10-prompt').textContent=T().last[sub];if(sub===0)mihrab(scene,true,changeSub);if(sub===1){mihrab(scene,false);turns(panel,activeCharacter)}if(sub===2){mihrab(scene,false);moveCharacter(scene,panel,72,8,45,73,success)}}
 return scene}
-function render(){if(!dialog)return;dialog.replaceChildren();const t=T();const h=$('header','m10-head');h.append(btn(t.back,close,'m10-back'),$('strong','m10-title',t.title),$('span','m10-count',complete?`${TOTAL}/${TOTAL}`:`${phase+1}/${TOTAL}`));dialog.append(h);if(complete){const e=$('section','m10-finish');e.append($('h2','',t.done),$('p','',t.doneText),btn(t.back,close,'m10-back'),btn(t.again,replay,'m10-replay'));dialog.append(e);return}
-const layout=$('div','m10-layout'),view=$('div','m10-view'),panel=$('section','m10-panel');panel.append($('h2','m10-heading',t.steps[phase][0]),$('p','m10-prompt',t.steps[phase][1]));build(view,panel);panel.append($('p','m10-feedback',status));const next=btn(t.next,advance,'m10-next');next.disabled=!solved;panel.append(next);layout.append(view,panel);dialog.append(layout);if(solved)dialog.querySelector('.m10-stage')?.classList.add('is-complete')}
-function open(o={}){if(dialog)close();opts=o;lang=L[o.lang]?o.lang:'ar';player=window.HUDHUDPlayer.resolve(o.character);let s={};try{s=JSON.parse(localStorage.getItem(SAVE)||'{}')||{}}catch{}complete=!!s.complete;phase=complete?TOTAL:Math.min(TOTAL-1,Math.max(0,Number(s.phase)||0));solved=!!s.solved;sub=Math.max(0,Math.min(2,Number(s.sub)||0));if(phase!==7&&phase!==13)sub=0;angle=[0,90,180,270].includes(Number(s.angle))?Number(s.angle):START[phase]??0;if((phase===3||phase===4||phase===7||phase===11||phase===13)&&!solved&&angle===0&&sub!==2)angle=START[phase];status='';locked=false;ticket++;const d=$('dialog','m10-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
+function render(){if(!dialog)return;dialog.replaceChildren();const t=T();const h=$('header','m10-head');h.append(btn(t.back,close,'m10-back'),$('strong','m10-title',t.title),$('span','m10-count',complete?`${TOTAL}/${TOTAL}`:`${PHASES.indexOf(phase)+1}/${TOTAL}`));dialog.append(h);if(complete){const e=$('section','m10-finish');e.append($('h2','',t.done),$('p','',t.doneText),btn(t.back,close,'m10-back'),btn(t.again,replay,'m10-replay'));dialog.append(e);return}
+const layout=$('div','m10-layout'),view=$('div','m10-view'),panel=$('section','m10-panel');panel.append($('h2','m10-heading',t.steps[phase][0]),$('p','m10-prompt',t.steps[phase][1]));build(view,panel);const feedback=$('p','m10-feedback',status);feedback.setAttribute('role','status');panel.append(feedback);const next=btn(t.next,advance,'m10-next');next.disabled=!solved;panel.append(next);layout.append(view,panel);dialog.append(layout);if(solved)dialog.querySelector('.m10-stage')?.classList.add('is-complete')}
+function open(o={}){if(dialog)close();opts=o;lang=Object.hasOwn(L,o.lang)?o.lang:Object.hasOwn(L,document.documentElement.lang)?document.documentElement.lang:'ar';player=window.HUDHUDPlayer.resolve(o.character);earned=hasEarned();complete=false;phase=PHASES[0];sub=0;solved=false;angle=START[phase]??0;status='';locked=false;ticket++;const d=$('dialog','m10-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
 window.HUDHUDM10={open,close,getState:state,version:'0.34.7'};
 })();

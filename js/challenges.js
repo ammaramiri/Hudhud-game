@@ -14,7 +14,7 @@ try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&data.version
 const validIds=['g04','g01','m04','h06'];
 function read(id){const s=memory[id];return s&&typeof s==='object'?s:{};}
 function persist(id,entry){memory[id]=entry;let ok=true;try{localStorage.setItem(KEY,JSON.stringify({version:1,stages:memory}));}catch{ok=false;}window.dispatchEvent(new CustomEvent('hudhud:challenge-progress'));return ok;}
-function trained(id){try{const k={g04:'hudhud-g04-v1',g01:'hudhud-g01-v1',m04:'hudhud-m04-v1',h06:'hudhud-h06-v1'}[id],s=JSON.parse(localStorage.getItem(k)||'null');return !!(s?.completed||s?.complete);}catch{return false;}}
+function trained(id){try{const k={g04:'hudhud-g04-v1',g01:'hudhud-g01-v1',m04:'hudhud-m04-v1',h06:'hudhud-h06-v1'}[id],s=JSON.parse(localStorage.getItem(k)||'null');return !!(s?.completed||s?.complete||s?.earned||window.HUDHUDProgress?.isCompleted(id));}catch{return false;}}
 function status(id,lang){const t=texts[lang]||texts.ar;return read(id).completed?t.done:trained(id)?t.trained:'';}
 function element(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function button(text,action,cls='hc-choice'){const b=element('button',cls,text);b.type='button';b.onclick=action;return b;}

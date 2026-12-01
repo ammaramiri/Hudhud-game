@@ -4,7 +4,7 @@
  */
 (()=>{'use strict';
 if(window.HUDHUDM09)return;
-const AS='assets/m09/', SAVE='hudhud-m09-v1', TOTAL=14;
+const AS='assets/m09/', SAVE='hudhud-m09-v1', PHASES=[0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13], TOTAL=PHASES.length;
 const words={
 ar:{title:'أستعد للصلاة',back:'إلى قاعة الصلاة',next:'أكمل',again:'ألعب مرة أخرى',end:'أصبحت مستعدّاً للصلاة',endDetail:'رتّبت أغراضي، وتحقّقت من الطهارة والوقت والمكان والقبلة. الآن أتهيّأ للعبادة بسكينة.',okay:'أحسنت. ',retry:'جرّب تصرفاً آخر.',move:'المكان المناسب',tap:'المس العنصر أو اسحبه نحو المكان المناسب.',done:'تمّ الترتيب',steps:[
 ['أبدأ بترتيب حقيبتي','وصلت إلى قاعة الصلاة. أين أضع حقيبتي كي لا تعيق المصلّين؟','أضع الحقيبة على الرف، بعيداً عن موضع الصلاة.'],
@@ -32,19 +32,23 @@ en:{title:'I prepare for prayer',back:'Back to prayer hall',next:'Continue',agai
 const create=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
 const button=(txt,fn,cls)=>{const el=create('button',cls,txt);el.type='button';el.onclick=fn;return el};
 const img=(name,cls)=>{const i=create('img',cls);i.src=name.startsWith('assets/')?name:AS+name;i.alt='';i.draggable=false;return i};
-let dlg=null, opts={},language='ar',phase=0,solved=false,complete=false,sub=0,character='girl',moving=false,status='';
+let dlg=null, opts={},language='ar',phase=0,solved=false,complete=false,sub=0,character='girl',moving=false,status='',earned=false;
 const txt=()=>words[language];
-function cache(){try{localStorage.setItem(SAVE,JSON.stringify({phase,solved,complete,sub}))}catch{}}
+function cache(){try{localStorage.setItem(SAVE,JSON.stringify({phase,solved,complete:earned,sub}))}catch{}}
+function hasEarned(){
+ if(window.HUDHUDProgress?.isCompleted?.('m09'))return true;
+ try{return JSON.parse(localStorage.getItem(SAVE)||'null')?.complete===true}catch{return false}
+}
 function report(s){status=s;const e=dlg?.querySelector('.m09-feedback');if(e)e.textContent=s}
 function approve(){if(moving||solved)return;solved=true;cache();report(txt().okay+txt().steps[phase][2]);dlg?.querySelector('.m09-next')?.removeAttribute('disabled');dlg?.querySelector('.m09-stage')?.classList.add('is-done')}
 function fail(){report(txt().retry)}
 function close(){if(!dlg)return;const d=dlg;dlg=null;d.close();d.remove();opts.onClose?.()}
 function reset(){phase=0;solved=false;complete=false;sub=0;status='';cache();draw()}
-function advance(){if(!solved||moving)return;if(phase===TOTAL-1){complete=true;phase=TOTAL;cache();window.HUDHUDProgress?.mark?.('m09');opts.onComplete?.();draw();return}phase++;solved=false;sub=0;status='';cache();draw()}
-function put(node,box,success){if(!node||moving||solved)return;moving=true;const a=node.getBoundingClientRect(),b=box.getBoundingClientRect();node.style.transition='transform .48s ease,opacity .48s ease';node.style.transform=`translate(${Math.round(b.left+b.width/2-a.left-a.width/2)}px,${Math.round(b.top+b.height/2-a.top-a.height/2)}px) scale(.48)`;node.style.opacity='.35';box.classList.add('m09-hit');setTimeout(()=>{moving=false;if(dlg)success()},520)}
+function advance(){if(!solved||moving)return;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;cache();window.HUDHUDProgress?.mark?.('m09');opts.onComplete?.();draw();return}phase=PHASES[PHASES.indexOf(phase)+1];solved=false;sub=0;status='';cache();draw()}
+function put(node,box,success){if(!node||moving||solved)return;moving=true;const current=dlg,a=node.getBoundingClientRect(),b=box.getBoundingClientRect();node.style.transition='transform .48s ease,opacity .48s ease';node.style.transform=`translate(${Math.round(b.left+b.width/2-a.left-a.width/2)}px,${Math.round(b.top+b.height/2-a.top-a.height/2)}px) scale(.48)`;node.style.opacity='.35';box.classList.add('m09-hit');setTimeout(()=>{if(dlg!==current)return;moving=false;success()},520)}
 function prop(scene,file,cls,x,y,w){const n=img(file,'m09-prop '+cls);n.style.left=x+'%';n.style.top=y+'%';n.style.width=w+'%';scene.append(n);return n}
 function marker(scene,x,y,label,cls){const n=button(label,()=>{},'m09-marker '+(cls||''));if((cls||'').includes('m09-destination')){n.dataset.label=label;n.setAttribute('aria-label',label);n.textContent=''}n.style.left=x+'%';n.style.top=y+'%';scene.append(n);return n}
-function drag(node,target,success){node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label',txt().motion[phase===0?0:phase===1?1:phase===2?2:phase===3?3:phase===6?4:5]);let p=null,travelled=false;
+function drag(node,target,success){node.tabIndex=0;node.setAttribute('role','button');node.setAttribute('aria-label',txt().motion[phase===6?4:phase]);let p=null,travelled=false;
 node.addEventListener('pointerdown',e=>{if(moving||solved)return;p={id:e.pointerId,x:e.clientX,y:e.clientY};travelled=false;node.setPointerCapture?.(e.pointerId)});
 node.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id||moving)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;travelled=travelled||Math.hypot(dx,dy)>6;node.style.transform=`translate(${dx}px,${dy}px)`});
 node.addEventListener('pointerup',e=>{if(!p)return;p=null;node.style.transform='';if(travelled){const r=target.getBoundingClientRect();if(e.clientX>=r.left-42&&e.clientX<=r.right+42&&e.clientY>=r.top-42&&e.clientY<=r.bottom+42)put(node,target,success);else report(txt().tap);}else put(node,target,success)});
@@ -54,7 +58,7 @@ function choices(panel,entries,correct){const list=create('div','m09-choices');e
 function startFinishButton(panel,n){const b=button(txt().next,advance,'m09-next');b.disabled=!solved;panel.append(b)}
 function buildScene(host,panel){const s=create('div','m09-stage');host.append(s);s.append(img('hall-v1.webp','m09-art'));
 const user=img(`assets/prayer-avatars/${character}-front.webp`,'m09-avatar');s.append(user);
-function addAction(file,cls,x,y,w,tx,ty,text,after){const ob=prop(s,file,cls,x,y,w);const dest=marker(s,tx,ty,text,'m09-destination');const act=()=>put(ob,dest,after||approve);dest.onclick=act;drag(ob,dest,after||approve);panel.append(button(txt().motion[phase===0?0:phase===1?1:phase===2?2:phase===3?3:phase===6?4:5],act,'m09-action'));}
+function addAction(file,cls,x,y,w,tx,ty,text,after){const ob=prop(s,file,cls,x,y,w);const dest=marker(s,tx,ty,text,'m09-destination');const act=()=>put(ob,dest,after||approve);dest.onclick=act;drag(ob,dest,after||approve);panel.append(button(txt().motion[phase===6?4:phase],act,'m09-action'));}
 s.dataset.phase=phase;
 switch(phase){
  case 0:addAction('backpack-v1.webp','bag',43,65,16,84,45,txt().move);break;
@@ -64,23 +68,21 @@ switch(phase){
   const ob=prop(s,items[sub][0],'toy',items[sub][1],items[sub][2],items[sub][3]);
   const putToy=()=>put(ob,target,()=>{if(sub===0){sub=1;cache();draw()}else approve()});target.onclick=putToy;drag(ob,target,()=>{if(sub===0){sub=1;cache();draw()}else approve()});panel.append(button(txt().motion[2]+' ('+(sub+1)+'/2)',putToy,'m09-action'));break;}
  case 3:addAction('bottle-v1.webp','bottle',52,71,12,84,43,txt().move);break;
- case 4: {const tile=create('div','m09-scenic-two');tile.append(img('clothes-v1.webp','m09-item-good'),img('clothes-v1.webp','m09-item-bad'));s.append(tile);choices(panel,txt().options.clothes,0);break;}
  case 5:{const tile=create('figure','m09-wudu-card');const station=img('assets/m04/station-wide-v1.webp','');station.alt='';tile.append(station,create('figcaption','',({ar:'مكان الوضوء',de:'Platz für Wudu',en:'Wudu area'})[language]));s.append(tile);choices(panel,txt().options.wudu,0);break;}
  case 6:{const paper=create('button','m09-paper','');paper.type='button';paper.style.left='55%';paper.style.top='69%';s.append(paper);const target=marker(s,84,80,txt().move,'m09-destination');prop(s,'basket-v1.webp','basket',79,73,17);const action=()=>put(paper,target,approve);paper.onclick=action;drag(paper,target,approve);panel.append(button(txt().motion[4],action,'m09-action'));break;}
  case 7:{prop(s,'rug-rolled-v1.webp','rug',48,72,24);choices(panel,txt().options.mat,0);break;}
  case 8:{const correct=marker(s,43,63,txt().options.place[0],'m09-choice-marker');const wrong=marker(s,48,88,txt().options.place[1],'m09-choice-marker m09-wrong-marker');correct.onclick=()=>{user.classList.add('m09-avatar-ready');approve()};wrong.onclick=fail;choices(panel,txt().options.place,0);break;}
  case 9:{const correct=marker(s,49,29,txt().options.qibla[0],'m09-choice-marker m09-qibla');const wrong=marker(s,79,25,txt().options.qibla[1],'m09-choice-marker m09-wrong-marker');correct.onclick=approve;wrong.onclick=fail;choices(panel,txt().options.qibla,0);break;}
- case 10:{const phone=prop(s,'assets/q13/phone-v1.webp','phone',52,72,11);const target=marker(s,82,46,txt().move,'m09-destination');const a=()=>put(phone,target,approve);target.onclick=a;drag(phone,target,approve);panel.append(button(txt().motion[5],a,'m09-action'));break;}
  case 11:{const clock=create('div','m09-clock');clock.append(create('span','m09-clock-hand'));s.append(clock);choices(panel,txt().options.time,0);break;}
  case 12:choices(panel,txt().options.intent,0);break;
  case 13:{const group=create('div','m09-checklist');const selected=new Set();txt().options.check.forEach((item,i)=>{const b=button(item,()=>{if(selected.has(i))return;selected.add(i);b.classList.add('checked');b.setAttribute('aria-pressed','true');cache();if(selected.size===5)approve()},'m09-check');b.setAttribute('aria-pressed','false');group.append(b)});panel.append(group);break;}
 }
 return s}
-function draw(){if(!dlg)return;dlg.replaceChildren();const t=txt();const head=create('header','m09-header');head.append(button(t.back,close,'m09-back'),create('strong','m09-title',t.title),create('span','m09-count',complete?`${TOTAL}/${TOTAL}`:`${phase+1}/${TOTAL}`));dlg.append(head);
+function draw(){if(!dlg)return;dlg.replaceChildren();const t=txt();const head=create('header','m09-header');head.append(button(t.back,close,'m09-back'),create('strong','m09-title',t.title),create('span','m09-count',complete?`${TOTAL}/${TOTAL}`:`${PHASES.indexOf(phase)+1}/${TOTAL}`));dlg.append(head);
 if(complete){const fin=create('section','m09-finish');fin.append(create('h2','',t.end),create('p','',t.endDetail),button(t.back,close,'m09-back'),button(t.again,reset,'m09-replay'));dlg.append(fin);return;}
-const wrap=create('div','m09-layout'),view=create('div','m09-view'),panel=create('section','m09-panel');const [name,prompt]=t.steps[phase];panel.append(create('h2','m09-subtitle',name),create('p','m09-prompt',prompt));buildScene(view,panel);panel.append(create('p','m09-feedback',status));startFinishButton(panel);wrap.append(view,panel);dlg.append(wrap);
+const wrap=create('div','m09-layout'),view=create('div','m09-view'),panel=create('section','m09-panel');const [name,prompt]=t.steps[phase];panel.append(create('h2','m09-subtitle',name),create('p','m09-prompt',prompt));buildScene(view,panel);const feedback=create('p','m09-feedback',status);feedback.setAttribute('role','status');panel.append(feedback);startFinishButton(panel);wrap.append(view,panel);dlg.append(wrap);
 if(solved){dlg.querySelector('.m09-next').disabled=false;dlg.querySelector('.m09-stage')?.classList.add('is-done');}
 }
-function open(options={}){if(dlg)close();opts=options;language=words[options.lang]?options.lang:'ar';character=window.HUDHUDPlayer.resolve(options.character);const save=(()=>{try{return JSON.parse(localStorage.getItem(SAVE)||'{}')}catch{return {}}})();complete=!!save.complete;phase=complete?TOTAL:Math.max(0,Math.min(TOTAL-1,Number(save.phase)||0));sub=Math.max(0,Math.min(1,Number(save.sub)||0));solved=!!save.solved;status='';moving=false;dlg=create('dialog','m09-dialog');dlg.dir=language==='ar'?'rtl':'ltr';dlg.lang=language;dlg.setAttribute('aria-label',txt().title);dlg.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(dlg);dlg.showModal();draw();return {phase,complete}}
+function open(options={}){if(dlg)close();opts=options;language=Object.hasOwn(words,options.lang)?options.lang:Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'ar';character=window.HUDHUDPlayer.resolve(options.character);earned=hasEarned();complete=false;phase=PHASES[0];sub=0;solved=false;status='';moving=false;dlg=create('dialog','m09-dialog');dlg.dir=language==='ar'?'rtl':'ltr';dlg.lang=language;dlg.setAttribute('aria-label',txt().title);dlg.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(dlg);dlg.showModal();draw();return {phase,complete}}
 window.HUDHUDM09={open,close,getState:()=>({phase,complete,solved,open:!!dlg}),version:'0.34.5'};
 })();
