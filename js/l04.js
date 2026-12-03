@@ -3,7 +3,7 @@
   const key = 'hudhud-l04-v2';
   const names = ['السَّمِيع','البَصِير','الغَفُور','الرَّزَّاق'];
   const order = [2,0,3,1];
-  const artwork = ['hear-v1','see-v1','forgive-v2','provide-v1'];
+  const artwork = ['hear-room-scale','see-v1-faceless','forgive-v2-faceless','provide-v1-faceless'];
   const sceneArtwork = ['quiet-dua','return-book','apology','wheat'];
   const verses = ['42/11','42/11','39/53','51/58'];
   const references = {

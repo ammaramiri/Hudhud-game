@@ -11,6 +11,7 @@ maps.mosque={art:'assets/world/mosque-hub-v2.webp',nodes:{gate:[770,945],entry:[
 maps.wudu={art:'assets/world/wudu-m2-v1.webp',nodes:{gate:[770,945],entry:[770,780],center:[770,550],left:[460,420],m04:[360,350],upper:[770,360],m05:[770,280],right:[1050,440],m06:[1200,360],lowerRight:[1090,650],m07:[1220,660],lowerLeft:[450,650],m08:[310,650]},edges:[['gate','entry'],['entry','center'],['center','left'],['left','m04'],['center','upper'],['upper','m05'],['center','right'],['right','m06'],['center','lowerRight'],['lowerRight','m07'],['center','lowerLeft'],['lowerLeft','m08']],spawn:'gate',goal:'m04'};
 maps.home={art:'assets/world/home-hub-v1.webp',spawn:'gate',goal:'h2'};
 maps.bedroom={art:'assets/world/bedroom-h3-v2.webp',spawn:'gate',goal:'h11'};
+maps.bathroom={art:'assets/world/bathroom-h4.webp',spawn:'gate',goal:'h14'};
 maps.kitchen={art:'assets/world/kitchen-h2-v1.webp',spawn:'gate',goal:'h05'};
 maps.library={art:'assets/world/library-hub-v1.webp',spawn:'gate',goal:'l2'};
 maps.knowledge={art:'assets/world/knowledge-l1-v1.webp',spawn:'gate',goal:'l04'};
@@ -22,18 +23,18 @@ maps.school={art:'assets/world/school-s-v1.webp',spawn:'gate',goal:'s1'};
 maps.classroom={art:'assets/world/classroom-s1-v1.webp',spawn:'gate',goal:'s03'};
 maps.play={art:'assets/world/playground-p-v1.webp',spawn:'gate',goal:'p2'};
 maps.cooperation={art:'assets/world/cooperation-p2-v1.webp',spawn:'gate',goal:'p08'};
-const quranStages=['l10','l11','l12','l13'];
-const homeKeys={play:['p1','p2'],cooperation:['p05','p06','p07','p08'],school:['s1','s2','s3','s4','s5'],classroom:['s01','s02','s03','s04'],market:['q1','q2','q3','q4'],giving:['q11','q12','q13'],home:['h1','h2','h3','h4','h5','h6'],bedroom:['h10','h11','h12','h13'],kitchen:['h05','h06','h07','h08','h09'],library:['l1','l2','l3','l4','l5'],knowledge:['l01','l02','l03','l04'],faith:['l05','l06','l07','l08','l09'],quran:quranStages};
+const quranStage='l10';
+const homeKeys={play:['p1','p2'],cooperation:['p05','p06','p07','p08'],school:['s1','s2','s3','s4','s5'],classroom:['s01','s02','s03','s04'],market:['q1','q2','q3','q4'],giving:['q11','q12','q13'],home:['h1','h2','h3','h4','h5','h6'],bathroom:['h14','h15','h16'],bedroom:['h10','h11','h12','h13'],kitchen:['h05','h06','h07','h08','h09'],library:['l1','l2','l3','l4','l5'],knowledge:['l01','l02','l03','l04'],faith:['l05','l06','l07','l08','l09'],quran:[quranStage,'l11','l12']};
 const bedroomStages=window.HUDHUDH11?.playable || [];
-const availableHomeTargets=['h2','h3','h06','l1','l2','l3','l04','l05','q4','q13','s1','s03','p2','p08',...quranStages,...bedroomStages];
+const availableHomeTargets=['h2','h3','h4','h14','h15','h16','h06','l1','l2','l3','l04','l05','q4','q13','s1','s03','p2','p08',quranStage,...bedroomStages];
 const homeNames={
- ar:{home:'البيت',kitchen:'المطبخ والمائدة',h1:'المدخل وممر الغرف',h2:'المطبخ والمائدة',h3:'غرفة النوم والملابس',h4:'مكان النظافة',h5:'غرفة الأسرة',h6:'ركن العناية والزيارة',h05:'قبل الطعام وبعده',h06:'آداب الطعام والشراب',h07:'آخذ بقدر حاجتي',h08:'أحفظ الطعام',h09:'أساعد في إعداد المائدة',gate:'رجوع'},
- de:{home:'Zuhause',kitchen:'Küche und Esstisch',h1:'Eingang und Flur',h2:'Küche und Esstisch',h3:'Schlafzimmer und Kleidung',h4:'Waschraum',h5:'Familienzimmer',h6:'Pflege und Besuch',h05:'Vor und nach dem Essen',h06:'Am Esstisch',h07:'Nur so viel, wie ich brauche',h08:'Lebensmittel aufbewahren',h09:'Den Tisch decken',gate:'Zurück'},
- en:{home:'Home',kitchen:'Kitchen and dining',h1:'Entrance and hallway',h2:'Kitchen and dining',h3:'Bedroom and clothes',h4:'Washroom',h5:'Family room',h6:'Care and visits',h05:'Before and after eating',h06:'Table manners',h07:'Take only what I need',h08:'Store food carefully',h09:'Help set the table',gate:'Back'}
+ ar:{home:'البيت',kitchen:'المطبخ والمائدة',h1:'المدخل وممر الغرف',h2:'المطبخ والمائدة',h3:'غرفة النوم والملابس',h4:'الحمّام',bathroom:'الحمّام',h14:'آداب دخول الحمّام والخروج منه',h15:'أترك الحمّام نظيفاً',h16:'أعتني بنظافتي',h5:'غرفة الأسرة',h6:'ركن العناية والزيارة',h05:'قبل الطعام وبعده',h06:'آداب الطعام والشراب',h07:'آخذ بقدر حاجتي',h08:'أحفظ الطعام',h09:'أساعد في إعداد المائدة',gate:'رجوع'},
+ de:{home:'Zuhause',kitchen:'Küche und Esstisch',h1:'Eingang und Flur',h2:'Küche und Esstisch',h3:'Schlafzimmer und Kleidung',h4:'Badezimmer',bathroom:'Badezimmer',h14:'Benehmen im Bad',h15:'Ich hinterlasse das Bad sauber',h16:'Ich pflege mich',h5:'Familienzimmer',h6:'Pflege und Besuch',h05:'Vor und nach dem Essen',h06:'Am Esstisch',h07:'Nur so viel, wie ich brauche',h08:'Lebensmittel aufbewahren',h09:'Den Tisch decken',gate:'Zurück'},
+ en:{home:'Home',kitchen:'Kitchen and dining',h1:'Entrance and hallway',h2:'Kitchen and dining',h3:'Bedroom and clothes',h4:'Bathroom',bathroom:'Bathroom',h14:'Bathroom manners',h15:'I leave the bathroom clean',h16:'I take care of my hygiene',h5:'Family room',h6:'Care and visits',h05:'Before and after eating',h06:'Table manners',h07:'Take only what I need',h08:'Store food carefully',h09:'Help set the table',gate:'Back'}
 };
-Object.assign(homeNames.ar,{bedroom:'غرفة النوم والملابس',h10:'أستعد للنوم',h11:'أذكار النوم',h12:'أعتني بملابسي',h13:'ذكر اللباس'});
-Object.assign(homeNames.de,{bedroom:'Schlafzimmer und Kleidung',h10:'Ich mache mich bettfertig',h11:'Allahs Gedenken vor dem Schlafen',h12:'Ich pflege meine Kleidung',h13:'Bittgebet beim Anziehen'});
-Object.assign(homeNames.en,{bedroom:'Bedroom and clothes',h10:'I get ready for bed',h11:'Bedtime remembrance',h12:'I care for my clothes',h13:'Supplication when getting dressed'});
+Object.assign(homeNames.ar,{bedroom:'غرفة النوم والملابس',h10:'سنن الاستيقاظ',h11:'سنن النوم',h12:'أعتني بملابسي',h13:'أرتّب سريري'});
+Object.assign(homeNames.de,{bedroom:'Schlafzimmer und Kleidung',h10:'Sunna beim Aufwachen',h11:'Sunna vor dem Schlafen',h12:'Ich pflege meine Kleidung',h13:'Ich mache mein Bett'});
+Object.assign(homeNames.en,{bedroom:'Bedroom and clothes',h10:'Sunnahs upon waking',h11:'Sunnahs before sleep',h12:'I care for my clothes',h13:'I make my bed'});
 Object.assign(homeNames.ar,{knowledge:'جناح معرفة الله',l01:'نعم الله',l02:'العبادة لله',l03:'الدعاء والأخذ بالأسباب',l04:'أسماء الله ومعانيها',"library": "المكتبة", "faith": "جناح الإيمان", "l1": "معرفة الله", "l2": "الإيمان", "l3": "القرآن", "l4": "التمييز والفهم", "l5": "القصص والقيم", "l05": "أركان الإيمان", "l06": "الإيمان بالملائكة", "l07": "الكتب والرسل", "l08": "اليوم الآخر", "l09": "القدر"});
 Object.assign(homeNames.de,{knowledge:'Allah kennenlernen',l01:'Allahs Gaben',l02:'Allah anbeten',l03:'Bittgebet und eigenes Handeln',l04:'Allahs Namen und ihre Bedeutungen',"library": "Bibliothek", "faith": "Glaubensbereich", "l1": "Allah kennenlernen", "l2": "Glaube", "l3": "Koran", "l4": "Unterscheiden und verstehen", "l5": "Geschichten und Werte", "l05": "Säulen des Glaubens", "l06": "Glaube an die Engel", "l07": "Bücher und Gesandte", "l08": "Der Jüngste Tag", "l09": "Vorherbestimmung"});
 Object.assign(homeNames.en,{knowledge:'Knowing Allah wing',l01:'Allah’s blessings',l02:'Worship Allah',l03:'Prayer and taking action',l04:'Allah’s names and their meanings',"library": "Library", "faith": "Faith wing", "l1": "Knowing Allah", "l2": "Faith", "l3": "Quran", "l4": "Discernment and understanding", "l5": "Stories and values", "l05": "Pillars of faith", "l06": "Belief in angels", "l07": "Books and messengers", "l08": "The Last Day", "l09": "Divine decree"});
@@ -48,7 +49,13 @@ Object.assign(homeNames.en,{"play": "Playground", "cooperation": "Cooperative ch
 Object.assign(homeNames.de,{"play": "Spielplatz", "cooperation": "Kooperative Aufgaben", "p1": "Gemeinsam spielen", "p2": "Kooperative Aufgaben", "p05": "Gemeinsam schaffen wir es", "p06": "Ich repariere meinen Schaden", "p07": "Ich räume auf", "p08": "Ich achte auf andere"});
 for(const [language, name] of Object.entries({ar:'جناح القرآن',de:'Koranflügel',en:'Quran wing'})){
   homeNames[language].quran=name;
-  window.HUDHUDL10?.stageNames(language).forEach((title,index)=>{homeNames[language][quranStages[index]]=title;});
+  homeNames[language][quranStage]=window.HUDHUDL10.title(language);
+  const planned = {
+    ar:['القرآن كتاب الله','أتأمل معنى قصيراً'],
+    en:['The Quran is the Book of Allah','I reflect on a short meaning'],
+    de:['Der Koran ist Allahs Buch','Ich denke über eine kurze Bedeutung nach']
+  }[language];
+  [homeNames[language].l11,homeNames[language].l12]=planned;
 }
 const navigation=window.HUDHUDNavigation;
 navigation.configure(maps);
@@ -143,12 +150,16 @@ if((scene==='library'||scene==='faith')&&key==='gate'){move(maps[scene].nodes.ga
 
 if(scene==='world'&&key==='home'){move(maps.world.nodes.home,()=>setScene('home',maps.home.nodes.gate,'entry'),homeNames[lang].home);return;}
 if(homeKeys[scene]){if(!maps[scene].nodes[key])return;let action=null;
-if(key==='gate')action=()=>scene==='kitchen'?setScene('home',maps.home.nodes.h2,'kitchenFront'):scene==='bedroom'?setScene('home',maps.home.nodes.h3,'bedFront'):setScene('world',maps.world.nodes.home,'homeFront');
+if(key==='gate')action=()=>scene==='kitchen'?setScene('home',maps.home.nodes.h2,'kitchenFront'):scene==='bedroom'?setScene('home',maps.home.nodes.h3,'bedFront'):scene==='bathroom'?setScene('home',maps.home.nodes.h4,'washFront'):setScene('world',maps.world.nodes.home,'homeFront');
 if(scene==='home'&&key==='h3')action=()=>setScene('bedroom',maps.bedroom.nodes.gate,'entry');
-if(scene==='bedroom'&&bedroomStages.includes(key))action=()=>window.HUDHUDH11.open({stage:key,lang,character:profile.character,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
+if(scene==='home'&&key==='h4')action=()=>setScene('bathroom',maps.bathroom.nodes.gate,'entry');
+if(scene==='bathroom'&&key==='h16')action=()=>window.HUDHUDBathroomClean.open({lang,lesson:window.HUDHUDPersonalHygiene,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
+if(scene==='bathroom'&&key==='h15')action=()=>window.HUDHUDBathroomClean.open({lang,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
+if(scene==='bathroom'&&key==='h14')action=()=>window.HUDHUDBathroom.open({lang,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
+if(scene==='bedroom'&&bedroomStages.includes(key))action=()=>window.HUDHUDH11.open({stage:key,lang,character:profile.character,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels,onWudu:trainM04});
 if(scene==='home'&&key==='h2')action=()=>setScene('kitchen',maps.kitchen.nodes.gate,'entry');
 if(scene==='kitchen'&&key==='h06')action=openH06;
-if(scene==='quran'&&quranStages.includes(key))action=()=>window.HUDHUDL10?.open({lang,exercise:quranStages.indexOf(key),onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
+if(scene==='quran'&&key===quranStage)action=()=>window.HUDHUDL10?.open({lang,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
 if(scene==='knowledge'&&key==='l04')action=()=>window.HUDHUDL04.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});},onComplete:updateLabels});
 if(scene==='faith'&&key==='l05')action=()=>window.HUDHUDL05.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}});
 move(maps[scene].nodes[key],action,homeNames[lang][key]);return;}
@@ -162,7 +173,7 @@ if(scene==='mosque'&&key==='m3')action=()=>window.HUDHUDPrayerHall.open({lang});
 move(maps[scene].nodes[key],action,mosqueNames[lang][key]);return;}travelBase(key);}
 function setScene(next,point,arrivalNode=null){scene=next;route=[];onArrival=null;pos=nearestForScene(point);$('world-art').src=maps[scene].art;buildOcclusion();$('world-target').hidden=true;following=true;updateLabels();resize();if(arrivalNode)move(maps[scene].nodes[arrivalNode]);save();}
 function nearestForScene(point){return nearest(point).p;}
-function resize(){if(!active)return;scale=Math.max($('world-view').clientWidth/1536,$('world-view').clientHeight/1024,innerWidth<760?.78:.85);renderCamera(true);}
+function resize(){if(!active)return;scale=Math.max($('world-view').clientWidth/1536,$('world-view').clientHeight/1024,(scene==='knowledge'||scene==='quran')?.70:innerWidth<760?.78:.85);renderCamera(true);}
 function renderCamera(snap=false){const w=$('world-view').clientWidth,h=$('world-view').clientHeight,maxX=Math.max(0,1536-w/scale),maxY=Math.max(0,1024-h/scale);if(following){let x=clamp(pos[0]-w/scale*.5,0,maxX),y=clamp(pos[1]-h/scale*.57,0,maxY);camera.x=snap?x:camera.x+(x-camera.x)*.13;camera.y=snap?y:camera.y+(y-camera.y)*.13;}camera.x=clamp(camera.x,0,maxX);camera.y=clamp(camera.y,0,maxY);$('world-stage').style.transform=`translate(${-camera.x*scale}px,${-camera.y*scale}px) scale(${scale})`;$('world-avatar').style.left=pos[0]+'px';$('world-avatar').style.top=pos[1]+'px';$('world-avatar').style.transform=`translate(-50%,-93%) scale(${navigation.depthScale(scene,pos[1])})`;renderOcclusion();}
 function faceMovement(dx,dy){
  if(Math.abs(dx)+Math.abs(dy)<.001)return;
@@ -206,9 +217,9 @@ function tick(now){
 }
 const regionMarkers=regionKeys.map(key=>{const button=document.createElement('button');button.className='garden-region-marker';button.type='button';button.dataset.region=key;button.innerHTML='<span class="map-pin-core" aria-hidden="true"></span>';$('world-stage').append(button);button.onclick=()=>travel(key);return button;});
 const gateHotspot=document.createElement('button');gateHotspot.id='world-gate-hotspot';gateHotspot.type='button';$('world-stage').append(gateHotspot);gateHotspot.onclick=()=>travel('gate');
-function openG04(){window.HUDHUDChallenges.choose('g04',lang,trainG04);}
+function openG04(){trainG04();}
 function trainG04(){window.HUDHUDG04.open({lang,muted,onMute:value=>{if(muted!==value){muted=value;document.querySelector('#mute').click();}updateLabels();},onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
-function openG01(){window.HUDHUDChallenges.choose('g01',lang,trainG01);}
+function openG01(){trainG01();}
 function trainG01(){window.HUDHUDG01.open({lang,muted,onMute:value=>{if(muted!==value){muted=value;document.querySelector('#mute').click();}updateLabels();},onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
 const orchardMarkers=['g01','g02','g03','g04'].map(key=>{const b=document.createElement('button');b.type='button';b.className='orchard-stage-marker'+(['g01','g04'].includes(key)?'':' is-planned');b.dataset.stage=key;$('world-stage').append(b);b.onclick=()=>travel(key);return b;});
 function updateLabelsBase(){for(const b of orchardMarkers){const key=b.dataset.stage,P=maps.orchard.nodes[key];b.hidden=scene!=='orchard';b.style.left=P[0]+'px';b.style.top=(P[1]-25)+'px';b.textContent=orchardNames[lang][key]+(['g01','g04'].includes(key)?'':' · '+orchardNames[lang].planned);}
@@ -230,9 +241,9 @@ function nearbyPlaceBase(){if(route.length)return null;const keys=scene==='world
 function updateContextBase(){const key=nearbyPlace(),button=$('world-go'),hint=$('world-hint');const region=regionKeys.includes(key);button.hidden=!key||(region&&key!=='orchard')||(scene==='orchard'&&!['gate','g01','g04'].includes(key));if(key)button.textContent=scene==='orchard'?orchardNames[lang][key]:key==='orchard'?t().orchard:entryLabels[lang][key];hint.hidden=!region&&(!!key||Date.now()>tutorialUntil);if(scene==='orchard'&&key&&!['gate','g01','g04'].includes(key)){hint.hidden=false;hint.textContent=orchardNames[lang][key]+' · '+orchardNames[lang].planned;}else if(region)hint.textContent=t()[key];else if(!hint.hidden)hint.textContent=({ar:'المس الطريق للمشي، واسحب للاستكشاف',de:'Zum Gehen tippen · Zum Erkunden ziehen',en:'Tap a path to walk · Drag to explore'}[lang]);}
 
 
-function openM04(){window.HUDHUDChallenges.choose('m04',lang,trainM04);}
+function openM04(){trainM04();}
 function trainM04(){window.HUDHUDM04.open({lang,muted,onMute:value=>{if(muted!==value){muted=value;document.querySelector('#mute').click();}updateLabels();},onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
-function openH06(){window.HUDHUDChallenges.choose('h06',lang,trainH06);}
+function openH06(){trainH06();}
 function trainH06(){window.HUDHUDH06.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
 const mosqueEntry=document.createElement('button');mosqueEntry.type='button';mosqueEntry.className='mosque-stage-marker';mosqueEntry.onclick=()=>travel('mosque');$('world-stage').append(mosqueEntry);
 const mosqueMarkers=[];for(const area of Object.keys(mosqueKeys)){for(const key of mosqueKeys[area]){const b=document.createElement('button');b.type='button';b.className='mosque-stage-marker'+(['m2','m3','m04'].includes(key)?'':' is-planned');b.dataset.area=area;b.dataset.stage=key;b.onclick=()=>travel(key);$('world-stage').append(b);mosqueMarkers.push(b);}}
@@ -251,7 +262,7 @@ marketEntry.hidden=scene!=='world';marketEntry.textContent=homeNames[lang].marke
 libraryEntry.hidden=scene!=='world';libraryEntry.textContent=homeNames[lang].library;libraryEntry.style.left=maps.world.nodes.library[0]+'px';libraryEntry.style.top=(maps.world.nodes.library[1]-85)+'px';
 homeEntry.hidden=scene!=='world';homeEntry.textContent=homeNames[lang].home;homeEntry.style.left=maps.world.nodes.home[0]+'px';homeEntry.style.top=(maps.world.nodes.home[1]-85)+'px';
 for(const b of homeMarkers){const key=b.dataset.stage,p=maps[b.dataset.area].nodes[key];b.hidden=scene!==b.dataset.area;b.style.left=p[0]+'px';b.style.top=(p[1]-28)+'px';b.textContent=homeNames[lang][key]+(availableHomeTargets.includes(key)?'':' · '+orchardNames[lang].planned);}
-if(homeKeys[scene]){$('world-title').textContent=homeNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(['faith','knowledge','quran'].includes(scene))?homeNames[lang].library:(scene==='kitchen'||scene==='bedroom')?homeNames[lang].home:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=maps[scene].nodes.gate[0]+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}
+if(homeKeys[scene]){$('world-title').textContent=homeNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(['faith','knowledge','quran'].includes(scene))?homeNames[lang].library:(['kitchen','bedroom','bathroom'].includes(scene))?homeNames[lang].home:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=maps[scene].nodes.gate[0]+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}
 }
 function updateLabels(){updateLabelsBase();updateHomeLabels();mosqueEntry.hidden=scene!=='world';mosqueEntry.textContent=mosqueNames[lang].mosque;mosqueEntry.style.left=maps.world.nodes.mosque[0]+'px';mosqueEntry.style.top=(maps.world.nodes.mosque[1]-85)+'px';for(const b of mosqueMarkers){const area=b.dataset.area,key=b.dataset.stage,p=maps[area].nodes[key];b.hidden=scene!==area;b.style.left=p[0]+'px';b.style.top=(p[1]-25)+'px';b.textContent=mosqueNames[lang][key]+(['m2','m3','m04'].includes(key)?'':' · '+orchardNames[lang].planned);}
 if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='wudu'?mosqueNames[lang].mosque:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=maps[scene].nodes.gate[0]+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang);}
@@ -267,7 +278,7 @@ if(scene==='world'&&nearbyPlace()==='play'){$('world-go').hidden=false;$('world-
 if(scene==='world'&&nearbyPlace()==='school'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].school;$('world-hint').hidden=true;return;}
 if(scene==='world'&&nearbyPlace()==='south'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].market;$('world-hint').hidden=true;return;}
 if(scene==='world'&&nearbyPlace()==='library'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].library;$('world-hint').hidden=true;return;}
-if(homeKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint'),ready=key==='gate'||(scene==='play'&&key==='p2')||(scene==='cooperation'&&key==='p08')||(scene==='home'&&['h2','h3'].includes(key))||(scene==='kitchen'&&key==='h06')||(scene==='bedroom'&&bedroomStages.includes(key))||(scene==='library'&&['l1','l2','l3'].includes(key))||(scene==='quran'&&quranStages.includes(key))||(scene==='knowledge'&&key==='l04')||(scene==='faith'&&key==='l05')||(scene==='market'&&key==='q4')||(scene==='giving'&&key==='q13')||(scene==='school'&&key==='s1')||(scene==='classroom'&&key==='s03');b.hidden=!ready;if(ready)b.textContent=key==='gate'?(scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(['faith','knowledge','quran'].includes(scene))?homeNames[lang].library:(scene==='kitchen'||scene==='bedroom')?homeNames[lang].home:t().world):homeNames[lang][key];h.hidden=!key||ready;if(!h.hidden)h.textContent=homeNames[lang][key]+' · '+orchardNames[lang].planned;return;}
+if(homeKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint'),ready=key==='gate'||(scene==='play'&&key==='p2')||(scene==='cooperation'&&key==='p08')||(scene==='home'&&['h2','h3','h4'].includes(key))||(scene==='kitchen'&&key==='h06')||(scene==='bathroom'&&['h14','h15','h16'].includes(key))||(scene==='bedroom'&&bedroomStages.includes(key))||(scene==='library'&&['l1','l2','l3'].includes(key))||(scene==='quran'&&key===quranStage)||(scene==='knowledge'&&key==='l04')||(scene==='faith'&&key==='l05')||(scene==='market'&&key==='q4')||(scene==='giving'&&key==='q13')||(scene==='school'&&key==='s1')||(scene==='classroom'&&key==='s03');b.hidden=!ready;if(ready)b.textContent=key==='gate'?(scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(['faith','knowledge','quran'].includes(scene))?homeNames[lang].library:(['kitchen','bedroom','bathroom'].includes(scene))?homeNames[lang].home:t().world):homeNames[lang][key];h.hidden=!key||ready;if(!h.hidden)h.textContent=homeNames[lang][key]+' · '+orchardNames[lang].planned;return;}
 if(scene==='world'&&nearbyPlace()==='home'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].home;$('world-hint').hidden=true;return;}
 if(mosqueKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint');b.hidden=!['gate','m2','m3','m04'].includes(key);if(key)b.textContent=mosqueNames[lang][key];h.hidden=!key||['gate','m2','m3','m04'].includes(key);if(!h.hidden)h.textContent=mosqueNames[lang][key]+' · '+orchardNames[lang].planned;return;}updateContextBase();if(scene==='world'&&nearbyPlace()==='mosque'){$('world-go').hidden=false;$('world-go').textContent=mosqueNames[lang].mosque;}}
 function enter(event){profile={...event.detail,character:window.HUDHUDPlayer.resolve(event.detail.character)};lang=texts[profile.language]?profile.language:'de';muted=profile.muted;const d=read();done=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('plant');watered=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('watering');$('opening-screen').hidden=true;$('game-shell').hidden=true;$('world-screen').hidden=false;document.body.classList.remove('opening-active');document.body.classList.add('world-active');facing=['front','right','back','left'].includes(d?.facing)?d.facing:'front';walkFrame=1;lastFrame='';displayDirection=directions.indexOf(facing)*2;strideDistance=0;loadSmooth(profile.character==='girl'?'girl':'boy');
@@ -323,11 +334,10 @@ const discoveryText={
 };
 const plantArt=['assets/plant/seed.webp','assets/plant/sprout.webp','assets/plant/flower.webp'];
 let plantStage=0,plantBusy=false,plantTimer=0,plantSession=0;
-function chapterOptions(){return {watered,seedDone:done,onWater:()=>{watered=true;save();window.HUDHUDProgress?.mark('watering');updateLabels();},onSeed:()=>openPlant(true)};}
+function chapterOptions(){return {watered,seedDone:done,onWater:()=>{watered=true;save();window.HUDHUDProgress?.mark('watering');updateLabels();},onSeed:openPlant};}
 function openWatering(){window.HUDHUDPlantChapter.start(lang,'water',chapterOptions());}
 window.addEventListener('hudhud:plant-progress',()=>{if(active)updateLabels();});
-function openPlant(replay=false){
- if(done&&!replay){window.HUDHUDPlantChapter.openMenu(lang,chapterOptions());return;}
+function openPlant(){
  clearTimeout(plantTimer);plantSession++;plantStage=0;plantBusy=true;
  const c=discoveryText[lang],body=$('plant-body');
  $('plant-dialog').classList.add('plant-discovery');$('plant-title').textContent=c.title;

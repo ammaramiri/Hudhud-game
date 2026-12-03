@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const prices = {'boy-daily':4,'girl-daily':4,'boy-coat':6,'girl-coat':6,'boy-robe':6,'girl-robe':6,'boy-cloak':6,'boy-avatar':12,'girl-avatar':12};
-  const rewards = {h06:3,h10:2,h11:2,h12:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l04:2,l05:2,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
+  const rewards = {h06:3,h10:2,h11:2,h12:2,h15:2,h16:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l04:2,l05:2,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
   const catalog = Object.entries(prices).flatMap(([group,price]) => Array.from({length:4},(_,index) => {
     const id = group + '-' + (index+1);
     return {id, group, kind:group.endsWith('avatar')?'avatar':'outfit', character:group.split('-')[0], index, price:['boy-robe-2','boy-cloak-4'].includes(id)?8:price, art:'assets/wardrobe/'+id+'.webp'};

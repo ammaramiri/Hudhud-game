@@ -1,55 +1,135 @@
 (() => {
   'use strict';
   const room = 'assets/world/bedroom-h3-v2.webp';
-  const playable = ['h11'];
+  const playable = ['h10','h11'];
   const cards = [
     {image: 'night', source: 6324, words: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'},
     {image: 'surahs', source: 5017, words: 'الإخلاص، الفلق، الناس'},
-    {image: 'tasbih', source: 5361, words: 'سُبْحَانَ اللَّهِ × ٣٣\nالْحَمْدُ لِلَّهِ × ٣٣\nاللَّهُ أَكْبَرُ × ٣٤'}
+    {image: 'tasbih-fingers', source: 5361, words: 'سُبْحَانَ اللَّهِ × ٣٣\nالْحَمْدُ لِلَّهِ × ٣٣\nاللَّهُ أَكْبَرُ × ٣٤'}
   ];
   const lessons = {
     ar: {
-      title: 'أذكار النوم', back: 'إلى غرفة النوم', start: 'أبدأ', next: 'التالي', previous: 'السابق',
-      done: 'أكملت أذكار النوم', again: 'أقرأها من جديد', intro: 'نقرأ معاً ثلاثة أذكار قبل النوم.',
+      title: 'سنن النوم', back: 'إلى غرفة النوم', start: 'أبدأ', next: 'التالي', previous: 'السابق',
+      done: 'أكملت سنن النوم', again: 'أقرأها من جديد', intro: 'نتعلّم ما نفعله ونقوله قبل النوم.',
       source: 'صحيح البخاري', cards: [
         ['دعاء النوم', 'أذكر اسم الله حين آوي إلى فراشي.'],
         ['أقرأ السور الثلاث', 'أجمع كفّيّ، وأنفث فيهما، وأقرأ السور الثلاث، ثم أمسح بهما ما استطعت من جسمي. أكرر ذلك ثلاث مرات.'],
-        ['أسبّح وأحمد وأكبّر', 'أقول كل ذكر بالعدد المكتوب بجانبه.']
+        ['أسبّح وأحمد وأكبّر', 'أعدّ بأصابع يدي وأنا أقول كلّ ذكر بالعدد المكتوب بجانبه.']
       ]
     },
     en: {
-      title: 'Bedtime remembrance', back: 'Back to the bedroom', start: 'Begin', next: 'Next', previous: 'Previous',
-      done: 'You finished the bedtime remembrances', again: 'Read again', intro: 'Let’s read three remembrances before sleep.',
+      title: 'Sunnahs before sleep', back: 'Back to the bedroom', start: 'Begin', next: 'Next', previous: 'Previous',
+      done: 'You finished the bedtime remembrances', again: 'Read again', intro: 'Let’s learn what to do and say before sleep.',
       source: 'Sahih al-Bukhari', meanings: ['In Your name, O Allah, I die and I live.', '', 'Glory be to Allah (33), praise be to Allah (33), and Allah is greater (34).'], cards: [
         ['Bedtime supplication', 'I say Allah’s name as I settle into bed.'],
         ['Read the three surahs', 'I cup my hands, blow gently into them, read the three surahs, and wipe as much of my body as I can. I repeat this three times.'],
-        ['Glorify, praise and magnify Allah', 'I say each remembrance the number of times shown beside it.']
+        ['Glorify, praise and magnify Allah', 'I count on my fingers as I say each remembrance the number of times shown.']
       ]
     },
     de: {
-      title: 'Allahs Gedenken vor dem Schlafen', back: 'Zurück ins Schlafzimmer', start: 'Beginnen', next: 'Weiter', previous: 'Zurück',
-      done: 'Du hast die Gedenkformeln gelesen', again: 'Noch einmal lesen', intro: 'Wir lesen drei Gedenkformeln vor dem Schlafen.',
+      title: 'Sunna vor dem Schlafen', back: 'Zurück ins Schlafzimmer', start: 'Beginnen', next: 'Weiter', previous: 'Zurück',
+      done: 'Du hast die Gedenkformeln gelesen', again: 'Noch einmal lesen', intro: 'Wir lernen, was wir vor dem Schlafen tun und sagen.',
       source: 'Sahih al-Bukhari', meanings: ['In Deinem Namen, o Allah, sterbe und lebe ich.', '', 'Gepriesen sei Allah (33), alles Lob gebührt Allah (33), und Allah ist größer (34).'], cards: [
         ['Bittgebet vor dem Schlafen', 'Ich nenne Allahs Namen, wenn ich mich ins Bett lege.'],
         ['Die drei Suren lesen', 'Ich lege die Hände zusammen, hauche sanft hinein, lese die drei Suren und streiche mit den Händen so weit wie möglich über meinen Körper. Das wiederhole ich dreimal.'],
-        ['Allah preisen, loben und verherrlichen', 'Ich spreche jede Gedenkformel so oft, wie daneben steht.']
+        ['Allah preisen, loben und verherrlichen', 'Ich zähle mit den Fingern und spreche jede Gedenkformel so oft, wie daneben steht.']
       ]
     }
+  };
+  const wakeDua = 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ';
+  const wakeCards = [
+    {image:'morning', source:6324, words:wakeDua},
+    {art:'assets/h11/wake-window.webp', source:6324, words:wakeDua, recall:true},
+    {art:'assets/h11/wake-surahs.webp', collection:'abudawud', source:5082, surahs:true},
+    {art:'assets/h11/wake-door.webp', collection:'abudawud', source:5095, words:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ'}
+  ];
+  const morningSurahs = [
+    ['الإخلاص','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ'],
+    ['الفلق','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ'],
+    ['الناس','قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ']
+  ];
+  const waking = {
+    ar:{
+      title:'سنن الاستيقاظ', back:'إلى غرفة النوم', next:'التالي', previous:'السابق',
+      done:'أكملت سنن الاستيقاظ', finish:'أنهي المرحلة', again:'أتدرّب من جديد', source:'صحيح البخاري', abuDawud:'سنن أبي داود', readSurahs:'قرأت السور الثلاث',
+      meanings:['أحمد الله لأنه أيقظني من نومي، وإليه نرجع بعد الموت.', '', '', 'باسم الله أخرج، وعلى الله أعتمد وأطلب عونه.'],
+      cards:[['أحمد الله عندما أستيقظ','أقرأ الذكر بصوتي، ثم أجرّب تذكّره.'],['أتذكّر الذكر','بأي عبارة يبدأ ذكر الاستيقاظ؟'],['أقرأ الإخلاص والمعوّذتين','من أذكار الصباح والمساء. أقرأ الإخلاص والفلق والناس، كل سورة ثلاث مرات.'],['أذكر الله عند الخروج من البيت','أقول هذا الذكر عندما أخرج من باب البيت.']],
+      options:['باسمك اللهم','الحمد لله الذي أحيانا'], retry:'هذه بداية دعاء النوم. جرّب مرة أخرى.'
+    },
+    en:{
+      title:'Sunnahs upon waking', back:'Back to the bedroom', next:'Next', previous:'Previous',
+      done:'You finished the wake-up lesson', finish:'Finish', again:'Practise again', source:'Sahih al-Bukhari', abuDawud:'Sunan Abi Dawud', readSurahs:'I read all three surahs',
+      meanings:['Praise be to Allah who gave us life after causing us to die, and to Him is the resurrection.', '', '', 'In the name of Allah. I put my trust in Allah. There is no power and no strength except through Allah.'],
+      cards:[['Praise Allah when I wake up','Read the remembrance aloud, then try to recall it.'],['Recall the remembrance','Which words begin the wake-up remembrance?'],['Read Al-Ikhlas and the two surahs of refuge','As part of morning and evening remembrance, read Al-Ikhlas, Al-Falaq and An-Nas, three times each.'],['Remember Allah when leaving home','Say this remembrance when you leave your home.']],
+      options:['In Your name, O Allah','Praise be to Allah who gave us life'], retry:'Those words begin the bedtime remembrance. Try again.'
+    },
+    de:{
+      title:'Sunna beim Aufwachen', back:'Zurück ins Schlafzimmer', next:'Weiter', previous:'Zurück',
+      done:'Du hast die Aufgabe zum Aufwachen geschafft', finish:'Abschließen', again:'Noch einmal üben', source:'Sahih al-Bukhari', abuDawud:'Sunan Abi Dawud', readSurahs:'Ich habe alle drei Suren gelesen',
+      meanings:['Alles Lob gebührt Allah, der uns nach dem Sterben wieder lebendig gemacht hat. Zu Ihm ist die Auferstehung.', '', '', 'Im Namen Allahs. Ich vertraue auf Allah. Es gibt keine Macht und keine Kraft außer durch Allah.'],
+      cards:[['Allah nach dem Aufwachen loben','Lies die Worte laut und versuche dann, dich daran zu erinnern.'],['Mich an die Worte erinnern','Mit welchen Worten beginnt das Gedenken beim Aufwachen?'],['Al-Ichlas und die beiden Schutzsuren lesen','Zum Gedenken am Morgen und am Abend lese ich Al-Ichlas, Al-Falaq und An-Nas jeweils dreimal.'],['Allah beim Verlassen des Hauses gedenken','Diesen Dhikr spreche ich, wenn ich das Haus verlasse.']],
+      options:['In Deinem Namen, o Allah','Alles Lob gebührt Allah, der uns lebendig gemacht hat'], retry:'So beginnt das Bittgebet vor dem Schlafen. Versuch es noch einmal.'
+    }
+  };
+  const sleepActions = [
+    {art:'sleep-wudu',source:247,wudu:true,copy:{
+      ar:['أتوضّأ قبل النوم','أتوضّأ كما أتوضّأ للصلاة قبل أن آوي إلى فراشي.'],
+      en:['Make wudu before bed','Before I go to bed, I make wudu as I do for prayer.'],
+      de:['Vor dem Schlafen Wudu machen','Vor dem Schlafengehen mache ich Wudu wie für das Gebet.']
+    }},
+    {art:'sleep-bed',source:6320,copy:{
+      ar:['أنفض فراشي','أمسح موضع نومي بطرف قطعة قماش قبل أن أستلقي.'],
+      en:['Brush off my bed','Before lying down, I brush off the place where I will sleep with the edge of a cloth.'],
+      de:['Mein Bett abstreifen','Bevor ich mich hinlege, streife ich meinen Schlafplatz mit dem Rand eines Tuchs ab.']
+    }},
+    {art:'sleep-side',source:247,chooseSide:true,copy:{
+      ar:['هيئة النوم','أستلقي على شقّي الأيمن، بحيث يكون كتفي الأيمن جهة الفراش.'],
+      en:['How I lie down','I lie down on my right side, with my right shoulder toward the mattress.'],
+      de:['So lege ich mich hin','Ich lege mich auf die rechte Seite. Meine rechte Schulter zeigt zur Matratze.']
+    }}
+  ];
+  const wakeFace = {art:'wake-face',source:183,copy:{
+    ar:['أمسح أثر النوم عن وجهي','أمسح وجهي بيدي. ورد هذا الفعل حين قام النبي ﷺ من نومه ليلاً.'],
+    en:['Wipe the sleep from my face','I wipe my face with my hand. This is described when the Prophet ﷺ woke up at night.'],
+    de:['Mir den Schlaf aus dem Gesicht wischen','Ich wische mit der Hand über mein Gesicht. So wird es beschrieben, als der Prophet ﷺ nachts aufwachte.']
+  }};
+  const wakeWash = [
+    {art:'wake-hands',collection:'muslim',source:'278a',count:true,copy:{
+      ar:['أغسل يديّ ثلاثاً','أغسل يديّ عند الحنفية. ورد الغسل ثلاثاً قبل غمس اليد في إناء الماء.','غسلت يديّ'],
+      en:['Wash my hands three times','I wash my hands at the tap. The hadith teaches washing three times before dipping a hand into a vessel of water.','I washed my hands'],
+      de:['Meine Hände dreimal waschen','Ich wasche meine Hände am Wasserhahn. Der Hadith lehrt, die Hände dreimal zu waschen, bevor man sie in ein Wassergefäß taucht.','Ich habe meine Hände gewaschen']
+    }},
+    {art:'wake-nose',source:3295,count:true,wudu:true,copy:{
+      ar:['أستنثر ثلاثاً في الوضوء','إذا توضّأت بعد الاستيقاظ، أستنشق الماء برفق ثم أخرجه من أنفي، وأكرّر ذلك ثلاثاً.','أخرجت الماء من أنفي'],
+      en:['Clear my nose three times during wudu','When I make wudu after waking, I gently draw water into my nose and blow it out. I do this three times.','I blew the water out'],
+      de:['Bei Wudu die Nase dreimal reinigen','Wenn ich nach dem Aufwachen Wudu mache, ziehe ich vorsichtig etwas Wasser in die Nase und schnäuze es aus. Das mache ich dreimal.','Ich habe das Wasser ausgeschnäuzt']
+    }}
+  ];
+  const controls = {
+    ar:{wudu:'أفتح درس الوضوء',muslim:'صحيح مسلم',finish:'أنهي المرحلة',side:['الجانب الأيسر','الجانب الأيمن'],sideRetry:'أجرّب الجانب الآخر.',sidePrompt:'على أي جانب أبدأ؟'},
+    en:{wudu:'Open the wudu lesson',muslim:'Sahih Muslim',finish:'Finish',side:['Left side','Right side'],sideRetry:'Try the other side.',sidePrompt:'Which side do I start on?'},
+    de:{wudu:'Die Wudu-Lektion öffnen',muslim:'Sahih Muslim',finish:'Abschließen',side:['Linke Seite','Rechte Seite'],sideRetry:'Versuch es mit der anderen Seite.',sidePrompt:'Auf welcher Seite beginne ich?'}
   };
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
     catch { return {}; }
   }
-  function open({lang = 'ar', stage = 'h11', character: requested, onClose, onComplete} = {}) {
+  function open({lang = 'ar', stage = 'h11', character: requested, onClose, onComplete, onWudu} = {}) {
     if (document.querySelector('.h11-dialog[open]')) return;
     if (!Object.hasOwn(lessons,lang)) lang = 'ar';
     if (!playable.includes(stage)) return;
-    const t = lessons[lang];
+    const wake = stage === 'h10';
+    const t = (wake ? waking : lessons)[lang];
+    const pages = wake
+      ? [wakeFace, ...wakeCards.slice(0, 2), ...wakeWash, ...wakeCards.slice(2)]
+      : [...sleepActions, ...cards];
+    const ui = controls[lang];
+    const first = wake ? 1 : 0;
     const character = window.HUDHUDPlayer?.resolve(requested) || (requested === 'girl' ? 'girl' : 'boy');
-    const key = 'hudhud-h11-v2';
+    const key = wake ? 'hudhud-wake-v1' : 'hudhud-h11-v2';
     const state = read(key);
-    const last = cards.length + 1;
-    let step = 0;
+    const last = pages.length + 1;
+    let step = first;
 
     const el = (tag, style, content) => {
       const node = document.createElement(tag);
@@ -84,40 +164,87 @@
       const main = el('main');
       const art = el('div', 'l04-art h11-art');
       const img = el('img');
-      const card = cards[step - 1];
-      const src = card ? `assets/h11/${character}-${card.image}.webp` : room;
-      if(card && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
+      const card = pages[step - 1];
+      const src = card?.copy ? `assets/h11/${card.art}.webp` : card?.art || (card ? `assets/h11/${character}-${card.image}.webp` : room);
+      if(card?.image && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
       else img.src = src;
       img.alt = '';
-      img.width = 1200;
-      img.height = 800;
+      img.width = card?.copy ? 512 : card?.collection ? 768 : 1200;
+      img.height = card?.copy ? 512 : card?.collection ? 1024 : 800;
       art.append(img);
       const panel = el('section', 'l05-panel');
       const progress = el('progress', 'l04-progress');
-      progress.max = cards.length;
-      progress.value = Math.min(step, cards.length);
+      progress.max = pages.length;
+      progress.value = Math.min(step, pages.length);
       progress.setAttribute('aria-label', t.title);
       header.append(button(t.back, () => dialog.close(), 'l05-back'), el('strong', '', t.title), progress);
 
       if (card) {
-        const [title, description] = t.cards[step - 1];
+        const original = (wake ? wakeCards : cards).indexOf(card);
+        const [title, description, countLabel] = card.copy?.[lang] || t.cards[original];
         const words = el('p', 'h11-words', card.words);
         words.lang = 'ar';
         words.dir = 'rtl';
-        const source = el('a', 'l04-verse', `${t.source} ${card.source}`);
-        source.href = `https://sunnah.com/bukhari:${card.source}`;
+        const source = el('a', 'l04-verse', `${card.collection === 'muslim' ? ui.muslim : card.collection === 'abudawud' ? t.abuDawud : t.source} ${card.source}`);
+        source.href = `https://sunnah.com/${card.collection || 'bukhari'}:${card.source}`;
         source.target = '_blank';
         source.rel = 'noopener';
         const actions = el('div', 'l05-actions h11-reading-actions');
-        actions.append(button(t.previous, () => go(step - 1), 'l05-back'), button(t.next, () => go(step + 1), 'l05-primary'));
-        panel.append(el('h1', '', title), words);
-        const meaning = t.meanings?.[step - 1];
-        if (meaning) panel.append(el('p', 'prayer-meaning', meaning));
-        panel.append(el('p', 'l05-text', description), source, actions);
+        if (step > first || !wake) actions.append(button(t.previous, () => go(step - 1), 'l05-back'));
+        const next = button(step === pages.length ? ui.finish : t.next, () => go(step + 1), 'l05-primary');
+        actions.append(next);
+        if (card.wudu && onWudu) actions.prepend(button(ui.wudu, onWudu, 'l05-back'));
+        if (card.recall || card.chooseSide) {
+          const options = card.chooseSide ? ui.side : t.options;
+          const retry = card.chooseSide ? ui.sideRetry : t.retry;
+          words.hidden = source.hidden = next.disabled = true;
+          const feedback = el('p', 'l05-text');
+          feedback.setAttribute('role','status');
+          const choices = el('div', 'l05-actions h11-reading-actions');
+          const wrong = button(options[0], () => {feedback.textContent = retry;}, 'l05-back');
+          const correct = button(options[1], () => {
+            words.hidden = source.hidden = next.disabled = false;
+            feedback.textContent = card.chooseSide ? description : '';
+            wrong.disabled = correct.disabled = true;
+            next.focus({preventScroll:true});
+          }, 'l05-back');
+          choices.append(wrong,correct);
+          panel.append(el('h1', '', title), el('p', 'l05-text', card.chooseSide ? ui.sidePrompt : description), choices, feedback);
+          if (card.words) panel.append(words);
+          panel.append(source, actions);
+        } else if (card.surahs || card.count) {
+          let rounds = 0;
+          const count = button('', () => {
+            rounds++;
+            labelCount();
+            count.disabled = rounds === 3;
+            next.disabled = rounds !== 3;
+            if (rounds === 3) next.focus({preventScroll:true});
+          }, 'l05-back');
+          const format = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : lang);
+          const labelCount = () => { count.textContent = (countLabel || t.readSurahs) + ' · ' + format.format(rounds) + ' / ' + format.format(3); };
+          labelCount();
+          next.disabled = true;
+          panel.append(el('h1', '', title), el('p', 'l05-text', description));
+          for (const [name, verses] of (card.surahs ? morningSurahs : [])) {
+            const section = el('details');
+            section.lang = 'ar';
+            section.dir = 'rtl';
+            section.append(el('summary', 'l05-text', name), el('p', 'h11-words', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n' + verses));
+            panel.append(section);
+          }
+          panel.append(count, source, actions);
+        } else {
+          panel.append(el('h1', '', title));
+          if (card.words) panel.append(words);
+          const meaning = t.meanings?.[original];
+          if (meaning) panel.append(el('p', 'prayer-meaning', meaning));
+          panel.append(el('p', 'l05-text', description), source, actions);
+        }
       } else if (step === 0) {
         panel.append(el('h1', '', t.title), el('p', 'l05-text', t.intro), button(t.start, () => go(1), 'l05-primary'));
       } else {
-        panel.append(el('h1', '', t.done), button(t.back, () => dialog.close(), 'l05-primary'), button(t.again, () => go(0), 'l05-back'));
+        panel.append(el('h1', '', t.done), button(t.back, () => dialog.close(), 'l05-primary'), button(t.again, () => go(first), 'l05-back'));
       }
       main.append(art, panel);
       shell.append(header, main);

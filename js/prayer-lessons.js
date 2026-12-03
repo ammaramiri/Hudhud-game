@@ -92,7 +92,7 @@ const translations = {
   "قبل أن أستقيم": ["Before standing upright","Bevor ich ganz aufrecht stehe"],
   "أرفع حتى أعتدل قائماً أولاً.": ["First I rise until I am standing upright.","Zuerst richte ich mich ganz auf."],
   "أراجع ذكر الرفع": ["I review what to say as I rise","Ich wiederhole die Worte beim Aufrichten"],
-  "ماذا أقول وأنا أرفع من الركوع في هذا التدريب؟": ["What do I say as I rise from the bow in this exercise?","Was sage ich in dieser Übung beim Aufrichten aus der Verbeugung?"],
+  "ما ذكر الرفع من الركوع؟": ["What do I say when rising from the bow?","Was sage ich beim Aufrichten aus der Verbeugung?"],
   "نقول الله أكبر عند النزول إلى الركوع. لهذا الرفع ذكره.": ["The takbir is said when going into the bow. Rising has its own words.","Beim Verbeugen spreche ich den Takbir. Beim Aufrichten spreche ich andere Worte."],
   "وعند الاعتدال أقول ربّنا ولك الحمد.": ["Once upright I praise Allah: “Our Lord, all praise is Yours.”","Aufrecht lobe ich Allah: „Unser Herr, Dir gebührt alles Lob.“"],
   "أنزل إلى السجود": ["I go down to prostrate","Ich gehe in die Niederwerfung"],
@@ -259,7 +259,7 @@ function translate(text, language) {
   const motions = {
     bow:bowMotion, rise:[...bowMotion].reverse(),
     descend:[bowMotion[0],...lowerMotion],
-    sit:sitMotion, prostrate:[...sitMotion].reverse()
+    sit:sitMotion, prostrate:lowerMotion.slice(1)
   };
   const option = (label, correct, feedback, image) => ({label, correct, feedback, image});
   const quiz = (title, text, options, image) => ({title, text, options, image});
@@ -332,9 +332,9 @@ function translate(text, language) {
       quiz('متى أنزل للسجود؟', 'تذكّر ما يأتي بعد رفع الرأس من الركوع.', [
         option('بعد أن أعتدل وأطمئنّ قائماً', true, 'أستقرّ في القيام أولاً.'), option('قبل أن أستقيم', false, 'أرفع حتى أعتدل قائماً أولاً.')
       ], shared.upright),
-      quiz('أراجع ذكر الرفع', 'ماذا أقول وأنا أرفع من الركوع في هذا التدريب؟', [
+      quiz('أراجع ذكر الرفع', 'ما ذكر الرفع من الركوع؟', [
         option('الله أكبر', false, 'نقول الله أكبر عند النزول إلى الركوع. لهذا الرفع ذكره.'), option('سمع الله لمن حمده', true, 'وعند الاعتدال أقول ربّنا ولك الحمد.')
-      ], shared.rising)
+      ], shared.upright)
     ],
     m24: [
       motionScene('descend','أنزل إلى السجود', 'أعتدل ثم أنزل للسجود بهدوء.', shared.lower, 'الله أكبر'),
@@ -366,21 +366,8 @@ function translate(text, language) {
         option('أجلس للتشهّد',true,'أجلس للتشهّد الأخير.',iftirash)
       ])
     ],
-    m29: [
-      scene('أنظر إلى الجلسة من الخلف','أجلس على القدم اليسرى. أنصب اليمنى وأوجّه أصابعها نحو القبلة.',iftirash),
-      scene('أثبت في جلسة الافتراش','أضع يديّ على فخذيّ وأجلس بهدوء.',iftirash),
-      quiz('أيّ صورة فيها جلوس مستقر؟','انظر إلى موضع الوركين. اختر هيئة الجلوس في الصورتين.',[
-        option('الصورة الأولى',false,'أنزل وركيّ وأستقرّ جالساً.',kneeling),
-        option('الصورة الثانية',true,'هنا استقرّت الشخصية في الجلوس.',iftirash)
-      ]),
-      {...scene('أشير بالسبّابة','أقبض أصابع يدي اليمنى، ثم أرفع السبّابة.',finger),pointing:true},
-      quiz('أيّ إصبع أستخدم؟','انظر إلى اليد اليمنى في الصورة.',[
-        option('السبّابة',true,'السبّابة هي الإصبع المجاورة للإبهام.'),
-        option('الخنصر',false,'الخنصر هو الإصبع الصغيرة. الإشارة بالسبّابة.')
-      ],finger)
-    ],
     m30: [
-      scene('أجلس للتشهّد الأول','في مثالنا، أصلي المغرب. أجلس بعد الركعة الثانية.',iftirash),
+      scene('أجلس للتشهّد الأول','أجلس على القدم اليسرى. أنصب اليمنى وأوجّه أصابعها نحو القبلة.',iftirash),
       ...tahiyyat.map((words,i)=>i===2 ? shahada(words) : scene(['أبدأ التحيات','أكمل السلام'][i],'أقرأ وأنا جالس.',shared.sit,words)),
       quiz('من التشهّد الأول إلى الركعة الثالثة','أنا في صلاة المغرب. فرغت من التشهّد الأول.',[
         option('أسلّم الآن',false,'بقيت ركعة في المغرب.',salamRight),
@@ -422,10 +409,11 @@ function translate(text, language) {
   function activeLanguage(requested) {
     return [requested,document.documentElement.lang].find(lang=>['ar','de','en'].includes(lang)) || 'ar';
   }
+  const canonicalLesson = id => id === 'm29' ? 'm30' : id;
   function mount(root, options={}) {
   const language = activeLanguage(options.lang);
   const t = text => translate(text,language);
-  const id = root.dataset.prayerLesson;
+  const id = canonicalLesson(root.dataset.prayerLesson);
   const steps = lessons[id];
   const key = 'hudhud-' + id + '-v1';
   function read(key) {
@@ -475,7 +463,7 @@ function translate(text, language) {
         saved.complete = true;
         complete = false;
         index = 0;
-      } else if (index === steps.length - 1) {complete = true;window.HUDHUDProgress?.mark(id);}
+      } else if (index === steps.length - 1) {complete = true;window.HUDHUDProgress?.mark(id);if(id==='m30')window.HUDHUDProgress?.mark('m29');}
       else index++;
       save();
       render(true);
@@ -485,8 +473,7 @@ function translate(text, language) {
       body.append(create('p','','يمكنك إعادة التدريب أو العودة إلى دروس الصلاة.'));
       const following = {
         m23: ['m24','أسجد وأجلس'],
-        m24: ['m29','جلسة التشهّد والإشارة بالسبّابة'],
-        m29: ['m30','التشهّد الأول'],
+        m24: ['m30','التشهّد الأول'],
         m30: ['m27','التشهّد الأخير والتسليم'],
         m27: ['m28','أصلّي ركعتين بنفسي']
       }[id];
@@ -555,28 +542,42 @@ function translate(text, language) {
       } else if (step.motion) {
         const figure = create('figure','prayer-scene prayer-motion-scene');
         const frames = motions[step.motion];
-        const still = frames.at(-1);
+        const automatic = step.motion === 'prostrate';
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        const still = automatic && !reducedMotion ? frames[0] : frames.at(-1);
         const img = makeImage(still,step.title);
         figure.append(img);
         body.append(figure);
-        if (!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+        if (!reducedMotion) {
           const replay = create('button','prayer-pointing-replay','أشاهد الحركة');
           replay.type = 'button';
-          replay.onclick = async () => {
+          let prepared;
+          async function play() {
+            if (replay.disabled) return;
             replay.disabled = true;
-            const sources = frames.map(frame => makeImage(frame,''));
-            await Promise.all(sources.map(async frame=>{await frame.poseReady;await frame.decode().catch(()=>{});}));
+            prepared ??= Promise.all(frames.map(async frame => {
+              const source = makeImage(frame,'');
+              await source.poseReady;
+              await source.decode().catch(() => {});
+              return source.src;
+            }));
+            const [sources] = await Promise.all([prepared,img.poseReady]);
             if (!img.isConnected) return;
             let index = 0;
             function advance() {
               if (!img.isConnected) return;
-              setPose(img,sources[index++].dataset.poseSource);
-              if (index < sources.length) setTimeout(advance,260);
-              else {replay.disabled = false;replay.textContent = t('أعيد الحركة');}
+              img.src = sources[index++];
+              if (index < sources.length) setTimeout(advance, automatic ? 350 : 260);
+              else {
+                replay.disabled = false;
+                replay.textContent = t('أعيد الحركة');
+              }
             }
             advance();
-          };
+          }
+          replay.onclick = play;
           body.append(replay);
+          if (automatic) requestAnimationFrame(play);
         }
       } else if (step.image && !step.options?.every(item=>item.image)) {
         const figure = create('figure','prayer-scene');
@@ -626,6 +627,7 @@ function translate(text, language) {
   }
 
   function open(id, options={}) {
+    id=canonicalLesson(id);
     if (!Object.hasOwn(lessons,id)) return;
     const dialog=document.createElement('dialog');
     dialog.className='prayer-lesson-dialog';
@@ -659,12 +661,12 @@ function translate(text, language) {
     dialog.showModal();
   }
   const standalone=document.querySelector('[data-prayer-lesson]');
+  if (standalone) standalone.dataset.prayerLesson=canonicalLesson(standalone.dataset.prayerLesson);
   if (standalone && Object.hasOwn(lessons, standalone.dataset.prayerLesson)) {
     const language=activeLanguage(new URLSearchParams(location.search).get('lang'));
     const title={
       m23:['Bow and straighten','Verbeugen und aufrichten'],
       m24:['Prostrate and sit','Niederwerfen und sitzen'],
-      m29:['Sitting and pointing','Sitzhaltung und Zeigefinger'],
       m30:['The first tashahhud','Der erste Taschahhud'],
       m27:['The final tashahhud and salam','Letzter Taschahhud und Salam'],
       m28:['Practise two prayer units','Zwei Gebetseinheiten üben']
@@ -672,8 +674,8 @@ function translate(text, language) {
     document.documentElement.lang=language;
     document.documentElement.dir=language==='ar'?'rtl':'ltr';
     const heading=document.querySelector('.prayer-page header h1');
-    if(heading&&title&&language!=='ar'){
-      heading.textContent=title[language==='en'?0:1];
+    if(heading&&title&&(language!=='ar'||standalone.dataset.prayerLesson==='m30')){
+      heading.textContent=language==='ar'?'التشهّد الأول':title[language==='en'?0:1];
       document.title='HUDHUD | '+heading.textContent;
     }
     const back=document.querySelector('.prayer-page header a');

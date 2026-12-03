@@ -42,22 +42,18 @@
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
     catch { return {}; }
   }
-  function open({lang = 'ar', exercise, onClose, onComplete} = {}) {
+  function open({lang = 'ar', onClose, onComplete} = {}) {
     if (document.querySelector('.l10-dialog[open]')) return;
     const t = lessons[lang] || lessons.ar;
     const state = read();
-    const focused = Number.isInteger(exercise) && exercise >= 0 && exercise < t.questions.length;
     const last = t.questions.length + 1;
-    let step = focused ? exercise + 1 : 0;
-    const completed = new Set(Array.isArray(state.exercises)
-      ? state.exercises
-      : artFiles.map((_, index) => index).filter(index => state.complete === true || index + 1 < state.step));
-    function saveProgress() {
-      const wasComplete = state.complete === true;
-      state.exercises = [...completed];
-      state.complete = wasComplete || artFiles.every((_, index) => completed.has(index));
+    let step = 0;
+    function finish() {
+      if (state.complete === true) return;
+      state.complete = true;
+      state.exercises = t.questions.map((_, index) => index);
       try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
-      if (state.complete && !wasComplete) onComplete?.();
+      onComplete?.();
     }
     const el = (tag, style, content) => {
       const node = document.createElement(tag);
@@ -77,6 +73,7 @@
     dialog.setAttribute('aria-label', t.title);
     function go(next) {
       step = next;
+      if (step === last) finish();
       render();
     }
     function render() {
@@ -96,7 +93,7 @@
       progress.value = step;
       progress.setAttribute('aria-label',t.title);
       header.append(button(t.back, () => dialog.close(),'l05-back'), el('strong','',t.title));
-      if (!focused) header.append(progress);
+      header.append(progress);
       const question = t.questions[step - 1];
       if (step === 0) {
         panel.append(el('h1','',t.title),el('p','l05-text',t.intro),button(t.start,()=>go(1),'l05-primary'));
@@ -118,11 +115,7 @@
             for (const option of actions.children) option.disabled = true;
             answer.classList.add('l05-right');
             feedback.textContent = explanation;
-            completed.add(step - 1);
-            saveProgress();
-            const next = focused
-              ? button(t.back, () => dialog.close(), 'l05-primary')
-              : button(t.next, () => go(step + 1), 'l05-primary');
+            const next = button(t.next, () => go(step + 1), 'l05-primary');
             panel.append(next);
             next.focus();
           },'l10-choice');
@@ -145,8 +138,5 @@
     dialog.showModal();
     dialog.querySelector('h1').focus({preventScroll:true});
   }
-  function stageNames(lang) {
-    return (lessons[lang] || lessons.ar).questions.map(([title]) => title);
-  }
-  window.HUDHUDL10 = {open, stageNames};
+  window.HUDHUDL10 = {open, title: lang => (lessons[lang] || lessons.ar).title};
 })();

@@ -59,10 +59,11 @@
     } else {
       const color=sample(reference(frontArt),.45,.58);
       const path=original.split('?')[0];
+      const isFinger = /\/m29\/[^/]+-(?:finger|shahada-(?:closed|raised))\.webp$/.test(path);
       const isBed=path.includes('/h11/');
       const isCup=path.includes('/h06/');
-      const fromX=isBed?.10:isCup?.24:.19, toX=isBed?.44:isCup?.76:.81;
-      const fromY=isBed?.42:isCup?.36:.29, toY=isBed?.76:isCup?.88:.93;
+      const fromX=isFinger?0:isBed?.10:isCup?.24:.19, toX=isFinger?1:isBed?.44:isCup?.76:.81;
+      const fromY=isFinger?0:isBed?.42:isCup?.36:.29, toY=isFinger?1:isBed?.76:isCup?.88:.93;
       const x=Math.floor(width*fromX),y=Math.floor(height*fromY);
       const pixels=ctx.getImageData(x,y,Math.ceil(width*(toX-fromX)),Math.ceil(height*(toY-fromY)));
       const data=pixels.data;
@@ -71,10 +72,12 @@
         const [r,g,b]=[data[i],data[i+1],data[i+2]];
         const teal=Math.min(g,b)-r;
         const coral=Math.min(r-g,r-b);
-        const strength=character==='boy'
+        const strength=character==='boy' || isFinger
           ? Math.min(teal-17,b-g+20,g-55)
           : Math.min(coral-47, g-b+6, 55-(g-b), g-50, 150-g);
-        const mix=Math.max(0,Math.min(.92,strength/30));
+        const px=(i/4)%pixels.width, py=Math.floor(i/4/pixels.width);
+        const edge=isFinger?1:Math.min(1,px/20,py/20,(pixels.width-1-px)/20,(pixels.height-1-py)/20);
+        const mix=edge*Math.max(0,Math.min(.92,strength/30));
         if(!mix||data[i+3]===0)continue;
         const light=.56+(r+g+b)/825;
         for(let c=0;c<3;c++)data[i+c]=data[i+c]*(1-mix)+color[c]*light*mix;
@@ -90,7 +93,11 @@
     const wardrobe=window.HUDHUDWardrobe;
     const front=wardrobe?.walkArt(character,'front');
     const selected=direction ? wardrobe?.walkArt(character,direction) : front;
-    if(!selected||!front){ image.src=original; return; }
+    // The girl's close-up has warm fabric, skin and background in the same hue range.
+    if(!selected||!front||(character==='girl'&&/\/m29\/[^/]+-(?:finger|shahada-(?:closed|raised))\.webp/.test(original))){
+      image.src=original;
+      return;
+    }
     const key=[original,selected,front,direction||'scene'].join('|');
     const cached=results.get(key);
     if(typeof cached==='string'){image.src=cached;return;}

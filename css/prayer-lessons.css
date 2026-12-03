@@ -40,7 +40,10 @@ body.prayer-document,.prayer-lesson-dialog{margin:0;background:#fff6e5;color:#32
 @media(max-width:600px){
   .prayer-page .prayer-instruction,.prayer-page .prayer-feedback{font-size:16px;line-height:1.4}
 }
-.prayer-motion-scene img{aspect-ratio:auto;width:auto;max-width:100%;max-height:100%;object-fit:contain}
+.prayer-motion-scene{overflow:hidden;isolation:isolate}
+.prayer-motion-scene img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.prayer-footer{flex:0 0 auto;position:relative;margin-block-start:4px}
+.prayer-body>.prayer-pointing-replay{flex:0 0 auto}
 
 .prayer-arabic,.prayer-meaning{display:block}
 .prayer-meaning{font-size:.85em;font-weight:500;line-height:1.35;margin-block-start:.2em}

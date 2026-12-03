@@ -13,6 +13,11 @@ const layouts={
  wudu:{nodes:{gate:[770,1000],entry:[770,965],gateInside:[770,735],center:[770,550],left:[460,420],m04:[360,410],upper:[770,360],m05:[770,305],right:[1105,380],m06:[1200,365],lowerRight:[980,755],rightOpening:[1100,765],m07:[1210,735],lowerLeft:[565,755],leftOpening:[420,750],m08:[310,735]},edges:[['gate','entry'],['entry','gateInside'],['gateInside','center'],['center','left'],['left','m04'],['center','upper'],['upper','m05'],['center','right'],['right','m06'],['gateInside','lowerRight'],['lowerRight','rightOpening'],['rightOpening','m07'],['gateInside','lowerLeft'],['lowerLeft','leftOpening'],['leftOpening','m08']],arrival:'gateInside'}
 };
 
+layouts.bathroom={
+ nodes:{gate:[815,970],entry:[830,815],h14:[622,685],h15:[1070,590],h16:[790,390],aisle:[830,560]},
+ edges:[['gate','entry'],['entry','h14'],['entry','aisle'],['aisle','h15'],['aisle','h16']],
+ arrival:'entry'
+};
 layouts.bedroom={
  nodes:{gate:[765,1000],entry:[765,890],aisle:[765,690],h10:[340,725],h11:[655,452],upper:[765,420],h12:[1050,426],h13:[1135,735]},
  edges:[['gate','entry'],['entry','aisle'],['aisle','h10'],['aisle','h11'],['aisle','upper'],['upper','h12'],['aisle','h13']],
@@ -45,8 +50,8 @@ const masks={
 Object.assign(masks,{"home": [{"id": "front-left-wall", "line": [[0, 995], [690, 945]], "d": "M0 736 L60 808 L490 812 L528 704 L567 702 L585 748 L678 755 L691 772 L691 916 L654 927 L530 925 L512 979 L32 979 Z"}, {"id": "front-right-wall", "line": [[850, 945], [1536, 995]], "d": "M850 773 L869 718 L1015 703 L1041 722 L1080 808 L1465 808 L1536 741 L1536 937 L1466 978 L1062 979 L1033 934 L850 916 Z"}, {"id": "family-door-wall", "line": [[510, 710], [590, 630]], "d": "M510 446 Q568 448 590 505 L587 630 L565 634 L565 530 Q551 500 549 543 L549 702 L531 702 L531 510 Z"}, {"id": "visit-door-wall", "line": [[978, 630], [1045, 710]], "d": "M978 502 Q986 457 1033 446 L1045 513 L1035 707 L1011 703 L1010 544 Q1005 501 998 535 L998 635 L981 630 Z"}], "kitchen": [{"id": "front-wall", "line": [[0, 1005], [1310, 970]], "d": "M0 705 L31 900 Q40 925 72 925 L1185 925 Q1223 924 1235 882 L1254 808 Q1263 795 1285 805 L1310 823 L1310 947 L1250 1001 L38 1001 Q15 997 10 965 Z"}, {"id": "door-right-jamb", "line": [[1437, 880], [1536, 825]], "d": "M1437 733 Q1444 710 1470 696 L1536 660 L1536 825 L1490 868 L1464 869 L1441 850 Z"}, {"id": "dining-table", "line": [[550, 845], [1170, 845]], "d": "M626 488 Q615 448 647 434 Q688 416 715 435 L739 475 Q836 451 970 474 L974 449 Q985 418 1028 435 L1073 457 Q1094 471 1086 521 L1068 588 L1103 587 Q1124 582 1112 641 L1090 725 L1078 823 L1063 823 L1057 746 L1024 744 L1011 815 L997 815 L1008 720 Q935 754 874 754 L862 758 Q818 754 813 740 L795 728 L782 806 L768 806 L772 729 L665 729 L656 782 L642 783 L650 709 L621 648 Q609 604 636 586 L652 578 L630 547 Z"}, {"id": "breakfast-table", "line": [[130, 650], [420, 650]], "d": "M139 446 Q137 423 164 413 L193 405 Q210 401 218 427 L233 452 Q312 432 368 455 Q411 473 381 510 L315 533 L309 603 Q340 618 313 634 L268 638 Q249 633 265 618 L271 538 L228 541 L214 605 L201 605 L205 552 L165 538 L157 613 L145 612 L151 535 Z"}, {"id": "crockery-cabinet", "line": [[35, 927], [465, 927]], "d": "M42 693 L459 692 L465 915 L48 922 Z"}]});
 Object.assign(layouts,{"library": {"nodes": {"gate": [770, 1000], "entry": [770, 860], "hall": [770, 650], "upper": [770, 510], "l2": [770, 460], "west": [590, 510], "l1": [505, 455], "east": [960, 510], "l3": [1040, 450], "leftFront": [650, 670], "l4": [570, 720], "rightFront": [890, 670], "l5": [970, 740]}, "edges": [["gate", "entry"], ["entry", "hall"], ["hall", "upper"], ["upper", "l2"], ["upper", "west"], ["west", "l1"], ["upper", "east"], ["east", "l3"], ["hall", "leftFront"], ["leftFront", "l4"], ["hall", "rightFront"], ["rightFront", "l5"]], "arrival": "entry"}, "faith": {"nodes": {"gate": [770, 1000], "entry": [770, 865], "center": [770, 740], "l05": [770, 640], "left": [380, 790], "leftLane": [345, 580], "l08": [310, 660], "l06": [430, 450], "right": [1050, 825], "l09": [1060, 760], "rightLane": [1140, 550], "l07": [1135, 465]}, "edges": [["gate", "entry"], ["entry", "center"], ["center", "l05"], ["entry", "left"], ["left", "leftLane"], ["leftLane", "l08"], ["leftLane", "l06"], ["entry", "right"], ["right", "l09"], ["l09", "rightLane"], ["rightLane", "l07"]], "arrival": "entry"}});
 layouts.quran={
- nodes:{gate:[252,875],entry:[396,817],walkway:[600,795],l10:[440,600],l11:[620,655],l12:[919,697],l13:[1200,690]},
- edges:[['gate','entry'],['entry','walkway'],['entry','l10'],['walkway','l11'],['walkway','l12'],['l12','l13']],
+ nodes:{gate:[252,875],entry:[396,817],l10:[600,795],l11:[440,600],cushion:[620,655],l12:[919,697],rightEnd:[1200,690]},
+ edges:[['gate','entry'],['entry','l10'],['entry','l11'],['l10','cushion'],['l10','l12'],['l12','rightEnd']],
  arrival:'entry'
 };
 layouts.knowledge={
@@ -84,7 +89,7 @@ function depthScale(scene,y){
  const base=scene==='world'?.40+.35*depth:.48+.44*depth;
  // Interior artwork uses a closer camera than the outdoor hubs.
  // Scale around the existing feet anchor so paths and occlusion stay aligned.
- const roomScale=scene==='cooperation'?1.2:scene==='classroom'?1.7:scene==='school'?1.35:scene==='giving'?1.35:scene==='market'?1.1:scene==='home'?1.55:scene==='kitchen'?1.9:scene==='faith'?1.65:scene==='library'?1.25:1;
+ const roomScale=scene==='cooperation'?1.2:scene==='classroom'?1.7:scene==='school'?1.35:scene==='giving'?1.35:scene==='market'?1.1:scene==='home'?1.55:scene==='kitchen'?1.9:scene==='quran'?2.3:scene==='knowledge'?2.45:scene==='faith'?1.65:scene==='library'?1.25:1;
  return base*roomScale;
 }
 window.HUDHUDNavigation={version:2,layouts,masks,nearest,path,behind,configure,depthScale};

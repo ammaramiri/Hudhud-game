@@ -145,7 +145,8 @@ function setPose(image,src){if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.s
 function figure(key='rest',cls='',detail=false){
  const main=cls.includes('m11v-main-avatar');
  const img=$('img',main?'m11v-scene-pose '+cls:'m11v-avatar '+cls);
- setPose(img,detail?sceneSrc(key).replace('-v4.webp','-detail-v5.webp'):sceneSrc(key));
+ const version=key==='shoulder'?'v6':'v5';
+ setPose(img,detail?sceneSrc(key).replace('-v4.webp',`-detail-${version}.webp`):sceneSrc(key));
  img.alt=main?translate('وضعية بداية الصلاة',lang):'';
  img.draggable=false;
  return img;
