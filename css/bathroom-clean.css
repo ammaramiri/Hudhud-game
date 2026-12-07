@@ -37,3 +37,9 @@
   opacity: .48;
   cursor: default;
 }
+.bathroom-drag-target {
+  touch-action: none;
+  cursor: grab;
+}
+.bathroom-drag-target:active { cursor: grabbing; }
+.bathroom-drag-target::after { content: attr(data-gesture); text-shadow: 0 1px 3px #322b26; }

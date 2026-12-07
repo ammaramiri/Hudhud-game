@@ -110,24 +110,29 @@
     en:{wudu:'Open the wudu lesson',muslim:'Sahih Muslim',finish:'Finish',side:['Left side','Right side'],sideRetry:'Try the other side.',sidePrompt:'Which side do I start on?'},
     de:{wudu:'Die Wudu-Lektion öffnen',muslim:'Sahih Muslim',finish:'Abschließen',side:['Linke Seite','Rechte Seite'],sideRetry:'Versuch es mit der anderen Seite.',sidePrompt:'Auf welcher Seite beginne ich?'}
   };
-  const frameDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const motionTiming = {
-    hands:[210, 290, 290, 280],
-    nose:[250, 320, 420, 220]
-  };
-  const motionError = {
-    ar:'تعذّر تحميل الحركة. حاول مرة أخرى.',
-    en:'The movement did not load. Try again.',
-    de:'Die Bewegung konnte nicht geladen werden. Versuch es noch einmal.'
-  };
   const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp`;
-  function loadMotion(name) {
-    return Promise.all(motionTiming[name].map(async (_, index) => {
-      const frame = new Image();
-      frame.src = motionFrame(name,index);
-      await frame.decode();
-      return frame.src;
-    })).catch(() => null);
+  const bedroomArt = name => `assets/h11/${name}.webp`;
+  const gestures = {
+    ar:['اسحب العلامة فوق الفراش يميناً ويساراً.','اسحب العلامة فوق الوجه.','حرّك اليدين يميناً ويساراً.','حرّك يدك لأعلى ثم لأسفل.','اجمع الكفّين','أمسح بعد القراءة','أفرّق الكفّين','المس الحنفية داخل الصورة.'],
+    en:['Drag the marker across the bed and back.','Drag the marker over the face.','Move the hands from side to side.','Move your hand up and then down.','Cup my hands together','Wipe after reciting','Open my hands','Tap the faucet in the picture.'],
+    de:['Ziehe die Markierung über das Bett und zurück.','Ziehe die Markierung über das Gesicht.','Bewege die Hände hin und her.','Bewege deine Hand nach oben und wieder nach unten.','Hände zusammenlegen','Nach dem Lesen streichen','Hände öffnen','Tippe auf den Wasserhahn im Bild.']
+  };
+
+  function bindGesture(target, axis, apply) {
+    let drag;
+    target.addEventListener('pointerdown', event => {
+      if (drag || event.button !== 0 || target.disabled) return;
+      drag = {id:event.pointerId, origin:event[axis]};
+      target.setPointerCapture(event.pointerId);
+    });
+    target.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId || target.disabled) return;
+      const delta = event[axis] - drag.origin;
+      if (Math.abs(delta) < 20) return;
+      drag.origin = event[axis];
+      apply(Math.sign(delta));
+    });
+    target.addEventListener('lostpointercapture', () => {drag = undefined;});
   }
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
@@ -184,13 +189,17 @@
       const art = el('div', 'l04-art h11-art');
       const img = el('img');
       const card = pages[step - 1];
-      const src = card?.motion ? motionFrame(card.motion,0) : card?.copy ? `assets/h11/${card.art}.webp` : card?.art || (card ? `assets/h11/${character}-${card.image}.webp` : room);
-      if(card?.image && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
+      const interactive = card && (card.chooseSide || card === cards[1] || card === wakeFace || card === sleepActions[0] || card === sleepActions[1] || card.motion);
+      const replacement = card?.chooseSide ? 'sleep-neutral' : card === cards[1] ? 'sleep-palms-apart' : card === wakeFace ? 'wake-face-ready' : card === sleepActions[1] ? 'sleep-bed-left' : '';
+      const src = replacement ? bedroomArt(replacement) : card?.motion ? motionFrame(card.motion,0) : card?.copy ? `assets/h11/${card.art}.webp` : card?.art || (card ? `assets/h11/${character}-${card.image}.webp` : room);
+      if(card?.image && !interactive && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
       else img.src = src;
       img.alt = '';
       img.width = card?.copy ? 512 : card?.collection ? 768 : 1200;
       img.height = card?.copy ? 512 : card?.collection ? 1024 : 800;
-      art.append(img);
+      const scene = interactive ? el('div','h11-gesture-scene') : art;
+      scene.append(img);
+      if (interactive) art.append(scene);
       const panel = el('section', 'l05-panel');
       const progress = el('progress', 'l04-progress');
       progress.max = pages.length;
@@ -200,7 +209,7 @@
 
       if (card) {
         const original = (wake ? wakeCards : cards).indexOf(card);
-        const [title, description, countLabel] = card.copy?.[lang] || t.cards[original];
+        const [title, description] = card.copy?.[lang] || t.cards[original];
         const words = el('p', 'h11-words', card.words);
         words.lang = 'ar';
         words.dir = 'rtl';
@@ -212,57 +221,99 @@
         const next = button(step === pages.length ? ui.finish : t.next, () => go(step + 1), 'l05-primary');
         actions.append(next);
         if (card.wudu && onWudu) actions.prepend(button(ui.wudu, onWudu, 'l05-back'));
-        if (card.recall || card.chooseSide) {
-          const options = card.chooseSide ? ui.side : t.options;
-          const retry = card.chooseSide ? ui.sideRetry : t.retry;
+        const hints = gestures[lang];
+        const format = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : lang);
+        const feedback = el('p','l05-text');
+        feedback.setAttribute('role','status');
+        const show = path => {img.src = path;};
+        const preload = paths => paths.forEach(path => {const image = new Image(); image.src = path;});
+        function target(label, x, y, action, arrow) {
+          const spot = button(arrow || label, action, 'h11-scene-control');
+          spot.setAttribute('aria-label',label);
+          spot.style.left = x + '%';
+          spot.style.top = y + '%';
+          scene.append(spot);
+          return spot;
+        }
+        const enable = () => {
+          next.disabled = false;
+          next.focus({preventScroll:true});
+        };
+        if (card.chooseSide) {
+          const poses = ['sleep-left','sleep-right'].map(bedroomArt);
+          preload(poses);
+          next.disabled = true;
+          ui.side.forEach((label,index) => {
+            target(label,index === 0 ? 25 : 75,85,() => {
+              show(poses[index]);
+              feedback.textContent = index === 1 ? description : ui.sideRetry;
+              next.disabled = index !== 1;
+            });
+          });
+          panel.append(el('h1','',title),el('p','l05-text',ui.sidePrompt),feedback,source,actions);
+        } else if (card === cards[1]) {
+          const poses = ['sleep-palms-apart','sleep-palms-together','sleep-palms-wipe'].map(bedroomArt);
+          preload(poses);
+          let phase = 0, rounds = 0;
+          next.disabled = true;
+          const spot = target(hints[4],50,82,() => {
+            phase = (phase + 1) % poses.length;
+            show(poses[phase]);
+            spot.textContent = hints[4 + phase];
+            spot.setAttribute('aria-label',spot.textContent);
+            if (phase === 2) rounds++;
+            feedback.textContent = format.format(rounds) + ' / ' + format.format(3);
+            if (rounds === 3 && phase === 0) {spot.disabled = true;enable();}
+          });
+          panel.append(el('h1','',title),words,el('p','l05-text',description),feedback,source,actions);
+        } else if (interactive) {
+          const isBed = card === sleepActions[1], isFace = card === wakeFace;
+          const axis = isFace || card.motion === 'nose' ? 'clientY' : 'clientX';
+          const required = card.motion ? 6 : isBed ? 2 : 1;
+          const hint = hints[card === sleepActions[0] ? 7 : isBed ? 0 : isFace ? 1 : card.motion === 'hands' ? 2 : 3];
+          const frames = card.motion ? [0,1,2,3].map(i=>motionFrame(card.motion,i)) :
+            isBed ? ['sleep-bed-left','sleep-bed-right'].map(bedroomArt) :
+            isFace ? ['wake-face-ready','wake-face-wipe'].map(bedroomArt) : [src,bedroomArt('sleep-tap-water')];
+          preload(frames);
+          let strokes = 0, previous = 0;
+          next.disabled = true;
+          const stroke = direction => {
+            if (spot.disabled || direction === previous) return;
+            previous = direction;
+            const frame = card.motion ? (strokes % 2 ? 2 : 1) : isBed ? (direction < 0 ? 0 : 1) : 1;
+            show(frames[frame]);
+            if (isBed) spot.style.left = (direction < 0 ? 30 : 74) + '%';
+            strokes++;
+            if (card.motion) feedback.textContent = format.format(Math.floor(strokes / 2)) + ' / ' + format.format(3);
+            if (strokes === required) {spot.disabled = true;enable();}
+          };
+          const [x,y] = card === sleepActions[0] ? [53,40] : isBed ? [30,64] : isFace ? [64,46] : [50,63];
+          const spot = target(hint,x,y,
+            event => {if (card === sleepActions[0] || event.detail === 0) stroke(previous === 1 ? -1 : 1);},
+            card === sleepActions[0] ? '＋' : axis === 'clientY' ? '↕' : '↔');
+          if (card !== sleepActions[0]) bindGesture(spot,axis,stroke);
+          panel.append(el('h1','',title),el('p','l05-text',description),el('p','l05-text',hint),feedback,source,actions);
+        } else if (card.recall) {
           words.hidden = source.hidden = next.disabled = true;
-          const feedback = el('p', 'l05-text');
-          feedback.setAttribute('role','status');
-          const choices = el('div', 'l05-actions h11-reading-actions');
-          const wrong = button(options[0], () => {feedback.textContent = retry;}, 'l05-back');
-          const correct = button(options[1], () => {
-            words.hidden = source.hidden = next.disabled = false;
-            feedback.textContent = card.chooseSide ? description : '';
+          const choices = el('div','l05-actions h11-reading-actions');
+          const wrong = button(t.options[0],()=>{feedback.textContent=t.retry;},'l05-back');
+          const correct = button(t.options[1],()=>{
+            words.hidden = source.hidden = false;
+            feedback.textContent = '';
             wrong.disabled = correct.disabled = true;
-            next.focus({preventScroll:true});
-          }, 'l05-back');
+            enable();
+          },'l05-back');
           choices.append(wrong,correct);
-          panel.append(el('h1', '', title), el('p', 'l05-text', card.chooseSide ? ui.sidePrompt : description), choices, feedback);
-          if (card.words) panel.append(words);
-          panel.append(source, actions);
-        } else if (card.surahs || card.count) {
+          panel.append(el('h1','',title),el('p','l05-text',description),choices,feedback,words,source,actions);
+        } else if (card.surahs) {
           let rounds = 0;
-          let loading = card.motion ? loadMotion(card.motion) : null;
-          const feedback = el('p', 'l05-text');
-          feedback.setAttribute('role','status');
-          const count = button('', async () => {
-            if (count.disabled) return;
-            if (card.motion) {
-              count.disabled = true;
-              feedback.textContent = '';
-              const frames = await (loading ||= loadMotion(card.motion));
-              if (!dialog.open || !img.isConnected) return;
-              if (!frames) {
-                loading = null;
-                feedback.textContent = motionError[lang];
-                count.disabled = false;
-                return;
-              }
-              const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-              for (const [index, frame] of frames.entries()) {
-                img.src = frame;
-                await frameDelay(reducedMotion ? 120 : motionTiming[card.motion][index]);
-                if (!dialog.open || !img.isConnected) return;
-              }
-            }
+          const count = button('',()=>{
             rounds++;
             labelCount();
             count.disabled = rounds === 3;
-            next.disabled = rounds !== 3;
-            if (rounds === 3) next.focus({preventScroll:true});
-          }, 'l05-back');
-          const format = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : lang);
-          const labelCount = () => { count.textContent = (countLabel || t.readSurahs) + ' · ' + format.format(rounds) + ' / ' + format.format(3); };
+            if (rounds === 3) enable();
+          },'l05-back');
+          const labelCount = () => {count.textContent = t.readSurahs + ' · ' + format.format(rounds) + ' / ' + format.format(3);};
           labelCount();
           next.disabled = true;
           panel.append(el('h1', '', title), el('p', 'l05-text', description));
@@ -274,7 +325,6 @@
             panel.append(section);
           }
           panel.append(count);
-          if (card.motion) panel.append(feedback);
           panel.append(source, actions);
         } else {
           panel.append(el('h1', '', title));

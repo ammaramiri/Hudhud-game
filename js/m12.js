@@ -9,31 +9,31 @@
     ar:{
       title:'الصلوات وعدد ركعاتها', back:'إلى قاعة الصلاة', next:'أكمل', finish:'أنهي المرحلة',
       names:['الفجر','الظهر','العصر','المغرب','العشاء'],
-      count:'أعدّ الركعات', prompt:'هذه ركعات الفرض. المس كل رقم وعدّ الركعات بالترتيب.',
+      count:'أعدّ الركعات', prompt:'كل بطاقة تمثّل ركعة كاملة. المس المجموعة لتتعرّف إلى عدد ركعات الصلاة.',
       choose:'كم ركعة في فرض هذه الصلاة؟', review:'أتذكّر عدد الركعات',
       retry:'جرّب عدداً آخر.', correct:'أحسنت، هذا هو العدد.',
       done:'عرفت عدد ركعات الصلوات الخمس', unit:'عدد ركعات الفرض',
-      intro:'أعدّ ركعات الفرائض الخمس في الحال المعتادة. الركعة جزء من الصلاة فيه قيام وركوع وسجدتان.',
+      intro:'أعدّ ركعات الفرائض الخمس في الحال المعتادة. الركعة الواحدة فيها قيام وركوع واحد وسجدتان.',
       start:'أكمل'
     },
     en:{
       title:'The five prayers and their rakʿahs', back:'Back to the prayer hall', next:'Continue', finish:'Finish',
       names:['Fajr','Dhuhr','Asr','Maghrib','Isha'],
-      count:'Count the rakʿahs', prompt:'These are the obligatory rakʿahs. Tap each number and count in order.',
+      count:'Count the rakʿahs', prompt:'Each tile represents one whole rakʿah. Tap the group to learn the prayer’s total.',
       choose:'How many obligatory rakʿahs are in this prayer?', review:'Remember the rakʿah counts',
       retry:'Try another number.', correct:'That is the right number.',
       done:'You learned the rakʿah counts of the five prayers', unit:'Obligatory rakʿahs',
-      intro:'Count the obligatory rakʿahs of the five daily prayers under usual circumstances. One rakʿah includes standing, bowing and two prostrations.',
+      intro:'Count the obligatory rakʿahs of the five daily prayers under usual circumstances. One rakʿah includes standing, one bow and two prostrations.',
       start:'Continue'
     },
     de:{
       title:'Die fünf Gebete und ihre Rakʿāt', back:'Zurück in den Gebetssaal', next:'Weiter', finish:'Abschließen',
       names:['Fadschr','Dhuhr','Asr','Maghrib','Ischa'],
-      count:'Rakʿāt zählen', prompt:'Das sind die verpflichtenden Rakʿāt. Tippe auf die Zahlen in der richtigen Reihenfolge.',
+      count:'Rakʿāt zählen', prompt:'Jedes Feld steht für eine ganze Rakʿa. Tippe auf die Gruppe und sieh dir die Gesamtzahl an.',
       choose:'Wie viele verpflichtende Rakʿāt hat dieses Gebet?', review:'Mich an die Anzahl erinnern',
       retry:'Versuch es mit einer anderen Zahl.', correct:'Das ist die richtige Anzahl.',
       done:'Du kennst die Anzahl der Rakʿāt der fünf Gebete', unit:'Verpflichtende Rakʿāt',
-      intro:'Zähle die verpflichtenden Rakʿāt der fünf täglichen Gebete im Normalfall. Zu einer Rakʿa gehören Stehen, Verbeugen und zwei Niederwerfungen.',
+      intro:'Zähle die verpflichtenden Rakʿāt der fünf täglichen Gebete im Normalfall. Zu einer Rakʿa gehören Stehen, eine Verbeugung und zwei Niederwerfungen.',
       start:'Weiter'
     }
   };
@@ -95,37 +95,23 @@
         const next = button(step === rounds ? t.finish : t.next, advance);
         next.disabled = true;
         const choices = element('div', 'l05-actions');
-        if (recall) {
-          panel.append(element('p', 'l05-text', t.choose));
-          for (const units of [2,3,4]) {
-            const option = button(number.format(units), () => {
-              const correct = units === current.units;
-              feedback.textContent = correct ? t.correct : t.retry;
-              if (!correct) return;
-              for (const choice of choices.children) choice.disabled = true;
-              next.disabled = false;
-              next.focus({preventScroll:true});
-            }, 'l05-back');
-            choices.append(option);
-          }
-        } else {
-          panel.append(element('p', 'l05-text', t.prompt));
-          const tapped = [];
-          for (let units = 1; units <= current.units; units++) {
-            const option = button(number.format(units), () => {
-              option.textContent = number.format(units) + ' ✓';
-              option.disabled = true;
-              if (units < current.units) tapped[units].disabled = false;
-              else {
-                next.disabled = false;
-                feedback.textContent = t.unit + ' · ' + number.format(current.units);
-                next.focus({preventScroll:true});
-              }
-            }, 'l05-back');
-            option.disabled = units !== 1;
-            choices.append(option);
-            tapped.push(option);
-          }
+        panel.append(element('p','l05-text', recall ? t.choose : t.prompt));
+        const values = recall ? [2,3,4] : [current.units];
+        for (const units of values) {
+          const option = button(recall ? number.format(units) : t.unit + ' · ' + number.format(units), () => {
+            const correct = units === current.units;
+            feedback.textContent = correct ? t.unit + ' · ' + number.format(units) : t.retry;
+            if (!correct) return;
+            for (const choice of choices.children) choice.disabled = true;
+            option.classList.add('is-matched');
+            next.disabled = false;
+            next.focus({preventScroll:true});
+          }, 'l05-back m12-group');
+          const tiles = element('span','m12-tiles');
+          tiles.setAttribute('aria-hidden','true');
+          for (let i=0; i<units; i++) tiles.append(element('span'));
+          option.append(tiles);
+          choices.append(option);
         }
         panel.append(choices, feedback, next);
       } else if (step === 0) {

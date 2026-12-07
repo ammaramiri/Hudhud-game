@@ -6,7 +6,7 @@
     scenes: [
       {art:'wet',x:50,y:57}, {art:'soap',x:38,y:34}, {art:'scrub',x:50,y:55},
       {art:'rinse',x:50,y:58}, {art:'dry',x:50,y:60}, {art:'paste',x:50,y:55},
-      {art:'brushing-close-up',x:50,y:26}
+      {art:'brushing-close-up',x:28,y:27}
     ],
     doneArt: 'assets/h15/done.webp',
     locales: {

@@ -11,7 +11,7 @@ maps.mosque={art:'assets/world/mosque-hub-v2.webp',nodes:{gate:[770,945],entry:[
 maps.wudu={art:'assets/world/wudu-m2-v1.webp',nodes:{gate:[770,945],entry:[770,780],center:[770,550],left:[460,420],m04:[360,350],upper:[770,360],m05:[770,280],right:[1050,440],m06:[1200,360],lowerRight:[1090,650],m07:[1220,660],lowerLeft:[450,650],m08:[310,650]},edges:[['gate','entry'],['entry','center'],['center','left'],['left','m04'],['center','upper'],['upper','m05'],['center','right'],['right','m06'],['center','lowerRight'],['lowerRight','m07'],['center','lowerLeft'],['lowerLeft','m08']],spawn:'gate',goal:'m04'};
 maps.home={art:'assets/world/home-hub-v1.webp',spawn:'gate',goal:'h2'};
 maps.bedroom={art:'assets/world/bedroom-h3-v2.webp',spawn:'gate',goal:'h11'};
-maps.bathroom={art:'assets/world/bathroom-h4-v2.webp',spawn:'gate',goal:'h14'};
+maps.bathroom={art:'assets/world/bathroom-h4-perspective.webp',spawn:'gate',goal:'h14'};
 maps.kitchen={art:'assets/world/kitchen-h2-v1.webp',spawn:'gate',goal:'h05'};
 maps.library={art:'assets/world/library-hub-v1.webp',spawn:'gate',goal:'l2'};
 maps.knowledge={art:'assets/world/knowledge-l1-v1.webp',spawn:'gate',goal:'l04'};
@@ -128,7 +128,7 @@ function nearest(point){return navigation.nearest(maps[scene],point);}
 function pathTo(point){return navigation.path(maps[scene],pos,point);}
 const mapImages=new Map();
 let sceneRequest=0;
-let travelSpeed=235;
+const walkSpeed=235;
 function prepareMap(key, priority='high'){
  const existing=mapImages.get(key);
  if(existing){
@@ -165,13 +165,7 @@ function move(point,action=null,label=null){
  sceneRequest++;
  route=pathTo(point);
  onArrival=action;
- travelSpeed=235;
- if(action?.destination){
-  prepareMap(action.destination);
-  let length=0,previous=pos;
-  for(const waypoint of route){length+=distance(previous,waypoint);previous=waypoint;}
-  travelSpeed=Math.max(travelSpeed,length/.42);
- }
+ if(action?.destination)prepareMap(action.destination);
  if(action===openM04)window.HUDHUDM04?.preload?.();
  if(action===openH06)window.HUDHUDH06?.preload?.();
  following=true;
@@ -278,7 +272,7 @@ function tick(now){
  if(active){
   const blocked=!!document.querySelector('dialog[open]');
   if(route.length&&!blocked){
-   let budget=dt*travelSpeed;
+   let budget=dt*walkSpeed;
    while(route.length&&budget>0){
     const dx=route[0][0]-pos[0],dy=route[0][1]-pos[1],d=Math.hypot(dx,dy);
     faceMovement(dx,dy);

@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   const art = ['courtyard','soil','touch','face','hands-a','hands-b'];
-  const spots = [[48,76],[53,69],[30,43],[50,45],[57,54],[46,53]];
+  const spots = [[48,76],[53,69],[30,43],[51,39],[59,34],[43,34]];
   const words = {
     ar:{
       title:'أتيمّم', back:'إلى موضع الوضوء', next:'أكمل', finish:'أنهي المرحلة',
       headings:['حان وقت الصلاة','أنوي التيمم','ألمس التراب الطاهر','أمسح وجهي','أمسح إحدى يديّ','أمسح يدي الأخرى'],
-      steps:['بحثت عن الماء فلم أجده. المس الأرض الطاهرة لتبدأ التدريب.','أنوي التيمم في قلبي استعداداً للصلاة. المس التراب الطاهر عندما تكون جاهزاً.','أضع كفّيّ على التراب الطاهر مرة واحدة. المس موضع الكفّين.','أمسح وجهي بكفّيّ. المس موضع المسح في الصورة.','أمسح ظاهر إحدى يديّ بالكفّ الأخرى. المس اليد في الصورة.','أمسح ظاهر اليد الأخرى. المس اليد في الصورة.'],
+      steps:['بحثت عن الماء فلم أجده. المس الأرض الطاهرة لتبدأ التدريب.','أنوي التيمم في قلبي استعداداً للصلاة. المس التراب الطاهر عندما تكون جاهزاً.','أضع كفّيّ على التراب الطاهر مرة واحدة. المس موضع الكفّين.','أمسح وجهي بكفّيّ. اسحب العلامة إلى أسفل فوق الوجه.','أمسح ظاهر إحدى يديّ بالكفّ الأخرى. اسحب العلامة باتجاه الرسغ.','أمسح ظاهر اليد الأخرى. اسحب العلامة باتجاه الرسغ.'],
       labels:['الأرض الطاهرة','التراب الطاهر','موضع الكفّين','مسح الوجه','مسح اليد الأولى','مسح اليد الأخرى'],
       done:'أتممت التدريب', recap:'أتيمّم بالصعيد الطاهر إذا لم أجد ماءً أو تعذّر عليّ استعماله. أنوي، ثم ألمس التراب بكفّيّ مرة واحدة، وأمسح وجهي وكفّيّ.',
       verse:'المائدة ٦', hadith:'صحيح البخاري ٣٣٨', confirmed:'تمّت الخطوة.'
@@ -14,7 +14,7 @@
     en:{
       title:'Learn tayammum', back:'Back to the wudu area', next:'Continue', finish:'Finish',
       headings:['It is time to pray','Intend tayammum','Touch clean earth','Wipe my face','Wipe one hand','Wipe the other hand'],
-      steps:['I looked for water and could not find any. Tap the clean ground to begin.','I intend tayammum in my heart to prepare for prayer. Tap the clean earth when ready.','I touch the clean earth once with both palms. Tap where the palms touch.','I wipe my face with both palms. Tap the wiping area in the picture.','I wipe the back of one hand with the other palm. Tap the hand in the picture.','I wipe the back of the other hand. Tap the hand in the picture.'],
+      steps:['I looked for water and could not find any. Tap the clean ground to begin.','I intend tayammum in my heart to prepare for prayer. Tap the clean earth when ready.','I touch the clean earth once with both palms. Tap where the palms touch.','I wipe my face with both palms. Swipe the marker down over the face.','I wipe the back of one hand with the other palm. Swipe the marker toward the wrist.','I wipe the back of the other hand. Swipe the marker toward the wrist.'],
       labels:['Clean ground','Clean earth','Where the palms touch','Wipe face','Wipe first hand','Wipe other hand'],
       done:'Practice complete',recap:'I can use clean earth for tayammum if I cannot find or use water. I make the intention, touch the earth once with both palms, and wipe my face and hands.',
       verse:'Al-Ma’idah 5:6',hadith:'Sahih al-Bukhari 338',confirmed:'Step complete.'
@@ -22,7 +22,7 @@
     de:{
       title:'Tayammum lernen',back:'Zum Waschbereich',next:'Weiter',finish:'Abschließen',
       headings:['Es ist Zeit zu beten','Tayammum beabsichtigen','Saubere Erde berühren','Mein Gesicht bestreichen','Eine Hand bestreichen','Die andere Hand bestreichen'],
-      steps:['Ich habe nach Wasser gesucht und keines gefunden. Tippe auf den sauberen Boden.','Im Herzen fasse ich die Absicht zum Tayammum für das Gebet. Tippe auf die saubere Erde, wenn du bereit bist.','Ich berühre saubere Erde einmal mit beiden Handflächen. Tippe auf die Stelle, an der die Hände den Boden berühren.','Ich streiche mit beiden Handflächen über mein Gesicht. Tippe auf die Stelle im Bild.','Ich streiche mit einer Handfläche über den Rücken der anderen Hand. Tippe auf die Hand im Bild.','Ich streiche über den Rücken der anderen Hand. Tippe auf die Hand im Bild.'],
+      steps:['Ich habe nach Wasser gesucht und keines gefunden. Tippe auf den sauberen Boden.','Im Herzen fasse ich die Absicht zum Tayammum für das Gebet. Tippe auf die saubere Erde, wenn du bereit bist.','Ich berühre saubere Erde einmal mit beiden Handflächen. Tippe auf die Stelle, an der die Hände den Boden berühren.','Ich streiche mit beiden Handflächen über mein Gesicht. Ziehe die Markierung über das Gesicht nach unten.','Ich streiche mit einer Handfläche über den Rücken der anderen Hand. Ziehe die Markierung zum Handgelenk.','Ich streiche über den Rücken der anderen Hand. Ziehe die Markierung zum Handgelenk.'],
       labels:['Sauberer Boden','Saubere Erde','Stelle unter den Handflächen','Gesicht bestreichen','Erste Hand bestreichen','Andere Hand bestreichen'],
       done:'Übung abgeschlossen',recap:'Wenn ich kein Wasser finde oder verwenden kann, mache ich Tayammum mit sauberer Erde. Ich fasse die Absicht, berühre die Erde einmal mit beiden Handflächen und streiche über Gesicht und Hände.',
       verse:'Al-Ma’ida 5:6',hadith:'Sahih al-Bukhari 338',confirmed:'Schritt abgeschlossen.'
@@ -72,7 +72,9 @@
       const image = element('img');
       image.alt = '';
       image.width = image.height = 512;
-      image.src = 'assets/m08/' + (done ? art[0] : art[step]) + '.webp';
+      const wipe = !done && step >= 3;
+      const frame = name => 'assets/m08/' + name + '.webp';
+      image.src = frame(done ? art[0] : art[step] + (wipe ? '-start' : ''));
       scene.append(image);
       visual.append(scene);
       const panel = element('section','l05-panel');
@@ -90,16 +92,41 @@
         status.setAttribute('role','status');
         const next = button(t.next,()=>{step++;render();});
         next.disabled = true;
-        const spot = button('＋',()=>{
-          spot.textContent = '✓';
+        const complete = () => {
+          if (spot.disabled) return;
+          if (wipe) image.src = frame(art[step]);
           spot.disabled = true;
+          spot.hidden = true;
           status.textContent = t.confirmed;
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            spot.animate([{opacity:.55,scale:'.92'},{opacity:1,scale:'1'}],{duration:320,easing:'ease-out'});
-          }
           next.disabled = false;
           next.focus({preventScroll:true});
+        };
+        const spot = button('', event => {
+          if (!wipe || event.detail === 0) complete();
         },'m06-hotspot');
+        if (wipe) {
+          const preload = new Image();
+          preload.src = frame(art[step]);
+          spot.classList.add('m08-wipe');
+          let start;
+          spot.addEventListener('pointerdown', event => {
+            if (start || event.button !== 0 || spot.disabled) return;
+            start = {id:event.pointerId,x:event.clientX,y:event.clientY};
+            spot.setPointerCapture(event.pointerId);
+          });
+          spot.addEventListener('pointermove', event => {
+            if (start?.id !== event.pointerId || spot.disabled) return;
+            const dy = event.clientY - start.y;
+            const dx = event.clientX - start.x;
+            if (dy < 6) return;
+            spot.style.translate = `${dx}px ${Math.min(dy,52)}px`;
+            if (dy >= 24) complete();
+          });
+          spot.addEventListener('lostpointercapture', () => {
+            start = undefined;
+            spot.style.translate = '';
+          });
+        }
         const [x,y] = spots[step];
         spot.style.left = x + '%';
         spot.style.top = y + '%';

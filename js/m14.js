@@ -5,6 +5,11 @@
     en:['Pray with the congregation','Back to the prayer hall','Continue','Finish','Find my place','Join the existing row behind the imam. Where should you stand?','In front of the imam','In the gap in the row','Away from the row','Line up','I stand in line with those next to me.','Line up with the row','Follow the imam','The imam has bowed. What do you do next?','Bow now','Prostrate now','Wait for the imam','The imam is still standing. What do you do?','Stay standing','Bow before him','Try again.','Well done.','Practice complete','I stand in the row and move after the imam.','Sahih al-Bukhari 722','Sahih al-Bukhari 689'],
     de:['Mit der Gemeinde beten','Zurück in den Gebetssaal','Weiter','Abschließen','Meinen Platz finden','Schließe dich der Reihe hinter dem Imam an. Wo stellst du dich hin?','Vor den Imam','In die Lücke in der Reihe','Abseits der Reihe','Die Reihe ausrichten','Ich stehe auf einer Linie mit den Personen neben mir.','Mich an der Reihe ausrichten','Dem Imam folgen','Der Imam hat sich verbeugt. Was tust du jetzt?','Mich jetzt verbeugen','Mich jetzt niederwerfen','Auf den Imam warten','Der Imam steht noch. Was tust du?','Stehen bleiben','Mich vor ihm verbeugen','Versuch es noch einmal.','Gut gemacht.','Übung abgeschlossen','Ich stehe in der Reihe und bewege mich nach dem Imam.','Sahih al-Bukhari 722','Sahih al-Bukhari 689']
   };
+  const practice = {
+    ar:['اختر الصورة التي يقف فيها الطفل داخل الفراغ في الصف.','اسحب الطفل نحو خطّ الصف حتى تصبح قدماه بمحاذاة أقدام من بجانبه.','اسحب شخصيتك إلى الصف','انتظر حتى يركع الإمام، ثم حرّك الطفل إلى أسفل.','انتظر، الإمام ما زال قائماً.'],
+    en:['Choose the picture where the child fills the gap in the row.','Drag the child to the line so their feet line up with the people next to them.','Move your character into the row','Wait until the imam bows, then move the child down.','Wait. The imam is still standing.'],
+    de:['Wähle das Bild, in dem das Kind in der Lücke der Reihe steht.','Ziehe das Kind zur Linie, damit seine Füße mit denen der Nachbarn auf einer Höhe stehen.','Deine Figur in die Reihe bewegen','Warte, bis der Imam sich verbeugt. Ziehe das Kind dann nach unten.','Warte. Der Imam steht noch.']
+  };
   const assets = ['gap','standing','imam-bows','together','finish'];
   function element(tag, className = '', label = '') {
     const node = document.createElement(tag);
@@ -22,11 +27,11 @@
     if (document.querySelector('.m14-dialog[open]')) return;
     if (!Object.hasOwn(words, lang)) lang = 'ar';
     const [title,back,next,finish,place,placeText,front,gap,away,align,alignText,alignAction,follow,followText,bow,prostrate,wait,waitText,stay,early,retry,good,done,summary,rowsRef,imamRef] = words[lang];
+    const hints = practice[lang];
     const steps = [
-      {title:place, text:placeText, art:0, after:1, options:[front,gap,away], answer:1},
-      {title:align, text:alignText, art:1, after:1, options:[alignAction], answer:0},
-      {title:wait, text:waitText, art:1, after:2, options:[stay,early], answer:0},
-      {title:follow, text:followText, art:2, after:3, options:[prostrate,bow], answer:1}
+      {title:place,text:hints[0],art:0,after:1},
+      {title:align,text:hints[1],art:0,after:1},
+      {title:follow,text:hints[3],art:1,after:3}
     ];
     const dialog = element('dialog', 'l05-dialog l04-dialog h11-dialog m14-dialog');
     dialog.lang = lang;
@@ -61,25 +66,107 @@
       heading.tabIndex = -1;
       panel.append(heading);
       if (current) {
-        const choices = element('div','l05-actions');
         const feedback = element('p','l05-text');
         feedback.setAttribute('role','status');
         const advance = button(next, () => {step++; render();});
         advance.disabled = true;
-        current.options.forEach((label, index) => {
-          choices.append(button(label, () => {
-            if (index !== current.answer) {
-              feedback.textContent = retry;
-              return;
+        const avatar = 'assets/prayer-avatars/boy-back.webp';
+        function complete() {
+          feedback.textContent = good;
+          advance.disabled = false;
+          advance.focus({preventScroll:true});
+        }
+        panel.append(element('p','l05-text',current.text));
+        if (step === 0) {
+          art.hidden = true;
+          const choices = element('div','m14-picture-choices');
+          [[front,50,53],[gap,50,88],[away,74,99]].forEach(([label,x,y],index) => {
+            const option = button('',()=>{
+              if (index !== 1) {feedback.textContent = retry;return;}
+              for (const choice of choices.children) choice.disabled = true;
+              option.classList.add('is-matched');
+              complete();
+            },'m14-picture-choice');
+            option.setAttribute('aria-label',label);
+            const scene = element('span','m14-scene');
+            const background = element('img');
+            background.src = 'assets/m14/gap.webp';
+            background.alt = '';
+            const child = element('img','m14-child');
+            child.alt = '';
+            child.src = avatar;
+            child.style.left = x + '%';
+            child.style.top = y + '%';
+            scene.append(background,child);
+            option.append(scene);
+            choices.append(option);
+          });
+          panel.append(choices);
+        } else {
+          const scene = element('div','m14-scene h11-gesture-scene');
+          scene.append(image);
+          art.replaceChildren(scene);
+          const alignStep = step === 1;
+          let imamReady = false;
+          const target = button('', event => {
+            if (event.detail === 0) apply();
+          },alignStep ? 'm14-child m14-draggable' : 'm14-bow-target m14-draggable');
+          target.setAttribute('aria-label',alignStep ? hints[2] : bow);
+          if (alignStep) {
+            const child = element('img');
+            child.src = avatar;
+            child.alt = '';
+            target.append(child);
+            const line = element('span','m14-guide');
+            line.setAttribute('aria-hidden','true');
+            scene.append(line);
+          } else {
+            target.textContent = '↓';
+            const cue = new Image();
+            cue.src = 'assets/m14/imam-bows.webp';
+            const waitForImam = new Promise(resolve => setTimeout(resolve,950));
+            Promise.all([waitForImam,cue.decode()]).then(()=>{
+              if (!dialog.open || !image.isConnected) return;
+              show(2);
+              imamReady = true;
+              feedback.textContent = followText;
+            },()=>{
+              if (dialog.open && image.isConnected) feedback.textContent = retry;
+            });
+          }
+          function apply() {
+            if (!alignStep && !imamReady) {feedback.textContent = hints[4];return;}
+            if (target.disabled) return;
+            target.disabled = true;
+            if (alignStep) target.style.top = '88%';
+            else {
+              show(current.after);
+              target.hidden = true;
             }
-            show(current.after);
-            feedback.textContent = good;
-            for (const choice of choices.children) choice.disabled = true;
-            advance.disabled = false;
-            advance.focus({preventScroll:true});
-          },'l05-back'));
-        });
-        panel.append(element('p','l05-text',current.text),choices,feedback,advance);
+            complete();
+          }
+          let drag;
+          target.addEventListener('pointerdown', event => {
+            if (drag || event.button !== 0 || target.disabled) return;
+            drag = {id:event.pointerId,y:event.clientY};
+            target.setPointerCapture(event.pointerId);
+          });
+          target.addEventListener('pointermove', event => {
+            if (drag?.id !== event.pointerId || target.disabled) return;
+            const delta = event.clientY - drag.y;
+            if (alignStep) {
+              const y = 98 + 100 * delta / scene.getBoundingClientRect().height;
+              target.style.top = Math.max(88,Math.min(98,y)) + '%';
+              if (y <= 90) apply();
+            } else if (delta >= 16) apply();
+          });
+          target.addEventListener('lostpointercapture',()=>{
+            drag = undefined;
+            if (alignStep && !target.disabled) target.style.top = '98%';
+          });
+          scene.append(target);
+        }
+        panel.append(feedback,advance);
       } else {
         panel.append(element('p','l05-text',summary));
         for (const [label,id] of [[rowsRef,722],[imamRef,689]]) {

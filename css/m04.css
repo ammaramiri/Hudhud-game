@@ -4,3 +4,17 @@
 @media(prefers-reduced-motion:reduce){.m04-dialog *{animation:none!important;transition:none!important}}
 /* Physical water flow uses the same coordinate system as each illustrated panel. */
 .m04-hand-flow{position:absolute;left:49.1%;top:28%;width:1.8%;height:24%;pointer-events:none;background:linear-gradient(90deg,#e2fbffb5,#66c6e1c4,#e5ffffb8);border-radius:0 0 35% 35%;z-index:1;animation:m04-flow .6s ease-in-out infinite alternate}.m04-hand-flow::after{content:'';position:absolute;bottom:-2%;left:-170%;width:440%;height:3%;border:2px solid #d2f8fff0;border-radius:50%}.m04-motion-water{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}.m04-droplet{position:absolute;display:block;width:.8%;height:1.8%;border-radius:60%;background:linear-gradient(90deg,#efffff,#81d5ed,#f5ffff);box-shadow:0 0 2px #8ce4ff;opacity:0}.m04-action-caption{position:absolute;bottom:3%;left:4%;right:4%;margin:0;padding:8px 12px;border-radius:12px;background:#fff9edee;color:#23483e;font-size:21px;font-weight:600;line-height:1.5;text-align:center;z-index:4}.m04-dialog .m04-demonstrate{background:#f4cf7d;color:#304b3d;font-weight:700;font-size:22px}.m04-frame[aria-busy=true] .m04-target{opacity:.35}
+
+.m04-dialog .m04-target,
+.m04-dialog .m04-target.is-done {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.m04-dialog .m04-target::after {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff6e5;
+  background: transparent;
+  box-shadow: 0 0 0 1px #322b26;
+}

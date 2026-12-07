@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const art = ['mat','bathroom','sleep','book','mat','mat'];
-  const hotspots = [[78,75],[56,41],[27,67],[46,61],[78,75],[78,75]];
+  const hotspots = [[78,75],[37,48],[27,67],[46,61],[78,75],[78,75]];
   const interaction = {
     ar:['المس العلامة في الصورة لتكشف الموقف.','اكشف الموقف','المس الصنبور لتتدرّب على بدء الوضوء.','أبدأ الوضوء عند الصنبور'],
     en:['Tap the marker in the picture to reveal the situation.','Reveal the situation','Tap the tap handle to practise starting wudu.','Start wudu at the tap'],
@@ -97,7 +97,7 @@
         }));
       } else {
         function hotspot(label, [x,y], action) {
-          const spot = button('＋', action, 'm06-hotspot');
+          const spot = button('', action, 'm06-hotspot');
           spot.setAttribute('aria-label', label);
           spot.style.left = x + '%';
           spot.style.top = y + '%';
@@ -132,14 +132,23 @@
               allowNext();
               return;
             }
-            image.src = 'assets/m06/fountain.webp';
+            image.src = 'assets/m06/fountain-off.webp';
             feedback.textContent = tapHint;
-            const tap = hotspot(tapLabel, [71,58], () => {
-              tap.remove();
-              const water = node('span','m06-water');
-              water.setAttribute('aria-hidden','true');
-              scene.append(water);
-              allowNext();
+            const closeLabel = {
+              ar:'أغلق الصنبور', en:'Turn off the tap', de:'Wasserhahn schließen'
+            }[lang];
+            let flowing = false;
+            const tap = hotspot(tapLabel, [71,55], () => {
+              if (flowing) {
+                image.src = 'assets/m06/fountain-off.webp';
+                tap.remove();
+                allowNext();
+                return;
+              }
+              flowing = true;
+              image.src = 'assets/m06/fountain.webp';
+              tap.setAttribute('aria-label',closeLabel);
+              feedback.textContent = closeLabel;
             });
             tap.focus({preventScroll:true});
           },'l05-back'));

@@ -3,10 +3,10 @@
   const stage = 'h15';
   const scenes = [
     {art:'flush', x:56, y:38},
-    {art:'bin', x:58, y:48},
+    {art:'bin', x:62, y:33},
     {art:'tap', x:54, y:46},
     {art:'wipe', x:50, y:63},
-    {art:'towel', x:37, y:29}
+    {art:'towel', x:63, y:26}
   ];
   const locales = {
     ar:{
@@ -58,20 +58,35 @@
     return node;
   }
 
-  const motionDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const motionErrors = {
-    ar:'تعذّر تحميل الحركة. حاول مرة أخرى.',
-    en:'The movement did not load. Try again.',
-    de:'Die Bewegung konnte nicht geladen werden. Versuch es noch einmal.'
+  const gestures = {bin:['y',1], wipe:['x',0], towel:['y',-1], scrub:['x',0], dry:['x',0], 'brushing-close-up':['x',0]};
+  const dragHints = {
+    ar:{bin:'اسحب المنديل إلى السلّة.',wipe:'اسحب القماش يميناً ويساراً.',towel:'اسحب المنشفة إلى أعلى.',scrub:'حرّك يديك يميناً ويساراً.',dry:'حرّك المنشفة يميناً ويساراً.','brushing-close-up':'حرّك الفرشاة برفق يميناً ويساراً.'},
+    en:{bin:'Drag the paper towel into the bin.',wipe:'Drag the cloth from side to side.',towel:'Drag the towel up.',scrub:'Move your hands from side to side.',dry:'Move the towel from side to side.','brushing-close-up':'Move the brush gently from side to side.'},
+    de:{bin:'Ziehe das Papiertuch in den Mülleimer.',wipe:'Ziehe das Tuch hin und her.',towel:'Ziehe das Handtuch nach oben.',scrub:'Bewege deine Hände hin und her.',dry:'Bewege das Handtuch hin und her.','brushing-close-up':'Bewege die Bürste sanft hin und her.'}
   };
-  function prepareMotion(folder, art) {
-    const variants = art === 'brushing-close-up' || art === 'wipe' ? ['left','right'] : ['done'];
-    return Promise.all(variants.map(async variant => {
-      const frame = new Image();
-      frame.src = `assets/${folder}/${art}-motion-${variant}.webp`;
-      await frame.decode();
-      return frame.src;
-    })).catch(() => null);
+
+  function bindDrag(target, [axis, direction], onStroke) {
+    let drag;
+    target.classList.add('bathroom-drag-target');
+    target.dataset.gesture = axis === 'x' ? '↔' : direction < 0 ? '↑' : '↓';
+    target.addEventListener('pointerdown', event => {
+      if (drag || event.button !== 0 || target.disabled) return;
+      drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
+      target.setPointerCapture(event.pointerId);
+    });
+    target.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId || target.disabled) return;
+      const delta = axis === 'x' ? event.clientX - drag.x : event.clientY - drag.y;
+      target.style.translate = axis === 'x' ? `${Math.max(-24, Math.min(24, delta))}px 0` : `0 ${Math.max(-24, Math.min(24, delta))}px`;
+      if (Math.abs(delta) < 20 || (direction && Math.sign(delta) !== direction)) return;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      onStroke(Math.sign(delta));
+    });
+    target.addEventListener('lostpointercapture', () => {
+      drag = undefined;
+      target.style.translate = '';
+    });
   }
 
   function open({lang = 'ar', onClose, onComplete, lesson} = {}) {
@@ -122,46 +137,43 @@
           render();
         });
         next.disabled = true;
-        let motion = prepareMotion(content.folder,current.art);
-        if (['wipe','brushing-close-up'].includes(current.art)) {
-          img.src = `assets/${content.folder}/${current.art}-motion-left.webp`;
+        const gesture = gestures[current.art];
+        const paired = current.art === 'wipe' || current.art === 'brushing-close-up';
+        const framePath = variant => `assets/${content.folder}/${current.art}-motion-${variant}.webp`;
+        const variants = paired ? ['left','right'] : ['done'];
+        for (const variant of variants) {
+          const preload = new Image();
+          preload.src = framePath(variant);
         }
-        const initialFrame = img.src;
-        const hotspot = button('', async () => {
-          if (hotspot.disabled) return;
-          hotspot.disabled = true;
-          hotspot.hidden = true;
-          feedback.textContent = '';
-          const frames = await motion;
-          if (!dialog.open || !img.isConnected) return;
-          if (!frames) {
-            feedback.textContent = motionErrors[lang];
-            motion = prepareMotion(content.folder,current.art);
-            hotspot.hidden = hotspot.disabled = false;
+        let strokes = 0;
+        let lastDirection = 0;
+        const required = paired || current.art === 'scrub' || current.art === 'dry' ? 2 : 1;
+        function apply(direction) {
+          if (hotspot.disabled || (required > 1 && direction === lastDirection)) return;
+          lastDirection = direction;
+          strokes++;
+          if (paired) img.src = framePath(direction < 0 ? 'left' : 'right');
+          if (strokes < required) {
+            feedback.textContent = `${strokes} / ${required}`;
             return;
           }
-          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-          const sequence = current.art === 'brushing-close-up'
-            ? [frames[0], frames[1], frames[0], frames[1]]
-            : current.art === 'wipe' ? frames
-            : ['scrub','wet','rinse','dry'].includes(current.art)
-              ? [frames[0], initialFrame, frames[0]] : frames;
-          for (const frame of sequence) {
-            img.src = frame;
-            await motionDelay(reduced ? 120 : 280);
-            if (!dialog.open || !img.isConnected) return;
-          }
+          if (!paired) img.src = framePath('done');
+          hotspot.disabled = hotspot.hidden = true;
           feedback.textContent = confirmation;
           progress.value = step + 1;
           next.disabled = false;
           next.focus({preventScroll:true});
+        }
+        const hotspot = button('', event => {
+          if (!gesture || event.detail === 0) apply(lastDirection === 1 ? -1 : 1);
         }, 'bathroom-clean-target');
+        if (gesture) bindDrag(hotspot, gesture, apply);
         hotspot.setAttribute('aria-label', target);
         hotspot.title = target;
         hotspot.style.left = current.x + '%';
         hotspot.style.top = current.y + '%';
         art.append(hotspot);
-        panel.append(element('p', 'l05-text', instruction), feedback, next);
+        panel.append(element('p', 'l05-text', [instruction, dragHints[lang][current.art]].filter(Boolean).join(' ')), feedback, next);
       } else {
         panel.append(element('p', 'l05-text', t.summary), button(t.back, back));
         for (const [label, url] of content.sources || []) {

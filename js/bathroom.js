@@ -94,10 +94,10 @@
       header.append(button(t.back, () => dialog.close(), 'l05-back'), element('strong', '', t.title), progress);
 
       const main = element('main');
-      const art = element('div', 'l04-art h11-art');
+      const art = element('div', 'bathroom-clean-art');
       const img = element('img');
       img.alt = '';
-      img.src = step === t.cards.length ? 'assets/world/bathroom-h4-v2.webp' : 'assets/h14/' + photos[step] + '.webp';
+      img.src = step === t.cards.length ? 'assets/world/bathroom-h4-perspective.webp' : 'assets/h14/' + photos[step] + '.webp';
       art.append(img);
 
       const panel = element('section', 'l05-panel');
@@ -123,29 +123,26 @@
           panel.append(link);
         }
         const actions = element('div', 'l05-actions h11-reading-actions');
-        const motion = ({0:'door',2:'privacy',4:'flush',5:'soap'})[step];
-        const animationFeedback = element('p', 'l05-text');
-        if (motion) animationFeedback.setAttribute('role','status');
-        const next = button(step === t.cards.length - 1 ? card[2] + ' · ' + t.finish : card[2], async () => {
-          if (!motion) {advance();return;}
-          if (next.disabled) return;
-          next.disabled = true;
-          animationFeedback.textContent = '';
+        const motion = ({0:['door',55,40],2:['privacy',58,52],4:['flush',56,24],5:['soap',46,57]})[step];
+        const continueLabel = {ar:'أكمل',en:'Continue',de:'Weiter'}[lang];
+        const next = button(step === t.cards.length - 1 ? card[2] + ' · ' + t.finish : motion ? continueLabel : card[2], advance);
+        if (motion) {
+          const [name,x,y] = motion;
           const frame = new Image();
-          frame.src = `assets/h14/${motion}-motion-done.webp`;
-          try { await frame.decode(); }
-          catch {
+          frame.src = `assets/h14/${name}-motion-done.webp`;
+          next.disabled = true;
+          const hotspot = button('', () => {
+            img.src = frame.src;
+            hotspot.hidden = hotspot.disabled = true;
             next.disabled = false;
-            animationFeedback.textContent = {ar:'تعذّر تحميل الحركة. حاول مرة أخرى.',en:'The movement did not load. Try again.',de:'Die Bewegung konnte nicht geladen werden. Versuch es noch einmal.'}[lang];
-            return;
-          }
-          if (!dialog.open || !img.isConnected) return;
-          img.src = frame.src;
-          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-          await new Promise(resolve => setTimeout(resolve, reduced ? 180 : 650));
-          if (dialog.open && img.isConnected) advance();
-        });
-        if (motion) panel.append(animationFeedback);
+            next.focus({preventScroll:true});
+          },'bathroom-clean-target');
+          hotspot.setAttribute('aria-label',card[2]);
+          hotspot.style.left = x + '%';
+          hotspot.style.top = y + '%';
+          art.append(hotspot);
+          panel.append(element('p','l05-text',{ar:'المس العلامة داخل الصورة.',en:'Tap the marker in the picture.',de:'Tippe auf die Markierung im Bild.'}[lang]));
+        }
         actions.append(next);
         if (card[3]) {
           const feedback = element('p', 'l05-text');

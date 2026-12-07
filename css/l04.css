@@ -59,3 +59,49 @@
 @media(max-width:700px),(orientation:portrait){
   .h11-dialog .h11-art img{max-height:min(36dvh,360px)}
 }
+
+.h11-gesture-scene {
+  position: relative;
+  width: min(100%, 38dvh, 500px);
+  margin-inline: auto;
+}
+.h11-dialog .h11-gesture-scene img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.h11-scene-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 48%;
+  padding: .3em .6em;
+  border: 2px solid #fff6e5;
+  border-radius: 12px;
+  background: #205b4f;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  touch-action: none;
+  cursor: pointer;
+}
+.h11-scene-control:disabled { visibility: hidden; }
+.h11-scene-control:focus-visible { outline: 3px solid #322b26; outline-offset: 3px; }
+
+.m12-dialog .m12-group { display: grid; gap: .35rem; justify-items: center; }
+.m12-tiles { display: flex; gap: .35rem; }
+.m12-tiles span { width: .85rem; height: 1.15rem; border-radius: .35rem; background: #d7bc84; }
+.m12-dialog .m12-group.is-matched { opacity: 1; background: #dcedd5; border-color: #205b4f; }
+.m14-picture-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; width: 100%; }
+.m14-picture-choice { padding: .18rem; border: 2px solid #c6b38b; border-radius: .65rem; background: #fff6e5; cursor: pointer; min-width: 0; }
+.m14-picture-choice.is-matched { border-color: #205b4f; outline: 2px solid #205b4f; }
+.m14-scene { display: block; position: relative; overflow: hidden; border-radius: .65rem; }
+.m14-scene > img:first-child { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.m14-scene .m14-child { position: absolute; width: 17%; height: auto; left: 50%; top: 98%; transform: translate(-50%,-100%); background: transparent; padding: 0; border: 0; z-index: 1; }
+.m14-child img { display: block; width: 100%; height: auto; }
+.m14-draggable { touch-action: none; cursor: grab; }
+.m14-guide { position: absolute; inset: 87% 38% auto; border-top: 3px dashed #fff6e5; }
+.m14-bow-target { position: absolute; top: 74%; left: 50%; transform: translate(-50%,-50%); width: 48px; height: 48px; border: 2px solid #fff6e5; border-radius: 50%; background: #205b4f; color: white; font: bold 24px system-ui; }
+.m14-draggable:focus-visible { outline: 3px solid #205b4f; outline-offset: 3px; }
