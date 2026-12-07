@@ -111,8 +111,15 @@ const meaning={
 if(meaning)n.append(el('span','prayer-meaning',meaning));
 return n;}
 function scan(e){const a=current();if(!a.points||a.kind==='ears')return;const r=frameBox.getBoundingClientRect();if(!r.width)return;const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;for(let i=0;i<a.points.length;i++){const p=a.points[i];if(Math.hypot(x-p[0],y-p[1])<10)mark(i);}}
-async function load(){if(busy)return;busy=true;failed=false;render();const id=epoch;try{await Promise.all(['station','hands','arms','head','feet','mouth','nose','ears'].map(name=>new Promise((resolve,reject)=>{const im=new Image();im.onload=resolve;im.onerror=reject;im.src=asset(name);})));if(id!==epoch)return;loaded=true;}catch{if(id===epoch)failed=true;}finally{if(id===epoch){busy=false;render();}}}
+let preloaded;
+function prepareArt(){
+ preloaded??=Promise.all(['station','hands','arms','head','feet','mouth','nose','ears'].map(async name=>{
+  const image=new Image();image.src=asset(name);await image.decode();return image;
+ })).catch(error=>{preloaded=null;throw error;});
+ return preloaded;
+}
+async function load(){if(busy)return;busy=true;failed=false;render();const id=epoch;try{await prepareArt();if(id!==epoch)return;loaded=true;}catch{if(id===epoch)failed=true;}finally{if(id===epoch){busy=false;render();}}}
 async function open(options={}){opts=options;lang=L[options.lang]?options.lang:'ar';muted=options.muted!==false;message='';read();earned ||= !!state.earned || state.complete || state.bestStars>0;state={...fresh(),bestStars:state.bestStars};oldFocus=document.activeElement;if(!dialog){dialog=el('dialog','m04-dialog');document.body.append(dialog);dialog.addEventListener('close',()=>{save();observer?.disconnect();epoch++;cancelAnimationFrame(motionFrame);playing=false;busy=false;opts.onClose?.();oldFocus?.focus?.({preventScroll:true});});}dialog.setAttribute('aria-label',c().title);if(!dialog.open)dialog.showModal();render();if(!loaded)await load();}
 window.addEventListener?.('resize',()=>{if(dialog?.open)fit();});
-window.HUDHUDM04={open,getState:()=>JSON.parse(JSON.stringify(state))};
+window.HUDHUDM04={open,preload:()=>prepareArt().catch(()=>{}),getState:()=>JSON.parse(JSON.stringify(state))};
 })();

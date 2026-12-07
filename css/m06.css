@@ -1,0 +1,44 @@
+:is(.m06-dialog,.m08-dialog) .m06-scene {
+  position: relative;
+  width: min(100%, 36dvh, 360px);
+  margin-inline: auto;
+}
+:is(.m06-dialog,.m08-dialog) .m06-scene img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1;
+}
+.m06-dialog .l05-actions[hidden] { display: none; }
+.m06-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #fff6e5;
+  border-radius: 50%;
+  background: #205b4f;
+  color: #fff;
+  font: bold 24px/1 system-ui;
+  cursor: pointer;
+}
+.m06-hotspot:focus-visible { outline: 3px solid #322b26; outline-offset: 3px; }
+.m06-water {
+  position: absolute;
+  pointer-events: none;
+  left: 67%;
+  top: 63%;
+  width: 2.4%;
+  height: 10%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(#fff 0 3px, #bee4ea 3px 6px, transparent 6px 9px);
+  animation: m06-water 420ms ease-out 3;
+}
+@keyframes m06-water {
+  from { transform: translateY(-20%); opacity: .35; }
+  to { transform: translateY(28%); opacity: .9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m06-water { animation: none; }
+}

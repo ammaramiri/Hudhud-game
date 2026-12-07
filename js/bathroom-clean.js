@@ -10,7 +10,7 @@
   ];
   const locales = {
     ar:{
-      title:'أترك الحمّام نظيفاً', back:'إلى الحمّام', next:'التالي', finish:'أنهي المرحلة',
+      title:'أترك الحمّام نظيفاً', back:'إلى الحمّام', next:'أكمل', finish:'أنهي المرحلة',
       done:'الحمّام جاهز لمن يأتي بعدي', summary:'المرحاض نظيف، والصنبور مغلق، والمغسلة جافة، والمنشفة في مكانها.',
       steps:[
         ['أسحب السيفون','اضغط على زر السيفون بعد استخدام المرحاض.','زر السيفون','تمّ السحب.'],
@@ -21,7 +21,7 @@
       ]
     },
     en:{
-      title:'I leave the bathroom clean', back:'Back to the bathroom', next:'Next', finish:'Finish',
+      title:'I leave the bathroom clean', back:'Back to the bathroom', next:'Continue', finish:'Finish',
       done:'The bathroom is ready for the next person', summary:'The toilet is clean, the tap is off, the counter is dry, and the towel is back in place.',
       steps:[
         ['Flush the toilet','Press the flush button after using the toilet.','Flush button','You flushed the toilet.'],
@@ -56,6 +56,22 @@
     node.type = 'button';
     node.addEventListener('click', action);
     return node;
+  }
+
+  const motionDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const motionErrors = {
+    ar:'تعذّر تحميل الحركة. حاول مرة أخرى.',
+    en:'The movement did not load. Try again.',
+    de:'Die Bewegung konnte nicht geladen werden. Versuch es noch einmal.'
+  };
+  function prepareMotion(folder, art) {
+    const variants = art === 'brushing-close-up' || art === 'wipe' ? ['left','right'] : ['done'];
+    return Promise.all(variants.map(async variant => {
+      const frame = new Image();
+      frame.src = `assets/${folder}/${art}-motion-${variant}.webp`;
+      await frame.decode();
+      return frame.src;
+    })).catch(() => null);
   }
 
   function open({lang = 'ar', onClose, onComplete, lesson} = {}) {
@@ -106,9 +122,35 @@
           render();
         });
         next.disabled = true;
-        const hotspot = button('', () => {
+        let motion = prepareMotion(content.folder,current.art);
+        if (['wipe','brushing-close-up'].includes(current.art)) {
+          img.src = `assets/${content.folder}/${current.art}-motion-left.webp`;
+        }
+        const initialFrame = img.src;
+        const hotspot = button('', async () => {
+          if (hotspot.disabled) return;
           hotspot.disabled = true;
-          hotspot.textContent = '✓';
+          hotspot.hidden = true;
+          feedback.textContent = '';
+          const frames = await motion;
+          if (!dialog.open || !img.isConnected) return;
+          if (!frames) {
+            feedback.textContent = motionErrors[lang];
+            motion = prepareMotion(content.folder,current.art);
+            hotspot.hidden = hotspot.disabled = false;
+            return;
+          }
+          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+          const sequence = current.art === 'brushing-close-up'
+            ? [frames[0], frames[1], frames[0], frames[1]]
+            : current.art === 'wipe' ? frames
+            : ['scrub','wet','rinse','dry'].includes(current.art)
+              ? [frames[0], initialFrame, frames[0]] : frames;
+          for (const frame of sequence) {
+            img.src = frame;
+            await motionDelay(reduced ? 120 : 280);
+            if (!dialog.open || !img.isConnected) return;
+          }
           feedback.textContent = confirmation;
           progress.value = step + 1;
           next.disabled = false;

@@ -97,7 +97,7 @@
       const art = element('div', 'l04-art h11-art');
       const img = element('img');
       img.alt = '';
-      img.src = step === t.cards.length ? 'assets/world/bathroom-h4.webp' : 'assets/h14/' + photos[step] + '.webp';
+      img.src = step === t.cards.length ? 'assets/world/bathroom-h4-v2.webp' : 'assets/h14/' + photos[step] + '.webp';
       art.append(img);
 
       const panel = element('section', 'l05-panel');
@@ -123,7 +123,30 @@
           panel.append(link);
         }
         const actions = element('div', 'l05-actions h11-reading-actions');
-        actions.append(button(step === t.cards.length - 1 ? card[2] + ' · ' + t.finish : card[2], advance));
+        const motion = ({0:'door',2:'privacy',4:'flush',5:'soap'})[step];
+        const animationFeedback = element('p', 'l05-text');
+        if (motion) animationFeedback.setAttribute('role','status');
+        const next = button(step === t.cards.length - 1 ? card[2] + ' · ' + t.finish : card[2], async () => {
+          if (!motion) {advance();return;}
+          if (next.disabled) return;
+          next.disabled = true;
+          animationFeedback.textContent = '';
+          const frame = new Image();
+          frame.src = `assets/h14/${motion}-motion-done.webp`;
+          try { await frame.decode(); }
+          catch {
+            next.disabled = false;
+            animationFeedback.textContent = {ar:'تعذّر تحميل الحركة. حاول مرة أخرى.',en:'The movement did not load. Try again.',de:'Die Bewegung konnte nicht geladen werden. Versuch es noch einmal.'}[lang];
+            return;
+          }
+          if (!dialog.open || !img.isConnected) return;
+          img.src = frame.src;
+          const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+          await new Promise(resolve => setTimeout(resolve, reduced ? 180 : 650));
+          if (dialog.open && img.isConnected) advance();
+        });
+        if (motion) panel.append(animationFeedback);
+        actions.append(next);
         if (card[3]) {
           const feedback = element('p', 'l05-text');
           feedback.setAttribute('role', 'status');

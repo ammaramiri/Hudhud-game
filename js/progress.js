@@ -15,8 +15,8 @@ importOld();window.HUDHUDProgress={mark,stats,render,isCompleted:(id)=>!!earned[
 (()=>{'use strict';
 const B=new URL('../',document.currentScript.src);
 function addCss(path){const id='hudhud-'+path.replace(/[^a-z0-9]+/gi,'-');if(document.getElementById(id))return;const link=document.createElement('link');link.id=id;link.rel='stylesheet';link.href=new URL(path+'?v=0.37.19',B).href;document.head.append(link)}
-function addJs(path){const version=path==='js/m09-hall.js'?'0.37.25':path==='js/m11.js'?'0.37.22':'0.37.19';return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=new URL(path+'?v='+version,B).href;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
+function addJs(path){const version=(path==='js/m09-hall.js'||path==='js/m12.js'||path==='js/m15.js'||path==='js/m13.js'||path==='js/m14.js')?'0.37.45':path==='js/m11.js'?'0.37.22':'0.37.19';return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=new URL(path+'?v='+version,B).href;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
 addCss('css/neighborhood-hubs.css');addCss('css/n02.css');addCss('css/m09.css');addCss('css/m10.css');addCss('css/m11.css');
-const load=()=>Promise.all([addJs('js/n02.js').then(()=>addJs('js/neighborhood-hubs.js')),Promise.all([addJs('js/m09.js'),addJs('js/m10.js'),addJs('js/m11.js')]).then(()=>addJs('js/m09-hall.js'))]).catch(e=>console.error('HUDHUD optional stage load failed',e));
+const load=()=>Promise.all([addJs('js/n02.js').then(()=>addJs('js/neighborhood-hubs.js')),Promise.all([addJs('js/m09.js'),addJs('js/m10.js'),addJs('js/m11.js'),addJs('js/m12.js'),addJs('js/m15.js'),addJs('js/m13.js'),addJs('js/m14.js')]).then(()=>addJs('js/m09-hall.js'))]).catch(e=>console.error('HUDHUD optional stage load failed',e));
 if(document.getElementById('world-screen')){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();}
 })();

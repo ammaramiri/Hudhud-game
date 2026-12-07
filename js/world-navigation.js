@@ -14,8 +14,8 @@ const layouts={
 };
 
 layouts.bathroom={
- nodes:{gate:[815,970],entry:[830,815],h14:[622,685],h15:[1070,590],h16:[790,390],aisle:[830,560]},
- edges:[['gate','entry'],['entry','h14'],['entry','aisle'],['aisle','h15'],['aisle','h16']],
+ nodes:{gate:[768,979],threshold:[768,900],entry:[768,778],aisle:[768,560],h14:[563,707],h15:[1060,598],h16:[884,403]},
+ edges:[['gate','threshold'],['threshold','entry'],['entry','h14'],['entry','aisle'],['aisle','h15'],['aisle','h16']],
  arrival:'entry'
 };
 layouts.bedroom={
@@ -77,6 +77,11 @@ Object.assign(layouts,{"school": {"nodes": {"gate": [770, 1005], "entry": [770, 
 Object.assign(masks,{"school": [{"id": "front-left-wall", "line": [[0, 930], [600, 930]], "d": "M0 680 L520 720 L520 700 L590 700 L600 910 L530 930 L20 900 Z"}, {"id": "front-right-wall", "line": [[930, 930], [1536, 900]], "d": "M930 700 L1000 700 L1000 720 L1490 680 L1536 750 L1510 900 L930 930 Z"}], "classroom": [{"id": "front-left-wall", "line": [[0, 940], [790, 940]], "d": "M0 825 L745 852 L745 795 L785 795 L790 940 L0 930 Z"}, {"id": "front-right-wall", "line": [[995, 940], [1536, 940]], "d": "M995 795 L1040 795 L1040 852 L1536 852 L1536 940 L995 940 Z"}]});
 layouts.world.nodes.schoolFront=layouts.world.nodes.school;layouts.world.nodes.schoolApproach=[965,295];layouts.world.nodes.school=[965,265];layouts.world.edges=layouts.world.edges.map(([a,b])=>[a==='school'?'schoolFront':a,b==='school'?'schoolFront':b]);layouts.world.edges.push(['schoolFront','schoolApproach'],['schoolApproach','school']);
 Object.assign(layouts,{"play": {"nodes": {"gate": [740, 1000], "entry": [740, 825], "center": [760, 695], "fork": [775, 620], "p1": [580, 650], "p2": [950, 610]}, "edges": [["gate", "entry"], ["entry", "center"], ["center", "fork"], ["fork", "p1"], ["fork", "p2"]], "arrival": "entry"}, "cooperation": {"nodes": {"gate": [10, 540], "entry": [170, 500], "west": [450, 460], "center": [750, 490], "p07": [540, 425], "east": [950, 470], "p06": [1080, 445], "south": [815, 590], "p05": [660, 540], "p08": [855, 695]}, "edges": [["gate", "entry"], ["entry", "west"], ["west", "center"], ["west", "p07"], ["center", "east"], ["east", "p06"], ["center", "south"], ["south", "p05"], ["south", "p08"]], "arrival": "entry"}});
+masks.bathroom=[
+ {id:'front-left',line:[[29,923],[655,907]],d:'M29 842 L614 850 L619 846 L650 846 L655 918 L656 944 L623 946 L620 923 L62 925 Q29 917 29 882 Z'},
+ {id:'front-right',line:[[840,914],[1509,925]],d:'M841 849 L1460 850 L1508 839 L1511 885 Q1502 923 1471 926 L875 925 L873 946 L840 944 L839 910 Z'},
+ {id:'sink',line:[[1166,705],[1430,720]],d:'M1197 347 Q1208 340 1230 341 L1352 342 L1352 380 L1401 409 L1417 580 L1410 622 L1395 708 Q1390 715 1373 714 L1213 714 Q1187 713 1184 692 L1166 525 Z'}
+];
 masks.play=[];masks.cooperation=[];
 layouts.world.nodes.playFront=layouts.world.nodes.play;layouts.world.nodes.play=[1100,680];layouts.world.edges=layouts.world.edges.map(([a,b])=>[a==='play'?'playFront':a,b==='play'?'playFront':b]);layouts.world.edges.push(['playFront','play']);
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -89,7 +94,7 @@ function depthScale(scene,y){
  const base=scene==='world'?.40+.35*depth:.48+.44*depth;
  // Interior artwork uses a closer camera than the outdoor hubs.
  // Scale around the existing feet anchor so paths and occlusion stay aligned.
- const roomScale=scene==='cooperation'?1.2:scene==='classroom'?1.7:scene==='school'?1.35:scene==='giving'?1.35:scene==='market'?1.1:scene==='home'?1.55:scene==='kitchen'?1.9:scene==='quran'?2.3:scene==='knowledge'?2.45:scene==='faith'?1.65:scene==='library'?1.25:1;
+ const roomScale=scene==='cooperation'?1.2:scene==='classroom'?1.7:scene==='school'?1.35:scene==='giving'?1.35:scene==='market'?1.1:scene==='home'?1.55:scene==='kitchen'?1.9:scene==='bathroom'?1.85:scene==='quran'?2.3:scene==='knowledge'?2.45:scene==='faith'?1.65:scene==='library'?1.25:1;
  return base*roomScale;
 }
 window.HUDHUDNavigation={version:2,layouts,masks,nearest,path,behind,configure,depthScale};

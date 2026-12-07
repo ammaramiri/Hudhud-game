@@ -439,8 +439,10 @@ function translate(text, language) {
   function makeImage(image, alt) {
     const img = create('img');
     const revisedSalam = image.source === 'prayer-motion' && image.name.startsWith('salam-');
-    img.dataset.poseSource=window.HUDHUDWardrobe?.sceneArt(character,image.source,image.name) || imageUrl(image)+(revisedSalam?'?v=0.37.11':'');
-    img.poseReady=setPose(img,img.dataset.poseSource);
+    const equippedArt = window.HUDHUDWardrobe?.sceneArt(character,image.source,image.name);
+    img.dataset.poseSource=equippedArt || imageUrl(image)+(revisedSalam?'?v=0.37.11':'');
+    if(equippedArt) img.src=equippedArt;
+    else img.poseReady=setPose(img,img.dataset.poseSource);
     img.alt = t(alt);
     img.width = 1448;
     img.height = 1086;

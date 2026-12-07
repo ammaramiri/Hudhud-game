@@ -11,7 +11,7 @@
     doneArt: 'assets/h15/done.webp',
     locales: {
       ar:{
-        title:'أعتني بنظافتي', back:'إلى الحمّام', next:'التالي', finish:'أنهي المرحلة',
+        title:'أعتني بنظافتي', back:'إلى الحمّام', next:'أكمل', finish:'أنهي المرحلة',
         done:'أيدٍ نظيفة وأسنان نظيفة', summary:'أغسل يديّ بعد الحمّام وقبل الأكل. أفرّش أسناني مرتين كل يوم، إحداهما قبل النوم.',
         steps:[
           ['أبلّل يديّ','أبلّل يديّ بماء جارٍ، ثم أغلق الصنبور.','الماء','ابتلّت يداي.'],
@@ -24,7 +24,7 @@
         ]
       },
       en:{
-        title:'I take care of my hygiene',back:'Back to the bathroom',next:'Next',finish:'Finish',
+        title:'I take care of my hygiene',back:'Back to the bathroom',next:'Continue',finish:'Finish',
         done:'Clean hands and clean teeth',summary:'I wash my hands after using the toilet and before eating. I brush twice a day, including before bed.',
         steps:[
           ['Wet my hands','Wet both hands under running water, then turn off the tap.','Water','My hands are wet.'],
