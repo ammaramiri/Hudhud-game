@@ -89,9 +89,11 @@
         for (const index of indexes) {
           const option = button(t.names[index], () => {
             if (index !== (match ? step : ordered)) {
+              window.HUDHUDSfx?.play('retry');
               feedback.textContent = t.wrong;
               return;
             }
+            window.HUDHUDSfx?.play('correct');
             showScene(scenes[index], true);
             option.textContent = t.names[index] + ' ✓';
             option.disabled = true;
@@ -105,6 +107,7 @@
               Array.from(choices.children).find(item => !item.disabled)?.focus({preventScroll:true});
             }
           }, 'l05-back');
+          option.dataset.sfx = 'custom';
           choices.append(option);
         }
         if (match) panel.append(element('p', 'l05-text', t.clues[step]));

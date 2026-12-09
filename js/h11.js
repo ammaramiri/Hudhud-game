@@ -243,14 +243,20 @@
           const poses = ['sleep-left','sleep-right'].map(bedroomArt);
           preload(poses);
           next.disabled = true;
-          ui.side.forEach((label,index) => {
-            target(label,index === 0 ? 25 : 75,85,() => {
+          const choices = el('div', 'l05-actions h11-side-choices');
+          ui.side.forEach((label, index) => {
+            const choice = button(label, () => {
               show(poses[index]);
+              for (const option of choices.children) {
+                option.setAttribute('aria-pressed', String(option === choice));
+              }
               feedback.textContent = index === 1 ? description : ui.sideRetry;
               next.disabled = index !== 1;
-            });
+            }, 'l05-back');
+            choice.setAttribute('aria-pressed', 'false');
+            choices.append(choice);
           });
-          panel.append(el('h1','',title),el('p','l05-text',ui.sidePrompt),feedback,source,actions);
+          panel.append(el('h1','',title),el('p','l05-text',ui.sidePrompt),choices,feedback,source,actions);
         } else if (card === cards[1]) {
           const poses = ['sleep-palms-apart','sleep-palms-together','sleep-palms-wipe'].map(bedroomArt);
           preload(poses);
@@ -279,6 +285,7 @@
           next.disabled = true;
           const stroke = direction => {
             if (spot.disabled || direction === previous) return;
+            window.HUDHUDSfx?.play(isBed || isFace ? 'cloth' : 'water');
             previous = direction;
             const frame = card.motion ? (strokes % 2 ? 2 : 1) : isBed ? (direction < 0 ? 0 : 1) : 1;
             show(frames[frame]);
@@ -291,6 +298,7 @@
           const spot = target(hint,x,y,
             event => {if (card === sleepActions[0] || event.detail === 0) stroke(previous === 1 ? -1 : 1);},
             card === sleepActions[0] ? '＋' : axis === 'clientY' ? '↕' : '↔');
+          spot.dataset.sfx = 'custom';
           if (card !== sleepActions[0]) bindGesture(spot,axis,stroke);
           panel.append(el('h1','',title),el('p','l05-text',description),el('p','l05-text',hint),feedback,source,actions);
         } else if (card.recall) {

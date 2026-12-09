@@ -137,6 +137,7 @@
             next.disabled = false;
             next.focus({preventScroll:true});
           },'bathroom-clean-target');
+          hotspot.dataset.sfx = {door:'knock',privacy:'shut',flush:'flush',soap:'water'}[name];
           hotspot.setAttribute('aria-label',card[2]);
           hotspot.style.left = x + '%';
           hotspot.style.top = y + '%';

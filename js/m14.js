@@ -111,6 +111,7 @@
           const target = button('', event => {
             if (event.detail === 0) apply();
           },alignStep ? 'm14-child m14-draggable' : 'm14-bow-target m14-draggable');
+          target.dataset.sfx = 'custom';
           target.setAttribute('aria-label',alignStep ? hints[2] : bow);
           if (alignStep) {
             const child = element('img');
@@ -137,6 +138,7 @@
           function apply() {
             if (!alignStep && !imamReady) {feedback.textContent = hints[4];return;}
             if (target.disabled) return;
+            window.HUDHUDSfx?.play(alignStep ? 'place' : 'cloth');
             target.disabled = true;
             if (alignStep) target.style.top = '88%';
             else {

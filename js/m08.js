@@ -94,6 +94,7 @@
         next.disabled = true;
         const complete = () => {
           if (spot.disabled) return;
+          if (wipe) window.HUDHUDSfx?.play('sand');
           if (wipe) image.src = frame(art[step]);
           spot.disabled = true;
           spot.hidden = true;
@@ -105,6 +106,7 @@
           if (!wipe || event.detail === 0) complete();
         },'m06-hotspot');
         if (wipe) {
+          spot.dataset.sfx = 'custom';
           const preload = new Image();
           preload.src = frame(art[step]);
           spot.classList.add('m08-wipe');

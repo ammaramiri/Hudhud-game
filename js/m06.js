@@ -139,6 +139,7 @@
             }[lang];
             let flowing = false;
             const tap = hotspot(tapLabel, [71,55], () => {
+              window.HUDHUDSfx?.play(flowing ? 'shut' : 'water');
               if (flowing) {
                 image.src = 'assets/m06/fountain-off.webp';
                 tap.remove();
@@ -150,6 +151,7 @@
               tap.setAttribute('aria-label',closeLabel);
               feedback.textContent = closeLabel;
             });
+            tap.dataset.sfx = 'custom';
             tap.focus({preventScroll:true});
           },'l05-back'));
         }

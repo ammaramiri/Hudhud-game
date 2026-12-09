@@ -105,3 +105,76 @@
 .m14-guide { position: absolute; inset: 87% 38% auto; border-top: 3px dashed #fff6e5; }
 .m14-bow-target { position: absolute; top: 74%; left: 50%; transform: translate(-50%,-50%); width: 48px; height: 48px; border: 2px solid #fff6e5; border-radius: 50%; background: #205b4f; color: white; font: bold 24px system-ui; }
 .m14-draggable:focus-visible { outline: 3px solid #205b4f; outline-offset: 3px; }
+
+.h11-dialog .h11-side-choices {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .5rem;
+}
+.h11-dialog .h11-side-choices button {
+  inline-size: 100%;
+  min-inline-size: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.h11-dialog .h11-side-choices [aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.m33-dialog .m33-main:not(:has(.l04-art)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.m33-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  width: 100%;
+}
+.m33-choices button {
+  min-width: 0;
+  display: grid;
+  gap: .35rem;
+  align-content: start;
+  justify-items: center;
+}
+.m33-choices img {
+  display: block;
+  width: 100%;
+  max-height: 28dvh;
+  object-fit: contain;
+}
+.m33-choices [aria-pressed="true"] {
+  outline: 2px solid currentColor;
+}
+
+.m34-dialog .l04-art {
+  overflow: hidden;
+}
+.m34-choices:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .5rem;
+  width: 100%;
+}
+.m34-choices button {
+  min-width: 0;
+  overflow-wrap: normal;
+}
+.m34-choices [aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.m34-image-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.m34-image-button:focus-visible {
+  outline: 2px solid #205b4f;
+  outline-offset: -2px;
+}

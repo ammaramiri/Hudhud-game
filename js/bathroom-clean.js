@@ -150,6 +150,8 @@
         const required = paired || current.art === 'scrub' || current.art === 'dry' ? 2 : 1;
         function apply(direction) {
           if (hotspot.disabled || (required > 1 && direction === lastDirection)) return;
+          const sounds = {flush:'flush', tap:'shut', wet:'water', rinse:'water', wipe:'cloth', towel:'cloth', dry:'cloth', scrub:'cloth', 'brushing-close-up':'brush'};
+          window.HUDHUDSfx?.play(sounds[current.art] || 'place');
           lastDirection = direction;
           strokes++;
           if (paired) img.src = framePath(direction < 0 ? 'left' : 'right');
@@ -167,6 +169,7 @@
         const hotspot = button('', event => {
           if (!gesture || event.detail === 0) apply(lastDirection === 1 ? -1 : 1);
         }, 'bathroom-clean-target');
+        hotspot.dataset.sfx = 'custom';
         if (gesture) bindDrag(hotspot, gesture, apply);
         hotspot.setAttribute('aria-label', target);
         hotspot.title = target;

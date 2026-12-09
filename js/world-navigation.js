@@ -84,6 +84,29 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 function nearest(map,p){let best=null;map.edges.forEach(([a,b],i)=>{const A=map.nodes[a],B=map.nodes[b],dx=B[0]-A[0],dy=B[1]-A[1],u=Math.max(0,Math.min(1,((p[0]-A[0])*dx+(p[1]-A[1])*dy)/(dx*dx+dy*dy))),q=[A[0]+u*dx,A[1]+u*dy],d=dist(q,p);if(!best||d<best.d)best={a,b,p:q,d,i};});return best;}
 function path(map,from,to){const s=nearest(map,from),e=nearest(map,to);if(!s||!e)return[];const nodes={...map.nodes,S:s.p,T:e.p},adj=Object.fromEntries(Object.keys(nodes).map(k=>[k,[]]));const link=(a,b)=>{const d=dist(nodes[a],nodes[b]);adj[a].push([b,d]);adj[b].push([a,d]);};map.edges.forEach(([a,b])=>link(a,b));link('S',s.a);link('S',s.b);link('T',e.a);link('T',e.b);if(s.i===e.i)link('S','T');const ds={S:0},prev={},q=new Set(Object.keys(nodes));while(q.size){let u=null;for(const k of q)if(u===null||(ds[k]??Infinity)<(ds[u]??Infinity))u=k;if(!Number.isFinite(ds[u]))return[];q.delete(u);if(u==='T')break;for(const[v,d]of adj[u])if(ds[u]+d<(ds[v]??Infinity)){ds[v]=ds[u]+d;prev[v]=u;}}const out=[];let u='T';while(u!=='S'){if(!u)return[];out.unshift([...nodes[u]]);u=prev[u];}return out;}
 function behind(mask,p){const[a,b]=mask.line;const y=a[1]+(b[1]-a[1])*(p[0]-a[0])/(b[0]-a[0]);return p[1]<y;}
+// Planned lesson markers share existing walkable lanes.
+function addLaneStop(area, from, to, stop, fraction) {
+ const layout=layouts[area];
+ const a=layout.nodes[from],b=layout.nodes[to];
+ layout.nodes[stop]=a.map((value,index)=>value+(b[index]-value)*fraction);
+ const edge=layout.edges.findIndex(([left,right])=>left===from&&right===to);
+ if(edge<0) throw Error('Missing floor lane: '+area);
+ layout.edges.splice(edge,1,[from,stop],[stop,to]);
+}
+addLaneStop('quran','l12','rightEnd','recitationSigns',.72);
+addLaneStop('wudu','center','left','m31',.57);
+addLaneStop('wudu','center','right','m32',.59);
+addLaneStop('home','familyDoor','h5','guardSpeech',.66);
+addLaneStop('home','hall','familyFront','honorParents',.61);
+addLaneStop('school','left','s3','truthfulWitness',.52);
+addLaneStop('school','entry','s2','stopBullying',.43);
+addLaneStop('market','center','q2','honestTrade',.51);
+layouts.faith.nodes.shahada=[770,740];
+layouts.faith.edges=layouts.faith.edges.map(edge=>edge.map(node=>node==='center'?'shahada':node));
+delete layouts.faith.nodes.center;
+layouts.market.nodes.wealthZakat=[770,685];
+layouts.market.edges=layouts.market.edges.filter(([a,b])=>a!=='entry'||b!=='center');
+layouts.market.edges.push(['entry','wealthZakat'],['wealthZakat','center']);
 function configure(maps){for(const[name,map]of Object.entries(maps)){if(!layouts[name])throw Error('Missing navigation layout: '+name);Object.assign(map,layouts[name]);for(const[a,b]of map.edges)if(!map.nodes[a]||!map.nodes[b]||dist(map.nodes[a],map.nodes[b])<.01)throw Error('Invalid floor lane: '+name);}}
 function depthScale(scene,y){
  if(scene==='bathroom')return .58+Math.max(0,Math.min(1,(y-550)/430))*.88;

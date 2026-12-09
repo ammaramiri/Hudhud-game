@@ -29,10 +29,47 @@ function open(options={}){close();if(titles[options.lang])roomLang=options.lang;
 const head=element('header','m09-hall-head');head.append(button(t.back,()=>{close();roomLang=undefined;document.getElementById('world-view')?.focus({preventScroll:true});},''),element('h2','',t.hall));d.append(head);
 const scene=element('div','m09-hall-map');const picture=element('img');picture.src='assets/m09/hall-v1.webp';picture.alt=t.hall;scene.append(picture);
 const coords=[[18,72],[40,53],[50,75],[21,37],[79,38],[66,62],[50,29]],ids=['M09','M10','M11','M12','M13','M14','M15'];let pathEl=null;
+const additionalStages = [
+  {id:'M33', point:[26,55], ar:'أركان الصلاة', de:'Säulen des Gebets', en:'Pillars of prayer'},
+  {id:'M34', point:[78,78], ar:'مبطلات الصلاة', de:'Was das Gebet ungültig macht', en:'What invalidates prayer'}
+];
+const plannedNotice = element('p','');
+plannedNotice.hidden = true;
+plannedNotice.setAttribute('role','status');
+function additionalButton(stage, mapPin = false) {
+  const lesson = window['HUDHUD' + stage.id];
+  const done = window.HUDHUDProgress?.isCompleted?.(stage.id.toLowerCase());
+  const name = stage[l] + (lesson ? (done ? ' ✓' : '') : ' — ' + t.soon);
+  const b = button(mapPin ? (done ? '✓' : '') : name, () => {
+    if (lesson) {
+      launchPreparation(stage.id, lesson);
+      return;
+    }
+    plannedNotice.hidden = false;
+    plannedNotice.textContent = name;
+  }, lesson ? 'is-playable' : '');
+  b.dataset.stage = stage.id;
+  b.setAttribute('aria-label', name);
+  return b;
+}
 function showPath(){if(pathEl){pathEl.scrollIntoView({block:'nearest'});return;}pathEl=element('div','');d.append(pathEl);addPath(pathEl,t);}
 
-coords.forEach((p,i)=>{const playable=i<=2||(i===3&&!!window.HUDHUDM12)||(i===4&&!!window.HUDHUDM13)||(i===5&&!!window.HUDHUDM14)||(i===6&&!!window.HUDHUDM15);const label=(playable&&window.HUDHUDProgress?.isCompleted?.(ids[i].toLowerCase())?t.done+' ':'')+t.stages[i];const b=button(playable&&window.HUDHUDProgress?.isCompleted?.(ids[i].toLowerCase())?'✓':'',()=>{if(i===0)launchM09();else if(i===1)launchM10();else if(i===2){showPath()}else if(i===3)launchM12();else if(i===4)launchPreparation('M13',window.HUDHUDM13);else if(i===5)launchPreparation('M14',window.HUDHUDM14);else if(i===6)launchPreparation('M15',window.HUDHUDM15)},playable?'is-playable':'');b.setAttribute('aria-label',label);b.title=label;b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.disabled=!playable&&i!==2;scene.append(b)});d.append(scene);
-const list=element('section','m09-hall-list');ids.forEach((id,i)=>{const playable=i<=2||(i===3&&!!window.HUDHUDM12)||(i===4&&!!window.HUDHUDM13)||(i===5&&!!window.HUDHUDM14)||(i===6&&!!window.HUDHUDM15);const done=playable&&window.HUDHUDProgress?.isCompleted?.(id.toLowerCase());const b=button(`${t.stages[i]}${done?' ✓':playable?'':' — '+t.soon}`,()=>{if(i===0)launchM09();else if(i===1)launchM10();else if(i===2){showPath()}else if(i===3)launchM12();else if(i===4)launchPreparation('M13',window.HUDHUDM13);else if(i===5)launchPreparation('M14',window.HUDHUDM14);else if(i===6)launchPreparation('M15',window.HUDHUDM15)},playable?'is-playable':'');b.disabled=!playable&&i!==2;b.dataset.stage=id;list.append(b)});d.append(list);
+coords.forEach((p,i)=>{const playable=i<=2||(i===3&&!!window.HUDHUDM12)||(i===4&&!!window.HUDHUDM13)||(i===5&&!!window.HUDHUDM14)||(i===6&&!!window.HUDHUDM15);const label=(playable&&window.HUDHUDProgress?.isCompleted?.(ids[i].toLowerCase())?t.done+' ':'')+t.stages[i];const b=button(playable&&window.HUDHUDProgress?.isCompleted?.(ids[i].toLowerCase())?'✓':'',()=>{if(i===0)launchM09();else if(i===1)launchM10();else if(i===2){showPath()}else if(i===3)launchM12();else if(i===4)launchPreparation('M13',window.HUDHUDM13);else if(i===5)launchPreparation('M14',window.HUDHUDM14);else if(i===6)launchPreparation('M15',window.HUDHUDM15)},playable?'is-playable':'');b.setAttribute('aria-label',label);b.title=label;b.style.left=p[0]+'%';b.style.top=p[1]+'%';b.disabled=!playable&&i!==2;scene.append(b)});
+for (const stage of additionalStages) {
+  const pin = additionalButton(stage, true);
+  pin.title = pin.getAttribute('aria-label');
+  pin.style.left = stage.point[0] + '%';
+  pin.style.top = stage.point[1] + '%';
+  scene.append(pin);
+}
+d.append(scene);
+const list=element('section','m09-hall-list');ids.forEach((id,i)=>{const playable=i<=2||(i===3&&!!window.HUDHUDM12)||(i===4&&!!window.HUDHUDM13)||(i===5&&!!window.HUDHUDM14)||(i===6&&!!window.HUDHUDM15);const done=playable&&window.HUDHUDProgress?.isCompleted?.(id.toLowerCase());const b=button(`${t.stages[i]}${done?' ✓':playable?'':' — '+t.soon}`,()=>{if(i===0)launchM09();else if(i===1)launchM10();else if(i===2){showPath()}else if(i===3)launchM12();else if(i===4)launchPreparation('M13',window.HUDHUDM13);else if(i===5)launchPreparation('M14',window.HUDHUDM14);else if(i===6)launchPreparation('M15',window.HUDHUDM15)},playable?'is-playable':'');b.disabled=!playable&&i!==2;b.dataset.stage=id;list.append(b)});
+for (const stage of additionalStages) {
+  const entry = additionalButton(stage);
+  if (stage.id === 'M33') list.insertBefore(entry, list.children[2]);
+  else list.insertBefore(entry, list.children[4]);
+}
+d.append(list, plannedNotice);
 d.addEventListener('cancel',e=>{e.preventDefault();close();roomLang=undefined;document.getElementById('world-view')?.focus({preventScroll:true});});document.body.append(d);modal=d;d.showModal();if(options.path)showPath();if(options.focusStage)list.querySelector(`[data-stage="${options.focusStage}"]`)?.focus();return true}
 // Capture clicks on the M-3 marker and the existing map overview; existing scene geometry is unchanged.
 function intercept(e){if(window.HUDHUDWorld?.getState().active)return;const hit=e.target.closest?.('.mosque-stage-marker[data-area="mosque"][data-stage="m3"], #destinations [data-destination="m3"]');if(!hit)return;
