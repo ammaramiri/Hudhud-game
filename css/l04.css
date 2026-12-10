@@ -178,3 +178,193 @@
   outline: 2px solid #205b4f;
   outline-offset: -2px;
 }
+
+.m31-touch {
+  touch-action: pan-y;
+}
+.m31-dialog .l04-art {
+  overflow: hidden;
+}
+.m31-dialog [hidden] {
+  display: none;
+}
+
+.m31-dialog .m31-target-scene {
+  position: relative;
+  width: min(100%, 38dvh, 500px);
+  margin-inline: auto;
+}
+.m31-dialog .m31-target-scene img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.m31-targets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.m31-dialog .m31-targets button {
+  position: absolute;
+  top: 71%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  padding: .25em .55em;
+  min-height: 36px;
+  min-width: 32px;
+  background: #fff6e5;
+  color: #205b4f;
+  border: 2px solid #205b4f;
+}
+.m31-dialog .m31-drop-scene button {
+  top: 58%;
+  min-width: 30px;
+  padding-inline: .35em;
+}
+.m31-targets button[aria-pressed="true"] {
+  outline: 2px solid #205b4f;
+  outline-offset: 2px;
+}
+
+.m07-scene {
+  position: relative;
+  width: min(100%, 38dvh, 500px);
+  margin-inline: auto;
+}
+.m07-dialog .m07-scene img {
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.m07-stream {
+  display: none;
+  position: absolute;
+  left: 65.8%;
+  top: 63.5%;
+  height: 7%;
+  width: 1.1%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(90deg, #70bec4bd, #f3ffffe8, #539da8bd);
+  pointer-events: none;
+}
+.m07-scene[data-flow="1"] .m07-stream,
+.m07-scene[data-flow="2"] .m07-stream { display: block; }
+.m07-scene[data-flow="2"] .m07-stream {
+  width: 2.8%;
+  height: 11%;
+  transform: translateX(-25%);
+}
+.m07-dialog .m07-wash {
+  position: absolute;
+  left: 68%;
+  top: 75%;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #205b4f;
+  border-radius: 1rem;
+  padding: .3rem .6rem;
+  background: #fff6e5;
+  color: #205b4f;
+}
+.m07-controls {
+  display: grid;
+  gap: .45rem;
+  width: 100%;
+}
+.m07-dialog [hidden] { display: none; }
+
+.m05-dialog .m05-main:not(:has(.l04-art)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.m05-slots, .m05-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  gap: .35rem;
+  padding-inline: 0;
+  margin: 0;
+}
+.m05-options-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.m05-slots li {
+  list-style: none;
+  border: 2px dashed #91a581;
+  border-radius: .6rem;
+  min-height: 3.2rem;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-size: .82rem;
+}
+.m05-dialog .m05-card {
+  min-width: 0;
+  padding: .3rem;
+  font-size: clamp(.78rem, 3vw, 1rem);
+  overflow-wrap: normal;
+  display: grid;
+  gap: .2rem;
+  align-content: start;
+}
+.m05-slots img, .m05-card img {
+  display: block;
+  width: 100%;
+  max-height: 14dvh;
+  object-fit: contain;
+}
+.m05-scene {
+  position: relative;
+  width: min(100%, 38dvh, 500px);
+  margin-inline: auto;
+}
+.m05-dialog .m05-scene img { width: 100%; max-height: none; }
+.m05-heel {
+  position: absolute;
+  left: 20%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  min-height: 44px;
+  padding: .3rem .6rem;
+  border: 2px solid #205b4f;
+  border-radius: 1rem;
+  background: #fff6e5;
+  color: #205b4f;
+}
+.m05-heel-wet::after {
+  content: '';
+  position: absolute;
+  left: 15%;
+  top: 55%;
+  width: 10%;
+  height: 10%;
+  pointer-events: none;
+  border: 3px solid #237d84;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff6e5;
+}
+@media (max-width: 430px) {
+  .m05-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .m05-options-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.m01-dialog .m01-main:not(:has(.l04-art)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.m01-dialog [hidden] { display: none; }
+.m01-door {
+  position: relative;
+}
+.m01-door-label {
+  display: block;
+  width: fit-content;
+  margin: .4rem auto 0;
+  padding: .4rem .8rem;
+  border-radius: .75rem;
+  background: #e9eedc;
+  color: #205b4f;
+  font-weight: bold;
+}
+.m01-dialog [aria-pressed="true"] {
+  outline: 2px solid #205b4f;
+  outline-offset: -2px;
+}

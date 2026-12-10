@@ -128,3 +128,54 @@
 .m09-header .m09-title{min-width:0;overflow-wrap:anywhere}
 .m09-header .m09-back{max-width:45%;overflow-wrap:anywhere}
 .m09-header .m09-count{flex:0 0 auto;min-width:max-content;white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;text-align:center}
+
+.m35-main{display:grid;gap:12px;padding:14px;max-width:660px;margin:auto}
+.m35-main h3,.m35-copy{margin:0;line-height:1.55}
+.m35-main img{width:100%;max-height:46vh;object-fit:contain;display:block;border-radius:12px}
+.m35-map{position:relative}
+.m35-map img{max-height:none}
+.m35-pins{position:absolute;inset:auto 0 15% 0;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 16%;gap:12%}
+.m35-main button{min-height:44px;background:#fffaf1;border:1px solid #dcc8a8;border-radius:12px;color:#322b26;font:600 16px/1.35 system-ui,Tahoma,sans-serif;padding:9px}
+.m35-main button.is-playable{background:#237d6b;color:#fffdf6}
+.m35-main button:disabled{opacity:.62}
+.m35-action img{margin-bottom:7px}
+
+.m36-art{display:block;width:100%;height:clamp(115px,26vh,250px);object-fit:cover;object-position:center 63%}
+.m36-main{display:grid;gap:12px;padding:14px;max-width:660px;margin:auto;text-align:center}
+.m36-main h3,.m36-main p{margin:0;line-height:1.55}
+.m36-main progress{width:100%;accent-color:#237d6b}
+.m36-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.m36-slot,.m36-obligatory,.m36-primary{min-height:44px;border-radius:12px;padding:8px;font:600 15px/1.35 system-ui,Tahoma,sans-serif}
+.m36-slot{display:grid;justify-items:center;gap:5px;border:2px dashed #93a87e;background:#fffaf1;color:#322b26}
+.m36-obligatory{display:grid;place-items:center;background:#f2dfc0;color:#322b26}
+.m36-card{display:inline-grid;justify-items:center;gap:4px;padding:5px 8px;border-radius:9px;background:#dce7d4;color:#322b26;font-weight:700}
+.m36-dots{display:flex;gap:4px}
+.m36-dots span{width:6px;height:6px;border-radius:50%;background:#237d6b}
+.m36-primary{background:#237d6b;color:white;border:0}
+.m36-primary:disabled{opacity:.52}
+.m36-feedback{min-height:1.55em}
+
+.ramadan-main{display:grid;gap:12px;padding:14px;max-width:660px;margin:auto;text-align:center}
+.ramadan-main p,.ramadan-main h3{margin:0;line-height:1.55}
+.ramadan-main progress{width:100%;accent-color:#237d6b}
+.ramadan-sky{position:relative}
+.ramadan-sky img{width:100%;display:block;border-radius:12px}
+.ramadan-moon{position:absolute;left:77.3%;top:30%;transform:translate(-50%,-50%);width:max(44px,9%);height:max(44px,14%);border:0;border-radius:50%;background:transparent;color:transparent;font-size:0}
+.ramadan-moon.is-found{outline:2px solid #ffc94a}
+.ramadan-moon:focus-visible{outline:3px solid #ffc94a}
+.ramadan-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ramadan-months span{padding:10px 4px;border-radius:9px;background:#f2dfc0}
+.ramadan-months .ramadan-slot{border:2px dashed #93a87e}
+.ramadan-months .is-filled{background:#dce7d4}
+.ramadan-main .m36-card{justify-self:center;min-height:44px;min-width:110px;border:1px solid #93a87e;padding:9px}
+.ramadan-main .m36-card[hidden]{display:none}
+
+.ramadan-fast-art{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.ramadan-fast-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ramadan-fast-slider{width:100%;min-height:44px;accent-color:#237d6b}
+.ramadan-fast-status{min-height:1.55em}
+.ramadan-fast-prep{position:relative}
+.ramadan-fast-food{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:20px;min-width:44px;min-height:44px;background:transparent;color:transparent;font-size:0}
+.ramadan-fast-food.food-0{left:42%;top:82%;width:41%;height:21%}
+.ramadan-fast-food.food-1{left:71%;top:75%;width:15%;height:30%}
+.ramadan-fast-food:is(:focus-visible,.is-picked){outline:2px solid #ffc94a}

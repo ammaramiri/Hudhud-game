@@ -31,7 +31,9 @@ const scene=element('div','m09-hall-map');const picture=element('img');picture.s
 const coords=[[18,72],[40,53],[50,75],[21,37],[79,38],[66,62],[50,29]],ids=['M09','M10','M11','M12','M13','M14','M15'];let pathEl=null;
 const additionalStages = [
   {id:'M33', point:[26,55], ar:'أركان الصلاة', de:'Säulen des Gebets', en:'Pillars of prayer'},
-  {id:'M34', point:[78,78], ar:'مبطلات الصلاة', de:'Was das Gebet ungültig macht', en:'What invalidates prayer'}
+  {id:'M34', point:[78,78], ar:'مبطلات الصلاة', de:'Was das Gebet ungültig macht', en:'What invalidates prayer'},
+  {id:'M35', point:[39,36], ar:'سجود السهو', de:'Niederwerfung bei Vergesslichkeit', en:'Prostration of forgetfulness'},
+  {id:'M36', point:[62,42], ar:'السنن الرواتب', de:'Regelmäßige Sunna-Gebete', en:'Regular Sunnah prayers'}
 ];
 const plannedNotice = element('p','');
 plannedNotice.hidden = true;
@@ -67,7 +69,8 @@ const list=element('section','m09-hall-list');ids.forEach((id,i)=>{const playabl
 for (const stage of additionalStages) {
   const entry = additionalButton(stage);
   if (stage.id === 'M33') list.insertBefore(entry, list.children[2]);
-  else list.insertBefore(entry, list.children[4]);
+  else if (stage.id === 'M34') list.insertBefore(entry, list.children[4]);
+  else list.append(entry);
 }
 d.append(list, plannedNotice);
 d.addEventListener('cancel',e=>{e.preventDefault();close();roomLang=undefined;document.getElementById('world-view')?.focus({preventScroll:true});});document.body.append(d);modal=d;d.showModal();if(options.path)showPath();if(options.focusStage)list.querySelector(`[data-stage="${options.focusStage}"]`)?.focus();return true}
