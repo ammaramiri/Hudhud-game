@@ -74,9 +74,9 @@ const conductTitles={
 for(const language of Object.keys(conductTitles)) Object.assign(homeNames[language],conductTitles[language]);
 const navigation=window.HUDHUDNavigation;
 navigation.configure(maps);
-const mosqueNames={ar:{mosque:'المسجد',wudu:'موضع الوضوء',m1:'آداب المسجد',m2:'موضع الوضوء',m3:'قاعة الصلاة',m5:'ساحة المواسم',seasons:'ساحة المواسم',ramadan:'رمضان',eidFitr:'عيد الفطر',hajj:'الحج',eidAdha:'عيد الأضحى',m04:'أتوضأ',m05:'أراجع وضوئي',m06:'متى أحتاج إلى وضوء؟',m07:'لا أسرف في ماء الوضوء',m08:'التيمم',m31:'سنن الوضوء',m32:'مبطلات الوضوء',gate:'رجوع'},de:{mosque:'Moschee',wudu:'Waschbereich',m1:'Verhalten in der Moschee',m2:'Waschbereich',m3:'Gebetssaal',m5:'Festzeiten-Hof',seasons:'Festzeiten-Hof',ramadan:'Ramadan',eidFitr:'Eid al-Fitr',hajj:'Hadsch',eidAdha:'Eid al-Adha',m04:'Ich lerne Wudu',m05:'Wudu überprüfen',m06:'Wann brauche ich Wudu?',m07:'Wasser sparen',m08:'Tayammum',m31:'Sunna beim Wudu',m32:'Was das Wudu ungültig macht',gate:'Zurück'},en:{mosque:'Mosque',wudu:'Wudu area',m1:'Mosque manners',m2:'Wudu area',m3:'Prayer hall',m5:'Seasonal courtyard',seasons:'Seasonal courtyard',ramadan:'Ramadan',eidFitr:'Eid al-Fitr',hajj:'Hajj',eidAdha:'Eid al-Adha',m04:'Learning wudu',m05:'Review my wudu',m06:'When do I need wudu?',m07:'Save wudu water',m08:'Tayammum',m31:'Sunnahs of wudu',m32:'What breaks wudu',gate:'Back'}};
+const mosqueNames={ar:{mosque:'المسجد',wudu:'موضع الوضوء',m1:'آداب المسجد',m2:'موضع الوضوء',m3:'قاعة الصلاة',m5:'ساحة المواسم',seasons:'ساحة المواسم',ramadan:'رمضان',eidFitr:'عيد الفطر',hajj:'الحج',eidAdha:'عيد الأضحى',m04:'كيف أتوضأ؟',wuduStart:'ابدأ هنا',m05:'أراجع وضوئي',m06:'متى أحتاج إلى وضوء؟',m07:'لا أسرف في ماء الوضوء',m08:'التيمم',m32:'مبطلات الوضوء',gate:'رجوع'},de:{mosque:'Moschee',wudu:'Waschbereich',m1:'Verhalten in der Moschee',m2:'Waschbereich',m3:'Gebetssaal',m5:'Festzeiten-Hof',seasons:'Festzeiten-Hof',ramadan:'Ramadan',eidFitr:'Eid al-Fitr',hajj:'Hadsch',eidAdha:'Eid al-Adha',m04:'Wie mache ich Wudu?',wuduStart:'Hier starten',m05:'Wudu überprüfen',m06:'Wann brauche ich Wudu?',m07:'Wasser sparen',m08:'Tayammum',m32:'Was das Wudu ungültig macht',gate:'Zurück'},en:{mosque:'Mosque',wudu:'Wudu area',m1:'Mosque manners',m2:'Wudu area',m3:'Prayer hall',m5:'Seasonal courtyard',seasons:'Seasonal courtyard',ramadan:'Ramadan',eidFitr:'Eid al-Fitr',hajj:'Hajj',eidAdha:'Eid al-Adha',m04:'How do I make wudu?',wuduStart:'Start here',m05:'Review my wudu',m06:'When do I need wudu?',m07:'Save wudu water',m08:'Tayammum',m32:'What breaks wudu',gate:'Back'}};
 const mosqueWingEntrances={wudu:'m2',seasons:'m5'};
-const mosqueKeys={seasons:['ramadan','eidFitr','hajj','eidAdha'],mosque:['m1','m2','m3','m5'],wudu:['m04','m05','m06','m07','m08','m31','m32']};
+const mosqueKeys={seasons:['ramadan','eidFitr','hajj','eidAdha'],mosque:['m1','m2','m3','m5'],wudu:['m04','m05','m06','m32','m07','m08']};
 
 const orchardNames={ar:{g01:'رحلة النبتة',g02:'حماية النبات',g03:'الحصاد والمشاركة',g04:'الله خالق كل شيء',planned:'قيد الإعداد',gate:'الحديقة'},de:{g01:'Die Reise der Pflanze',g02:'Pflanzen schützen',g03:'Ernten und teilen',g04:'Allah hat alles erschaffen',planned:'In Vorbereitung',gate:'Garten'},en:{g01:'Plant journey',g02:'Protect plants',g03:'Harvest and share',g04:'Allah created everything',planned:'In preparation',gate:'Garden'}};
 const texts={
@@ -250,7 +250,6 @@ if(scene==='wudu'&&key==='m04')action=openM04;
 if(scene==='mosque'&&key==='m1')action=()=>window.HUDHUDM01.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='wudu'&&key==='m05')action=()=>window.HUDHUDM05.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='wudu'&&key==='m07')action=()=>window.HUDHUDM07.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
-if(scene==='wudu'&&key==='m31')action=()=>window.HUDHUDM31.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='wudu'&&key==='m32')action=()=>window.HUDHUDM32.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='wudu'&&key==='m06')action=()=>window.HUDHUDM06.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='wudu'&&key==='m08')action=()=>window.HUDHUDM08.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
@@ -374,7 +373,12 @@ const markerOffsets={guardSpeech:[-75,-86],honorParents:[0,54],truthfulWitness:[
 for(const b of homeMarkers){const key=b.dataset.stage,p=maps[b.dataset.area].nodes[key],offset=markerOffsets[key]||[0,0];b.hidden=scene!==b.dataset.area;b.style.left=(p[0]+offset[0])+'px';b.style.top=(p[1]-28+offset[1])+'px';b.textContent=homeNames[lang][key]+(availableHomeTargets.includes(key)?'':' · '+orchardNames[lang].planned);}
 if(homeKeys[scene]){$('world-title').textContent=homeNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(['faith','knowledge','quran'].includes(scene))?homeNames[lang].library:(['kitchen','bedroom','bathroom'].includes(scene))?homeNames[lang].home:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}
 }
-function updateLabels(){updateLabelsBase();updateHomeLabels();mosqueEntry.hidden=scene!=='world';mosqueEntry.textContent=mosqueNames[lang].mosque;mosqueEntry.style.left=maps.world.nodes.mosque[0]+'px';mosqueEntry.style.top=(maps.world.nodes.mosque[1]-85)+'px';for(const b of mosqueMarkers){const area=b.dataset.area,key=b.dataset.stage,p=maps[area].nodes[key];b.hidden=scene!==area;b.style.left=p[0]+'px';b.style.top=(p[1]-25)+'px';b.textContent=mosqueNames[lang][key];}
+function updateLabels(){updateLabelsBase();updateHomeLabels();mosqueEntry.hidden=scene!=='world';mosqueEntry.textContent=mosqueNames[lang].mosque;mosqueEntry.style.left=maps.world.nodes.mosque[0]+'px';mosqueEntry.style.top=(maps.world.nodes.mosque[1]-85)+'px';for(const b of mosqueMarkers){const area=b.dataset.area,key=b.dataset.stage,p=maps[area].nodes[key];b.hidden=scene!==area;b.style.left=p[0]+'px';b.style.top=(p[1]-25)+'px';b.textContent=mosqueNames[lang][key];if(area==='wudu'&&key==='m04'){
+ const badge=document.createElement('span');
+ badge.className='wudu-start-label';
+ badge.textContent=mosqueNames[lang].wuduStart;
+ b.prepend(badge);
+}}
 if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='mosque'?t().world:mosqueNames[lang].mosque;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang);}
 function nearbyPlace(){
 if(scene==='world'&&!route.length&&distance(pos,maps.world.nodes.play)<80)return 'play';
@@ -506,7 +510,7 @@ function updateChallengeBadges(){
  if(!window.HUDHUDChallenges)return;
  for(const b of [...orchardMarkers,...mosqueMarkers,...homeMarkers]){
   b.querySelector('.hc-complete-label')?.remove();
-  const id=b.dataset.stage;if(!['g04','g01','m04','h06'].includes(id))continue;
+  const id=b.dataset.stage;if(!['g04','g01','h06'].includes(id))continue;
   const label=HUDHUDChallenges.status(id,lang);if(label){const n=document.createElement('span');n.className='hc-complete-label';n.textContent=label;b.append(n);}
  }
 }

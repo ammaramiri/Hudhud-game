@@ -2,11 +2,11 @@
   'use strict';
   const paths = {
     ramadan: [
-      ['أستقبل رمضان — لماذا نصوم؟','Welcome Ramadan — Why do we fast?','Willkommen Ramadan — Warum fasten wir?'],
+      ['لماذا نصوم؟','Why do we fast?','Warum fasten wir?'],
       ['من السحور إلى الإفطار','From suhoor to iftar','Vom Suhur zum Iftar'],
       ['ما الذي يفسد صيامي؟','What breaks my fast?','Was bricht das Fasten?'],
       ['متى يُسمح بالفطر؟','When may I break a fast?','Wann darf ich das Fasten unterbrechen?'],
-      ['رمضان في يومي','Ramadan in my day','Ramadan in meinem Alltag']
+      ['يوم في رمضان','A day in Ramadan','Ein Tag im Ramadan']
     ],
     eidFitr: [
       ['أساعد في تجهيز زكاة الفطر','I help prepare Zakat al-Fitr','Ich helfe bei der Zakat al-Fitr'],
@@ -26,6 +26,11 @@
     ar:['إلى ساحة المواسم','قيد الإعداد'],
     en:['Back to the seasonal courtyard','In preparation'],
     de:['Zum Festzeiten-Hof','In Vorbereitung']
+  };
+
+  const lessons = {
+    ramadan: [['m37','HUDHUDRamadanWelcome'],['m38','HUDHUDRamadanFast'],['m39','HUDHUDRamadanBreaks'],['m40','HUDHUDRamadanExemptions'],['m41','HUDHUDRamadanDay']],
+    eidFitr: [['m42','HUDHUDEidFitrZakat'],['m43','HUDHUDEidFitrMorning']]
   };
 
   window.HUDHUDSeasons = {open(lang, path, title) {
@@ -50,12 +55,13 @@
     list.className = 'm09-hall-list';
     for (const [stepIndex,step] of paths[path].entries()) {
       const row = document.createElement('li');
-      const lesson=path==='ramadan'?[window.HUDHUDRamadanWelcome,window.HUDHUDRamadanFast][stepIndex]:null;
+      const [id, handler]=lessons[path]?.[stepIndex] || [];
+      const lesson=window[handler];
       if(lesson){
         const start=document.createElement('button');
         start.type='button';
         start.className='is-playable';
-        start.textContent=step[index]+(window.HUDHUDProgress?.isCompleted(stepIndex===0?'m37':'m38')?' ✓':'');
+        start.textContent=step[index]+(window.HUDHUDProgress?.isCompleted(id)?' ✓':'');
         start.onclick=()=>{
           dialog.close();
           lesson.open(lang,()=>window.HUDHUDSeasons.open(lang,path,title));

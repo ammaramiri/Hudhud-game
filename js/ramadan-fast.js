@@ -28,9 +28,9 @@
       prep:'Den Suhur vorbereiten',before:'Wir essen Suhur vor der Morgendämmerung. Wähle Brot und Wasser für den Tisch.',
       food:['Brot','Wasser'],ready:'Der Suhur ist bereit.',
       timeline:'Schiebe den Regler durch den Tag',times:['Morgendämmerung','Tag','Sonnenuntergang'],
-      scenes:['Es wird hell, bevor die Sonne aufgeht. Jetzt beginnt das Fasten.','Die Sonne steht am Himmel. Du übst mit deiner Familie und wartest auf den Sonnenuntergang.','Die Sonne ist untergegangen. Jetzt ist Zeit für Iftar.'],
+      scenes:['Es dämmert. Jetzt beginnt das Fasten.','Die Sonne steht noch am Himmel.','Die Sonne ist untergegangen. Jetzt ist Zeit für Iftar.'],
       questions:['Was tue ich jetzt?','Wann esse ich Iftar?','Was tue ich jetzt?'],
-      options:[['Das Essen wegstellen','Bei Sonnenaufgang zu fasten beginnen'],['Bei Sonnenuntergang','Mittags'],['Wasser und Datteln für den Iftar vorbereiten','Bis zur Morgendämmerung warten']],
+      options:[['Das Essen wegstellen','Ab Sonnenaufgang fasten'],['Bei Sonnenuntergang','Mittags'],['Wasser und Datteln bereitstellen','Bis zur Morgendämmerung warten']],
       correct:['Das Fasten beginnt in der Morgendämmerung.','Ich warte bis zum Sonnenuntergang.','Die Sonne ist untergegangen. Zeit für Iftar.'],
       retry:'Schau auf die Tageszeit und versuche es noch einmal.',summary:'Suhur vor der Morgendämmerung, Fasten ab der Morgendämmerung und Iftar bei Sonnenuntergang.',source:'Al-Baqara 187'
     }
@@ -100,8 +100,10 @@
       slider.type='range';slider.min=0;slider.max=2;slider.step=1;slider.value=0;
       slider.setAttribute('aria-label',t.timeline);
       const name=element('h3');
-      const scene=element('p');
-      const question=element('h3');
+      const scene=element('span');
+      const question=element('strong');
+      const prompt=element('p','','ramadan-fast-prompt');
+      prompt.append(scene,document.createTextNode(' '),question);
       const actions=element('div','','ramadan-fast-actions');
       const next=button(t.next,summary,'m36-primary');
       const done=new Set();
@@ -113,17 +115,22 @@
         scene.textContent=t.scenes[i];
         question.textContent=t.questions[i];
         status.textContent=done.has(i)?t.correct[i]:'';
+        prompt.hidden=done.has(i);
         showArt(i+1);
         const right=button(t.options[i][0],()=>{
           done.add(i);
           status.textContent=t.correct[i];
+          prompt.hidden=true;
           right.disabled=wrong.disabled=true;
           available=Math.min(i+1,2);
           next.disabled=done.size!==3;
-          if(next.disabled)slider.focus();
+          if(next.disabled)slider.focus({preventScroll:true});
           else next.focus();
         });
-        const wrong=button(t.options[i][1],()=>{status.textContent=t.retry;});
+        const wrong=button(t.options[i][1],()=>{
+          status.textContent=t.retry;
+          prompt.hidden=true;
+        });
         right.disabled=wrong.disabled=done.has(i);
         actions.replaceChildren(...(i===1?[right,wrong]:[wrong,right]));
       }
@@ -132,17 +139,23 @@
         draw();
       };
       next.disabled=true;
-      main.replaceChildren(element('p',t.timeline),slider,name,art,scene,question,actions,status,next);
+      const timelineLabel=element('label',t.timeline,'ramadan-fast-label');
+      timelineLabel.append(slider);
+      main.classList.add('ramadan-timeline');
+      main.replaceChildren(timelineLabel,name,art,prompt,actions,status,next);
       draw();
-      slider.focus();
+      dialog.scrollTop=0;
+      slider.focus({preventScroll:true});
     }
     function summary(){
       const reference=element('a',t.source);
       reference.href='https://quran.com/2/187';
       reference.target='_blank';reference.rel='noopener';
       const finish=button(t.finish,()=>{window.HUDHUDProgress?.mark('m38');dialog.close();},'m36-primary');
+      main.classList.remove('ramadan-timeline');
       main.replaceChildren(element('h3',t.summary),reference,finish);
-      finish.focus();
+      dialog.scrollTop=0;
+      finish.focus({preventScroll:true});
     }
     prepare();
     dialog.showModal();
