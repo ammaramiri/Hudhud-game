@@ -10,7 +10,7 @@
   }
 
   window.HUDHUDRamadanMotion = function createScene({
-    background, prop, label, from, to, width, replacement, result, onDone
+    background, prop, label, from, to, width, replacement, result, foreground, onDone
   }) {
     const stage=document.createElement('div');
     stage.className='ramadan-motion-scene';
@@ -31,6 +31,13 @@
     const sprite=image(prop);
     control.append(sprite);
     stage.append(backgroundImage,target,control);
+
+    if (foreground) {
+      const rim=backgroundImage.cloneNode();
+      rim.className='ramadan-motion-background ramadan-motion-foreground';
+      rim.style.clipPath=foreground;
+      stage.append(rim);
+    }
 
     let activePointer=null;
     let down=null;
@@ -100,7 +107,10 @@
         position(...from);
         return;
       }
-      if (!moved) return;
+      if (!moved) {
+        if (event.pointerType==='touch') finish();
+        return;
+      }
       ignoreClick=true;
       const bounds=stage.getBoundingClientRect();
       const dx=(event.clientX-down[0])/bounds.width*100;

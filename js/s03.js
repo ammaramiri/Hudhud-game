@@ -35,10 +35,10 @@ if(st.offer){const end=el('section','s03-end');end.append(el('h1','',t().done),p
 if(st.round===4){st.best=Math.max(st.best,st.stars);save();const end=el('section','s03-end');end.append(el('h1','',t().done),pic('flowers'),el('p','',t().ending),el('p','s03-score',t().stars+': '+st.stars+' / 3'),el('p','',t().best+': '+st.best+' / 3'),btn('close',t().back,close),btn('replay',t().replay,fresh));d.append(end);return}
 const body=el('div','s03-body'),scene=el('section','s03-scene'),panel=el('section','s03-panel');const bg=el('img','s03-bg');bg.src='assets/s03/presentation-v2.webp';bg.alt='';scene.append(bg);scene.dataset.phase=String(st.phase);
 const board=el('div','s03-board');board.append(el('span','s03-turn',st.phase<3?t().speaker:t().you));if(st.phase<2||reviewing)board.append(pic(ITEMS[st.round]));else board.append(el('p','',st.phase===2?t().finishTalk:t().you));scene.append(board);
-const person=el('img','s03-person');person.src='assets/HUDHUD_HOME_'+(st.round%2?'GIRL':'BOY')+'_CUTOUT_v001.webp';person.alt=t().speaker;scene.append(person);
+const person=el('img','s03-person');person.src='assets/HUDHUD_HOME_'+(st.round%2?'GIRL':'BOY')+'_CUTOUT_v001.webp?v=0.38.0';person.alt=t().speaker;scene.append(person);
 const bubble=el('p','s03-bubble',st.phase===0?t().show[st.round]:st.phase===1?t().more[st.round]:t().finishTalk);scene.append(bubble);if(st.queued&&st.phase<3)scene.append(el('span','s03-requested',t().requested));
 if(st.phase>=3)scene.classList.add('is-my-turn');
-const me=el('img','s03-me');me.src=window.HUDHUDWardrobe?.activeArt(player)||'assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp';me.alt=t().you;scene.append(me);
+const me=el('img','s03-me');me.src=window.HUDHUDWardrobe?.activeArt(player)||'assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp?v=0.38.0';me.alt=t().you;scene.append(me);
 if(st.round>0)panel.append(el('p','s03-progress',t().challenge+' '+st.round+' / 3'));const title=el('h1','',st.phase<2?t().watch:st.phase===2?t().end:st.phase===3?t().myturn:st.phase===4?t().pass:t().good);title.tabIndex=-1;panel.append(title);
 if(st.round===0&&st.phase===0)panel.append(el('p','s03-note',t().lesson));if(st.round===1&&st.phase===0)panel.append(el('p','s03-note',t().rule));
 const actions=el('div','s03-actions');

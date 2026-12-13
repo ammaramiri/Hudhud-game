@@ -4,7 +4,7 @@
  */
 (()=>{'use strict';
 if(window.HUDHUDM09)return;
-const AS='assets/m09/', SAVE='hudhud-m09-v1', PHASES=[0, 1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 13], TOTAL=PHASES.length;
+const AS='assets/m09/', SAVE='hudhud-m09-v1', PHASES=[1, 0, 2, 4, 5, 7, 8, 9, 11, 12, 13], TOTAL=PHASES.length;
 const words={
 ar:{title:'أستعد للصلاة',back:'إلى قاعة الصلاة',next:'أكمل',again:'ألعب مرة أخرى',end:'أصبحت مستعدّاً للصلاة',endDetail:'رتّبت أغراضي، وتحقّقت من الطهارة والوقت والمكان والقبلة. الآن أتهيّأ للعبادة بسكينة.',okay:'أحسنت. ',retry:'جرّب تصرفاً آخر.',move:'المكان المناسب',tap:'المس العنصر أو اسحبه نحو المكان المناسب.',done:'تمّ الترتيب',steps:[
 ['أبدأ بترتيب حقيبتي','وصلت إلى قاعة الصلاة. أين أضع حقيبتي كي لا تعيق المصلّين؟','أضع الحقيبة على الرف، بعيداً عن موضع الصلاة.'],
@@ -43,7 +43,7 @@ function report(s){status=s;const e=dlg?.querySelector('.m09-feedback');if(e)e.t
 function approve(){if(moving||solved)return;solved=true;cache();report(txt().okay+txt().steps[phase][2]);dlg?.querySelector('.m09-next')?.removeAttribute('disabled');dlg?.querySelector('.m09-stage')?.classList.add('is-done')}
 function fail(){report(txt().retry)}
 function close(){if(!dlg)return;const d=dlg;dlg=null;d.close();d.remove();opts.onClose?.()}
-function reset(){phase=0;solved=false;complete=false;sub=0;status='';cache();draw()}
+function reset(){phase=PHASES[0];solved=false;complete=false;sub=0;status='';cache();draw()}
 function advance(){if(!solved||moving)return;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;cache();window.HUDHUDProgress?.mark?.('m09');opts.onComplete?.();draw();return}phase=PHASES[PHASES.indexOf(phase)+1];solved=false;sub=0;status='';cache();draw()}
 function put(node,box,success){if(!node||moving||solved)return;moving=true;const current=dlg,a=node.getBoundingClientRect(),b=box.getBoundingClientRect();node.style.transition='transform .48s ease,opacity .48s ease';node.style.transform=`translate(${Math.round(b.left+b.width/2-a.left-a.width/2)}px,${Math.round(b.top+b.height/2-a.top-a.height/2)}px) scale(.48)`;node.style.opacity='.35';box.classList.add('m09-hit');setTimeout(()=>{if(dlg!==current)return;moving=false;success()},520)}
 function prop(scene,file,cls,x,y,w){const n=img(file,'m09-prop '+cls);n.style.left=x+'%';n.style.top=y+'%';n.style.width=w+'%';scene.append(n);return n}
@@ -54,7 +54,7 @@ node.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id||moving)return
 node.addEventListener('pointerup',e=>{if(!p)return;p=null;node.style.transform='';if(travelled){const r=target.getBoundingClientRect();if(e.clientX>=r.left-42&&e.clientX<=r.right+42&&e.clientY>=r.top-42&&e.clientY<=r.bottom+42)put(node,target,success);else report(txt().tap);}else put(node,target,success)});
 node.addEventListener('pointercancel',()=>{p=null;node.style.transform=''}) ;node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();put(node,target,success)}});
 }
-function choices(panel,entries,correct){const list=create('div','m09-choices');entries.forEach((s,i)=>list.append(button(s,()=>{if(solved||moving)return;i===correct?approve():fail()},'m09-choice')));panel.append(list)}
+function choices(panel,entries,correct){const list=create('div','m09-choices');[0,1].map(i=>(phase%2?i:1-i)).forEach(i=>list.append(button(entries[i],()=>{if(solved||moving)return;i===correct?approve():fail()},'m09-choice')));panel.append(list)}
 function startFinishButton(panel,n){const b=button(txt().next,advance,'m09-next');b.disabled=!solved;panel.append(b)}
 function buildScene(host,panel){const s=create('div','m09-stage');host.append(s);s.append(img('hall-v1.webp','m09-art'));
 const original=`assets/prayer-avatars/${character}-front.webp`;
@@ -69,6 +69,7 @@ switch(phase){
   const ob=prop(s,items[sub][0],'toy',items[sub][1],items[sub][2],items[sub][3]);
   const putToy=()=>put(ob,target,()=>{if(sub===0){sub=1;cache();draw()}else approve()});target.onclick=putToy;drag(ob,target,()=>{if(sub===0){sub=1;cache();draw()}else approve()});panel.append(button(txt().motion[2]+' ('+(sub+1)+'/2)',putToy,'m09-action'));break;}
  case 3:addAction('bottle-v1.webp','bottle',52,71,12,84,43,txt().move);break;
+ case 4:{prop(s,'clothes-v1.webp','clothes',49,57,38);choices(panel,txt().options.clothes,0);break;}
  case 5:{const tile=create('figure','m09-wudu-card');const station=img('assets/m04/station-wide-v1.webp','');station.alt='';tile.append(station,create('figcaption','',({ar:'مكان الوضوء',de:'Platz für Wudu',en:'Wudu area'})[language]));s.append(tile);choices(panel,txt().options.wudu,0);break;}
  case 6:{const paper=create('button','m09-paper','');paper.type='button';paper.style.left='55%';paper.style.top='72%';paper.append(create('span','m09-paper-surface'));s.append(paper);const target=marker(s,84,80,txt().move,'m09-destination');prop(s,'basket-v1.webp','basket',79,73,17);const action=()=>put(paper,target,approve);paper.onclick=action;drag(paper,target,approve);panel.append(button(txt().motion[4],action,'m09-action'));break;}
  case 7:{prop(s,'rug-rolled-v1.webp','rug',48,72,24);choices(panel,txt().options.mat,0);break;}

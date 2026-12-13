@@ -67,7 +67,7 @@
   ];
 
   async function originalDaily(index) {
-    const source = await loadImage('assets/walk-directional/boy-smooth-v1.webp');
+    const source = await loadImage('assets/walk-directional/boy-smooth-v1.webp?v=0.38.0');
     const atlas = document.createElement('canvas');
     atlas.width = source.naturalWidth;
     atlas.height = source.naturalHeight;
@@ -135,7 +135,7 @@
   async function prepare(wardrobe, character) {
     const sources = directions.map(direction => wardrobe.walkArt(character, direction));
     if (sources.some(source => !source)) return null;
-    const daily = /boy-daily-([1-4])-front\.webp$/.exec(sources[0]);
+    const daily = /boy-daily-([1-4])-front\.webp$/.exec(sources[0].split('?')[0]);
     if (daily) return originalDaily(Number(daily[1])-1);
     const longHem = /-(?:robe|cloak)-/.test(sources[0]);
     const portraits = await Promise.all(sources.map(loadImage));

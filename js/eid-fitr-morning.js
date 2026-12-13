@@ -8,7 +8,7 @@
       sources:['صحيح البخاري ٩٥٣','صحيح البخاري ٩٥٦'],
       scenes:[
         ['أتهيّأ للعيد','اسحب الثوب إلى المقعد أو المسه.','أجهّز ثوب العيد','جهّزت ثوباً نظيفاً لصباح العيد.'],
-        ['آكل قبل الخروج','اسحب التمرة إلى الطبق أو المسها.','أضع التمرة في الطبق','من السنّة أن آكل تمرات قبل الخروج إلى صلاة عيد الفطر.'],
+        ['آكل قبل الخروج','اسحب التمرة إلى الطبق أو المسها.','أضع التمرة في الطبق','من السنّة أن آكل تمراً بعدد فردي قبل الخروج إلى صلاة عيد الفطر.'],
         ['أذهب إلى المصلّى','حرّك علامة الطريق نحو باب المصلّى أو المسها.','أذهب إلى مصلّى العيد','وصلت مع أسرتي إلى المصلّى. نصلّي العيد ثم نستمع إلى الخطبة.'],
         ['أهنّئ في العيد','حرّك الهدية إلى مكانها أو المسها.','أقدّم هدية العيد','عيد مبارك! أهنّئ أهلي وجيراني بالعيد.'],
       ]
@@ -19,7 +19,7 @@
       sources:['Sahih al-Bukhari 953','Sahih al-Bukhari 956'],
       scenes:[
         ['Get ready for Eid','Drag the outfit to the bench, or tap it.','Get the Eid outfit ready','My clean outfit is ready for Eid morning.'],
-        ['Eat before leaving','Drag the date to the plate, or tap it.','Put the date on the plate','It is Sunnah to eat dates before leaving for Eid al-Fitr prayer.'],
+        ['Eat before leaving','Drag the date to the plate, or tap it.','Put the date on the plate','It is Sunnah to eat an odd number of dates before leaving for Eid al-Fitr prayer.'],
         ['Go to Eid prayer','Move the marker to the prayer-ground gate, or tap it.','Go to the Eid prayer ground','My family and I arrive. We pray, then listen to the sermon.'],
         ['Share Eid greetings','Move the gift to its place, or tap it.','Give the Eid gift','Eid Mubarak! I greet my family and neighbours.'],
       ]
@@ -30,7 +30,7 @@
       sources:['Sahih al-Buchari 953','Sahih al-Buchari 956'],
       scenes:[
         ['Mache dich für das Fest fertig','Ziehe das Gewand auf die Bank oder tippe es an.','Festkleidung bereitlegen','Meine saubere Festkleidung liegt bereit.'],
-        ['Iss vor dem Aufbruch','Ziehe die Dattel auf den Teller oder tippe sie an.','Dattel auf den Teller legen','Es ist Sunnah, vor dem Aufbruch zum Festgebet Datteln zu essen.'],
+        ['Iss vor dem Aufbruch','Ziehe die Dattel auf den Teller oder tippe sie an.','Dattel auf den Teller legen','Es ist Sunnah, vor dem Aufbruch zum Festgebet eine ungerade Anzahl Datteln zu essen.'],
         ['Geh zum Festgebet','Ziehe den Wegpunkt zum Eingang oder tippe ihn an.','Zum Festgebet gehen','Mit meiner Familie komme ich an. Wir beten und hören danach die Predigt.'],
         ['Gratuliere zum Fest','Ziehe das Geschenk an seinen Platz oder tippe es an.','Das Festgeschenk überreichen','Eid Mubarak! Ich wünsche meiner Familie und meinen Nachbarn ein schönes Fest.'],
       ]

@@ -3,7 +3,7 @@
   const scenes = [
     ['', ['أركان الصلاة','Pillars of prayer','Säulen des Gebets'],
       ['الركن جزء أساسي من الصلاة. أتعرّف إلى الأركان في مثال صلاة الفجر، ركعتين أصليهما وحدي.','A pillar is an essential part of prayer. Explore the pillars in an example: praying the two units of Fajr on your own.','Eine Säule ist ein wesentlicher Teil des Gebets. Lerne sie am Beispiel der zwei Rakʿāt des allein gebeteten Frühgebets kennen.']],
-    ['m11/:c-takbir-v1', ['أبدأ الصلاة','I begin the prayer','Ich beginne das Gebet'],
+    ['m11/m11-:c-up-detail-v5', ['أبدأ الصلاة','I begin the prayer','Ich beginne das Gebet'],
       ['أقف في صلاة الفرض إذا كنت أستطيع، ثم أقول «الله أكبر» تكبيرة الإحرام. وأقرأ الفاتحة في كل ركعة.','If able, I stand for the obligatory prayer, then begin with Allāhu akbar. I recite Al-Fātiḥah in each unit.','Wenn ich kann, stehe ich beim Pflichtgebet. Ich beginne mit Allāhu akbar und rezitiere in jeder Rakʿah Al-Fātiḥah.']],
     ['m23/:c-bow', ['أركع ثم أعتدل','I bow, then stand upright','Ich verbeuge mich und richte mich auf'],
       ['أركع وأستقرّ لحظة. ثم أرفع من الركوع وأستقرّ قائماً. هذا السكون هو الطمأنينة.','I bow and settle briefly. Then I rise from bowing and settle upright. This calm pause is called ṭumaʾnīnah.','Ich verbeuge mich und halte kurz inne. Dann richte ich mich auf und stehe ruhig. Dieses Innehalten heißt Ṭumaʾnīnah.']],
@@ -14,14 +14,14 @@
     ['m24/:c-sit', ['أجلس بين السجدتين','I sit between prostrations','Ich sitze zwischen den Niederwerfungen'],
       ['أجلس وأستقرّ، ثم أسجد مرة ثانية. بعد تمام الركعة الأولى أقوم للثانية.','I sit calmly, then prostrate again. After the first unit, I stand for the second.','Ich sitze ruhig und werfe mich erneut nieder. Nach der ersten Rakʿah stehe ich zur zweiten auf.']],
     ['m29/:c-iftirash', ['أجلس للتشهّد الأخير','I sit for the final tashahhud','Ich sitze zum letzten Taschahhud'],
-      ['بعد السجدة الثانية من الركعة الأخيرة، أجلس وأقرأ التشهّد الأخير.','After the second prostration of the final unit, I sit and recite the final tashahhud.','Nach der zweiten Niederwerfung der letzten Rakʿah setze ich mich und rezitiere den letzten Taschahhud.']],
+      ['بعد السجدة الثانية من الركعة الأخيرة، أجلس للتشهّد الأخير ثم أصلّي على النبي ﷺ.','After the second prostration of the final unit, I sit for the final tashahhud and send blessings on the Prophet.','Nach der zweiten Niederwerfung der letzten Rakʿah setze ich mich und spreche den letzten Taschahhud und die Segenswünsche für den Propheten.']],
     ['m27/:c-salam-right', ['أختم بالتسليم','I finish with salām','Ich beende das Gebet mit dem Salām'],
       ['أسلّم وأنا جالس، إلى اليمين ثم اليسار. هكذا أختم الصلاة.','While sitting, I give salām to the right, then to the left. This ends the prayer.','Im Sitzen spreche ich den Salām nach rechts und dann nach links. So beende ich das Gebet.']]
   ];
   const reviews = [
     [['ماذا أفعل بعد الركوع؟','What comes after bowing?','Was folgt nach der Verbeugung?'],[2,3],3],
     [['ماذا أفعل بين السجدتين؟','What do I do between prostrations?','Was mache ich zwischen den Niederwerfungen?'],[5,4],5],
-    [['ماذا أفعل بعد التشهّد الأخير؟','What comes after the final tashahhud?','Was folgt nach dem letzten Taschahhud?'],[1,7],7]
+    [['كيف أختم الصلاة بعد الصلاة على النبي ﷺ؟','How do I finish after sending blessings on the Prophet?','Wie beende ich das Gebet nach den Segenswünschen?'],[1,7],7]
   ];
   const ui = [
     ['إلى قاعة الصلاة','أكمل','أنهي الدرس','جرّب مرة أخرى.','أحسنت.','مرجع تصنيف الأركان','ترتيب الأركان والطمأنينة يرافقان الصلاة كلها.'],
@@ -55,7 +55,9 @@
       const path = scenes[index][0].replace(':c',character);
       const img = make('img');
       img.alt = alt;
-      img.src = 'assets/' + (path || 'm33/intro') + '.webp';
+      const src = 'assets/' + (path || 'm33/intro') + '.webp';
+      if (path && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
+      else img.src=src;
       return img;
     }
     function render() {
@@ -75,6 +77,7 @@
       heading.tabIndex = -1;
       panel.append(heading);
       const advance = button(step === total-1 ? finish : next,()=>{
+        if (!dialog.open || step >= total) return;
         step++;
         if (step === total) {
           window.HUDHUDProgress?.mark('m33');

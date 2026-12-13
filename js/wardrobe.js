@@ -2,9 +2,13 @@
   'use strict';
   const prices = {'boy-daily':4,'girl-daily':4,'boy-coat':6,'girl-coat':6,'boy-robe':6,'girl-robe':6,'boy-cloak':6,'boy-avatar':12,'girl-avatar':12};
   const rewards = {h06:3,h10:2,h11:2,h12:2,h15:2,h16:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l04:2,l05:2,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
+  // Include already completed lessons when upgrading an existing save.
+  for(const id of ['h14','m01','m05','m06','m07','m08','m12','m13','m14','m15','m32','m33','m34','m35','m36']){
+    rewards[id]=2;
+  }
   const catalog = Object.entries(prices).flatMap(([group,price]) => Array.from({length:4},(_,index) => {
     const id = group + '-' + (index+1);
-    return {id, group, kind:group.endsWith('avatar')?'avatar':'outfit', character:group.split('-')[0], index, price:['boy-robe-2','boy-cloak-4'].includes(id)?8:price, art:'assets/wardrobe/'+id+'.webp'};
+    return {id, group, kind:group.endsWith('avatar')?'avatar':'outfit', character:group.split('-')[0], index, price:['boy-robe-2','boy-cloak-4'].includes(id)?8:price, art:'assets/wardrobe/'+id+'.webp?v=0.38.0'};
   }));
   const labels = {
     ar:{title:'ركن اللاعب',name:'الاسم',save:'حفظ الاسم',shop:'المتجر',collection:'مكتبتي',outfit:'الأزياء',avatar:'الشخصيات',buy:'افتح',equip:'استخدم',worn:'مُستخدم',owned:'في مكتبتي',low:'تحتاج إلى مزيد من الريش',base:'الزي والشخصية الأساسيان',close:'إغلاق',balance:'الرصيد',saved:'تم حفظ الاسم',error:'تعذّر الحفظ',reward:'ريشات',groups:{daily:'زي يومي',coat:'سترة',robe:'جلابية أو عباءة',cloak:'جلابية أو عباءة',avatar:'شخصية'}},
@@ -37,7 +41,8 @@
   function balance() {
     const earned = read('hudhud-completions-v1');
     const total = Object.entries(rewards).reduce((sum,[id,n]) => sum+(earned[id]?n:0),0);
-    return total-Object.values(state().owned).reduce((sum,n) => sum+n,0);
+    const seasons=(window.HUDHUDSeasons?.ids||[]).filter(id=>earned[id]).length;
+    return total+2*seasons-Object.values(state().owned).reduce((sum,n) => sum+n,0);
   }
   function activeLook(base) {
     const saved = state(), id = saved.equipped[base];
@@ -49,7 +54,8 @@
     if(!look)return undefined;
     const art=window.HUDHUDAppearance?.[look.id]?.direction?.[direction];
     if(!art)return look.art;
-    return frame===undefined||art.length===1 ? art[0] : art[1+frame%(art.length-1)];
+    const src=frame===undefined||art.length===1 ? art[0] : art[1+frame%(art.length-1)];
+    return src+'?v=0.38.0';
   }
   function hasWalkFrames(base,direction) {
     const id=activeLook(base)?.id;
@@ -59,7 +65,7 @@
     const look=activeLook(base);
     return look ? window.HUDHUDAppearance?.[look.id]?.scene?.[source+'-'+pose] : undefined;
   }
-  const original = base => 'assets/HUDHUD_HOME_'+base.toUpperCase()+'_CUTOUT_v001.webp';
+  const original = base => 'assets/HUDHUD_HOME_'+base.toUpperCase()+'_CUTOUT_v001.webp?v=0.38.0';
   function save(next) {
     localStorage.setItem(key,JSON.stringify(next));
     window.dispatchEvent(new Event('hudhud:wardrobe-change'));
@@ -77,7 +83,8 @@
     count.setAttribute('aria-label',t().balance+' '+value);
   }
   function reward(event) {
-    const amount = rewards[event.detail?.id];
+    const id=event.detail?.id;
+    const amount = rewards[id] || (window.HUDHUDSeasons?.ids.includes(id)?2:0);
     if (!amount) return;
     updateCount();
     if (event.detail?.quiet) return;
@@ -102,7 +109,11 @@
     dialog.dir=lang==='ar'?'rtl':'ltr';
     dialog.lang=lang;
     dialog.setAttribute('aria-label',t().title);
-    dialog.addEventListener('close',()=>{dialog.remove();dialog=null;},{once:true});
+    const opened=dialog;
+    opened.addEventListener('close',()=>{
+      opened.remove();
+      if(dialog===opened)dialog=null;
+    },{once:true});
     document.body.append(dialog);
     render();
     dialog.showModal();
@@ -137,7 +148,7 @@
         status.textContent=t().saved;
       }catch{status.textContent=t().error;}
     };
-    form.append(label,submit,button(t().base,()=>change(()=>{delete saved.equipped[character];save(saved);})),status);
+    form.append(label,submit,button(t().base,()=>change(()=>{const latest=state();delete latest.equipped[character];save(latest);})),status);
     profile.append(figure,form);
     const nav=el('nav','wardrobe-tabs');
     for(const [value,label,action,active] of [['shop',t().shop,()=>tab='shop',tab],['collection',t().collection,()=>tab='collection',tab],['outfit',t().outfit,()=>kind='outfit',kind],['avatar',t().avatar,()=>kind='avatar',kind]]){
@@ -189,7 +200,25 @@
       render();
     }
   });
-  window.addEventListener('storage',event=>{if(event.key===key||event.key==='hudhud-completions-v1')updateCount();});
+  function refreshPortraits(){
+    for(const choice of document.querySelectorAll('[data-character] .portrait')){
+      const base=choice.closest('[data-character]').dataset.character;
+      choice.dataset.original ||= choice.getAttribute('src');
+      choice.src=activeArt(base)||choice.dataset.original;
+    }
+    const portrait=document.getElementById('returning-portrait');
+    const base=read(profileKey).character;
+    if(portrait && ['boy','girl'].includes(base))portrait.src=activeArt(base)||original(base);
+  }
+  refreshPortraits();
+  window.addEventListener('hudhud:wardrobe-change',refreshPortraits);
+  window.addEventListener('storage',event=>{
+    if(event.key===key||event.key===null){
+      window.dispatchEvent(new Event('hudhud:wardrobe-change'));
+      if(dialog?.open)render();
+    }
+    if(event.key==='hudhud-completions-v1')updateCount();
+  });
   document.getElementById('world-feathers')?.addEventListener('click',()=>open());
   document.getElementById('world-wardrobe')?.addEventListener('click',()=>open());
   updateCount();

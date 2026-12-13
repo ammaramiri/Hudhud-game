@@ -1,0 +1,42 @@
+.cloth-care .cloth-scene{
+  position:relative;inline-size:min(100cqw,100cqh);aspect-ratio:1;overflow:hidden;
+  border-radius:18px;isolation:isolate;user-select:none;direction:ltr;
+  background:#efd6af;box-shadow:0 2px 6px #7f572522
+}
+.cloth-scene > *{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}
+.cloth-scene img{display:block;max-width:none;pointer-events:none}
+.cloth-piece,.cloth-icon{filter:drop-shadow(0 3px 3px #50281f44)}
+.cloth-care .cloth-scene button{
+  display:grid;place-items:center;min-height:44px;min-width:44px;
+  padding:0;border:0;background:transparent;touch-action:none;
+  transition:left .19s ease,top .19s ease,scale .16s;cursor:pointer
+}
+.cloth-care .cloth-scene button.moving{transition:none;cursor:grabbing}
+.cloth-care .cloth-scene button:disabled{opacity:1;cursor:default}
+.cloth-care .cloth-scene .cloth-item:not(.movable):hover img{scale:1.04}
+.cloth-care .cloth-scene .cloth-item.picked img{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #237560)}
+.cloth-care .cloth-scene .cloth-item.picked:after{content:"✓";position:absolute;right:4%;bottom:4%;font-size:23px;background:#237560;color:white;border:2px solid white;border-radius:50%;width:32px;height:32px}
+.cloth-care .cloth-scene button:is(.cloth-side,.cloth-handle){
+  background:#fff6e6e8;color:#195c4b;border:3px solid #227966;border-radius:50%;
+  font-size:clamp(23px,4dvh,34px);line-height:1;box-shadow:0 2px 6px #653c2355;
+}
+.cloth-care .cloth-scene button.cloth-side.picked{background:#237560;color:white;border-color:white}
+.cloth-care .cloth-scene button.cloth-side.picked span{font-size:0}
+.cloth-care .cloth-scene button.cloth-side.picked span:after{content:"✓";font-size:25px}
+.cloth-care .cloth-scene button.miss:not(.picked){outline:3px dashed #aa4a1f;outline-offset:-2px}
+.cloth-care .cloth-scene button:focus-visible{outline:4px solid #ffcc50;outline-offset:1px}
+.cloth-goal{border:3px dashed #fff9e6;box-shadow:0 0 0 2px #237560;border-radius:50%;background:#ffe5a744;pointer-events:none}
+.cloth-care .cloth-scene .movable,.cloth-care .cloth-scene .cloth-handle{cursor:grab;z-index:2}
+.basket-front{clip-path:polygon(0 24%,15% 36%,27% 41%,50% 44%,74% 41%,86% 36%,100% 24%,100% 100%,0 100%)}
+.cloth-care .cloth-scene .cloth-item.movable img[src$="folded.webp"]{width:205%!important;position:absolute;left:50%!important;top:50%!important;transform:translate(-44%,-50%)}
+@media (prefers-reduced-motion:no-preference){
+ .cloth-care .cloth-piece:not(.basket-front){animation:cloth-down .22s ease-out}
+ @keyframes cloth-down{from{transform:translate(-50%,-54%)}to{transform:translate(-50%,-50%)}}
+}
+@media (prefers-reduced-motion:reduce){.cloth-care .cloth-scene button{transition:none}}
+.cloth-care .cloth-piece[style*="clip-path"]{animation:none}
+.cloth-care .cloth-scene .cloth-item.movable img{pointer-events:none}
+.cloth-care .bed-making .cloth-room{object-fit:cover;object-position:bottom;scale:1;clip-path:none;transform:translate(-62%,-77%) scale(2.4)}
+.cloth-care .bed-making .bed-quilt{height:32%;aspect-ratio:auto;filter:drop-shadow(0 3px 3px #55372142)}
+.cloth-care .bed-making .bed-cushion,.cloth-care .bed-making .cloth-icon{filter:drop-shadow(1px 3px 3px #55372155)}
+.cloth-care .bed-making .cloth-goal{border-color:#26735e;box-shadow:0 0 0 2px #fff3d4;background:#ffdd8166}

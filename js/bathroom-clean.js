@@ -117,7 +117,8 @@
       const img = element('img');
       img.alt = '';
       img.width = img.height = 512;
-      img.src = current || !content.doneArt ? 'assets/' + content.folder + '/' + (current?.art || 'done') + '.webp' : content.doneArt;
+      const sceneArt = 'assets/' + content.folder + '/' + (current?.art || 'done') + '.webp';
+      img.src = !current && content.doneArt ? content.doneArt : sceneArt+'?v=0.38.0';
       art.append(img);
 
       const panel = element('section', 'l05-panel');
@@ -139,7 +140,7 @@
         next.disabled = true;
         const gesture = gestures[current.art];
         const paired = current.art === 'wipe' || current.art === 'brushing-close-up';
-        const framePath = variant => `assets/${content.folder}/${current.art}-motion-${variant}.webp`;
+        const framePath = variant => `assets/${content.folder}/${current.art}-motion-${variant}.webp?v=0.38.0`;
         const variants = paired ? ['left','right'] : ['done'];
         for (const variant of variants) {
           const preload = new Image();
@@ -160,6 +161,7 @@
             return;
           }
           if (!paired) img.src = framePath('done');
+
           hotspot.disabled = hotspot.hidden = true;
           feedback.textContent = confirmation;
           progress.value = step + 1;

@@ -40,7 +40,12 @@
     dialog.lang = lang;
     dialog.dir = lang === 'ar' ? 'rtl' : 'ltr';
     dialog.setAttribute('aria-label', t.title);
-    let step = 0;
+    let step=0,full=false;
+    const mode={
+     ar:['أتعلّم الأذكار','أعدّ بنفسي','أتدرّب على الألفاظ والأعداد.','أقرأ ثم أعدّ كل مرة.','العدد في هذه الصيغة','أتمّ المئة بالتهليل بعد ٣٣ تسبيحة و٣٣ تحميدة و٣٣ تكبيرة.'],
+     de:['Worte lernen','Selbst mitzählen','Ich lerne Worte und Zahlen.','Nach jedem Sprechen zähle ich mit.','Anzahl in diesem Beispiel','Nach dreimal 33 folgt als Hundertstes der Tahlil.'],
+     en:['Learn the words','Count along','I learn the words and numbers.','I count each time I say the words.','Count in this version','After three groups of 33, the tahlil makes 100.']
+    }[lang];
 
     function render() {
       const current = lesson[step];
@@ -75,9 +80,14 @@
           if (step === lesson.length) window.HUDHUDProgress?.mark('m15');
           render();
         });
-        panel.append(element('p', 'l05-text', current.target ? t.count : t.read));
-        if (current.target === 33) panel.append(element('p', 'l05-text', t.fingers));
-        if (current.target) {
+        if(step===0){
+          const toggle=button(mode[full?0:1],()=>{full=!full;render()},'l05-back');
+          panel.append(element('p','l05-text',mode[full?3:2]),toggle);
+        }
+        if(!full&&current.target)panel.append(element('p','l05-text',step===5?mode[5]:mode[4]+' · '+format(current.target)));
+        if(full&&current.target)panel.append(element('p','l05-text',t.count));
+        if (full && current.target === 33) panel.append(element('p', 'l05-text', t.fingers));
+        if (full && current.target) {
           let count = 0;
           next.disabled = true;
           const status = element('p', 'l05-text');

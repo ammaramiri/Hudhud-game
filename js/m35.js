@@ -27,7 +27,7 @@
       left:'أسلّم إلى اليسار', salamAgain:'أسلّم مرة أخرى إلى اليمين',
       complete:'أكمل الصلاة حتى الجلوس الأخير', remaining:'أصلّي الركعتين الباقيتين',
       stories:{
-        before:'قام المصلّي للركعة الثالثة ونسي الجلوس بعد الثانية. في هذا المثال يكمل صلاته، ثم يسجد سجدتين قبل أن يسلّم.',
+        before:'استتمّ المصلّي قائماً للثالثة ثم تذكّر أنه نسي التشهّد الأول. في هذا المثال يكمل صلاته، ثم يسجد سجدتين قبل أن يسلّم.',
         after:'سلّم المصلّي بعد ركعتين في صلاة من أربع ركعات. نبّهوه فوراً، فصلّى الركعتين الباقيتين وسلّم، ثم سجد سجدتين وسلّم مرة أخرى.'
       },
       question:'هل سجود السهو صلاة وحدها؟', yes:'نعم، صلاة جديدة', no:'لا، سجدتان تتعلّقان بالصلاة',
@@ -43,7 +43,7 @@
       left:'Give salām to the left', salamAgain:'Give salām to the right again',
       complete:'Continue to the final sitting', remaining:'Pray the two remaining units',
       stories:{
-        before:'The worshipper stood for the third unit and forgot to sit after the second. In this example, he completes his prayer and prostrates twice before giving salām.',
+        before:'The worshipper was fully upright for the third unit and forgot to sit after the second. In this example, he completes his prayer and prostrates twice before giving salām.',
         after:'The worshipper gave salām after two units of a four-unit prayer. He was reminded right away, so he prayed the two remaining units and gave salām. Then he prostrated twice and gave salām again.'
       },
       question:'Is this a separate prayer?', yes:'Yes, it is a new prayer', no:'No, two prostrations connected to the prayer',
@@ -59,7 +59,7 @@
       left:'Den Salām nach links sprechen', salamAgain:'Den Salām erneut nach rechts sprechen',
       complete:'Bis zum letzten Sitzen weiterbeten', remaining:'Die beiden übrigen Rakʿāt beten',
       stories:{
-        before:'Der Betende steht zur dritten Rakʿah auf und vergisst das Sitzen nach der zweiten. In diesem Beispiel betet er weiter und wirft sich vor dem Salām zweimal nieder.',
+        before:'Er steht schon aufrecht zur dritten Rakʿah. Jetzt bemerkt er, dass er den ersten Taschahhud vergessen hat. In diesem Beispiel betet er weiter und wirft sich vor dem Salām zweimal nieder.',
         after:'Der Betende spricht den Salām schon nach zwei von vier Rakʿāt. Er wird sofort daran erinnert, betet die beiden übrigen Rakʿāt und spricht den Salām. Dann wirft er sich zweimal nieder und spricht den Salām erneut.'
       },
       question:'Ist das ein eigenes Gebet?', yes:'Ja, ein neues Gebet', no:'Nein, zwei Niederwerfungen zum Gebet',
@@ -96,7 +96,9 @@
     function picture(pose) {
       const img=element('img');
       img.alt='';
-      img.src='assets/'+clips[pose].replace(':c',character)+'.webp';
+      const src='assets/'+clips[pose].replace(':c',character)+'.webp';
+      if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,src,character);
+      else img.src=src;
       return img;
     }
     function map() {
@@ -139,7 +141,20 @@
       main.replaceChildren(element('h3',t[path]),action,button(t.map,map));
       action.focus();
     }
-    function review() {
+    function review(i=0) {
+      if(typeof i!=='number')i=0;
+      if(i<2){
+        const key=i===0?'after':'before';
+        const question={
+          ar:['سلّمت مبكراً ثم أتممت ما بقي وسلّمت. متى سجدت في المثال؟','استتممت قائماً للثالثة ونسيت التشهّد الأول. متى سجدت في المثال؟'],
+          en:['I gave salam early, completed the prayer and gave salam. When did I prostrate in this example?','I stood fully for the third unit and forgot the first tashahhud. When did I prostrate in this example?'],
+          de:['Ich sprach den Salām zu früh, ergänzte das Gebet und sprach den Salām. Wann folgten im Beispiel die Niederwerfungen?','Ich stand schon zur dritten Einheit und hatte den ersten Taschahhud vergessen. Wann folgten im Beispiel die Niederwerfungen?']
+        }[lang][i];
+        const status=element('p','','m35-copy');status.setAttribute('role','status');
+        const answer=k=>button(t[k],()=>{if(k===key)review(i+1);else status.textContent=t.retry});
+        main.replaceChildren(element('h3',question),answer('before'),answer('after'),status,button(t.map,map));
+        main.querySelector('button').focus();return;
+      }
       const status=element('p','','m35-copy');
       status.setAttribute('role','status');
       const finish=button(t.finish,()=>{window.HUDHUDProgress?.mark('m35');dialog.close();},true);

@@ -1,34 +1,34 @@
 (() => {
   'use strict';
-  const art = ['mat','bathroom','sleep','book','mat','mat'];
-  const hotspots = [[78,75],[37,48],[27,67],[46,61],[78,75],[78,75]];
+  const art = ['mat','walk','door','snack','sleep','next'];
+  const hotspots = [[78,75],[66,67],[54,45],[80,57],[27,67],[49,76]];
   const interaction = {
     ar:['المس العلامة في الصورة لتكشف الموقف.','اكشف الموقف','المس الصنبور لتتدرّب على بدء الوضوء.','أبدأ الوضوء عند الصنبور'],
     en:['Tap the marker in the picture to reveal the situation.','Reveal the situation','Tap the tap handle to practise starting wudu.','Start wudu at the tap'],
     de:['Tippe auf die Markierung im Bild, um die Situation zu sehen.','Situation anzeigen','Tippe auf den Wasserhahn, um den Beginn des Wudu zu üben.','Am Wasserhahn mit Wudu beginnen']
   };
-  const needsWudu = [true,true,true,false,true,false];
+  const needsWudu = [true,false,true,false,true,false];
   const copy = {
     ar:{
       title:'متى أحتاج إلى وضوء؟',back:'إلى موضع الوضوء',next:'أكمل',finish:'أنهي المرحلة',
       yes:'أتوضأ',no:'وضوئي ما زال صحيحاً',retry:'فكّر مرة أخرى.',
-      cases:['حان وقت الصلاة، ولم أتوضأ بعد. ماذا أفعل؟','كنت على وضوء، ثم دخلت الحمّام وقضيت حاجتي. والآن أريد الصلاة.','كنت على وضوء، ثم نمت نوماً عميقاً. والآن أريد الصلاة.','توضأت، ثم قرأت كتاب قصص. والآن أريد الصلاة.','كنت على وضوء، ثم خرج مني ريح. والآن أريد الصلاة.','أعرف أنني توضأت، ثم شككت هل انتقض وضوئي. ماذا أفعل؟'],
-      why:['أتوضأ قبل الصلاة.','أتوضأ من جديد بعد قضاء الحاجة.','أتوضأ من جديد بعد النوم العميق.','قراءة كتاب القصص لا تنقض الوضوء.','خروج الريح ينقض الوضوء.','أبقى على وضوئي ما دمت غير متأكد من انتقاضه.'],
-      done:'أتممت التدريب',summary:'أصلّي على وضوء. إذا انتقض وضوئي أتوضأ من جديد، وإذا بقي صحيحاً أصلّي به.',refs:['صحيح البخاري ١٣٥','جامع الترمذي ٩٦','صحيح مسلم ٣٦٢']
+      cases:["حان وقت الصلاة ولم أتوضأ بعد.", "توضأت في البيت ومشيت إلى المسجد. لم يحدث شيء آخر.", "بعد الوضوء قضيت حاجتي. الآن أريد الصلاة.", "بعد الوضوء أكلت خبزاً وشربت ماءً فقط.", "توضأت ثم نمت نوماً عميقاً. حان وقت الصلاة.", "صلّيت الظهر، وحان العصر ولم ينتقض وضوئي."],
+      why:["أتوضأ قبل الصلاة.", "المشي إلى المسجد لا ينقض وضوئي.", "أعيد الوضوء بعد قضاء الحاجة.", "أكل الخبز وشرب الماء لا ينقضان الوضوء.", "أتوضأ بعد هذا النوم العميق.", "أستطيع أن أصلّي أكثر من صلاة بالوضوء نفسه إذا لم ينتقض."],
+      done:'أتممت التدريب',summary:'أصلّي على وضوء. إذا انتقض وضوئي أتوضأ من جديد، وإذا بقي صحيحاً أصلّي به.',refs:['صحيح البخاري ١٣٥','جامع الترمذي ٩٦','صحيح مسلم ٢٧٧']
     },
     en:{
       title:'When do I need wudu?',back:'Back to the wudu area',next:'Continue',finish:'Finish',
       yes:'Make wudu',no:'My wudu is still valid',retry:'Think again.',
-      cases:['It is time to pray and I have not made wudu. What do I do?','I had wudu, then used the toilet. Now I want to pray.','I had wudu, then fell into a deep sleep. Now I want to pray.','I made wudu, then read a storybook. Now I want to pray.','I had wudu, then passed wind. Now I want to pray.','I know I made wudu, but now I am unsure whether I broke it. What do I do?'],
-      why:['I make wudu before praying.','I make wudu again after using the toilet.','I make wudu again after deep sleep.','Reading a storybook does not break wudu.','Passing wind breaks wudu.','My wudu still counts unless I know I broke it.'],
-      done:'Practice complete',summary:'I pray with wudu. If it breaks, I make wudu again. If it is still valid, I can pray with it.',refs:['Sahih al-Bukhari 135','Jamiʿ at-Tirmidhi 96','Sahih Muslim 362']
+      cases:["It is prayer time. I have not made wudu yet.", "I made wudu and walked to the mosque. Nothing else happened.", "I used the toilet after wudu. Now I want to pray.", "After wudu I only ate bread and drank water.", "I fell deeply asleep after wudu. It is prayer time.", "I prayed Dhuhr. It is Asr now. Nothing broke my wudu."],
+      why:["I make wudu before prayer.", "Walking does not break wudu.", "I renew wudu after using the toilet.", "Bread and water do not break wudu.", "I renew wudu after deep sleep.", "I can pray again with the same wudu if it is still valid."],
+      done:'Practice complete',summary:'I pray with wudu. If it breaks, I make wudu again. If it is still valid, I can pray with it.',refs:['Sahih al-Bukhari 135','Jamiʿ at-Tirmidhi 96','Sahih Muslim 277']
     },
     de:{
       title:'Wann brauche ich Wudu?',back:'Zum Waschbereich',next:'Weiter',finish:'Abschließen',
       yes:'Wudu machen',no:'Mein Wudu gilt noch',retry:'Denk noch einmal nach.',
-      cases:['Es ist Zeit zu beten und ich habe noch kein Wudu gemacht. Was tue ich?','Ich hatte Wudu und war danach auf der Toilette. Jetzt möchte ich beten.','Ich hatte Wudu und bin dann tief eingeschlafen. Jetzt möchte ich beten.','Nach dem Wudu habe ich ein Geschichtenbuch gelesen. Jetzt möchte ich beten.','Ich hatte Wudu, dann sind Darmgase abgegangen. Jetzt möchte ich beten.','Ich weiß, dass ich Wudu gemacht habe, bin aber unsicher, ob es noch gilt. Was tue ich?'],
-      why:['Vor dem Gebet mache ich Wudu.','Nach dem Toilettengang mache ich erneut Wudu.','Nach tiefem Schlaf mache ich erneut Wudu.','Das Lesen eines Geschichtenbuchs macht Wudu nicht ungültig.','Wenn Darmgase abgehen, wird Wudu ungültig.','Mein Wudu gilt weiter, solange ich nicht sicher weiß, dass es ungültig geworden ist.'],
-      done:'Übung abgeschlossen',summary:'Ich bete mit Wudu. Wenn es ungültig geworden ist, wiederhole ich es. Wenn es noch gilt, kann ich damit beten.',refs:['Sahih al-Bukhari 135','Jamiʿ at-Tirmidhi 96','Sahih Muslim 362']
+      cases:["Gebetszeit! Ich habe noch kein Wudu gemacht.", "Nach dem Wudu ging ich nur zur Moschee.", "Nach dem Wudu war ich auf der Toilette. Jetzt will ich beten.", "Nach dem Wudu habe ich nur Brot gegessen und Wasser getrunken.", "Nach dem Wudu schlief ich tief. Jetzt ist Gebetszeit.", "Nach Dhuhr blieb mein Wudu gültig. Jetzt ist Asr."],
+      why:["Ich mache vor dem Gebet Wudu.", "Gehen macht mein Wudu nicht ungültig.", "Nach dem Toilettengang erneuere ich mein Wudu.", "Brot und Wasser ändern nichts an meinem Wudu.", "Nach tiefem Schlaf erneuere ich mein Wudu.", "Mit gültigem Wudu kann ich mehrere Gebete verrichten."],
+      done:'Übung abgeschlossen',summary:'Ich bete mit Wudu. Wenn es ungültig geworden ist, wiederhole ich es. Wenn es noch gilt, kann ich damit beten.',refs:['Sahih al-Bukhari 135','Jamiʿ at-Tirmidhi 96','Sahih Muslim 277']
     }
   };
 
@@ -80,7 +80,7 @@
       panel.append(heading);
       if (finished) {
         panel.append(node('p','l05-text',t.summary));
-        const refs = ['bukhari:135','tirmidhi:96','muslim:362'];
+        const refs = ['bukhari:135','tirmidhi:96','muslim:277'];
         const sources = node('ul','l05-text');
         refs.forEach((ref,index)=>{
           const item = node('li');
@@ -116,7 +116,7 @@
         feedback.setAttribute('role','status');
         const advance = button(t.next,()=>{step++;render();});
         advance.disabled = true;
-        for (const answer of [true,false]) {
+        for (const answer of (step%3===0?[true,false]:[false,true])) {
           choices.append(button(answer ? t.yes : t.no,()=>{
             if (answer !== needsWudu[step]) {
               feedback.textContent = t.retry;

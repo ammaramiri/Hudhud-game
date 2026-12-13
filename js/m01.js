@@ -55,13 +55,18 @@
     dialog.dir=lang==='ar'?'rtl':'ltr';
     dialog.setAttribute('aria-label',t.title);
     let step=0;
+    const cases={
+     ar:[['دخلت على وضوء قبل الإقامة وعندي وقت. ماذا أفعل قبل الجلوس؟','أصلّي ركعتين تحية المسجد','أجلس مباشرة','من السنّة أن أصلّي ركعتين قبل الجلوس.'],['أُقيمت صلاة الفرض عندما دخلت. ماذا أفعل؟','أنضمّ إلى الفريضة','أبدأ صلاة نافلة','إذا أُقيمت الصلاة أبدأ مع الجماعة ولا أشرع في نافلة.']],
+     en:[['I arrive with wudu well before the iqamah. What do I do before sitting?','Pray two units to greet the mosque','Sit straight away','It is Sunnah to pray two units before sitting.'],['The iqamah has begun as I enter. What do I do?','Join the obligatory prayer','Start an extra prayer','Once the iqamah begins, join the obligatory prayer.']],
+     de:[['Ich komme mit Wudu früh vor der Iqama. Was mache ich vor dem Hinsetzen?','Zwei Einheiten zur Begrüßung der Moschee beten','Mich sofort setzen','Zwei Einheiten vor dem Hinsetzen sind Sunna.'],['Beim Eintreten beginnt die Iqama. Was tue ich?','Am Pflichtgebet teilnehmen','Ein freiwilliges Gebet beginnen','Ab der Iqama beginne ich kein freiwilliges Gebet.']]
+    }[lang];
     function advance() {
       if(step===4) {
         window.HUDHUDProgress?.mark('m01');
         dialog.close();
         return;
       }
-      step++;
+      step=step===0?5:step===6?1:step+1;
       render();
     }
     function render() {
@@ -69,8 +74,8 @@
       const shell=el('div','','l05-shell');
       const header=el('header');
       const progress=el('progress','','l04-progress');
-      progress.max=5;
-      progress.value=step+1;
+      progress.max=7;
+      progress.value=[1,4,5,6,7,2,3][step];
       progress.setAttribute('aria-label',t.title);
       header.append(button(t.back,()=>dialog.close()),el('strong',t.title),progress);
       const main=el('main','','m01-main');
@@ -83,7 +88,20 @@
       next.disabled=true;
       const done=message=>{feedback.textContent=message;next.disabled=false;next.focus();};
       panel.append(heading);
-      if(step<4) {
+      if(step>4){
+        const [q,yes,no,why]=cases[step-5];
+        heading.textContent=q;
+        const art=el('div','','l04-art h11-art');
+        const image=el('img');image.alt='';
+        image.src=step===5?'assets/m06/next.webp':'assets/m14/standing.webp';
+        art.append(image);main.append(art);
+        const ref=el('a',t.source,'l04-verse');
+        Object.assign(ref,{target:'_blank',rel:'noopener',href:'https://sunnah.com/'+(step===5?'bukhari:444':'muslim:710a')});
+        const right=button(yes,()=>{right.disabled=wrong.disabled=true;done(why)});
+        const wrong=button(no,()=>{feedback.textContent=t.retry});
+        if(step===5)panel.append(right,wrong);else panel.append(wrong,right);
+        panel.append(ref);
+      }else if(step<4) {
         const art=el('div','','l04-art h11-art');
         const image=el('img');
         image.src='assets/m01/'+pictures[step]+'.webp';

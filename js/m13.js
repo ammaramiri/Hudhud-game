@@ -5,19 +5,19 @@
     ar: {
       title:'أوقات الصلاة', back:'إلى قاعة الصلاة', next:'أكمل', finish:'أنهي المرحلة',
       names:['الفجر','الظهر','العصر','المغرب','العشاء'],
-      clues:['يبدأ الفجر حين يظهر ضوء الصبح في الأفق، قبل طلوع الشمس.', 'يبدأ الظهر بعدما تميل الشمس عن أعلى موضع لها في السماء.', 'يأتي العصر بعد الظهر، والشمس ما زالت في السماء وتطول الظلال.', 'يبدأ المغرب عندما تغرب الشمس.', 'يبدأ العشاء بعد غياب الشفق الأحمر.'],
+      clues:["ينتشر ضوء الصبح في الأفق قبل شروق الشمس.", "مالت الشمس عن أعلى موضع لها، وبدأ الظل يطول.", "في وقت لاحق من النهار طالت الظلال والشمس لم تغرب.", "غاب قرص الشمس كاملاً، ولا تزال الحمرة في الأفق.", "غابت حمرة الشفق وحلّ الليل."],
       look:'انظر إلى السماء، ثم اختر الصلاة المناسبة.', order:'رتّب الصلوات من الفجر إلى العشاء', byOrder:'اختر الصلاة التالية.', correct:'اختيار صحيح.', wrong:'حاول مرة أخرى.', end:'أين أعرف الساعة؟', timetable:'أنظر إلى جدول مواقيت الصلاة في مدينتي لأعرف وقت كل صلاة اليوم.', source:'صحيح مسلم ٦١٢'
     },
     en: {
       title:'Prayer times', back:'Back to the prayer hall', next:'Continue', finish:'Finish',
       names:['Fajr','Dhuhr','Asr','Maghrib','Isha'],
-      clues:['Fajr begins when dawn light appears on the horizon, before sunrise.', 'Dhuhr begins after the sun has passed its highest point.', 'Asr comes after Dhuhr, while the sun is still up and shadows grow longer.', 'Maghrib begins when the sun sets.', 'Isha begins after the red twilight disappears.'],
+      clues:["Dawn light spreads across the horizon before sunrise.", "The sun has just passed its highest point. Shadows begin to lengthen.", "Later in the day shadows are longer. The sun has not set.", "The sun has just set. A red glow remains.", "The red twilight has faded and night has fallen."],
       look:'Look at the sky, then choose the matching prayer.', order:'Put the prayers in order from Fajr to Isha', byOrder:'Choose the next prayer.', correct:'That is right.', wrong:'Try again.', end:'Where do I find the time?', timetable:'I check my city’s prayer timetable for today’s prayer times.', source:'Sahih Muslim 612'
     },
     de: {
       title:'Gebetszeiten', back:'Zurück in den Gebetssaal', next:'Weiter', finish:'Abschließen',
       names:['Fadschr','Dhuhr','Asr','Maghrib','Ischa'],
-      clues:['Fadschr beginnt mit dem Licht der Morgendämmerung am Horizont, vor Sonnenaufgang.', 'Dhuhr beginnt, nachdem die Sonne ihren höchsten Punkt überschritten hat.', 'Asr folgt auf Dhuhr. Die Sonne steht noch am Himmel und die Schatten werden länger.', 'Maghrib beginnt mit dem Sonnenuntergang.', 'Ischa beginnt, wenn die rote Abenddämmerung verschwunden ist.'],
+      clues:["Am Horizont wird es hell, noch vor Sonnenaufgang.", "Die Sonne hat gerade ihren höchsten Stand überschritten. Die Schatten werden länger.", "Später am Tag sind die Schatten lang. Die Sonne ist noch nicht untergegangen.", "Die Sonne ist ganz untergegangen. Der Himmel leuchtet noch rot.", "Die Abendröte ist verschwunden. Es ist Nacht."],
       look:'Schau zum Himmel und wähle das passende Gebet.', order:'Ordne die Gebete von Fadschr bis Ischa', byOrder:'Wähle das nächste Gebet.', correct:'Das ist richtig.', wrong:'Versuch es noch einmal.', end:'Wo finde ich die Uhrzeit?', timetable:'Die heutigen Gebetszeiten finde ich im Gebetskalender meiner Stadt.', source:'Sahih Muslim 612'
     }
   };
@@ -85,7 +85,7 @@
         const next = button(t.next, () => {step++; render();});
         next.disabled = true;
         let ordered = 0;
-        const indexes = ordering ? [3,0,4,1,2] : [0,2,4,1,3].map(offset => (step + offset + 2) % scenes.length);
+        const indexes = ordering ? [3,0,4,1,2] : [0,2,4,1,3].map(offset => (2*step + offset + 2) % scenes.length);
         for (const index of indexes) {
           const option = button(t.names[index], () => {
             if (index !== (match ? step : ordered)) {
@@ -98,7 +98,7 @@
             option.textContent = t.names[index] + ' ✓';
             option.disabled = true;
             if (ordering) ordered++;
-            feedback.textContent = match ? t.correct : t.names.slice(0, ordered).join(' → ');
+            feedback.textContent = match ? t.names[step]+' · '+t.correct : t.names.slice(0, ordered).join(' → ');
             if (match || ordered === scenes.length) {
               for (const item of choices.children) item.disabled = true;
               next.disabled = false;
@@ -114,7 +114,7 @@
         panel.append(choices, feedback, next);
       } else {
         const reference = element('a', 'l04-ref', t.source);
-        reference.href = 'https://sunnah.com/muslim:612a';
+        reference.href = 'https://sunnah.com/muslim:612d';
         reference.target = '_blank';
         reference.rel = 'noopener noreferrer';
         panel.append(element('p','l05-text',t.timetable), reference, button(t.finish, () => {

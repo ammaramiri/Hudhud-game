@@ -6,9 +6,9 @@
     scenes: [
       {art:'wet',x:50,y:57}, {art:'soap',x:38,y:34}, {art:'scrub',x:50,y:55},
       {art:'rinse',x:50,y:58}, {art:'dry',x:50,y:60}, {art:'paste',x:50,y:55},
-      {art:'brushing-close-up',x:28,y:27}
+      {art:'brushing-close-up',x:52,y:60}
     ],
-    doneArt: 'assets/h15/done.webp',
+    doneArt: 'assets/h16/brushing-close-up-done.webp',
     locales: {
       ar:{
         title:'أعتني بنظافتي', back:'إلى الحمّام', next:'أكمل', finish:'أنهي المرحلة',

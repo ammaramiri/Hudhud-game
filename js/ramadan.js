@@ -14,7 +14,7 @@
     ],
     hajj: [
       ['أستعد لرحلة الحج','Get ready for Hajj','Die Hadsch vorbereiten'],
-      ['أتتبع رحلة الحاج','Follow the pilgrim’s journey','Den Weg eines Pilgers verfolgen'],
+      ['أتتبّع رحلة الحاج','Follow the pilgrim’s journey','Den Weg eines Pilgers verfolgen'],
       ['أرتّب محطات الحج','Put Hajj stops in order','Hadsch-Stationen ordnen']
     ],
     eidAdha: [
@@ -30,10 +30,12 @@
 
   const lessons = {
     ramadan: [['m37','HUDHUDRamadanWelcome'],['m38','HUDHUDRamadanFast'],['m39','HUDHUDRamadanBreaks'],['m40','HUDHUDRamadanExemptions'],['m41','HUDHUDRamadanDay']],
-    eidFitr: [['m42','HUDHUDEidFitrZakat'],['m43','HUDHUDEidFitrMorning']]
+    eidFitr: [['m42','HUDHUDEidFitrZakat'],['m43','HUDHUDEidFitrMorning']],
+    hajj: [['m44','HUDHUDHajjPreparation'],['m45','HUDHUDHajjJourney'],['m46','HUDHUDHajjOrder']],
+    eidAdha: [['m47','HUDHUDEidAdhaMorning'],['m48','HUDHUDEidAdhaSharing']]
   };
 
-  window.HUDHUDSeasons = {open(lang, path, title) {
+  window.HUDHUDSeasons = {ids:Object.values(lessons).flat().map(([id])=>id),open(lang, path, title) {
     if (!paths[path] || document.querySelector('.season-path[open]')) return;
     const index = lang === 'ar' ? 0 : lang === 'en' ? 1 : 2;
     const [back, status] = labels[lang] || labels.de;

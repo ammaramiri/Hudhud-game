@@ -2,6 +2,11 @@
   'use strict';
 // Translations of UI copy and meanings of spoken prayer phrases, in English and German.
 const translations = {
+  "في المغرب، بعد الثانية أجلس على اليسرى. أنصب اليمنى وأوجّه أصابعها نحو القبلة.":["In Maghrib, after unit two, I sit on my left foot with the right upright and toes towards the qibla.","Nach der zweiten Einheit im Maghrib sitze ich auf dem linken Fuß. Der rechte steht, die Zehen zeigen zur Qibla."],
+  "بعد القراءة في صلاتي وحدي، أكبّر وأركع.":["When praying alone, I say the takbir and bow after reciting.","Wenn ich allein bete, spreche ich nach der Rezitation den Takbir und verbeuge mich."],
+  "ثلاث مرات في تدريبنا":["Three times in this example","In dieser Übung dreimal"],
+  "تدرّبت على ركعتَي الفجر":["I practised the two units of Fajr","Ich habe die zwei Einheiten des Fadschr geübt"],
+  "أطبّق ما تعلّمته في الصلاة الحقيقية.":["I use what I learnt in real prayer.","Das Gelernte übe ich beim wirklichen Gebet."],
   "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ": ["Peace and Allah’s mercy be upon you.","Friede und Allahs Barmherzigkeit seien mit euch."],
   "اختر الحركة التالية.": ["Choose the next movement.","Wähle die nächste Bewegung."],
   "أقرأ الفاتحة": ["I recite Al-Fatiha","Ich rezitiere Al-Fatiha"],
@@ -293,16 +298,16 @@ function translate(text, language) {
   const practiceUnit = [
     ...reading,
     checkMove('بعد القراءة',shared.standing,'أركع','أسجد','أكبّر وأنزل إلى الركوع.','الركوع يأتي بعد القيام.',false),
-    motionScene('bow','أستقرّ في الركوع','أطمئنّ قبل أن أرفع.',shared.bow,bowDhikr,'ثلاث مرات'),
+    motionScene('bow','أستقرّ في الركوع','أطمئنّ قبل أن أرفع.',shared.bow,bowDhikr,'ثلاث مرات في تدريبنا'),
     checkMove('في الركوع',shared.bow,'أرفع وأعتدل','أجلس للتشهّد','أرفع من الركوع.','بعد الركوع أعود إلى القيام.'),
     motionScene('rise','أرفع من الركوع','أقول هذا الذكر عند الرفع.',shared.rising,'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ'),
     scene('أعتدل قائماً','أطمئنّ وأنا قائم.',shared.upright,'رَبَّنَا وَلَكَ الْحَمْدُ'),
     checkMove('بعد الاعتدال',shared.upright,'أسجد السجدة الأولى','أركع مرة أخرى','أكبّر وأنزل للسجود.','بعد الاعتدال تأتي السجدة الأولى.',false),
-    motionScene('descend','السجدة الأولى','أطمئنّ في السجود.',shared.prostrate,prostrationDhikr,'ثلاث مرات'),
+    motionScene('descend','السجدة الأولى','أطمئنّ في السجود.',shared.prostrate,prostrationDhikr,'ثلاث مرات في تدريبنا'),
     checkMove('بعد السجدة الأولى',shared.prostrate,'أجلس بين السجدتين','أسجد مباشرة','أكبّر وأجلس مطمئنّاً.','أجلس وأطمئنّ بين السجدتين.'),
     motionScene('sit','أجلس بين السجدتين','أستقرّ جالساً وأدعو.',shared.sit,'رَبِّ اغْفِرْ لِي'),
     checkMove('بعد الجلوس',shared.sit,'أسجد السجدة الثانية','أنهض إلى القيام','أكبّر وأسجد السجدة الثانية.','بقيت السجدة الثانية قبل أن أُكمل الركعة.',false),
-    motionScene('prostrate','السجدة الثانية','أطمئنّ في السجدة الثانية.',shared.prostrate,prostrationDhikr,'ثلاث مرات')
+    motionScene('prostrate','السجدة الثانية','أطمئنّ في السجدة الثانية.',shared.prostrate,prostrationDhikr,'ثلاث مرات في تدريبنا')
   ];
   const tahiyyat = [
     'التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ',
@@ -316,14 +321,14 @@ function translate(text, language) {
   ];
   const lessons = {
     m23: [
-      motionScene('bow','أنزل إلى الركوع', 'أنحني للركوع بعد القراءة.', shared.rising, 'الله أكبر'),
+      motionScene('bow','أنزل إلى الركوع', 'بعد القراءة في صلاتي وحدي، أكبّر وأركع.', shared.rising, 'الله أكبر'),
       scene('أضع كفّيّ على ركبتيّ', 'أضع كفّيّ على ركبتيّ وأبسط ظهري.', shared.bow),
       quiz('أيّ صورة تُظهر الركوع؟', 'انظر إلى الظهر وموضع الكفّين.', [
         option('الصورة الأولى', false, 'هذا انحناء قليل، والكفّان ما زالتا على الفخذين.', detailPose('shallow','m23')),
         option('الصورة الثانية', true, 'الظهر مبسوط والكفّان على الركبتين.', bowChoice),
         option('الصورة الثالثة', false, 'لاحظ تقوّس الظهر. أبسط ظهري بقدر استطاعتي.', detailPose('rounded','m23'))
       ]),
-      scene('أطمئنّ في الركوع', 'أستقرّ لحظة في هيئة الركوع وأقول بهدوء.', shared.bow, bowDhikr, 'ثلاث مرات'),
+      scene('أطمئنّ في الركوع', 'أستقرّ لحظة في هيئة الركوع وأقول بهدوء.', shared.bow, bowDhikr, 'ثلاث مرات في تدريبنا'),
       quiz('ماذا أقول في الركوع؟', 'اختر الذكر المناسب لهذه الهيئة.', [
         option('سبحان ربّي الأعلى', false, 'هذا ذكر السجود.'), option('سبحان ربّي العظيم', true, 'هذا ذكر الركوع. نردّده ثلاث مرات في هذا التدريب.')
       ], shared.bow),
@@ -351,12 +356,12 @@ function translate(text, language) {
       quiz('كم عضواً أضع على الأرض؟', 'الجبهة والأنف يُحسبان معاً. تذكّر الكفّين والركبتين والقدمين.', [
         option('سبعة', true, 'واحد للجبهة والأنف، واثنان لكلّ من الكفّين والركبتين والقدمين.'), option('أربعة', false, 'احسب اليمنى واليسرى كلاًّ على حدة.')
       ], shared.prostrate),
-      scene('أطمئنّ في السجود', 'أستقرّ في السجود وأقول بهدوء.', shared.prostrate, prostrationDhikr, 'ثلاث مرات'),
+      scene('أطمئنّ في السجود', 'أستقرّ في السجود وأقول بهدوء.', shared.prostrate, prostrationDhikr, 'ثلاث مرات في تدريبنا'),
       motionScene('sit','أرفع وأجلس بين السجدتين', 'أرفع من السجود قائلاً «الله أكبر»، وأستقرّ جالساً وأضع كفّيّ على فخذيّ.', shared.sit, 'ربّ اغفر لي'),
       quiz('هل أسجد مجدداً فوراً؟', 'ما الخطوة بين السجدة الأولى والثانية؟', [
         option('أرفع رأسي قليلاً ثم أسجد', false, 'أجلس حتى أطمئنّ أولاً.'), option('أجلس وأطمئنّ ثم أسجد', true, 'الجلوس بهدوء يفصل بين السجدتين.')
       ], shared.sit),
-      motionScene('prostrate','أسجد السجدة الثانية', 'أنزل مكبّراً وأطمئنّ في سجودي.', shared.prostrate, prostrationDhikr, 'ثلاث مرات'),
+      motionScene('prostrate','أسجد السجدة الثانية', 'أنزل مكبّراً وأطمئنّ في سجودي.', shared.prostrate, prostrationDhikr, 'ثلاث مرات في تدريبنا'),
       quiz('بعد السجدة الثانية من الركعة الأولى','أصلّي الفجر. ماذا أفعل الآن؟',[
         option('أقوم للركعة الثانية',true,'أقوم مكبّراً للركعة الثانية.',shared.standing),
         option('أجلس للتشهّد',false,'في هذا المثال بقيت الركعة الثانية.',iftirash)
@@ -367,7 +372,7 @@ function translate(text, language) {
       ])
     ],
     m30: [
-      scene('أجلس للتشهّد الأول','أجلس على القدم اليسرى. أنصب اليمنى وأوجّه أصابعها نحو القبلة.',iftirash),
+      scene('أجلس للتشهّد الأول','في المغرب، بعد الثانية أجلس على اليسرى. أنصب اليمنى وأوجّه أصابعها نحو القبلة.',iftirash),
       ...tahiyyat.map((words,i)=>i===2 ? shahada(words) : scene(['أبدأ التحيات','أكمل السلام'][i],'أقرأ وأنا جالس.',shared.sit,words)),
       quiz('من التشهّد الأول إلى الركعة الثالثة','أنا في صلاة المغرب. فرغت من التشهّد الأول.',[
         option('أسلّم الآن',false,'بقيت ركعة في المغرب.',salamRight),
@@ -383,7 +388,7 @@ function translate(text, language) {
       scene('أكمل الصلاة الإبراهيمية', 'أكمل الصلاة الإبراهيمية.', shared.sit, salawat[1]),
       motionScene('right','أسلّم إلى يميني', 'ألتفت برأسي إلى يميني وأنا جالس.', salamRight, salam),
       motionScene('left','أسلّم إلى يساري', 'ثم ألتفت برأسي إلى يساري.', salamLeft, salam),
-      quiz('من التشهّد الأخير إلى التسليم', 'أجلس بعد الركعة الثانية، ثم أجلس بعد الثالثة.', [
+      quiz('متى أسلّم في صلاة المغرب؟', 'أجلس بعد الركعة الثانية، ثم أجلس بعد الثالثة.', [
         option('بعد الجلوس في الركعة الثانية', false, 'أقوم بعدها لأصلّي الركعة الثالثة.'),
         option('بعد التشهّد الأخير والصلاة الإبراهيمية', true, 'بعد التشهّد الأخير أقرأ الصلاة الإبراهيمية، ثم أسلّم يميناً ويساراً.')
       ], shared.sit),
@@ -403,7 +408,7 @@ function translate(text, language) {
       motionScene('right','أسلّم إلى يميني','ألتفت إلى يميني وأنا جالس.',salamRight,salam),
       checkMove('بعد التسليم إلى اليمين',salamRight,'أسلّم إلى يساري','أعود إلى الركوع','أقول السلام إلى يساري. انتهت الصلاة.','بقي التسليم إلى اليسار.'),
       motionScene('left','أسلّم إلى يساري', 'ألتفت إلى يساري وأنا جالس.', salamLeft, salam),
-      scene('أتممت صلاة الفجر', 'صلّيت ركعتين بالترتيب، وختمت الصلاة بالتشهّد الأخير والتسليم.', salamLeft)
+      scene('تدرّبت على ركعتَي الفجر', 'أطبّق ما تعلّمته في الصلاة الحقيقية.', salamLeft)
     ]
   };
   function activeLanguage(requested) {
@@ -420,7 +425,7 @@ function translate(text, language) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
     catch { return {}; }
   }
-  const character = window.HUDHUDPlayer.resolve(new URLSearchParams(location.search).get('character'));
+  const character = window.HUDHUDPlayer.resolve(options.character || (root.closest('dialog') ? undefined : new URLSearchParams(location.search).get('character')));
   const saved = read(key);
   let index = 0;
   let complete = false;
@@ -465,7 +470,7 @@ function translate(text, language) {
         saved.complete = true;
         complete = false;
         index = 0;
-      } else if (index === steps.length - 1) {complete = true;window.HUDHUDProgress?.mark(id);if(id==='m30')window.HUDHUDProgress?.mark('m29');}
+      } else if (index === steps.length - 1) {complete = true;window.HUDHUDProgress?.mark(id);}
       else index++;
       save();
       render(true);
@@ -479,6 +484,11 @@ function translate(text, language) {
         m30: ['m27','التشهّد الأخير والتسليم'],
         m27: ['m28','أصلّي ركعتين بنفسي']
       }[id];
+      if(id==='m28'&&window.HUDHUDM12){
+        const more=create('button','prayer-choice',({ar:'متى أقوم ومتى أسلّم؟',de:'Aufstehen oder Salām?',en:'Stand or finish?'})[language]);
+        more.onclick=()=>window.HUDHUDM12.open({lang:language,practiceOnly:true});
+        body.append(more);
+      }
       if (following) {
         const nextLesson = create('a','',following[1]);
         nextLesson.href = following[0] + '-stage-preview.html?character=' + character + '&lang=' + language;
@@ -655,7 +665,7 @@ function translate(text, language) {
     dialog.addEventListener('close',()=>{dialog.remove();options.onClose?.();},{once:true});
     document.body.append(dialog);
     const controls={
-      lang:language,
+      character:options.character,lang:language,
       back:()=>dialog.close(),
       follow:(next,title)=>{root.dataset.prayerLesson=next;heading.textContent=translate(title,language);dialog.setAttribute('aria-label',heading.textContent);mount(root,controls);}
     };

@@ -438,6 +438,12 @@
   height: 100%;
   object-fit: cover;
 }
+.ramadan-motion-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
 .ramadan-motion-target {
   position: absolute;
   transform: translate(-50%, -50%);
@@ -523,4 +529,128 @@
   @keyframes zakat-scoop-tip {
     50% { rotate: 24deg; }
   }
+}
+
+.hajj-preparation .hajj-pack-choices {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 5px;
+}
+.hajj-preparation .hajj-pack-choices[hidden] { display: none; }
+.hajj-preparation .hajj-pack-choices button {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.hajj-packed-item {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  max-height: 28%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.hajj-talbiyah {
+  color: #214f43;
+  font-weight: 700;
+}
+
+.hajj-journey-board .ramadan-motion-prop { z-index: 3; }
+.hajj-journey-board .ramadan-motion-target { opacity: 0; }
+.hajj-journey-line {
+  position: absolute;
+  inset: 29% 14%;
+  border: 2px dashed #6e6b48;
+  border-inline-start: 0;
+  border-radius: 0 15px 15px 0;
+  pointer-events: none;
+  direction: ltr;
+}
+.hajj-journey-dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(20px,4.2dvh,29px);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border: 2px solid #6e6b48;
+  border-radius: 50%;
+  background: #fff7de;
+  color: #214f43;
+  font: 700 14px/1 system-ui,sans-serif;
+  pointer-events: none;
+}
+.hajj-journey-dot.is-visited {
+  background: #dce7d4;
+  border-color: #237d6b;
+}
+.hajj-journey-dot.is-current {
+  background: #237d6b;
+  color: #fffdf6;
+  border-color: #fffdf6;
+  outline: 2px solid #237d6b;
+}
+
+.hajj-order-cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 6px;
+}
+.hajj-order .hajj-order-cards button {
+  position: relative;
+  min-inline-size: 0;
+  align-content: start;
+  overflow-wrap: break-word;
+}
+.hajj-order-card-photo {
+  width: 100%;
+  height: clamp(41px,13dvh,95px);
+  display: block;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.hajj-order-cards .is-ordered {
+  border-color: #237d6b;
+  border-style: solid;
+  color: #214f43;
+  background: #dce7d4;
+  opacity: 1;
+}
+.hajj-order-rank {
+  position: absolute;
+  inset-inline-start: 9px;
+  inset-block-start: 8px;
+  min-width: 24px;
+  min-height: 24px;
+  line-height: 24px;
+  border-radius: 50%;
+  background: #237d6b;
+  color: #fffdf6;
+}
+.hajj-order-rank[hidden] { display: none; }
+.hajj-order-controls {
+  display: grid;
+  grid-template-columns: minmax(85px,1fr) 2fr;
+  gap: 8px;
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .hajj-order-cards { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (orientation: portrait) and (max-height: 520px) {
+  .hajj-order-card-photo { height: clamp(36px,10dvh,54px); }
+}
+
+.adha-takbir {
+  color: #214f43;
+  font-weight: 700;
+}
+.adha-greeting {
+  position: absolute;
+  left: 48%;
+  top: 40%;
+  max-width: 48%;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: #214f43;
+  background: #fff7de;
+  font-size: clamp(13px,2.7dvh,18px);
+  font-weight: 700;
+  pointer-events: none;
 }

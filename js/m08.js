@@ -6,7 +6,7 @@
     ar:{
       title:'أتيمّم', back:'إلى موضع الوضوء', next:'أكمل', finish:'أنهي المرحلة',
       headings:['حان وقت الصلاة','أنوي التيمم','ألمس التراب الطاهر','أمسح وجهي','أمسح إحدى يديّ','أمسح يدي الأخرى'],
-      steps:['بحثت عن الماء فلم أجده. المس الأرض الطاهرة لتبدأ التدريب.','أنوي التيمم في قلبي استعداداً للصلاة. المس التراب الطاهر عندما تكون جاهزاً.','أضع كفّيّ على التراب الطاهر مرة واحدة. المس موضع الكفّين.','أمسح وجهي بكفّيّ. اسحب العلامة إلى أسفل فوق الوجه.','أمسح ظاهر إحدى يديّ بالكفّ الأخرى. اسحب العلامة باتجاه الرسغ.','أمسح ظاهر اليد الأخرى. اسحب العلامة باتجاه الرسغ.'],
+      steps:['في موقف آخر بحثت عن الماء فلم أجده. المس الأرض الطاهرة لتبدأ التدريب.','أنوي التيمم في قلبي استعداداً للصلاة. المس التراب الطاهر عندما تكون جاهزاً.','أضع كفّيّ على التراب الطاهر مرة واحدة. المس موضع الكفّين.','أمسح وجهي بكفّيّ. اسحب العلامة إلى أسفل فوق الوجه.','أمسح ظاهر إحدى يديّ بالكفّ الأخرى. اسحب العلامة باتجاه الرسغ.','أمسح ظاهر اليد الأخرى. اسحب العلامة باتجاه الرسغ.'],
       labels:['الأرض الطاهرة','التراب الطاهر','موضع الكفّين','مسح الوجه','مسح اليد الأولى','مسح اليد الأخرى'],
       done:'أتممت التدريب', recap:'أتيمّم بالصعيد الطاهر إذا لم أجد ماءً أو تعذّر عليّ استعماله. أنوي، ثم ألمس التراب بكفّيّ مرة واحدة، وأمسح وجهي وكفّيّ.',
       verse:'المائدة ٦', hadith:'صحيح البخاري ٣٣٨', confirmed:'تمّت الخطوة.'
@@ -56,14 +56,14 @@
     dialog.lang = lang;
     dialog.dir = lang === 'ar' ? 'rtl' : 'ltr';
     dialog.setAttribute('aria-label',t.title);
-    let step = 0;
+    let step = -1;
     function render() {
       const done = step === art.length;
       const shell = element('div','l05-shell');
       const header = element('header');
       const progress = element('progress','l04-progress');
-      progress.max = art.length;
-      progress.value = step;
+      progress.max = art.length+1;
+      progress.value = step+1;
       progress.setAttribute('aria-label',t.title);
       header.append(button(t.back,()=>dialog.close(),'l05-back'),element('strong','',t.title),progress);
       const main = element('main');
@@ -74,14 +74,26 @@
       image.width = image.height = 512;
       const wipe = !done && step >= 3;
       const frame = name => 'assets/m08/' + name + '.webp';
-      image.src = frame(done ? art[0] : art[step] + (wipe ? '-start' : ''));
+      image.src = frame(done||step<0 ? art[0] : art[step] + (wipe ? '-start' : ''));
       scene.append(image);
       visual.append(scene);
       const panel = element('section','l05-panel');
       const heading = element('h1','',done ? t.done : t.headings[step]);
       heading.tabIndex = -1;
       panel.append(heading);
-      if (done) {
+      if(step<0){
+        const [q,water,dust,why]={
+         ar:['الماء متاح وأستطيع استعماله، لكنني مستعجل. ماذا أفعل؟','أتوضأ بالماء','أتيمّم لأوفّر الوقت','العجلة وحدها ليست عذراً للتيمّم.'],
+         en:['I have water and can use it, but I am in a hurry. What do I do?','Make wudu with water','Use tayammum to save time','Being in a hurry alone is not a reason for tayammum.'],
+         de:['Ich habe Wasser und kann es benutzen, bin aber in Eile. Was tue ich?','Wudu mit Wasser machen','Tayammum, um Zeit zu sparen','Eile allein ist kein Grund für Tayammum.']
+        }[lang];
+        heading.textContent=q;
+        const status=element('p','l05-text');status.setAttribute('role','status');
+        const next=button(t.next,()=>{step++;render()});next.disabled=true;
+        const correct=button(water,()=>{status.textContent=why;correct.disabled=wrong.disabled=true;next.disabled=false},'l05-back');
+        const wrong=button(dust,()=>{status.textContent=why},'l05-back');
+        panel.append(wrong,correct,status,next);
+      }else if (done) {
         const finish = button(t.finish,()=>{
           window.HUDHUDProgress?.mark('m08');
           dialog.close();
@@ -103,7 +115,7 @@
           next.focus({preventScroll:true});
         };
         const spot = button('', event => {
-          if (!wipe || event.detail === 0) complete();
+          complete();
         },'m06-hotspot');
         if (wipe) {
           spot.dataset.sfx = 'custom';

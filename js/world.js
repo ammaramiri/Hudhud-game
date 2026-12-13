@@ -14,7 +14,7 @@ maps.wudu={art:'assets/world/wudu-m2-v1.webp',nodes:{gate:[770,945],entry:[770,7
 maps.home={art:'assets/world/home-hub-v1.webp',spawn:'gate',goal:'h2'};
 maps.bedroom={art:'assets/world/bedroom-h3-v2.webp',spawn:'gate',goal:'h11'};
 maps.bathroom={art:'assets/world/bathroom-h4-perspective.webp',spawn:'gate',goal:'h14'};
-maps.kitchen={art:'assets/world/kitchen-h2-v1.webp',spawn:'gate',goal:'h05'};
+maps.kitchen={art:'assets/world/kitchen-h2-v1.webp',spawn:'gate',goal:'h06'};
 maps.library={art:'assets/world/library-hub-v1.webp',spawn:'gate',goal:'l2'};
 maps.knowledge={art:'assets/world/knowledge-l1-v1.webp',spawn:'gate',goal:'l04'};
 maps.quran={art:'assets/l10/quran-room-v1.webp',spawn:'gate',goal:'l10'};
@@ -26,17 +26,17 @@ maps.classroom={art:'assets/world/classroom-s1-v1.webp',spawn:'gate',goal:'s03'}
 maps.play={art:'assets/world/playground-p-v1.webp',spawn:'gate',goal:'p2'};
 maps.cooperation={art:'assets/world/cooperation-p2-v1.webp',spawn:'gate',goal:'p08'};
 const quranStage='l10';
-const homeKeys={play:['p1','p2'],cooperation:['p05','p06','p07','p08'],school:['s1','s2','s3','s4','s5','truthfulWitness','stopBullying'],classroom:['s01','s02','s03','s04'],market:['q1','q2','q3','q4','wealthZakat','honestTrade'],giving:['q11','q12','q13'],home:['h1','h2','h3','h4','h5','h6','guardSpeech','honorParents'],bathroom:['h14','h15','h16'],bedroom:['h10','h11','h12','h13'],kitchen:['h05','h06','h07','h08','h09'],library:['l1','l2','l3','l4','l5'],knowledge:['l01','l02','l03','l04'],faith:['l05','l06','l07','l08','l09','shahada'],quran:[quranStage,'l11','l12','recitationSigns']};
+const homeKeys={play:['p1','p2'],cooperation:['p05','p06','p07','p08'],school:['s1','s2','s3','s4','s5','truthfulWitness','stopBullying'],classroom:['s01','s02','s03','s04'],market:['q1','q2','q3','q4','wealthZakat','honestTrade'],giving:['q11','q12','q13'],home:['h1','h2','h3','h4','h5','h6','guardSpeech','honorParents'],bathroom:['h14','h15','h16'],bedroom:['h10','h11','h12'],kitchen:['h06','h07','h09'],library:['l1','l2','l3','l4','l5'],knowledge:['l01','l02','l03','l04'],faith:['l05','l06','l07','l08','l09','shahada'],quran:[quranStage,'l11','l12','recitationSigns']};
 const bedroomStages=window.HUDHUDH11?.playable || [];
 const availableHomeTargets=['h2','h3','h4','h14','h15','h16','h06','l1','l2','l3','l04','l05','q4','q13','s1','s03','p2','p08',quranStage,...bedroomStages];
 const homeNames={
- ar:{home:'البيت',kitchen:'المطبخ والمائدة',h1:'المدخل وممر الغرف',h2:'المطبخ والمائدة',h3:'غرفة النوم والملابس',h4:'الحمّام',bathroom:'الحمّام',h14:'آداب دخول الحمّام والخروج منه',h15:'أترك الحمّام نظيفاً',h16:'أعتني بنظافتي',h5:'غرفة الأسرة',h6:'ركن العناية والزيارة',h05:'قبل الطعام وبعده',h06:'آداب الطعام والشراب',h07:'آخذ بقدر حاجتي',h08:'أحفظ الطعام',h09:'أساعد في إعداد المائدة',gate:'رجوع'},
- de:{home:'Zuhause',kitchen:'Küche und Esstisch',h1:'Eingang und Flur',h2:'Küche und Esstisch',h3:'Schlafzimmer und Kleidung',h4:'Badezimmer',bathroom:'Badezimmer',h14:'Benehmen im Bad',h15:'Ich hinterlasse das Bad sauber',h16:'Ich pflege mich',h5:'Familienzimmer',h6:'Pflege und Besuch',h05:'Vor und nach dem Essen',h06:'Am Esstisch',h07:'Nur so viel, wie ich brauche',h08:'Lebensmittel aufbewahren',h09:'Den Tisch decken',gate:'Zurück'},
- en:{home:'Home',kitchen:'Kitchen and dining',h1:'Entrance and hallway',h2:'Kitchen and dining',h3:'Bedroom and clothes',h4:'Bathroom',bathroom:'Bathroom',h14:'Bathroom manners',h15:'I leave the bathroom clean',h16:'I take care of my hygiene',h5:'Family room',h6:'Care and visits',h05:'Before and after eating',h06:'Table manners',h07:'Take only what I need',h08:'Store food carefully',h09:'Help set the table',gate:'Back'}
+ ar:{home:'البيت',kitchen:'المطبخ والمائدة',h1:'المدخل وممر الغرف',h2:'المطبخ والمائدة',h3:'غرفة النوم والملابس',h4:'الحمّام',bathroom:'الحمّام',h14:'آداب دخول الحمّام والخروج منه',h15:'أترك الحمّام نظيفاً',h16:'أعتني بنظافتي',h5:'غرفة الأسرة',h6:'ركن العناية والزيارة',h06:'آداب الطعام والشراب',h07:'أحافظ على نعمة الطعام',h09:'أساعد أسرتي في المطبخ',gate:'رجوع'},
+ de:{home:'Zuhause',kitchen:'Küche und Esstisch',h1:'Eingang und Flur',h2:'Küche und Esstisch',h3:'Schlafzimmer und Kleidung',h4:'Badezimmer',bathroom:'Badezimmer',h14:'Benehmen im Bad',h15:'Ich hinterlasse das Bad sauber',h16:'Ich pflege mich',h5:'Familienzimmer',h6:'Pflege und Besuch',h06:'Essen und Trinken',h07:'Ich gehe sorgsam mit Essen um',h09:'Ich helfe in der Küche',gate:'Zurück'},
+ en:{home:'Home',kitchen:'Kitchen and dining',h1:'Entrance and hallway',h2:'Kitchen and dining',h3:'Bedroom and clothes',h4:'Bathroom',bathroom:'Bathroom',h14:'Bathroom manners',h15:'I leave the bathroom clean',h16:'I take care of my hygiene',h5:'Family room',h6:'Care and visits',h06:'Eating and drinking manners',h07:'I make good use of food',h09:'I help my family in the kitchen',gate:'Back'}
 };
-Object.assign(homeNames.ar,{bedroom:'غرفة النوم والملابس',h10:'سنن الاستيقاظ',h11:'سنن النوم',h12:'أعتني بملابسي',h13:'أرتّب سريري'});
-Object.assign(homeNames.de,{bedroom:'Schlafzimmer und Kleidung',h10:'Sunna beim Aufwachen',h11:'Sunna vor dem Schlafen',h12:'Ich pflege meine Kleidung',h13:'Ich mache mein Bett'});
-Object.assign(homeNames.en,{bedroom:'Bedroom and clothes',h10:'Sunnahs upon waking',h11:'Sunnahs before sleep',h12:'I care for my clothes',h13:'I make my bed'});
+Object.assign(homeNames.ar,{bedroom:'غرفة النوم والملابس',h10:'سنن الاستيقاظ',h11:'سنن النوم',h12:'أرتّب سريري وأعتني بملابسي'});
+Object.assign(homeNames.de,{bedroom:'Schlafzimmer und Kleidung',h10:'Sunna beim Aufwachen',h11:'Sunna vor dem Schlafen',h12:'Mein Bett und meine Kleidung'});
+Object.assign(homeNames.en,{bedroom:'Bedroom and clothes',h10:'Sunnahs upon waking',h11:'Sunnahs before sleep',h12:'My bed and my clothes'});
 Object.assign(homeNames.ar,{knowledge:'جناح معرفة الله',l01:'نعم الله',l02:'العبادة لله',l03:'الدعاء والأخذ بالأسباب',l04:'أسماء الله ومعانيها',"library": "المكتبة", "faith": "جناح الإيمان", "l1": "معرفة الله", "l2": "الإيمان", "l3": "القرآن", "l4": "التمييز والفهم", "l5": "القصص والقيم", "l05": "أركان الإيمان", "l06": "الإيمان بالملائكة", "l07": "الكتب والرسل", "l08": "اليوم الآخر", "l09": "القدر"});
 Object.assign(homeNames.de,{knowledge:'Allah kennenlernen',l01:'Allahs Gaben',l02:'Allah anbeten',l03:'Bittgebet und eigenes Handeln',l04:'Allahs Namen und ihre Bedeutungen',"library": "Bibliothek", "faith": "Glaubensbereich", "l1": "Allah kennenlernen", "l2": "Glaube", "l3": "Koran", "l4": "Unterscheiden und verstehen", "l5": "Geschichten und Werte", "l05": "Säulen des Glaubens", "l06": "Glaube an die Engel", "l07": "Bücher und Gesandte", "l08": "Der Jüngste Tag", "l09": "Vorherbestimmung"});
 Object.assign(homeNames.en,{knowledge:'Knowing Allah wing',l01:'Allah’s blessings',l02:'Worship Allah',l03:'Prayer and taking action',l04:'Allah’s names and their meanings',"library": "Library", "faith": "Faith wing", "l1": "Knowing Allah", "l2": "Faith", "l3": "Quran", "l4": "Discernment and understanding", "l5": "Stories and values", "l05": "Pillars of faith", "l06": "Belief in angels", "l07": "Books and messengers", "l08": "The Last Day", "l09": "Divine decree"});
@@ -87,7 +87,7 @@ en:{mainMap:'Back to the main map',world:'Neighbourhood',garden:'Garden',home:'H
 const regionKeys=['orchard','water','lookout','shared'];
 const regionNames={ar:{orchard:'البستان',water:'الماء والعناية',lookout:'مرصد الطبيعة',shared:'المساحة المشتركة'},de:{orchard:'Obstgarten',water:'Wasser und Pflege',lookout:'Naturbeobachtung',shared:'Gemeinschaftsplatz'},en:{orchard:'Orchard',water:'Water and care',lookout:'Nature lookout',shared:'Shared garden'}};
 for(const language of Object.keys(regionNames))Object.assign(texts[language],regionNames[language]);
-const walkFrames={"boy": {"front": ["assets/walk-directional/boy-front-0.webp", "assets/walk-directional/boy-front-1.webp", "assets/walk-directional/boy-front-2.webp", "assets/walk-directional/boy-front-3.webp"], "right": ["assets/walk-directional/boy-right-0.webp", "assets/walk-directional/boy-right-1.webp", "assets/walk-directional/boy-right-2.webp", "assets/walk-directional/boy-right-3.webp"], "back": ["assets/walk-directional/boy-back-0.webp", "assets/walk-directional/boy-back-1.webp", "assets/walk-directional/boy-back-2.webp", "assets/walk-directional/boy-back-3.webp"], "left": ["assets/walk-directional/boy-left-0.webp", "assets/walk-directional/boy-left-1.webp", "assets/walk-directional/boy-left-2.webp", "assets/walk-directional/boy-left-3.webp"]}, "girl": {"front": ["assets/walk-directional/girl-front-0.webp", "assets/walk-directional/girl-front-1.webp", "assets/walk-directional/girl-front-2.webp", "assets/walk-directional/girl-front-3.webp"], "right": ["assets/walk-directional/girl-right-0.webp", "assets/walk-directional/girl-right-1.webp", "assets/walk-directional/girl-right-2.webp", "assets/walk-directional/girl-right-3.webp"], "back": ["assets/walk-directional/girl-back-0.webp", "assets/walk-directional/girl-back-1.webp", "assets/walk-directional/girl-back-2.webp", "assets/walk-directional/girl-back-3.webp"], "left": ["assets/walk-directional/girl-left-0.webp", "assets/walk-directional/girl-left-1.webp", "assets/walk-directional/girl-left-2.webp", "assets/walk-directional/girl-left-3.webp"]}};
+const walkFrames={"boy": {"front": ["assets/walk-directional/boy-front-0.webp?v=0.38.0", "assets/walk-directional/boy-front-1.webp?v=0.38.0", "assets/walk-directional/boy-front-2.webp?v=0.38.0", "assets/walk-directional/boy-front-3.webp?v=0.38.0"], "right": ["assets/walk-directional/boy-right-0.webp", "assets/walk-directional/boy-right-1.webp", "assets/walk-directional/boy-right-2.webp", "assets/walk-directional/boy-right-3.webp"], "back": ["assets/walk-directional/boy-back-0.webp", "assets/walk-directional/boy-back-1.webp", "assets/walk-directional/boy-back-2.webp", "assets/walk-directional/boy-back-3.webp"], "left": ["assets/walk-directional/boy-left-0.webp", "assets/walk-directional/boy-left-1.webp", "assets/walk-directional/boy-left-2.webp", "assets/walk-directional/boy-left-3.webp"]}, "girl": {"front": ["assets/walk-directional/girl-front-0.webp?v=0.38.0", "assets/walk-directional/girl-front-1.webp?v=0.38.0", "assets/walk-directional/girl-front-2.webp?v=0.38.0", "assets/walk-directional/girl-front-3.webp?v=0.38.0"], "right": ["assets/walk-directional/girl-right-0.webp", "assets/walk-directional/girl-right-1.webp", "assets/walk-directional/girl-right-2.webp", "assets/walk-directional/girl-right-3.webp"], "back": ["assets/walk-directional/girl-back-0.webp", "assets/walk-directional/girl-back-1.webp", "assets/walk-directional/girl-back-2.webp", "assets/walk-directional/girl-back-3.webp"], "left": ["assets/walk-directional/girl-left-0.webp", "assets/walk-directional/girl-left-1.webp", "assets/walk-directional/girl-left-2.webp", "assets/walk-directional/girl-left-3.webp"]}};
 let smoothReady=false,smoothCharacter='',displayDirection=0,turnClock=0,strideDistance=0;
 const directions=['front','right','back','left'];
 const smoothSprite=document.createElement('span');smoothSprite.id='world-walk-sprite';smoothSprite.setAttribute('aria-hidden','true');$('world-avatar').append(smoothSprite);
@@ -106,7 +106,7 @@ function drawDressed(walking){
  dressedWalk.draw(dressedCanvas,visibleFacing,phase,moving,displayDirection);
  lastDressedFrame=frameKey;
 }
-function loadSmooth(character){smoothReady=false;smoothCharacter=character;$('world-avatar').classList.remove('smooth-ready');const img=new Image();img.src='assets/walk-directional/'+character+'-smooth-v1.webp';img.decode().then(()=>{if(smoothCharacter!==character)return;smoothSprite.style.backgroundImage='url("'+img.src+'")';smoothReady=true;$('world-avatar').classList.add('smooth-ready');}).catch(()=>{});}
+function loadSmooth(character){smoothReady=false;smoothCharacter=character;$('world-avatar').classList.remove('smooth-ready');const img=new Image();img.src='assets/walk-directional/'+character+'-smooth-v1.webp?v=0.38.0';img.decode().then(()=>{if(smoothCharacter!==character)return;smoothSprite.style.backgroundImage='url("'+img.src+'")';smoothReady=true;$('world-avatar').classList.add('smooth-ready');}).catch(()=>{});}
 function drawSmooth(walking){const turning=displayDirection!==directions.indexOf(facing)*2;const col=turning||!walking?displayDirection:Math.floor(strideDistance/20)%8;const row=turning||!walking?4:directions.indexOf(facing);smoothSprite.style.backgroundPosition=(col*100/7)+'% '+(row*25)+'%';smoothSprite.dataset.frame=String(col);smoothSprite.dataset.row=String(row);}
 let watered=false;
 let facing="front",lastFrame="",walkFrame=1;
@@ -299,7 +299,7 @@ function tick(now){
    while(route.length&&budget>0){
     const dx=route[0][0]-pos[0],dy=route[0][1]-pos[1],d=Math.hypot(dx,dy);
     faceMovement(dx,dy);
-    if(smoothReady){const target=directions.indexOf(facing)*2;if(onArrival?.destination)displayDirection=target;if(displayDirection!==target){if(now-turnClock>=65){const delta=(target-displayDirection+8)%8;displayDirection=(displayDirection+(delta<=4?1:7))%8;turnClock=now;}budget=0;break;}}
+    if(smoothReady||dressedWalk){const target=directions.indexOf(facing)*2;if(onArrival?.destination)displayDirection=target;if(displayDirection!==target){if(now-turnClock>=65){const delta=(target-displayDirection+8)%8;displayDirection=(displayDirection+(delta<=4?1:7))%8;turnClock=now;}budget=0;break;}}
     strideDistance+=Math.min(d,budget);
     if(d<=budget){pos=route.shift();budget-=d;}
     else{pos=[pos[0]+dx*budget/d,pos[1]+dy*budget/d];budget=0;}
@@ -351,7 +351,7 @@ function updateContextBase(){const key=nearbyPlace(),button=$('world-go'),hint=$
 
 function openM04(){trainM04();}
 function trainM04(){window.HUDHUDM04.open({lang,muted,onMute:value=>{if(muted!==value){muted=value;document.querySelector('#mute').click();}updateLabels();},onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
-function openH06(){trainH06();}
+function openH06(){window.HUDHUDChallenges.choose('h06',lang,trainH06);}
 function trainH06(){window.HUDHUDH06.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});updateLabels();},onComplete:()=>{save();updateLabels();}});}
 const mosqueEntry=document.createElement('button');mosqueEntry.type='button';mosqueEntry.className='mosque-stage-marker';mosqueEntry.onclick=()=>travel('mosque');$('world-stage').append(mosqueEntry);
 const mosqueMarkers=[];for(const area of Object.keys(mosqueKeys)){for(const key of mosqueKeys[area]){const b=document.createElement('button');b.type='button';b.className='mosque-stage-marker';b.dataset.area=area;b.dataset.stage=key;b.onclick=()=>travel(key);$('world-stage').append(b);mosqueMarkers.push(b);}}
@@ -429,6 +429,9 @@ function applyWardrobe(){
  }).catch(()=>{});
 }
 window.addEventListener('hudhud:wardrobe-change',applyWardrobe);
+window.addEventListener('hudhud:completion',()=>{
+ if(active)window.HUDHUDProgress.render(scene,lang);
+});
 window.addEventListener('hudhud:rename',e=>{if(profile)profile.name=e.detail.name;});
 for(const id of ['bird','sky'])window.addEventListener('hudhud:'+id+'-progress',()=>window.HUDHUDProgress?.mark(id));
 window.addEventListener('hudhud:profile-ready',enter);window.addEventListener('hudhud:resume',enter);

@@ -23,11 +23,13 @@
     node.addEventListener('click', action);
     return node;
   }
-  function open({lang = 'ar', onClose} = {}) {
+  function open({lang = 'ar', character, onClose} = {}) {
     if (document.querySelector('.m14-dialog[open]')) return;
     if (!Object.hasOwn(words, lang)) lang = 'ar';
     const [title,back,next,finish,place,placeText,front,gap,away,align,alignText,alignAction,follow,followText,bow,prostrate,wait,waitText,stay,early,retry,good,done,summary,rowsRef,imamRef] = words[lang];
     const hints = practice[lang];
+    const who=window.HUDHUDPlayer.resolve(character);
+    const artPath=i=>'assets/m14/'+(who==='girl'?'girls-'+assets[i===4?3:i]:assets[i])+'.webp';
     const steps = [
       {title:place,text:hints[0],art:0,after:1},
       {title:align,text:hints[1],art:0,after:1},
@@ -53,7 +55,7 @@
       image.alt = '';
       image.width = image.height = 512;
       function show(index) {
-        image.src = 'assets/m14/' + assets[index] + '.webp';
+        image.src = artPath(index);
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           image.getAnimations().forEach(animation => animation.cancel());
           image.animate([{opacity:.55},{opacity:1}], {duration:420,easing:'ease-out'});
@@ -70,7 +72,7 @@
         feedback.setAttribute('role','status');
         const advance = button(next, () => {step++; render();});
         advance.disabled = true;
-        const avatar = 'assets/prayer-avatars/boy-back.webp';
+        const avatar = 'assets/prayer-avatars/'+who+'-back.webp';
         function complete() {
           feedback.textContent = good;
           advance.disabled = false;
@@ -90,11 +92,11 @@
             option.setAttribute('aria-label',label);
             const scene = element('span','m14-scene');
             const background = element('img');
-            background.src = 'assets/m14/gap.webp';
+            background.src = artPath(0);
             background.alt = '';
             const child = element('img','m14-child');
             child.alt = '';
-            child.src = avatar;
+            if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(child,avatar,who,'back');else child.src=avatar;
             child.style.left = x + '%';
             child.style.top = y + '%';
             scene.append(background,child);
@@ -109,13 +111,13 @@
           const alignStep = step === 1;
           let imamReady = false;
           const target = button('', event => {
-            if (event.detail === 0) apply();
+            apply();
           },alignStep ? 'm14-child m14-draggable' : 'm14-bow-target m14-draggable');
           target.dataset.sfx = 'custom';
           target.setAttribute('aria-label',alignStep ? hints[2] : bow);
           if (alignStep) {
             const child = element('img');
-            child.src = avatar;
+            if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(child,avatar,who,'back');else child.src=avatar;
             child.alt = '';
             target.append(child);
             const line = element('span','m14-guide');
@@ -124,7 +126,7 @@
           } else {
             target.textContent = '↓';
             const cue = new Image();
-            cue.src = 'assets/m14/imam-bows.webp';
+            cue.src = artPath(2);
             const waitForImam = new Promise(resolve => setTimeout(resolve,950));
             Promise.all([waitForImam,cue.decode()]).then(()=>{
               if (!dialog.open || !image.isConnected) return;
@@ -132,7 +134,7 @@
               imamReady = true;
               feedback.textContent = followText;
             },()=>{
-              if (dialog.open && image.isConnected) feedback.textContent = retry;
+              if(dialog.open&&image.isConnected){feedback.textContent=followText;imamReady=true;show(2);}
             });
           }
           function apply() {

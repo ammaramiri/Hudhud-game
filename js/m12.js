@@ -51,7 +51,7 @@
     return node;
   }
 
-  function open({lang = 'ar', onClose} = {}) {
+  function open({lang = 'ar', onClose, practiceOnly=false} = {}) {
     if (document.querySelector('.m12-dialog[open]')) return;
     if (!Object.hasOwn(words, lang)) lang = 'ar';
     const t = words[lang], number = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : lang);
@@ -59,25 +59,36 @@
     dialog.lang = lang;
     dialog.dir = lang === 'ar' ? 'rtl' : 'ltr';
     dialog.setAttribute('aria-label', t.title);
-    const rounds = prayers.length * 2;
-    let step = 0;
+    const recallEnd=prayers.length*2;
+    // [prayer, completed rak'ahs, action] 0 stand, 1 first tashahhud, 2 final.
+    const turns=[[0,2,2],[3,2,1],[3,3,2],[1,2,1],[1,3,0],[1,4,2],[2,3,0],[4,4,2]];
+    const branch={
+     ar:['أتممت السجدة الثانية من الركعة','أقوم للركعة التالية','أقرأ التشهّد الأول ثم أقوم','أقرأ التشهّد الأخير وأصلّي على النبي ﷺ ثم أسلّم','بقيت ركعة. أقوم وأقرأ الفاتحة.','بعد الثانية أجلس للتشهّد الأول لأن الصلاة لم تنتهِ.','هذه الركعة الأخيرة. أختم الصلاة وأنا جالس.','عدد ركعات الفرض','تذكّر عدد الركعات.'],
+     en:['I finished the second prostration of unit','Stand for the next unit','Say the first tashahhud, then stand','Say the final tashahhud, send blessings on the Prophet, then say salam','One unit remains. Stand and recite Al-Fatiha.','Sit after the second unit for the first tashahhud. More prayer remains.','This is the last unit. Finish seated.','Obligatory units','Think about the number of units.'],
+     de:['Zweite Niederwerfung beendet in Gebetseinheit','Zur nächsten Einheit aufstehen','Ersten Taschahhud sprechen und aufstehen','Letzten Taschahhud und Segenswünsche sprechen, dann Salām','Eine Einheit fehlt. Steh auf und lies die Fatiha.','Nach der zweiten Einheit folgt der erste Taschahhud. Das Gebet geht weiter.','Letzte Einheit. Beende das Gebet im Sitzen.','Pflichteinheiten','Denke an die Anzahl der Einheiten.']
+    }[lang];
+    const rounds=recallEnd+turns.length;
+    let step=practiceOnly?recallEnd+1:0;
 
     function advance() {
       step++;
-      if (step === rounds + 1) window.HUDHUDProgress?.mark('m12');
+      if (!practiceOnly && step === rounds + 1) window.HUDHUDProgress?.mark('m12');
       render();
     }
 
     function render() {
-      const current = step > 0 && step <= rounds ? prayers[(step - 1) % prayers.length] : null;
-      const name = current ? t.names[(step - 1) % prayers.length] : '';
+      const turn=turns[step-recallEnd-1];
+      const slot=step<=5?step-1:[3,0,4,2,1][step-6];
+      const current=step>0&&step<=recallEnd?prayers[slot]:null;
+      const name=turn?t.names[turn[0]]:current?t.names[slot]:'';
       const recall = step > prayers.length;
       const shell = element('div', 'l05-shell'), header = element('header'), main = element('main');
       const progress = element('progress', 'l04-progress');
-      progress.max = rounds;
-      progress.value = Math.max(0, Math.min(step - 1, rounds));
+      progress.max = practiceOnly?turns.length:rounds;
+      progress.value = Math.max(0,Math.min(step-1,rounds)-(practiceOnly?recallEnd:0));
       progress.setAttribute('aria-label', t.title);
-      header.append(button(t.back, () => dialog.close(), 'l05-back'), element('strong', '', t.title), progress);
+      const back=practiceOnly?({ar:'إلى التدريب',en:'Back to practice',de:'Zur Übung'})[lang]:t.back;
+      header.append(button(back, () => dialog.close(), 'l05-back'), element('strong', '', t.title), progress);
 
       const art = element('div', 'l04-art h11-art');
       const img = element('img');
@@ -86,10 +97,33 @@
       img.src = 'assets/m12/' + (current?.art || 'hall') + '.webp';
       art.append(img);
       const panel = element('section', 'l05-panel');
-      const heading = element('h1', '', current ? name : step === 0 ? t.count : t.done);
+      const heading = element('h1', '', turn||current ? name : step === 0 ? t.count : t.done);
       heading.tabIndex = -1;
       panel.append(heading);
-      if (current) {
+      if(turn){
+        const [prayer,unit,answer]=turn;
+        const who=window.HUDHUDPlayer.resolve();
+        const show=pose=>{
+          const url='assets/'+pose.replace(':c',who)+'.webp';
+          if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,url,who);else img.src=url;
+        };
+        show('m24/:c-prostrate');
+        const status=element('p','l05-text');
+        status.setAttribute('role','status');
+        const choices=element('div','l05-actions');
+        const next=button(step===rounds?t.finish:t.next,advance);
+        next.disabled=true;
+        const prompt=element('p','l05-text',branch[0]+' '+number.format(unit)+'.');
+        for(const k of [0,1,2].map(n=>(n+step)%3)){
+          choices.append(button(branch[k+1],()=>{
+            if(k!==answer){status.textContent=branch[8]+' '+branch[7]+' · '+number.format(prayers[prayer].units);return}
+            choices.replaceChildren();prompt.textContent=branch[k+1];
+            show(['m23/:c-standing','m29/:c-iftirash','m27/:c-salam-right'][k]);
+            status.textContent=branch[4+k];next.disabled=false;next.focus({preventScroll:true});
+          },'l05-back'));
+        }
+        panel.append(prompt,choices,status,next);
+      }else if (current) {
         const feedback = element('p', 'l05-text');
         feedback.setAttribute('role','status');
         const next = button(step === rounds ? t.finish : t.next, advance);
@@ -119,7 +153,7 @@
       } else {
         const summary = element('ul', 'l05-text');
         prayers.forEach((prayer, index) => summary.append(element('li', '', t.names[index] + ' · ' + number.format(prayer.units))));
-        panel.append(summary, button(t.back, () => dialog.close()));
+        panel.append(summary, button(back, () => dialog.close()));
       }
       main.append(art, panel);
       shell.append(header, main);

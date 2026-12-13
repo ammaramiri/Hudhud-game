@@ -4,7 +4,7 @@
   const links = ['https://dorar.net/h/tahxJCje/osoul','https://sunnah.com/bukhari:159','https://sunnah.com/bukhari:168','https://sunnah.com/bukhari:157','https://sunnah.com/muslim:234a'];
   const copy = {
     ar:{
-      title:'سنن الوضوء',back:'إلى موضع الوضوء',next:'أكمل',finish:'أنهي المرحلة',source:'المصدر',done:'أحسنت، أكملت هذه الخطوة.',retry:'أبدأ باليمين.',intro:'أكتشف أعمالاً مستحبّة في الوضوء، وأتدرّب عليها خطوة خطوة.',
+      title:'سنن الوضوء',back:'إلى تدريب الوضوء',next:'أكمل',finish:'أنهي المرحلة',source:'المصدر',done:'أحسنت، أكملت هذه الخطوة.',retry:'أبدأ باليمين.',intro:'أكتشف أعمالاً مستحبّة في الوضوء، وأتدرّب عليها خطوة خطوة.',
       steps:[
         ['أستعمل السواك','المس السواك لتتعرّف إليه. السواك مستحب عند الوضوء.','أكتشف السواك'],
         ['أغسل كفّيّ أولاً','اسحب فوق الكفّين أو اضغط على الصورة. من السنّة غسل الكفّين في بداية الوضوء ثلاثاً.','أغسل كفّيّ'],
@@ -15,7 +15,7 @@
       quiz:['غسلت وجهي كله مرة واحدة. هل تكفي هذه الغسلة؟','نعم، تكفي إذا عمّ الماء وجهي','لا، يجب أن أغسله ثلاثاً','غسل الوجه مرة واحدة يكفي إذا عمّه الماء. تكرار الغسل ثلاثاً من السنّة.']
     },
     en:{
-      title:'Sunnahs of wudu',back:'Back to the wudu area',next:'Continue',finish:'Finish',source:'Source',done:'You completed this step.',retry:'Start with the right.',intro:'Explore recommended acts of wudu and practise them one step at a time.',
+      title:'Sunnahs of wudu',back:'Back to wudu practice',next:'Continue',finish:'Finish',source:'Source',done:'You completed this step.',retry:'Start with the right.',intro:'Explore recommended acts of wudu and practise them one step at a time.',
       steps:[
         ['Use a miswak','Tap the miswak to discover it. Using a miswak with wudu is recommended.','Discover the miswak'],
         ['Wash my hands first','Swipe over the hands or tap the picture. Washing the hands three times at the start is a sunnah.','Wash my hands'],
@@ -26,7 +26,7 @@
       quiz:['I washed my whole face once. Is that enough?','Yes, if water reached my whole face','No, I have to wash it three times','Washing the whole face once is enough. Washing it three times is a sunnah.']
     },
     de:{
-      title:'Sunna beim Wudu',back:'Zum Waschbereich',next:'Weiter',finish:'Abschließen',source:'Quelle',done:'Du hast diesen Schritt geschafft.',retry:'Beginne rechts.',intro:'Entdecke empfohlene Handlungen beim Wudu und übe sie Schritt für Schritt.',
+      title:'Sunna beim Wudu',back:'Zur Wudu-Übung',next:'Weiter',finish:'Abschließen',source:'Quelle',done:'Du hast diesen Schritt geschafft.',retry:'Beginne rechts.',intro:'Entdecke empfohlene Handlungen beim Wudu und übe sie Schritt für Schritt.',
       steps:[
         ['Den Miswak verwenden','Tippe auf den Miswak. Seine Verwendung beim Wudu ist empfohlen.','Miswak entdecken'],
         ['Zuerst die Hände waschen','Streiche über die Hände oder tippe auf das Bild. Dreimaliges Händewaschen zu Beginn gehört zur Sunna.','Hände waschen'],
@@ -61,7 +61,7 @@
     let step=-1;
     function advance() {
       if(step===art.length) {
-        window.HUDHUDProgress?.mark('m31');
+        // Optional extension of M04, with no second reward.
         dialog.close();
         return;
       }

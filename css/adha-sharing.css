@@ -1,0 +1,68 @@
+dialog.share-eid {
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;
+  width:min(96vw,920px);height:min(96dvh,740px);max-width:100vw;max-height:100dvh;
+  padding:0;border:0;border-radius:22px;background:#fff7e9;color:#392d24;
+  font:500 clamp(17px,2.4dvh,21px)/1.4 system-ui,Tahoma,sans-serif;
+  box-shadow:0 12px 55px #44260442;text-align:center;overflow:auto;
+}
+.share-eid::backdrop{background:#37261099}
+.share-eid[open]{display:grid;grid-template-rows:auto 5px minmax(0,1fr)}
+.share-eid *{box-sizing:border-box}
+.share-eid header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;background:#ffedcd}
+.share-eid :is(h2,h3,p){margin:0;line-height:1.32;text-wrap:pretty}
+.share-eid h2{font-size:clamp(16px,2.7dvh,22px)}
+.share-eid h3{font-size:clamp(20px,3.3dvh,29px);color:#205d4e;outline:none}
+.share-eid bdi{white-space:nowrap;font-size:15px;font-weight:bold;color:#235d50}
+.share-eid progress{height:5px;width:100%;border:0;appearance:none;accent-color:#237d6b}
+.share-eid progress::-webkit-progress-bar{background:#eadbc7}
+.share-eid progress::-webkit-progress-value{background:#237d6b}
+.share-eid main{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:12px}
+.share-eid .share-frame{display:grid;place-items:center;container-type:size;min-height:0}
+.share-eid .share-frame>:is(.ramadan-motion-scene,.share-photo){
+  position:relative;display:block;inline-size:min(100cqw,100cqh);height:auto;aspect-ratio:1;
+  max-width:100%;max-height:100%;border-radius:18px;overflow:hidden;
+  box-shadow:0 2px 6px #7f572522;
+}
+.share-eid .share-under{position:absolute;left:71%;top:63%;width:39%;transform:translate(-50%,-50%);pointer-events:none}
+.share-eid .ramadan-motion-target{z-index:1;pointer-events:none;width:36%;height:30%;border:3px dashed #fff8df;background:#fffae944}
+.share-eid .ramadan-motion-prop{z-index:2;filter:drop-shadow(0 4px 2px #4f2d164a)}
+.share-eid .ramadan-motion-prop img{max-height:none}
+.share-eid .delivered .ramadan-motion-prop{width:42%}
+.share-eid section{display:grid;align-content:center;justify-items:center;gap:12px;min-width:0}
+.share-eid section p{max-width:42ch}
+.share-eid button{font:inherit;font-weight:650;line-height:1.25;color:#392d24;background:#fffdf6;
+  padding:8px 12px;min-height:44px;border:1.5px solid #c7a574;border-radius:13px;cursor:pointer}
+.share-eid header button{font-size:15px;padding:5px 9px}
+.share-eid button:focus-visible,.share-eid a:focus-visible{outline:3px solid #bb580c;outline-offset:2px}
+.share-eid button.ramadan-motion-prop{background:none;border:none;padding:0;cursor:grab}
+.share-eid .share-choices{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.share-eid .share-choices button.retry{background:#ffe5cb;border-color:#a34b19}
+.share-eid .share-next{width:min(100%,320px);background:#237560;color:white;border:0;min-height:46px}
+.share-eid .share-next:disabled{background:#ebdfc9;color:#71624c;cursor:default}
+.share-eid nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+.share-eid a{font-size:14px;color:#216455;text-underline-offset:3px}
+@media(min-aspect-ratio: 11/10), (min-width:760px){
+  dialog.share-eid{height:min(96dvh,545px)}
+  .share-eid main{grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:18px}
+  .share-eid .share-choices{grid-template-columns:1fr}
+}
+@media(max-height:630px),(max-width:365px){
+  dialog.share-eid{width:99vw;height:99dvh;border-radius:14px;font-size:16px}
+  .share-eid main{padding:7px;gap:7px}
+  .share-eid header{padding:4px 7px}
+  .share-eid header button{font-size:14px;max-width:34%}
+  .share-eid section{gap:7px}
+  .share-eid .share-choices{gap:5px}
+  .share-eid button{padding:5px 6px}
+}
+@media(orientation:landscape) and (max-height:440px){
+  .share-eid main{grid-template-columns:minmax(0,39%) minmax(0,1fr)}
+  .share-eid .share-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .share-eid section{gap:5px}
+  .share-eid h3{font-size:18px}
+}
+.share-eid main{width:100%;margin:0}
+.share-eid section p{font-size:inherit}
+.share-eid .ramadan-motion-prop{touch-action:none}
+.share-eid .ramadan-motion-prop:disabled{opacity:1}
+.share-eid .ramadan-motion-target[hidden]{display:none}

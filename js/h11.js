@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const room = 'assets/world/bedroom-h3-v2.webp';
-  const playable = ['h10','h11'];
+  const playable = ['h10','h11','h12'];
   const cards = [
     {image: 'night', source: 6324, words: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'},
     {image: 'surahs', source: 5017, words: 'الإخلاص، الفلق، الناس'},
@@ -110,7 +110,7 @@
     en:{wudu:'Open the wudu lesson',muslim:'Sahih Muslim',finish:'Finish',side:['Left side','Right side'],sideRetry:'Try the other side.',sidePrompt:'Which side do I start on?'},
     de:{wudu:'Die Wudu-Lektion öffnen',muslim:'Sahih Muslim',finish:'Abschließen',side:['Linke Seite','Rechte Seite'],sideRetry:'Versuch es mit der anderen Seite.',sidePrompt:'Auf welcher Seite beginne ich?'}
   };
-  const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp`;
+  const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp?v=0.38.0`;
   const bedroomArt = name => `assets/h11/${name}.webp`;
   const gestures = {
     ar:['اسحب العلامة فوق الفراش يميناً ويساراً.','اسحب العلامة فوق الوجه.','حرّك اليدين يميناً ويساراً.','حرّك يدك لأعلى ثم لأسفل.','اجمع الكفّين','أمسح بعد القراءة','أفرّق الكفّين','المس الحنفية داخل الصورة.'],
@@ -142,6 +142,7 @@
     if (document.querySelector('.h11-dialog[open]')) return;
     if (!Object.hasOwn(lessons,lang)) lang = 'ar';
     if (!playable.includes(stage)) return;
+    if (stage === 'h12') return window.HUDHUDH12.open({lang,onClose,onComplete});
     const wake = stage === 'h10';
     const t = (wake ? waking : lessons)[lang];
     const pages = wake
@@ -287,7 +288,10 @@
             if (spot.disabled || direction === previous) return;
             window.HUDHUDSfx?.play(isBed || isFace ? 'cloth' : 'water');
             previous = direction;
-            const frame = card.motion ? (strokes % 2 ? 2 : 1) : isBed ? (direction < 0 ? 0 : 1) : 1;
+            let frame = 1;
+            if (isBed) frame = direction < 0 ? 0 : 1;
+            if (card.motion === 'hands') frame = strokes % 2 ? 2 : 1;
+            if (card.motion === 'nose') frame = strokes % 2 ? 3 : 2;
             show(frames[frame]);
             if (isBed) spot.style.left = (direction < 0 ? 30 : 74) + '%';
             strokes++;

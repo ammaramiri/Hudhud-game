@@ -122,7 +122,8 @@
     function deliver() {
       movement(2,t.deliver,t.parcel,t.delivered,t.parcelLabel,{
         background:'zakat-collection',prop:'zakat-parcel',
-        from:[27,67],to:[66,51],width:22
+        from:[27,67],to:[66,45],width:22,
+        foreground:'polygon(43.6% 50%, 80.4% 50.8%, 86.8% 39.5%, 87% 72.6%, 82.4% 84%, 43.6% 82%)'
       },recap);
     }
     function recap() {

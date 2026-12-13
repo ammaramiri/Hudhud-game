@@ -1,83 +1,222 @@
-/* HUDHUD H06 — Table manners, v0.23.1. No external dependencies. */
-(()=>{'use strict';
+// H06. Training and challenge use the same physical tasks and separate progress.
+(()=>{
+'use strict';
 const base=new URL('../assets/h06/',document.currentScript.src).href;
-const words={
-ar:{title:'آداب الطعام والشراب',back:'إلى المطبخ',next:'أكمل',start:'نبدأ',again:'ألعب من جديد',done:'أنهيت المرحلة',loading:'نجهّز المائدة…',error:'لم تظهر الصور. حاول مرة أخرى.',retry:'أعد المحاولة',near:'الطعام القريب',far:'الطعام البعيد',side:'الطعام على الجانب',right:'يميني',left:'يساري',no:'لا، شكراً',rude:'هذا طعام سيّئ!',tryRight:'اختر يدك اليمنى.',tryNear:'خذ من أمامك.',goodRight:'آكل بيميني.',goodNear:'آكل ممّا يليني.',goodNo:'أعتذر بأدب، ولا أعيب الطعام.',tryNo:'اختر عبارة لطيفة.',steps:[['نجلس إلى المائدة','أقول: بسم الله.'],['بأيّ يد آكل؟','اختر اليد اليمنى.'],['آكل ممّا يليني','المس اللقمة القريبة منك.'],['لا أرغب في هذا الطعام','ماذا أقول؟'],['آدابي على المائدة','الحمد لله.']],rules:['آكل بيميني','آكل ممّا يليني','لا أعيب الطعام']},
-en:{title:'Table manners',back:'Kitchen',next:'Continue',start:'Start',again:'Play again',done:'Finished',loading:'Setting the table…',error:'The pictures did not load. Please retry.',retry:'Retry',near:'Food nearest to me',far:'Food far from me',side:'Food at the side',right:'My right hand',left:'My left hand',no:'No, thank you',rude:'This food is bad!',tryRight:'Choose your right hand.',tryNear:'Take food from in front of you.',goodRight:'I eat with my right hand.',goodNear:'I eat from what is nearest to me.',goodNo:'I decline politely. I do not criticise food.',tryNo:'Choose kind words.',steps:[['At the table','I say: Bismillah.'],['Which hand do I use?','Choose your right hand.'],['Food nearest to me','Tap the bite closest to you.'],['I do not want this food','What can I say?'],['My table manners','Alhamdulillah.']],rules:['I eat with my right hand','I eat from what is nearest to me','I do not criticise food']},
-de:{title:'Tischmanieren',back:'Zur Küche',next:'Weiter',start:'Start',again:'Noch einmal',done:'Geschafft',loading:'Wir decken den Tisch…',error:'Die Bilder fehlen. Bitte versuche es erneut.',retry:'Erneut versuchen',near:'Essen direkt vor mir',far:'Essen weit weg',side:'Essen an der Seite',right:'Meine rechte Hand',left:'Meine linke Hand',no:'Nein, danke',rude:'Das Essen ist schlecht!',tryRight:'Wähle deine rechte Hand.',tryNear:'Nimm das Essen direkt vor dir.',goodRight:'Ich esse mit rechts.',goodNear:'Ich esse, was direkt vor mir liegt.',goodNo:'Ich lehne freundlich ab und beschimpfe das Essen nicht.',tryNo:'Wähle freundliche Worte.',steps:[['Am Tisch','Ich sage: Bismillah.'],['Welche Hand nehme ich?','Wähle deine rechte Hand.'],['Direkt vor mir','Tippe auf das Essen vor dir.'],['Das möchte ich nicht essen','Was sage ich?'],['Meine Tischmanieren','Alhamdulillah.']],rules:['Ich esse mit rechts','Ich esse, was direkt vor mir liegt','Ich beschimpfe das Essen nicht']}}
-const drinks={
- ar:{steps:[['أشرب وأنا جالس','اختر الصورة التي تجلس فيها الشخصية.'],['أشرب على ثلاث دفعات','أُبعِد الكأس عن فمي لأتنفّس بين الدفعات.']], seated:'جالس',standing:'قائم',sip:'آخذ دفعة',pause:'أُبعِد الكأس وأتنفّس',retry:'اختر صورة الشرب جلوساً.',done:'شربت على ثلاث دفعات.'},
- en:{steps:[['I sit to drink','Choose the picture where the child is sitting.'],['I drink in three sips','I move the cup away to breathe between sips.']], seated:'Sitting',standing:'Standing',sip:'Take a sip',pause:'Lower the cup and breathe',retry:'Choose the picture of sitting to drink.',done:'I drank in three sips.'},
- de:{steps:[['Ich trinke im Sitzen','Wähle das Bild, auf dem das Kind sitzt.'],['Ich trinke in drei Schlucken','Zwischen den Schlucken setze ich den Becher ab und atme.']], seated:'Sitzend',standing:'Stehend',sip:'Einen Schluck trinken',pause:'Becher absetzen und atmen',retry:'Wähle das Bild, auf dem das Kind im Sitzen trinkt.',done:'Ich habe in drei Schlucken getrunken.'}
+const src=n=>base+n+'.webp';
+const names=['breakfast','garden','soup','finished','rice','spoon','bite','glass','hand'];
+const texts={
+ar:[
+'آداب الطعام والشراب','تحدّي المائدة','إلى المطبخ','أكمل','من جديد','جرّب التحدّي','أحسنت!','أغسل يديّ قبل الطعام.','ماذا أقول قبل أول لقمة؟','أبدأ بذكر اسم الله.','أبدأ بصمت','أسمّي بعد الأكل',
+'الحساء ساخن جداً. ماذا أفعل؟','أنتظر حتى يبرد قليلاً','أنفخ فيه','أتذوقه فوراً','أتركه يبرد دون أن أنفخ فيه.',
+'بأيّ يد آكل وأشرب؟','اليسرى','اليمنى','آكل وأشرب بيميني.',
+'من أين آخذ لقمتي؟','أسحب الملعقة أو ألمس الأرز.','آكل ممّا يليني، من جهتي أسفل الطبق.','قريب مني','بعيد عني',
+'في وجبة أخرى نسيت التسمية وتذكّرت أثناء الأكل.','ماذا أقول الآن؟','أنتظر الوجبة التالية','أعيد الأكل من البداية','أسمّي حين أتذكّر.',
+'عُرض عليّ طبق لا أحبّه. ماذا أقول؟','هذا سيّئ!','شكراً، أكتفي بما عندي.','كيف تأكلون هذا؟','أعتذر بلطف دون أن أعيب الطعام.',
+'كيف يُفضّل أن أشرب؟','واقفاً','جالساً','يجوز الشرب واقفاً، والجلوس أفضل.',
+'أشرب بيميني على ثلاث دفعات','أرفع الكوب','أُبعد الكوب لأتنفّس','أعيد الكوب إلى المائدة','أتنفّس بعيداً عن الكوب.','أسحب الكوب أو ألمسه.','أتممت الدفعات الثلاث.',
+'انتهيت من طعامي. ماذا أقول؟','أغادر بصمت','أطلب المزيد','أحمد الله على نعمته.','دعاء آخر بعد الطعام',
+'أتممت آداب المائدة','أتممت التحدّي','أسمّي وآكل بيميني ممّا يليني. لا أعيب الطعام. أشرب بيميني وأتنفّس خارج الكوب وأحمد الله.','إلى اللعبة','تعذّر تحميل الصور.','أعد المحاولة','تعذّر حفظ التقدّم.','أشرب على ثلاث دفعات','أنتظر قليلاً','أختار موضع اللقمة','أختار اليد','أختار الجلسة','إلى المرحلة'],
+de:[
+'Essen und Trinken','Am Tisch','Zur Küche','Weiter','Noch einmal','Zur Herausforderung','Gut gemacht!','Vor dem Essen wasche ich meine Hände.','Was sage ich vor dem ersten Bissen?','Ich beginne mit Allahs Namen.','Ich fange still an','Erst danach sage ich Bismillah',
+'Die Suppe ist sehr heiß. Was tue ich?','Ich lasse sie abkühlen','Ich puste hinein','Ich probiere sofort','Ich warte, ohne in die Suppe zu pusten.',
+'Mit welcher Hand esse und trinke ich?','Links','Rechts','Ich esse und trinke mit rechts.',
+'Wo nehme ich mir Reis?','Zieh den Löffel oder tippe auf den Reis.','Ich nehme Reis von meiner Seite unten am Teller.','Nah bei mir','Weit weg',
+'Bei einem anderen Essen fällt mir ein, dass ich Bismillah vergessen habe.','Was sage ich jetzt?','Ich warte bis morgen','Ich fange von vorne an','Ich sage es, sobald es mir einfällt.',
+'Mir wird etwas angeboten, das ich nicht mag.','Das ist schlecht!','Danke, ich habe genug.','Wie könnt ihr das essen?','Ich lehne freundlich ab, ohne über das Essen zu schimpfen.',
+'Wie trinke ich am besten?','Im Stehen','Im Sitzen','Ich darf im Stehen trinken. Im Sitzen ist es besser.',
+'Mit rechts in drei Zügen trinken','Glas anheben','Zum Atmen absetzen','Glas zurück auf den Tisch stellen','Ich atme neben dem Glas.','Zieh das Glas oder tippe darauf.','Drei Züge geschafft.',
+'Was sage ich nach dem Essen?','Ich gehe still weg','Ich bitte um mehr','Ich danke Allah.','Weiteres Bittgebet',
+'Geschafft!','Herausforderung geschafft!','Ich sage Bismillah, esse mit rechts von meiner Seite und meckere nicht. Ich trinke mit rechts, atme außerhalb des Glases und danke Allah.','Zum Spiel','Bilder fehlen.','Erneut versuchen','Speichern nicht möglich.','In drei Zügen trinken','Kurz warten','Wo nehme ich Reis?','Welche Hand?','Welche Haltung?','Zur Übung'],
+en:[
+'Eating and drinking','Table challenge','To the kitchen','Continue','Play again','Try the challenge','Well done!','I wash my hands before eating.','What do I say before my first bite?','I start in the name of Allah.','I start silently','I say Bismillah afterwards',
+'The soup is very hot. What do I do?','Let it cool','Blow on it','Taste it right away','I let it cool without blowing on it.',
+'Which hand do I use to eat and drink?','Left','Right','I eat and drink with my right hand.',
+'Where do I take my bite from?','Drag the spoon or tap the rice.','Take rice from your side at the bottom of the dish.','Near me','Far away',
+'At another meal I remember halfway through that I forgot Bismillah.','What do I say now?','Wait until tomorrow','Start all over again','I say it as soon as I remember.',
+'I am offered a dish I don’t like. What do I say?','This is awful!','Thanks, I have enough.','How can you eat that?','I decline politely without finding fault with the food.',
+'Which way of drinking is better?','Standing','Sitting','Standing is allowed. Sitting is better.',
+'Drink with the right hand in three sips','Lift the glass','Move it away to breathe','Put it back on the table','I breathe away from the glass.','Drag or tap the glass.','All three sips done.',
+'What do I say after eating?','Leave silently','Ask for more','I thank Allah.','Another prayer after eating',
+'Meal complete','Challenge complete','I say Bismillah, eat with my right hand from my side and never insult the food. I drink with my right hand, breathe away from the glass and thank Allah.','Back to game','Pictures could not load.','Retry','Could not save progress.','Drink in three sips','Wait a moment','Where do I take rice?','Which hand?','Which position?','Back to practice']
 };
-let current=null, prepared;
-const tableArt=(name,suffix='')=>base+name+'.webp?v=0.23.1'+suffix;
-function prepareTable(suffix=''){
- const load=()=>Promise.all(['table','food','hand'].map(async name=>{
-  const image=new Image();image.src=tableArt(name,suffix);await image.decode();return image;
- }));
- if(suffix)return load();
- prepared??=load().catch(error=>{prepared=null;throw error;});
- return prepared;
-}
-function open(options={}){if(current)current.close();const lang=words[options.lang]?options.lang:'ar',t=words[lang],drink=drinks[lang],steps=[...t.steps.slice(0,-1),...drink.steps,t.steps.at(-1)],last=steps.length-1,character=window.HUDHUDPlayer?.resolve(options.character)||'boy';let step=0,ready=false,busy=false,closed=false,epoch=0,complete=false,animations=[];const opener=document.activeElement;
-const d=document.createElement('dialog');d.className='h06-dialog';d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',t.title);
-d.innerHTML=`<div class="h06-shell"><header><button data-back>${t.back}</button><strong>${t.title}</strong></header><div class="h06-scene"><div class="h06-progress" aria-label="${t.title}"></div><div class="h06-food" aria-hidden="true"></div><div class="h06-hand" aria-hidden="true"><div class="h06-bite"></div></div><div class="h06-targets"></div><div class="h06-hand-picks"></div><div class="h06-rules"></div><div class="h06-drink-art"></div></div><section class="h06-panel"><div class="h06-heading"><h2 tabindex="-1"></h2></div><p class="h06-instruction"></p><div class="h06-choices"></div><p class="h06-feedback" role="status" aria-live="polite"></p><button data-next></button></section></div>`;
-const q=s=>d.querySelector(s),scene=q('.h06-scene'),food=q('.h06-food'),hand=q('.h06-hand'),bite=q('.h06-bite'),next=q('[data-next]');
-scene.style.backgroundImage=`url("${base}table.webp?v=0.23.1")`;for(const el of [food,bite])el.style.backgroundImage=`url("${base}food.webp?v=0.23.1")`;hand.style.backgroundImage=`url("${base}hand.webp?v=0.23.1")`;
-function feedback(msg){q('.h06-feedback').textContent=msg;}
-function close(){if(closed)return;closed=true;observer.disconnect();epoch++;animations.forEach(a=>a.cancel());d.close();d.remove();current=null;options.onClose?.();if(opener?.isConnected)opener.focus({preventScroll:true});}
-current={close,getState:()=>({step,ready,busy,complete,lang})};
-q('[data-back]').onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close();});
-function btn(label,action,cls=''){const b=document.createElement('button');b.type='button';b.textContent=label;b.className=cls;b.onclick=action;return b;}
-function allow(msg){ready=true;next.disabled=false;feedback(msg);}
-async function animate(el,frames,duration){const a=el.animate(frames,{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?100:duration,fill:'forwards',easing:'ease-in-out'});animations.push(a);try{await a.finished;}catch{}return a;}
-async function scoop(target){if(busy||ready)return;busy=true;window.HUDHUDSfx?.play('scoop');scene.classList.add('is-eating');next.disabled=true;const token=epoch;const sr=scene.getBoundingClientRect(),hr=hand.getBoundingClientRect(),tr=target.getBoundingClientRect();const dx=tr.left+tr.width/2-(hr.left+hr.width*.22),dy=tr.top+tr.height/2-(hr.top+hr.height*.23);const at=`translate(${dx}px,${dy}px) rotate(-8deg)`;const a=await animate(hand,[{transform:'translate(0,0)'},{transform:at}],850);if(closed||token!==epoch)return;bite.style.opacity='1';food.classList.add('eaten');await animate(hand,[{transform:at},{transform:`translate(${dx}px,${dy+12}px) rotate(-3deg)`},{transform:`translate(${sr.width*.08}px,${sr.height*.52}px) rotate(8deg) scale(1.12)`}],1300);if(closed||token!==epoch)return;bite.style.opacity='0';await animate(hand,[{transform:`translate(${sr.width*.08}px,${sr.height*.52}px) rotate(8deg) scale(1.12)`},{transform:'translate(0,0)'}],600);if(closed||token!==epoch)return;animations.forEach(x=>x.cancel());animations=[];busy=false;scene.classList.remove('is-eating');allow(t.goodNear);}
-function layout(){const r=scene.getBoundingClientRect();const size=Math.min(r.width*(step===3?.76:.84),r.height*.95);food.style.width=size+'px';food.style.left=(r.width-size)/2+'px';const top=Math.max(12,Math.min(r.height*.23,r.height-size*.9-16));food.style.top=top+'px';for(const b of q('.h06-targets').children){const xy=b.classList.contains('near')?[.5,.72]:b.classList.contains('far')?[.5,.34]:[.24,.52];b.style.left=((r.width-size)/2+size*xy[0])+'px';b.style.top=(top+size*xy[1])+'px';}}
-function setDrink(img,pose){
- const src=base+'drink-'+character+'-'+pose+'.webp?v=0.37.11';
- if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,src,character);else img.src=src;
-}
-function drinkImage(pose){
- const img=document.createElement('img');
- setDrink(img,pose);
- img.alt='';
- return img;
-}
-function drinkSequence(){
- const area=q('.h06-drink-art');
- const picture=drinkImage('pause');
- const action=btn(drink.sip,takeSip);
- action.dataset.sfx='custom';
- let count=0,pausing=false;
- function takeSip(){
-  if(pausing){window.HUDHUDSfx?.play('pause');pausing=false;setDrink(picture,'pause');action.textContent=drink.sip;return;}
-  window.HUDHUDSfx?.play('sip');
-  setDrink(picture,'seated');
-  count++;
-  feedback(new Intl.NumberFormat(lang).format(count)+' / '+new Intl.NumberFormat(lang).format(3));
-  if(count===3){action.disabled=true;allow(drink.done);return;}
-  pausing=true;action.textContent=drink.pause;
+const prayers=['بِسْمِ اللَّهِ','بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ','الْحَمْدُ لِلَّهِ'];
+const roman=['Bismillah','Bismillahi awwalahu wa akhirahu','Alhamdulillah'];
+const node=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
+const button=(text,action,cls)=>Object.assign(node('button',cls,text),{type:'button',onclick:action});
+const art=(name,cls)=>Object.assign(node('img',cls),{src:src(name),alt:'',draggable:false});
+const sound=n=>window.HUDHUDSfx?.play(n);
+const player=c=>window.HUDHUDPlayer?.resolve(c)||(c==='girl'?'girl':'boy');
+const preload=c=>Promise.all([...names,...['seated','pause','standing'].map(p=>'drink-'+player(c)+'-'+p)].map(n=>{
+ const img=new Image();img.src=src(n);return img.decode();
+}));
+let active;
+function open(o={}){
+ const parent=o.fromTraining?active:null;
+ if(!parent)while(active)active.close();
+ const challenge=!!o.challenge,lang=Object.hasOwn(texts,o.lang)?o.lang:'ar',t=texts[lang],who=player(o.character);
+ const sequence=challenge?[0,2,3,5,6,7,8]:[0,1,2,3,4,5,6,7,8];
+ const d=node('dialog','share-eid meal06'),head=node('header'),main=node('main'),meter=node('progress'),count=node('bdi'),prev=document.activeElement;
+ const exit=t[o.fromTraining?64:o.preview?55:2];
+ let step=0,ready=false,completed=false,closed=false,errors=0,sips=0,raised=false,version=0,saved=true;
+ function close(){if(closed)return;closed=true;version++;active=parent;d.close();d.remove();o.onClose?.();prev?.focus?.({preventScroll:true})}
+ d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',t[+challenge]);
+ head.append(button(exit,close),node('h2','',t[+challenge]),count);meter.max=sequence.length;
+ d.append(head,meter,main);d.addEventListener('cancel',e=>{e.preventDefault();close()});
+ document.body.append(d);d.showModal();
+ const api=active={close,getState:()=>({id:'h06',step,task:sequence[step],lang,character:who,ready,completed,challenge,errors,sips,raised})};
+ function render(){
+  const stamp=++version,i=sequence[step],end=i===undefined;
+  ready=false;sips=0;raised=false;
+  count.dir='ltr';count.textContent=Math.min(step+1,sequence.length)+' / '+sequence.length;meter.value=step;
+  const frame=node('div','share-frame'),scene=node('div','share-photo meal-board'),side=node('section'),h=node('h3'),msg=node('p','meal-msg'),opts=node('div','meal-options');
+  const next=button(t[3],()=>{if(!ready||stamp!==version)return;step++;if(step<sequence.length)o.record?.(step,false);render()},'share-next');
+  next.hidden=true;msg.setAttribute('role','status');h.tabIndex=-1;
+  scene.dir='ltr';frame.append(scene);side.append(h,opts,msg,next);main.replaceChildren(frame,side);
+  const bg=i===1||i===5?'soup':end||i===8?'finished':challenge?'garden':'breakfast';
+  scene.style.backgroundImage='url("'+src(bg)+'")';
+  if([0,2,3,4].includes(i))scene.append(art('rice','meal-rice'));
+  if(i===0)scene.append(art('glass','meal-water'));
+  function pose(p,img=node('img','meal-pose')){
+   img.alt='';const url=src('drink-'+who+'-'+p);
+   if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,url,who);else img.src=url;
+   return img;
+  }
+  function hint(n){if(ready)return;errors++;msg.textContent=t[n];msg.className='meal-msg remind';sound('retry')}
+  function pass(n){
+   if(ready||stamp!==version)return;
+   ready=true;meter.value=step+1;msg.className='meal-msg good';msg.textContent=t[n];
+   opts.replaceChildren();next.hidden=false;sound('correct');next.focus({preventScroll:true});
+  }
+  function quiz(q,answers,key,why){
+   h.textContent=t[q];
+   const offset=(step+(challenge?1:0))%answers.length;
+   for(const a of answers.slice(offset).concat(answers.slice(0,offset))){
+    const label=typeof a==='number'?t[a]:a;
+    const b=button(label,()=>{
+     if(a!==key){hint(why);return}
+     pass(why);opts.append(node('strong','meal-answer',label));
+     if(i===8){
+      const more=node('details'),dua=node('p','','الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة');
+      dua.dir='rtl';dua.lang='ar';more.append(node('summary','',t[51]),dua);
+      if(lang!=='ar')more.append(node('small','',lang==='de'?'Allah sei Dank. Er gab mir dieses Essen ohne meine eigene Kraft oder Macht.':'Praise be to Allah who provided this food without any power or strength of my own.'));
+      opts.append(more);
+     }
+    },a===key?'meal-key':'meal-other');
+    opts.append(b);
+   }
+  }
+  const say=k=>lang==='ar'?prayers[k]:roman[k];
+  // Each object supports dragging and a separate keyboard/tap path.
+  function movable(name,label,x,y,drop,tap){
+   const b=button('',()=>{if(!ready&&!moved)tap()},'meal-move meal-'+name),img=art(name);
+   b.setAttribute('aria-label',label);b.append(img);scene.append(b);
+   let start,moved=false;
+   const move=(a,c)=>{b.style.left=a+'%';b.style.top=c+'%'};
+   move(x,y);
+   b.onpointerdown=e=>{
+    if(ready||start)return;
+    moved=false;start={id:e.pointerId,x:e.clientX,y:e.clientY,a:parseFloat(b.style.left),c:parseFloat(b.style.top),r:scene.getBoundingClientRect()};
+    b.setPointerCapture(e.pointerId);
+   };
+   b.onpointermove=e=>{
+    if(start?.id!==e.pointerId||!start)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(Math.hypot(dx,dy)>6)moved=true;
+    if(moved){b.classList.add('dragging');const clamp=v=>Math.max(5,Math.min(95,v));move(clamp(start.a+dx*100/start.r.width),clamp(start.c+dy*100/start.r.height))}
+   };
+   function release(e,cancel){
+    if(!start||start.id!==e.pointerId)return;
+    const s=start;start=null;b.classList.remove('dragging');move(s.a,s.c);
+    if(moved&&!cancel)drop((e.clientX-s.r.left)*100/s.r.width,(e.clientY-s.r.top)*100/s.r.height,(e.clientY-s.y)*100/s.r.height);
+   }
+   b.onpointerup=e=>release(e,false);b.onpointercancel=b.onlostpointercapture=e=>release(e,true);
+   b.onkeydown=()=>{moved=false};
+   return {b,img,move};
+  }
+  if(i===0){quiz(8,[10,say(0),11],say(0),9);if(!challenge)msg.textContent=t[7]}
+  if(i===1)quiz(12,[13,14,15],13,16);
+  if(i===4){quiz(26,[28,29,say(1)],say(1),30);msg.textContent=t[27]}
+  if(i===5)quiz(31,[32,33,34],33,35);
+  if(i===8)quiz(47,[say(2),48,49],say(2),50);
+  if(i===2||i===6){
+   const hand=i===2;
+   h.textContent=t[hand?(challenge?62:17):(challenge?63:36)];
+   const pair=node('div','meal-pair');
+   for(const right of [false,true]){
+    const img=hand?art('hand',right?'':'mirror'):pose(right?'seated':'standing');
+    const b=button('',()=>{
+     if(!right){hint(hand?20:39);return}
+     pair.remove();img.className=hand?'meal-hand':'meal-example';scene.append(img);pass(hand?20:39);
+    },right?'meal-right':'meal-left');
+    b.append(img,node('span','',t[(hand?18:37)+Number(right)]));pair.append(b);
+   }
+   scene.append(pair);
+  }
+  if(i===3){
+   h.textContent=t[challenge?61:21];if(!challenge)msg.textContent=t[22];
+   function bite(){
+    if(ready)return;
+    spoon.img.src=src('bite');spoon.move(57,73);sound('scoop');pass(23);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)spoon.b.animate?.([{transform:'translate(-50%,-50%)'},{transform:'translate(-20%,0) scale(1.3)'}],{duration:720,fill:'forwards'});
+   }
+   for(const near of [false,true]){
+    const hit=button('',near?bite:()=>hint(23),'meal-hit '+(near?'near':'far'));
+    hit.setAttribute('aria-label',t[near?24:25]);scene.append(hit);
+   }
+   const spoon=movable('spoon',t[21],83,84,(x,y)=>x>=21&&x<=82&&y>=60&&y<=88?bite():hint(23),()=>{msg.textContent=t[22];scene.classList.add('meal-show')});
+  }
+  if(i===7){
+   h.textContent=t[challenge?59:40];
+   const example=pose('pause'),counter=node('bdi','meal-counter','0 / 3');
+   example.className='meal-inset';scene.append(example,counter);
+   let until=0;
+   function toggle(){
+    if(ready||Date.now()<until)return;
+    raised=!raised;until=Date.now()+(raised?320:780);
+    cup.move(66,raised?24:77);pose(raised?'seated':'pause',example);
+    if(raised){sips++;sound('sip');counter.textContent=sips+' / 3'}
+    else sound(sips===3?'place':'pause');
+    if(!raised&&sips===3){cup.b.disabled=true;pass(46);return}
+    const instruction=t[raised?(sips===3?43:42):41];
+    cup.b.setAttribute('aria-label',instruction);
+    msg.textContent=raised?instruction:t[44]+' '+instruction;
+   }
+   const cup=movable('glass',t[41],66,77,(x,y,dy)=>{if((raised?dy:-dy)>12)toggle();else hint(raised?sips===3?43:42:41)},toggle);
+   msg.textContent=challenge?t[45]:t[41]+'. '+t[45];
+  }
+  if(end){
+   h.textContent=t[challenge?53:52];msg.textContent=t[54];
+   if(!completed){
+    completed=true;
+    if(challenge)saved=o.record?.(0,true)!==false;
+    else{
+     try{localStorage.setItem('hudhud-h06-v1',JSON.stringify({completed:true,date:new Date().toISOString()}))}catch{saved=false}
+     o.onComplete?.();
+    }
+   }
+   if(!saved)msg.append(node('strong','',t[58]));
+   if(!challenge){
+    const refs=node('nav');
+    for(const [id,title] of [['bukhari:5376',['الطعام','Essen','Eating']],['abudawud:3767',['التسمية','Bismillah','Bismillah']],['muslim:2028a',['الشرب','Trinken','Drinking']],['tirmidhi:3458',['الحمد','Dank','Thanks']]]){
+     refs.append(Object.assign(node('a','',title[['ar','de','en'].indexOf(lang)]),{href:'https://sunnah.com/'+id,target:'_blank',rel:'noopener noreferrer'}));
+    }
+    side.append(refs);
+   }
+   if(!challenge)opts.append(button(t[5],()=>window.HUDHUDChallenges.open('h06',{lang,character:who,fromTraining:true}),'share-next meal-start'));
+   opts.append(button(t[4],()=>{step=0;completed=false;errors=0;render()},'meal-replay'),button(exit,close));
+  }
+  h.focus({preventScroll:true});
  }
- area.append(picture);q('.h06-choices').append(action);
-}
-const observer=new ResizeObserver(layout);observer.observe(scene);
-function render(){epoch++;scene.classList.remove('is-eating');ready=step===0||step===last;busy=false;animations.forEach(a=>a.cancel());animations=[];scene.classList.toggle('is-drinking',step===4||step===5);q('.h06-drink-art').replaceChildren();food.className='h06-food';hand.style.display=step===2?'block':'none';bite.style.opacity='0';q('.h06-targets').replaceChildren();q('.h06-hand-picks').replaceChildren();q('.h06-choices').replaceChildren();q('.h06-rules').replaceChildren();q('.h06-feedback').textContent='';q('h2').textContent=steps[step][0];q('.h06-instruction').textContent=steps[step][1];next.textContent=step===0?t.start:step===last?t.done:t.next;next.disabled=!ready;q('.h06-progress').replaceChildren(...steps.map((_,i)=>{const s=document.createElement('span');s.className=i<=step?'active':'';return s;}));
-if(step===1){for(const side of ['left','right']){const b=btn(t[side],()=>{if(ready)return;if(side==='right'){b.classList.add('selected');allow(t.goodRight);}else feedback(t.tryRight);},'h06-pick '+side);const img=document.createElement('img');img.src=base+'hand.webp?v=0.23.1';img.alt='';b.prepend(img);q('.h06-hand-picks').append(b);}}
-if(step===2){for(const pos of ['near','far','side']){const b=btn('',()=>{if(busy||ready)return;if(pos==='near')scoop(b);else {window.HUDHUDSfx?.play('retry');feedback(t.tryNear);}},'h06-target '+pos+(pos==='near'?' guided':''));b.dataset.sfx='custom';b.setAttribute('aria-label',t[pos]);q('.h06-targets').append(b);}}
-if(step===3){food.classList.add('vegetables');q('.h06-choices').append(btn(t.no,async()=>{if(ready||busy)return;busy=true;const token=epoch;await animate(food,[{transform:'translateX(0)'},{transform:'translateX(70%)',opacity:.3}],700);if(closed||token!==epoch)return;busy=false;allow(t.goodNo);}),btn(t.rude,()=>{if(!ready&&!busy)feedback(t.tryNo);}));}
-if(step===4){
- for(const pose of ['standing','seated']){
-  const choice=btn(drink[pose],()=>{if(ready)return;if(pose==='seated'){choice.classList.add('selected');allow(drink.seated);}else feedback(drink.retry);},'h06-drink-option');
-  choice.prepend(drinkImage(pose));q('.h06-drink-art').append(choice);
+ function load(){
+  main.replaceChildren(node('progress'));
+  preload(who).then(()=>{if(!closed)render()},()=>{if(!closed)main.replaceChildren(node('p','',t[56]),button(t[57],load))});
  }
+ load();return api;
 }
-if(step===5)drinkSequence();
-if(step===last){window.HUDHUDChallenges?.finishButton(q('.h06-choices'),'h06',lang);food.classList.add('eaten');q('.h06-rules').replaceChildren(...t.rules.map(s=>{const p=document.createElement('p');p.textContent=s;return p;}));q('.h06-choices').append(btn(t.again,()=>{step=0;render();}));if(!complete){complete=true;try{localStorage.setItem('hudhud-h06-v1',JSON.stringify({completed:true,date:new Date().toISOString()}));}catch{}options.onComplete?.();}}
-layout();q('h2').focus({preventScroll:true});}
-next.onclick=()=>{if(!ready||busy)return;if(step===last){close();return;}step++;render();};
-let attempt=0;async function load(){attempt++;next.disabled=true;q('h2').textContent=t.loading;q('.h06-instruction').textContent='';q('.h06-choices').replaceChildren();const suffix=attempt>1?'&load='+attempt:'';try{await prepareTable(suffix);if(!closed){scene.style.backgroundImage=`url("${tableArt('table',suffix)}")`;food.style.backgroundImage=bite.style.backgroundImage=`url("${tableArt('food',suffix)}")`;hand.style.backgroundImage=`url("${tableArt('hand',suffix)}")`;render();}}catch{if(closed)return;q('h2').textContent=t.error;q('.h06-choices').append(btn(t.retry,load));}}
-document.body.append(d);d.showModal();load();return current;
-}
-window.HUDHUDH06={open,preload:()=>prepareTable().catch(()=>{}),getState:()=>current?.getState()||null};
+window.HUDHUDH06={open,close:()=>active?.close(),preload:()=>preload().catch(()=>{}),getState:()=>active?.getState()||null};
+window.addEventListener('load',()=>{
+ if(location.hash!=='#meal')return;
+ const query=new URLSearchParams(location.search);
+ window.HUDHUDH06.open({preview:true,lang:query.get('lang')||'ar',character:query.get('character')});
+},{once:true});
 })();

@@ -47,7 +47,7 @@
   };
 
   const activities = [
-    {background:'daily-quran',prop:'motion-book',from:[50,52],to:[50,52],width:25,replacement:'motion-open-book',cue:'page'},
+    {background:'daily-quran',prop:'motion-book',from:[50,51],to:[50,51],width:27,result:'daily-quran-on-stand',cue:'page'},
     {background:'daily-help',prop:'motion-plate',from:[29,77],to:[60,50],width:25,cue:'place'},
     {background:'daily-sharing',prop:'motion-basket',from:[30,62],to:[70,48],width:27,cue:'place'},
   ];
