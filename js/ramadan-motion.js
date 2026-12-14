@@ -14,6 +14,7 @@
   }) {
     const stage=document.createElement('div');
     stage.className='ramadan-motion-scene';
+    if(prop==='zakat-scoop')stage.classList.add('rice-pack');
     const backgroundImage=image(background);
     backgroundImage.className='ramadan-motion-background';
     const target=document.createElement('span');

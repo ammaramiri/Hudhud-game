@@ -116,7 +116,8 @@
     function prepare() {
       movement(1,t.prepare,t.scoop,t.prepared,t.scoopLabel,{
         background:'zakat-kitchen',prop:'zakat-scoop',replacement:'zakat-empty-scoop',
-        from:[25,66],to:[66,48],width:31
+        from:[23,66],to:[68,55],width:31,
+        foreground:'polygon(41.7% 52.3%,44% 54%,49% 56.9%,56% 56.6%,69% 60.7%,79% 57%,89% 55.4%,92.7% 54%,88.9% 92.5%,42.3% 92.4%,42.9% 67%)'
       },deliver);
     }
     function deliver() {

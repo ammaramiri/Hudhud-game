@@ -1,0 +1,34 @@
+.hud-medals{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(94vw,480px);max-width:100%;max-height:94dvh;padding:clamp(14px,4vw,25px);overflow:auto;overscroll-behavior:contain;border:3px solid #dfb15d;border-radius:28px;box-shadow:0 12px 50px #33200555,inset 0 0 0 5px #fffdf6;background:radial-gradient(ellipse at 50% 0%,#ffedb9,transparent 58%),#fff9ed;color:#422e1e;font:700 clamp(16px,4.6vw,20px)/1.4 system-ui,sans-serif;text-align:center;isolation:isolate}
+.hud-medals::backdrop{background:#30251599;backdrop-filter:blur(6px)}
+.hud-medals[open]{display:flex;flex-direction:column;align-items:center;gap:10px}
+.hud-medals *{box-sizing:border-box}
+.hud-medals>*{flex:none}
+.hud-medals h2,.hud-medals p{margin:0}
+.hud-medals h2{color:#165e51;line-height:1.28;font-size:1.65em}
+.hud-medals small{font-weight:600;font-size:.84em;color:#6b4d2b}
+.hud-medals .demo,.hud-medals .count{background:#ffedc5;padding:3px 14px;border-radius:16px}
+.hud-medals .count{direction:ltr;unicode-bidi:isolate-override;background:#dfeace;color:#224e40}
+.hud-medals .prize{display:flex;justify-content:space-between;align-items:center;gap:5px;width:100%;padding:12px;border-radius:15px;background:#ffe4a8;color:#71420c}
+.hud-medals .prize bdi{font-size:1.16em;font-weight:850}
+.hud-medals button,.wardrobe-dialog button.hud-medal-entry{font:inherit;background:#fffcf4;border:2px solid #c9ab72;color:#19574b;cursor:pointer;padding:9px 10px;border-radius:16px;width:100%;min-height:48px;line-height:1.3}
+.hud-medals button.primary{background:#176d5e;color:white;border-color:#176d5e}
+.hud-medals button:disabled{opacity:.63;cursor:default}
+.hud-medals button:focus-visible{outline:3px solid #c67510;outline-offset:1px}
+.hud-medals .medallion,.wardrobe-dialog .medallion{display:block;width:100%;aspect-ratio:1;background:url('../assets/awards/medals.webp') no-repeat;background-size:300% 300%;margin:auto;clip-path:circle(48%)}
+.hud-medals>.medallion{width:clamp(96px,22dvh,171px);margin:0;animation:medalIn .65s ease-out}
+.wardrobe-dialog button.hud-medal-entry{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;font-weight:800;background:#ffedc5;padding:4px}
+.wardrobe-dialog .medallion{width:39px;margin:0}
+.hud-medals .shelf,.hud-medals .pick-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.hud-medals .shelf button,.hud-medals .pick-grid button{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;font-size:.88em;overflow-wrap:anywhere;padding:7px}
+.hud-medals .shelf bdi{direction:ltr;unicode-bidi:isolate-override}
+.hud-medals .shelf .medallion{width:min(17vw,80px)}
+.hud-medals .locked .medallion{filter:grayscale(1)}
+.hud-medals .pick-grid button[aria-pressed=true]{background:#ffedc5;box-shadow:inset 0 0 0 2px #176d5e;border-color:#176d5e}
+.hud-medals .prize-avatar{width:100%;height:clamp(90px,18dvh,145px);object-fit:contain}
+.hud-medals .burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.hud-medals .burst i{position:absolute;top:-18px;width:9px;height:15px;border-radius:60% 0;background:#e6ab32;animation:medalRain 2.2s ease-in both;animation-delay:calc(var(--i)*55ms)}
+.hud-medals .burst i:nth-child(3n){background:#26927b}
+.hud-medals .burst i:nth-child(3n+1){background:#f39247}
+@keyframes medalRain{to{transform:translateY(90vh) rotate(650deg);opacity:0}}
+@keyframes medalIn{0%{scale:.45;rotate:-15deg}70%{scale:1.08;rotate:4deg}100%{scale:1;rotate:0deg}}
+@media(prefers-reduced-motion:reduce){.hud-medals *{animation:none!important}.hud-medals .burst{display:none}}

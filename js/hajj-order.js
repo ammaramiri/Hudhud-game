@@ -4,22 +4,22 @@
   const copy={
     ar:{
       title:'أرتّب محطات الحج',back:'إلى مسار الحج',next:'أكمل',finish:'أنهي المرحلة',
-      intro:'أتذكّر الرحلة',opening:'رتّب البطاقات بحسب الرحلة التي تعلّمناها. هذا مثال مبسّط، وفي ترتيب بعض أعمال يوم النحر سعة.',
+      intro:'أتذكّر الرحلة',opening:'أيّ مكان زرناه أوّلاً؟ رتّب الصور كما في رحلتنا.',
       rounds:['من مكة إلى مزدلفة','من يوم النحر إلى الوداع'],
       instruction:'المس البطاقة التالية لتنتقل إلى مكانها.',retry:'هذه المحطة تأتي في موضع آخر. حاول مرة أخرى.',
       hint:'تلميح',hintLabel:'المحطة التالية',correct:'هذه الجولة مرتّبة.',
       review:'أختبر ذاكرتي',tryAgain:'جرّب الإجابة الأخرى.',
       questions:[
-        ['إلى أين يتوجّه الحاج بعد غروب شمس يوم عرفة؟',['إلى مزدلفة','إلى منى للمبيت قبل عرفة'],0,'بعد غروب يوم عرفة، يتوجّه الحاج إلى مزدلفة.'],
+        ['إلى أين يتوجّه الحاج بعد غروب شمس يوم عرفة؟',['إلى مزدلفة','إلى خيام مِنى'],0,'بعد غروب يوم عرفة، يتوجّه الحاج إلى مزدلفة.'],
         ['أيّ طواف يأتي في ختام الرحلة في هذا المثال؟',['طواف الإفاضة','طواف الوداع'],1,'طواف الوداع يكون عند مغادرة مكة لمن يلزمه.']
       ],
       recap:'رتّبت المحطات الثماني',summary:'تذكّرت محطات الذهاب والعودة، وميّزت بين طواف الإفاضة وطواف الوداع.',
       sources:['رحلة الحج · نسك','طواف الوداع · صحيح البخاري'],
-      stops:['مكة · الوصول','مِنى · التروية','عرفات','مزدلفة','مِنى · يوم النحر','مكة · طواف الإفاضة','مِنى · أيام التشريق','مكة · طواف الوداع']
+      stops:['مكة · الوصول','مِنى · ليلة عرفة','عرفات','مزدلفة','مِنى · صبح العيد','مكة · طواف الإفاضة','مِنى · أيام التشريق','مكة · طواف الوداع']
     },
     en:{
       title:'Put Hajj stops in order',back:'Back to Hajj',next:'Continue',finish:'Finish lesson',
-      intro:'Remember the journey',opening:'Put the cards in the order of the journey we learnt. This is a simple example. Some Eid-day rites may be done in a different order.',
+      intro:'Remember the journey',opening:'Put the pictures in the order we visited them.',
       rounds:['From Makkah to Muzdalifah','From Eid day to the farewell'],
       instruction:'Tap the next card to move it into place.',retry:'This stop belongs in another place. Try again.',
       hint:'Hint',hintLabel:'Next stop',correct:'This round is in order.',
@@ -34,7 +34,7 @@
     },
     de:{
       title:'Hadsch-Stationen ordnen',back:'Zurück zur Hadsch',next:'Weiter',finish:'Lektion abschließen',
-      intro:'Erinnere dich an die Reise',opening:'Ordne die Karten wie auf der Reise, die du kennengelernt hast. In diesem Beispiel gilt eine mögliche Reihenfolge der Riten am Festtag.',
+      intro:'Erinnere dich an die Reise',opening:'Ordne die Bilder wie auf unserer Reise.',
       rounds:['Von Mekka nach Muzdalifa','Vom Festtag bis zum Abschied'],
       instruction:'Tippe die nächste Karte an, um sie einzuordnen.',retry:'Diese Station kommt an eine andere Stelle. Versuche es noch einmal.',
       hint:'Tipp',hintLabel:'Nächste Station',correct:'Diese Runde ist richtig geordnet.',
@@ -49,7 +49,7 @@
     }
   };
 
-  const art=['arrival','mina','arafat','muzdalifah','jamarat','ifadah','tashriq','farewell'];
+  const art=['arrival','mina','plain','muzdalifah','basin','mataf','tashriq','farewell'];
   const rounds=[[2,0,3,1],[7,5,4,6]];
   const references=['https://hajj.nusuk.sa/Journey','https://sunnah.com/bukhari:1755'];
   const element=(tag,text='',className='')=>Object.assign(document.createElement(tag),{textContent:text,className});
@@ -178,7 +178,7 @@
           unlock(next,'correct');
         },'m36-slot'));
       }
-      render(4+index,t.review,picture('hajj-journey-'+['arafat','farewell','sai'][index]),status,choices,next);
+      render(4+index,t.review,picture('hajj-journey-'+['plain','farewell','masaa'][index]),status,choices,next);
     }
     function recap() {
       const sources=element('div','','ramadan-breaks-sources');

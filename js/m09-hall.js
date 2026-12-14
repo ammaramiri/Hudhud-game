@@ -130,7 +130,6 @@ window.HUDHUDPrayerHall={open,close,getState:()=>({open:!!modal,version:'0.34.6'
   direct('M05','أراجع وضوئي','Review wudu','Wudu wiederholen');
   direct('M06','متى أتوضأ؟','When do I need wudu?','Wann brauche ich Wudu?');
   direct('M32','مبطلات الوضوء','What breaks wudu?','Was bricht Wudu?');
-  direct('M07','أحافظ على الماء','Save water','Wasser sparen');
   direct('M08','التيمّم','Tayammum','Tayammum');
   for(const [path,...names] of [['ramadan','رمضان','Ramadan','Ramadan'],['eidFitr','عيد الفطر','Eid al-Fitr','Fest des Fastenbrechens'],['hajj','الحج','Hajj','Hadsch'],['eidAdha','عيد الأضحى','Eid al-Adha','Opferfest']]){
    const label=pick(...names);

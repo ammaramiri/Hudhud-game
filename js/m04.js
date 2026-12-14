@@ -1,11 +1,7 @@
 'use strict';
 (()=>{
 const KEY='hudhud-m04-v1',BASE='assets/m04/';
-function asset(name){
- if(name==='nose-end')return BASE+'nose-finish.webp';
- if(name==='nose'||name==='mouth')return BASE+'rinse-back.webp';
- return BASE+name+'-v'+(name==='head'?1:2)+'.webp';
-}
+const asset=name=>BASE+name+'-v'+(name==='nose'?3:['station','hands','feet','arms','ears'].includes(name)?2:1)+'.webp';
 const L={
 ar:{title:'كيف أتوضأ؟',back:'إلى موضع الوضوء',next:'أكمل',finish:'أنهي التدريب',again:'أتدرب مجدداً',on:'افتح الماء برفق',off:'أغلق الماء',sound:'تشغيل الصوت',mute:'كتم الصوت',loading:'تحميل صور الوضوء…',retry:'أعد تحميل الصور',failed:'تعذّر تحميل بعض الصور.',saved:'تعذّر الحفظ. يبقى تقدمك خلال هذه الزيارة.',hint:'المس المناطق المحددة أو مرر إصبعك عليها. الأرقام مواضع تفاعل وليست عدد الغسلات.',need:'افتح الماء أولاً.',closeFirst:'أغلق الماء بعد تبليل يديك، ثم امسح.',done:'أكملت التدريب على الوضوء',summary:'تعلمت الترتيب، وإتمام الغسل، والفرق بين الغسل والمسح.',practice:'هذا تدريب تعليمي. طبّق الوضوء الحقيقي مع أحد والديك.',once:'نتدرب على غسلة تستوعب العضو. ويجوز الغسل مرتين أو ثلاثاً؛ أما الرأس والأذنان فمسحة واحدة.',step:'المشهد',of:'من',good:'أتممت هذا الجزء.',wrong:'راجع الشرح ثم جرّب مجدداً.',bismillah:'بسم الله',intro:'أنوي الوضوء بقلبي، وأقول: بسم الله. أستعمل ماءً طهوراً، وأزيل ما يمنع وصوله إلى البشرة.',continuity:'في الوضوء الحقيقي أتبع الأعضاء بالترتيب دون فاصل طويل.',wet:'بلِّل اليدين بماء جديد',start:'ابدأ التدريب',question:'الرأس والأذنان…',answers:['أمسحهما مرة بيدين مبلولتين','أغسلهما مثل الذراعين'],groups:['أستعد','أغسل الكفين','المضمضة والاستنشاق','أغسل الوجه','أغسل اليدين مع المرفقين','أمسح الرأس والأذنين','أغسل الرجلين مع الكعبين','أتم الوضوء'],mouth:['أدير الماء في فمي ثم أخرجه','أستنشق الماء برفق إلى الأنف','أستنثر الماء من أنفي بيدي اليسرى'],mouthWrong:['أبتلع ماء المضمضة','أترك الأنف دون ماء','أحتفظ بالماء في الأنف'],notes:['أغسل باطن الكفين مع الأصابع.','أغسل ظاهر الكفين.','أوصل الماء بين الأصابع.','أتم غسل الكفين عند الرسغين.','آخذ الماء بيدي اليمنى، وأديره في فمي ثم أمجه دون بلعه.','أجذب الماء برفق إلى داخل الأنف، دون مبالغة؛ خاصة عند الصيام.','أخرج الماء من الأنف مستعيناً بيدي اليسرى. يمكن جمع المضمضة والاستنشاق من غرفة واحدة.','أغسل الوجه كله: من منابت الشعر المعتادة إلى الذقن، ومن الأذن إلى الأذن.','أبدأ باليمنى: من أطراف الأصابع إلى المرفق، مع غسل المرفق.','أتم غسل الجانب الآخر والمرفق.','ثم اليسرى: من أطراف الأصابع إلى المرفق، مع غسل المرفق.','أتم غسل الجانب الآخر والمرفق.','أبلل يدي بماء جديد، ثم أغلق الصنبور استعداداً للمسح.','أمسح بيدي المبلولتين من مقدم الرأس إلى مؤخره.','أعيد يدي إلى مقدم الرأس؛ الذهاب والعودة مسحة واحدة. لا أمسح الرقبة.','أمسح باطن الأذنين بالسبابتين وظاهرهما بالإبهامين، برفق ودون إدخال الأصابع عميقاً.','أبدأ بالرجل اليمنى: أغسل القدم مع الكعبين، وأوصل الماء بين الأصابع.','أتم غسل الجانبين وباطن القدم والعقب.','ثم الرجل اليسرى: أغسل القدم مع الكعبين، وأوصل الماء بين الأصابع.','أتم غسل الجانبين وباطن القدم والعقب.']},
 en:{title:'How do I make wudu?',back:'To the wudu area',next:'Continue',finish:'Finish practice',again:'Practise again',on:'Turn water on gently',off:'Turn water off',sound:'Sound on',mute:'Mute',loading:'Loading wudu pictures…',retry:'Reload pictures',failed:'Some pictures could not load.',saved:'Saving unavailable. Progress stays for this visit.',hint:'Tap or trace the marked areas. Numbers mark targets, not wash counts.',need:'Turn the water on first.',closeFirst:'After wetting your hands, turn the tap off before wiping.',done:'Wudu practice complete',summary:'You practised the order, complete washing, and the difference between washing and wiping.',practice:'This is a learning activity. Practise real wudu with a parent.',once:'We practise one complete wash. Washing twice or three times is also allowed. The head and ears are wiped once.',step:'Scene',of:'of',good:'You completed this part.',wrong:'Read the explanation and try again.',bismillah:'Bismillah',intro:'I intend wudu in my heart and say Bismillah. I use purifying water and remove anything blocking water from reaching the skin.',continuity:'In real wudu, I follow the order without a long break between parts.',wet:'Wet hands with fresh water',start:'Begin practice',question:'For the head and ears…',answers:['Wipe once with wet hands','Wash them like the arms'],groups:['Get ready','Wash the hands','Rinse mouth and nose','Wash the face','Wash hands and arms, including elbows','Wipe head and ears','Wash feet, including ankles','Finish wudu'],mouth:['Swish water in the mouth, then spit it out','Draw water gently into the nose','Blow water out using the left hand'],mouthWrong:['Swallow the rinsing water','Leave the nose unrinsed','Keep the water in the nose'],notes:['Wash the palms and fingers.','Wash the backs of the hands.','Let water reach between the fingers.','Finish washing the hands at the wrists.','Take water in the right hand, swish it inside the mouth and spit it out without swallowing.','Draw water gently into the nose. Do not overdo it, especially when fasting.','Blow the water out, using the left hand. Mouth and nose rinsing can share one handful of water.','Wash the whole face: from the usual hairline to the chin, and from ear to ear.','Start with the right: wash from fingertips through the elbow, including the elbow.','Wash the other side and the elbow fully.','Then the left: wash from fingertips through the elbow, including the elbow.','Wash the other side and the elbow fully.','Wet your hands with fresh water, then turn off the tap before wiping.','Wipe with wet hands from the front of the head to the back.','Return your hands to the front. Forward and back count as one wipe. Do not wipe the neck.','Gently wipe inside both ears with index fingers and outside with thumbs. Do not insert fingers deeply.','Start with the right foot: wash the foot and both ankle bones, including between toes.','Wash the sides, sole and heel fully.','Then the left foot: wash the foot and both ankle bones, including between toes.','Wash the sides, sole and heel fully.']},
@@ -32,7 +28,7 @@ const S=[
 {g:5,sheet:'ears',frame:0,note:15,points:[[45,42],[49,44],[53,35],[51,39]],kind:'ears'},
 ...[0,1,2,3].map((frame,i)=>({g:6,sheet:'feet',frame,note:16+i,points:i%2===0?[[50,34],[50,58],[50,79]]:(i===1?[[23,56],[53,66],[78,65]]:[[77,56],[47,66],[22,65]])})),
 {g:7,kind:'finish'}];
-const fresh=()=>({version:1,segment:0,marks:[],answer:false,water:false,wet:false,complete:false,mistakes:0,bestStars:0});
+const fresh=()=>({version:1,segment:0,marks:[],answer:false,water:false,excess:false,wet:false,complete:false,mistakes:0,bestStars:0});
 let state=fresh(),dialog,opts={},lang='ar',muted=true,loaded=false,busy=false,failed=false,storageOK=true,message='',epoch=0,oldFocus,audio,frameBox,observer,playing=false,motionFrame=0;
 const c=()=>L[lang],current=()=>S[state.segment];
 function syncWater(){const a=current();if(a.g>0&&a.g<7)state.water=a.g!==5||(a.kind==='wet'&&!state.wet);}
@@ -42,14 +38,11 @@ function read(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d|
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function btn(cls,txt,fn){const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b;}
 function ping(){}
-function ready(){if(playing)return false;const a=current();if(a.kind==='intro')return state.water;if(a.kind==='finish')return !state.water&&state.answer;if(a.kind==='wet')return state.wet&&!state.water;if(a.kind==='mouth')return state.answer;return state.marks.length===(a.points?.length||0);}
+function ready(){if(playing)return false;const a=current();if(a.kind==='intro')return state.water&&!state.excess;if(a.kind==='finish')return !state.water&&state.answer;if(a.kind==='wet')return state.wet&&!state.water;if(a.kind==='mouth')return state.answer;return state.marks.length===(a.points?.length||0);}
 function change(){save();ping();render();}
 function mark(i){const a=current();if(!loaded||playing||state.complete||!a.points||state.marks.includes(i))return;if(a.kind==='hands'){animate('hands',()=>{state.marks.push(i);message='';save();},i);return;}if(a.g===5&&!state.wet){message=c().closeFirst;render();return;}if((a.kind==='wipe'||a.kind==='ears')&&i!==state.marks.length)return;state.marks.push(i);message='';save();ping();if(a.kind==='ears'){render();return;}updateTargets();}
 function updateTargets(){if(!dialog)return;dialog.querySelectorAll('.m04-target').forEach((b,i)=>{b.disabled=state.marks.includes(i);b.classList.toggle('is-done',b.disabled);b.setAttribute('aria-pressed',String(b.disabled));});const n=dialog.querySelector('.m04-next');if(n)n.disabled=!ready();const p=dialog.querySelector('.m04-status');if(p)p.textContent=ready()?c().good:message;}
 function choose(ok){if(state.answer)return;if(ok){state.answer=true;message='';}else{state.mistakes++;message=c().wrong;}change();}
-function noseEnd(box){
- box.style.backgroundImage='url("'+asset('nose-end')+'")';box.style.backgroundSize='cover';box.style.backgroundPosition='center';
-}
 function animate(kind,commit,target=0){
  if(playing||!loaded||!dialog?.open)return;playing=true;const token=epoch,box=frameBox;
  const next=dialog.querySelector('.m04-next');if(next)next.disabled=true;
@@ -58,32 +51,33 @@ function animate(kind,commit,target=0){
  const caption=el('p','m04-action-caption');caption.setAttribute('role','status');
  if(kind!=='hands')box.append(caption);
  const layer=el('div','m04-motion-water');box.append(layer);const drops=[];
- for(let i=0;kind==='hands'&&i<20;i++){const n=el('span','m04-droplet');layer.append(n);drops.push(n);}
+ for(let i=0;i<20;i++){const n=el('span','m04-droplet');layer.append(n);drops.push(n);}
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const duration=kind==='mouth'?4600:kind==='hands'?1100:2400;
  let start;
  function picture(i){box.style.backgroundPosition=(i%2*100)+'% '+(Math.floor(i/2)*100)+'%';}
  function frame(now){
   if(token!==epoch||!dialog.open)return;
-  start??=now;const t=Math.min(1,(now-start)/duration);
+  start??=now;const t=Math.min(1,(now-start)/duration);let visible=true;
   if(kind==='mouth'){
-   if(t<.23){picture(t<.12?0:1);caption.textContent=c().motion[0];}
-   else if(t<.65){picture(2);caption.textContent=c().motion[1];}
-   else{picture(3);caption.textContent=c().motion[2];}
-  }else if(kind==='inhale'){picture(t<.22?0:t<.48?1:2);caption.textContent=c().motion[3];}
-  else if(kind==='exhale'){
-    if(t<.70){
-      box.style.backgroundImage='url("'+asset('nose')+'")';box.style.backgroundSize='200% 200%';
-      box.classList.add('nose-left');picture(3);
-    }else{box.classList.remove('nose-left');noseEnd(box)}
-    caption.textContent=c().motion[4];
-  }
+   if(t<.23){picture(0);caption.textContent=c().motion[0];}
+   else if(t<.65){picture(reduced?1:(Math.floor((t-.23)*12)%2?3:1));caption.textContent=c().motion[1];visible=false;}
+   else if(t<.93){picture(2);caption.textContent=c().motion[2];}
+   else{picture(3);caption.textContent=c().motion[2];visible=false;}
+  }else if(kind==='inhale'){picture(t<.4?0:1);caption.textContent=c().motion[3];visible=t>.18&&t<.85;}
+  else if(kind==='exhale'){picture(t<.88?2:3);caption.textContent=c().motion[4];visible=t>.15&&t<.85;}
   drops.forEach((n,i)=>{
-   const phase=reduced?i/20:(t*2+i/20)%1;
-   const hit=current().frame===3?60:52;
-   n.style.left=(50+Math.sin(i*2.1)*phase*12)+'%';
-   n.style.top=(hit+phase*(89-hit))+'%';
-   n.style.opacity=String((1-phase)*.85);
+   const phase=reduced?i/20:((t*(kind==='hands'?2:3)+i/20)%1),side=i%2?-1:1;
+   let x,y;
+   if(kind==='hands'){
+    const hit=[38,40,38,37][current().frame];
+    x=50+Math.sin(i*2.1)*phase*12;y=hit+phase*(89-hit);
+   }else if(kind==='mouth'&&t<.23){x=50+Math.sin(i)*3;y=39-phase*15;}
+   else if(kind==='mouth'){
+    const q=phase;x=(1-q)*(1-q)*50+2*(1-q)*q*79+q*q*80;y=(1-q)*(1-q)*26+2*(1-q)*q*28+q*q*87;
+   }else if(kind==='inhale'){x=55+Math.sin(i)*2*(1-phase);y=51-phase*13;}
+   else{x=53+Math.sin(i*1.7)*phase*5;y=40+phase*phase*49;}
+   n.style.left=x+'%';n.style.top=y+'%';n.style.opacity=visible?String((1-phase)*.85):'0';
   });
   if(t<1)motionFrame=requestAnimationFrame(frame);
   else{playing=false;commit();ping();render();}
@@ -94,15 +88,29 @@ function advance(){if(!loaded||!ready()||state.complete)return;if(state.segment=
 function fit(){if(!frameBox)return;const scene=frameBox.parentElement;if(!scene)return;const r=scene.getBoundingClientRect(),a=current();let ratio=1;const w=Math.min(r.width,r.height*ratio);frameBox.style.width=w+'px';frameBox.style.height=(w/ratio)+'px';}
 function render(){if(!dialog?.open)return;observer?.disconnect();const t=c(),a=current();dialog.replaceChildren();dialog.dir=lang==='ar'?'rtl':'ltr';dialog.lang=lang;const header=el('header','m04-header');header.append(btn('m04-back',t.back,()=>dialog.close()),el('strong','',t.title));dialog.append(header);
 if(!loaded){const n=el('div','m04-loading');n.append(el('p','',failed?t.failed:t.loading));if(failed)n.append(btn('m04-retry',t.retry,load));dialog.append(n);return;}
-const layout=el('div','m04-layout'),scene=el('div','m04-scene'),dock=el('section','m04-dock');layout.append(scene,dock);dialog.append(layout);frameBox=el('div','m04-frame');scene.append(frameBox);if(a.sheet&&!state.complete){frameBox.style.backgroundImage='url("'+asset(a.sheet)+'")';frameBox.style.backgroundSize='200% 200%';const shown=a.kind==='ears'?Math.min(state.marks.length,3):a.kind==='mouth'&&state.answer?(a.choice===1?2:3):a.frame;frameBox.style.backgroundPosition=(shown%2*100)+'% '+(Math.floor(shown/2)*100)+'%';}else{frameBox.classList.add('m04-station');if(state.water){const stream=el('span','m04-stream');frameBox.append(stream);}}
-if(a.kind==='mouth'&&a.choice===2&&state.answer)noseEnd(frameBox);
+const layout=el('div','m04-layout'),scene=el('div','m04-scene'),dock=el('section','m04-dock');layout.append(scene,dock);dialog.append(layout);frameBox=el('div','m04-frame');scene.append(frameBox);if(a.sheet&&!state.complete){frameBox.style.backgroundImage='url("'+asset(a.sheet)+'")';frameBox.style.backgroundSize='200% 200%';const shown=a.kind==='ears'?Math.min(state.marks.length,3):a.kind==='mouth'&&state.answer?(a.choice===1?1:3):a.frame;frameBox.style.backgroundPosition=(shown%2*100)+'% '+(Math.floor(shown/2)*100)+'%';}else{frameBox.classList.add('m04-station');if(state.water){const stream=el('span',state.excess?'m04-stream strong-flow':'m04-stream');frameBox.append(stream);}}
+
 if(a.kind==='intro'&&window.HUDHUDM31&&!state.water)dock.append(btn('m04-sunnah',({ar:'سنن الوضوء · اختياري',de:'Sunna beim Wudu · freiwillig',en:'Wudu Sunnah · optional'})[lang],()=>window.HUDHUDM31.open({lang})));
-if(a.kind==='hands'&&!state.complete){const flow=el('span','m04-hand-flow');flow.style.height=(a.frame===3?32:24)+'%';frameBox.append(flow);}
-const heading=el('h2','m04-title',state.complete?t.done:t.groups[a.g]);heading.tabIndex=-1;dock.append(el('p','m04-progress',t.step+' '+(a.g+1)+' '+t.of+' 8'),heading);
+if(a.kind==='hands'&&!state.complete){const flow=el('span','m04-hand-flow');flow.style.height=([10,12,10,9][a.frame])+'%';frameBox.append(flow);}
+const heading=el('h2','m04-title',state.complete?t.done:a.kind==='mouth'?({ar:['المضمضة','الاستنشاق','الاستنثار'],en:['Rinsing the mouth','Drawing water into the nose','Clearing the nose'],de:['Mund ausspülen','Wasser in die Nase ziehen','Nase ausschnauben']})[lang][a.choice]:t.groups[a.g]);heading.tabIndex=-1;dock.append(el('p','m04-progress',t.step+' '+(a.g+1)+' '+t.of+' 8'),heading);
 if(state.complete){dock.append(el('p','',t.summary),el('p','m04-stars','★'.repeat(state.bestStars)),el('p','',t.practice),duaText(),btn('m04-return',t.back,()=>dialog.close()),btn('m04-replay',t.again,()=>{const best=state.bestStars;state=fresh();state.bestStars=best;message='';change();}));window.HUDHUDChallenges?.finishButton(dock,'m04',lang);}else{
 const earLabels={ar:['أمسح داخل أذني اليمنى بالسبابة.','أمسح خلف أذني اليمنى بالإبهام.','أمسح داخل أذني اليسرى بالسبابة.','أمسح خلف أذني اليسرى بالإبهام.','مسحت أذنيَّ من الداخل والخارج.'],en:['Wipe inside my right ear with my index finger.','Wipe behind my right ear with my thumb.','Wipe inside my left ear with my index finger.','Wipe behind my left ear with my thumb.','Both ears are wiped, inside and outside.'],de:['Innen im rechten Ohr mit dem Zeigefinger streichen.','Hinter dem rechten Ohr mit dem Daumen streichen.','Innen im linken Ohr mit dem Zeigefinger streichen.','Hinter dem linken Ohr mit dem Daumen streichen.','Beide Ohren sind innen und außen bestrichen.']};const explanation=a.kind==='ears'?earLabels[lang][state.marks.length]:a.kind==='intro'?t.intro:a.kind==='finish'?t.continuity:t.notes[a.note];if(a.kind!=='finish')dock.append(el('p','m04-explanation',explanation));
 
-if((a.kind==='intro'&&!state.water)||(a.kind==='finish'&&state.water)){const tap=btn('m04-tap',state.water?t.off:t.on,()=>{state.water=!state.water;message='';change();});dock.append(tap);}
+if(a.kind==='intro'){
+ const [high,lower,hint,enough]={
+  ar:['أفتح كثيراً','أخفّف الماء','الماء أكثر مما أحتاج. أخفّف التدفّق.','هذا يكفي لغسل يديّ.'],
+  de:['Weit öffnen','Wasser reduzieren','Das ist zu viel Wasser. Dreh den Hahn etwas zu.','Das reicht zum Händewaschen.'],
+  en:['Open fully','Reduce the flow','Too much water. Turn the tap down.','That is enough to wash my hands.']
+ }[lang];
+ const flow=strong=>{state.water=true;state.excess=strong;message=strong?hint:enough;change()};
+ if(!state.water||state.excess){
+  const controls=el('div','m04-water-controls');
+  controls.append(btn('m04-tap',state.excess?lower:t.on,()=>flow(false)));
+  if(!state.water)controls.append(btn('m04-strong',high,()=>flow(true)));
+  dock.append(controls);
+ }
+}
+if(a.kind==='finish'&&state.water)dock.append(btn('m04-tap',t.off,()=>{state.water=false;message='';change()}));
 if(a.kind==='wet'&&!state.wet)dock.append(btn('m04-wet',({ar:'أبلّل يديّ وأغلق الصنبور',en:'Wet my hands and close the tap',de:'Hände befeuchten und Hahn schließen'})[lang],()=>{state.wet=true;state.water=false;message='';change();}));
 if(a.kind==='mouth'){dock.append(btn('m04-demonstrate',state.answer?t.replayMotion:t.watch[a.choice],()=>animate(a.choice===0?'mouth':a.choice===1?'inhale':'exhale',()=>{state.answer=true;message='';save();})));}
 if(a.kind==='finish'){const choices=el('div','m04-choices');const positive=a.kind==='mouth'?t.mouth[a.choice]:t.answers[0],negative=a.kind==='mouth'?t.mouthWrong[a.choice]:t.answers[1];if(a.kind==='finish')dock.append(el('p','',t.question));for(const ok of (state.segment%2?[false,true]:[true,false])){const b=btn('m04-choice',ok?positive:negative,()=>choose(ok));b.dataset.answer=ok?'yes':'no';b.disabled=state.answer;choices.append(b);}dock.append(choices);}
@@ -121,7 +129,7 @@ return n;}
 function scan(e){const a=current();if(!a.points||a.kind==='ears')return;const r=frameBox.getBoundingClientRect();if(!r.width)return;const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;for(let i=0;i<a.points.length;i++){const p=a.points[i];if(Math.hypot(x-p[0],y-p[1])<10)mark(i);}}
 let preloaded;
 function prepareArt(){
- preloaded??=Promise.all(['station','hands','arms','head','feet','mouth','ears','nose-end'].map(async name=>{
+ preloaded??=Promise.all(['station','hands','arms','head','feet','mouth','nose','ears'].map(async name=>{
   const image=new Image();image.src=asset(name);await image.decode();return image;
  })).catch(error=>{preloaded=null;throw error;});
  return preloaded;

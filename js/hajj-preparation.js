@@ -4,53 +4,53 @@
   const copy = {
     ar:{
       title:'أستعدّ لرحلة الحج',back:'إلى مسار الحج',next:'أكمل',finish:'أنهي المرحلة',
-      journey:'رحلة إلى مكة',opening:'الحج عبادة لله. يجب مرة في العمر على المسلم البالغ العاقل المستطيع. نستعدّ للسفر إلى مكة المكرّمة.',
+      journey:"ما الحج؟",opening:"الحجّ رحلة نعبد فيها الله في أيام خاصة. نذهب إلى مكة ونطوف حول الكعبة ونزور عرفات.",
       destination:'أحدّد الوجهة',map:'اسحب العلامة إلى الكعبة، أو المسها.',pin:'أنقل العلامة إلى مكة',arrived:'الكعبة في المسجد الحرام بمكة المكرّمة.',
       bag:'أجهّز الحقيبة',choose:'اختر غرضاً لتضعه في الحقيبة.',pack:'اسحب الغرض إلى الحقيبة أو المسه.',packed:'جهّزتُ الماء وأدوات النظافة والملابس.',
       items:['الماء','حقيبة النظافة','الملابس'],
-      miqat:'ماذا يعني الميقات؟',miqatQuestion:'نقترب من الميقات. لماذا هو مهم؟',
-      miqatChoices:['لأنه مكان لشراء الأغراض','لأن الحاج القادم من خارجه يُحرم منه أو عند محاذاته'],
-      miqatCorrect:'الميقات حدّ على الطريق. يبدأ الحاج القادم من خارجه الإحرام عنده أو عند محاذاته.',
-      ihram:'ماذا يعني الإحرام؟',ihramQuestion:'هل يبدأ الإحرام بمجرد تبديل الملابس؟',
-      ihramChoices:['لا، يبدأ بنية الدخول في النسك','نعم، يكفي تبديل الملابس'],
-      ihramCorrect:'الإحرام يبدأ بالنية. للرجال إزار ورداء، وتلبس المرأة لباساً ساتراً.',
+      miqat:"الميقات · حدّ على طريقنا",miqatQuestion:"هنا ننوي أن نبدأ الحجّ. ماذا نفعل عند الميقات؟",
+      miqatChoices:["نشتري حقيبة", "ننوي بدء الحجّ"],
+      miqatCorrect:"أحسنت! نبدأ الإحرام هنا، ولو مررنا فوق الميقات بالطائرة.",
+      ihram:"الإحرام · أبدأ الحجّ بنيّتي",ihramQuestion:"أنوي بقلبي أن أبدأ الحجّ. هل يكفي أن أغيّر ثيابي؟",
+      ihramChoices:["لا، أحتاج إلى النيّة", "نعم، تكفي الثياب"],
+      ihramCorrect:"يلبس الرجل قطعتين من القماش، وتلبس المرأة ثياباً ساترة.",
       retry:'فكّر في معنى الكلمة وحاول مرة أخرى.',
-      talbiyah:'أتعلّم التلبية',show:'أظهر التلبية',meaning:'معناها أنني أجيب نداء الله، وأعبده وحده.',
-      recap:'أنا مستعدّ للرحلة',summary:'أعرف وجهة الحج، وجهّزت حقيبتي، وتعرّفت إلى الميقات والإحرام والتلبية.',
+      talbiyah:"التلبية · أجيب نداء الله",show:'أظهر التلبية',meaning:'معناها أنني أجيب نداء الله، وأعبده وحده.',
+      recap:'أنا مستعدّ للرحلة',summary:"أعرف الآن كيف تبدأ الرحلة. الحجّ واجب مرّة في العمر على المسلم البالغ العاقل إذا استطاع.",
       sources:['آل عمران ٩٧','المواقيت · البخاري ١٥٢٤','التلبية · البخاري ١٥٤٩']
     },
     en:{
       title:'Get ready for Hajj',back:'Back to Hajj',next:'Continue',finish:'Finish lesson',
-      journey:'A journey to Makkah',opening:'Hajj is worship for Allah. It is required once in a lifetime for adult Muslims of sound mind who are able to go. Let’s get ready for Makkah.',
+      journey:"What is Hajj?",opening:"Hajj is a journey to worship Allah on special days. We go to Makkah, walk around the Kaaba and visit Arafat.",
       destination:'Find the destination',map:'Drag the marker to the Kaaba, or tap it.',pin:'Move the marker to Makkah',arrived:'The Kaaba is in Al-Masjid al-Haram in Makkah.',
       bag:'Pack the suitcase',choose:'Choose an item to pack.',pack:'Drag the item to the suitcase or tap it.',packed:'The water, wash bag and clothes are packed.',
       items:['Water','Wash bag','Clothes'],
-      miqat:'What is the miqat?',miqatQuestion:'We are nearing the miqat. Why is it important?',
-      miqatChoices:['It is a place to buy things','Pilgrims coming from beyond it enter ihram there or when they reach its line'],
-      miqatCorrect:'The miqat is a boundary on the route. Pilgrims coming from beyond it enter ihram there or when they reach its line.',
-      ihram:'What is ihram?',ihramQuestion:'Does simply changing clothes start ihram?',
-      ihramChoices:['No. It starts with the intention to begin the rites','Yes. Changing clothes is enough'],
-      ihramCorrect:'Ihram starts with intention. Men wear two wraps and women wear covering clothing.',
+      miqat:"Miqat · a boundary on our way",miqatQuestion:"Here we make up our minds to start Hajj. What do we do at the miqat?",
+      miqatChoices:["Buy a bag", "Intend to start Hajj"],
+      miqatCorrect:"We enter ihram here, even if we fly over the miqat.",
+      ihram:"Ihram · starting Hajj",ihramQuestion:"I intend in my heart to start Hajj. Is changing clothes enough?",
+      ihramChoices:["No, I need the intention", "Yes, clothes are enough"],
+      ihramCorrect:"Men wear two cloths. Women wear modest clothes.",
       retry:'Think about the meaning and try again.',
-      talbiyah:'Learn the Talbiyah',show:'Show the Talbiyah',meaning:'It means I answer Allah’s call and worship Him alone.',
-      recap:'Ready for the journey',summary:'I know where Hajj takes place, packed my suitcase, and learned about the miqat, ihram and Talbiyah.',
+      talbiyah:"Talbiyah · answering Allah’s call",show:'Show the Talbiyah',meaning:'It means I answer Allah’s call and worship Him alone.',
+      recap:'Ready for the journey',summary:"I know how the journey starts. Hajj is required once for adult Muslims of sound mind who can make the journey.",
       sources:['Ali ‘Imran 97','Miqat · Al-Bukhari 1524','Talbiyah · Al-Bukhari 1549']
     },
     de:{
       title:'Die Hadsch vorbereiten',back:'Zurück zur Hadsch',next:'Weiter',finish:'Lektion abschließen',
-      journey:'Eine Reise nach Mekka',opening:'Die Hadsch ist ein Gottesdienst für Allah. Für erwachsene, zurechnungsfähige Muslime ist sie einmal im Leben Pflicht, wenn sie dazu in der Lage sind.',
+      journey:"Was ist die Hadsch?",opening:"Die Hadsch ist eine Reise an besonderen Tagen. Wir beten Allah an, umrunden die Kaaba in Mekka und besuchen Arafat.",
       destination:'Finde das Reiseziel',map:'Ziehe die Markierung zur Kaaba oder tippe sie an.',pin:'Die Markierung nach Mekka bewegen',arrived:'Die Kaaba steht in der Heiligen Moschee in Mekka.',
       bag:'Packe den Koffer',choose:'Wähle etwas zum Einpacken.',pack:'Ziehe den Gegenstand zum Koffer oder tippe ihn an.',packed:'Wasser, Kulturbeutel und Kleidung sind eingepackt.',
       items:['Wasser','Kulturbeutel','Kleidung'],
-      miqat:'Was ist der Miqat?',miqatQuestion:'Wir nähern uns dem Miqat. Wofür ist er wichtig?',
-      miqatChoices:['Dort kauft man ein','Für Anreisende beginnt hier oder auf gleicher Höhe der Ihram'],
-      miqatCorrect:'Der Miqat ist eine Grenze auf dem Weg. Für Anreisende beginnt hier oder auf gleicher Höhe der Ihram.',
-      ihram:'Was bedeutet Ihram?',ihramQuestion:'Beginnt der Ihram schon durch das Umziehen?',
-      ihramChoices:['Nein. Er beginnt mit der Absicht, die Riten zu beginnen','Ja. Umziehen reicht'],
-      ihramCorrect:'Der Ihram beginnt mit der Absicht. Männer tragen zwei Tücher, Frauen bedeckende Kleidung.',
+      miqat:"Miqat · eine Grenze auf dem Weg",miqatQuestion:"Hier nehmen wir uns vor, die Hadsch zu beginnen. Was tun wir am Miqat?",
+      miqatChoices:["Eine Tasche kaufen", "Die Hadsch im Herzen beginnen"],
+      miqatCorrect:"Hier beginnt unser Ihram, auch wenn wir über den Miqat fliegen.",
+      ihram:"Ihram · die Hadsch beginnen",ihramQuestion:"Ich nehme mir die Hadsch im Herzen vor. Reicht es, die Kleidung zu wechseln?",
+      ihramChoices:["Nein, ich brauche die Absicht", "Ja, die Kleidung reicht"],
+      ihramCorrect:"Männer tragen zwei Tücher. Frauen tragen bedeckende Kleidung.",
       retry:'Überlege, was das Wort bedeutet, und versuche es noch einmal.',
-      talbiyah:'Lerne die Talbiya',show:'Talbiya anzeigen',meaning:'Ich folge Allahs Ruf und bete Ihn allein an.',
-      recap:'Bereit für die Reise',summary:'Ich kenne das Ziel der Hadsch, habe den Koffer gepackt und etwas über Miqat, Ihram und Talbiya gelernt.',
+      talbiyah:"Talbiya · Allahs Ruf folgen",show:'Talbiya anzeigen',meaning:'Ich folge Allahs Ruf und bete Ihn allein an.',
+      recap:'Bereit für die Reise',summary:"Ich kenne den Beginn der Reise. Die Hadsch ist einmal Pflicht für erwachsene Muslime, die geistig dazu in der Lage sind und die Reise schaffen können.",
       sources:['Ali ‘Imran 97','Miqat · Al-Buchari 1524','Talbiya · Al-Buchari 1549']
     }
   };
@@ -193,7 +193,7 @@
       for (const [position,label] of labels.entries()) {
         choices.append(button(label,()=>{
           if(position!==correct) {
-            status.textContent=t.retry;
+            status.textContent=prompt+' '+t.retry;
             sound('retry');
             return;
           }

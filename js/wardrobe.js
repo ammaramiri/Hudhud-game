@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const prices = {'boy-daily':4,'girl-daily':4,'boy-coat':6,'girl-coat':6,'boy-robe':6,'girl-robe':6,'boy-cloak':6,'boy-avatar':12,'girl-avatar':12};
-  const rewards = {h06:3,h10:2,h11:2,h12:2,h15:2,h16:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l04:2,l05:2,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
+  const rewards = {h23:3,h22:3,h21:3,guardSpeech:3,h19:3,honorParents:3,h01:3,h03:3,h06:3,h07:3,h10:2,h11:2,h12:2,h15:2,h16:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l01:3,l04:2,l05:2,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
   // Include already completed lessons when upgrading an existing save.
   for(const id of ['h14','m01','m05','m06','m07','m08','m12','m13','m14','m15','m32','m33','m34','m35','m36']){
     rewards[id]=2;
@@ -36,13 +36,13 @@
   const feathers = amount => '🪶 '+formatNumber(amount);
   const state = () => {
     const saved = read(key);
-    return {owned:saved.owned || {}, equipped:saved.equipped || {}};
+    return {awards:saved.awards || {}, owned:saved.owned || {}, equipped:saved.equipped || {}};
   };
   function balance() {
     const earned = read('hudhud-completions-v1');
     const total = Object.entries(rewards).reduce((sum,[id,n]) => sum+(earned[id]?n:0),0);
     const seasons=(window.HUDHUDSeasons?.ids||[]).filter(id=>earned[id]).length;
-    return total+2*seasons-Object.values(state().owned).reduce((sum,n) => sum+n,0);
+    const s=state();return total+2*seasons+(window.HUDHUDAwards?.bonus(s)||0)-Object.values(s.owned).reduce((sum,n) => sum+(typeof n==="number"?n:0),0);
   }
   function activeLook(base) {
     const saved = state(), id = saved.equipped[base];
@@ -180,9 +180,9 @@
       if(action.disabled&&!owned)card.append(el('small','',t().low));
       grid.append(card);
     }
-    dialog.replaceChildren(head,profile,nav,grid);
+    const medals=window.HUDHUDAwards?.entry(lang,character);dialog.replaceChildren(head,...(medals?[medals]:[]),profile,nav,grid);
   }
-  window.HUDHUDWardrobe={open,activeArt,walkArt,hasWalkFrames,sceneArt,balance};
+  window.HUDHUDWardrobe={awardStore:{state,save,catalog,updateCount,refresh:()=>{if(dialog?.open)render()}},open,activeArt,walkArt,hasWalkFrames,sceneArt,balance};
   window.addEventListener('hudhud:completion',reward);
   window.addEventListener('hudhud:wardrobe-change',updateCount);
   for(const name of ['hudhud:profile-ready','hudhud:resume'])window.addEventListener(name,event=>{

@@ -4,67 +4,136 @@
   const copy = {
     ar:{
       title:'أتتبّع رحلة الحاج',back:'إلى مسار الحج',next:'أكمل',finish:'أنهي المرحلة',
-      intro:'محطات الرحلة',opening:'اتبع ترتيب المحطات في هذا المثال المبسّط. بعض أعمال يوم النحر يجوز تقديمها أو تأخيرها.',
-      move:'اسحب العلامة إلى الرقم المضيء أو المس العلامة.',position:'المحطة',retry:'اقرأ وصف المحطّة وحاول مرة أخرى.',
+      intro:'محطات الرحلة',opening:"هذه رحلة واحدة من رحلات الحجّ. اتبع الأرقام لنرى أين نذهب كل يوم.",
+      move:"المس العلامة أو اسحبها إلى الرقم المضيء.",position:'المحطة',retry:'اقرأ وصف المحطّة وحاول مرة أخرى.',
       recap:'تتبّعت رحلة الحاج',summary:'مررت بمكة ومِنى وعرفات ومزدلفة، وتعرّفت إلى أعمال الحاج في كل محطة.',
       sources:['صفة حجة النبي ﷺ · مسلم','رحلة الحج · نسك','طواف الوداع · البخاري'],
       stops:[
-        ['مكة المكرّمة','نصل إلى مكة، وفيها الكعبة داخل المسجد الحرام. وقد تختلف أعمال الوصول بحسب نوع النسك.'],
-        ['مِنى · ٨ ذو الحجة','في المثال الذي نتتبّعه، يتوجّه الحاج إلى مِنى يوم التروية ويبيت فيها قبل عرفة.'],
-        ['عرفات · ٩ ذو الحجة','يقف الحاج بعرفات ويدعو الله. يكفي أن يكون داخل حدود عرفات، ولو كان جالساً.'],
-        ['مزدلفة · بعد الغروب','بعد غروب شمس يوم عرفة، يتوجّه الحاج إلى مزدلفة ويبيت فيها.'],
-        ['مِنى · يوم النحر','في مِنى تُرمى جمرة العقبة. يحلق الرجل أو يقصّر، وتقصّر المرأة. ويذبح الهدي من يلزمه.'],
-        ['مكة · طواف الإفاضة','يطوف الحاج حول الكعبة سبعة أشواط في طواف الإفاضة، وهو من أركان الحج.'],
-        ['مِنى · أيام التشريق','يعود الحاج إلى مِنى للمبيت ورمي الجمرات أيام التشريق.'],
-        ['مكة · طواف الوداع','عند انتهاء المناسك وقبل مغادرة مكة، يكون طواف الوداع آخر عهد الحاج بالبيت إن كان عليه.']
-      ],
+  [
+    "مكة · بيت الله",
+    "هذه الكعبة في المسجد الحرام. نتّجه إليها عندما نصلّي."
+  ],
+  [
+    "مِنى · يوم التروية",
+    "مِنى وادٍ فيه خيام كثيرة. في اليوم الثامن من ذي الحجّة نذهب إليه ونقضي الليل هناك."
+  ],
+  [
+    "عرفات · يوم عرفة",
+    "عرفات أرض واسعة فيها جبل الرحمة. في اليوم التاسع نبقى فيها وندعو الله، حتى لو كنّا جالسين."
+  ],
+  [
+    "مزدلفة · بعد الغروب",
+    "مزدلفة مكان بين عرفات ومِنى. نصلّي المغرب والعشاء هنا. المبيت يعني أن نقضي الليل هنا."
+  ],
+  [
+    "مِنى · صباح العيد",
+    "اليوم العاشر هو يوم النحر، أوّل أيام عيد الأضحى. نعود إلى مِنى لرمي جمرة العقبة."
+  ],
+  [
+    "مكة · طواف الإفاضة",
+    "طواف الإفاضة هو طواف الحجّ. الشوط دورة كاملة حول الكعبة."
+  ],
+  [
+    "مِنى · أيام التشريق",
+    "هي الأيام الثلاثة بعد يوم العيد. نبيت في مِنى ونرمي الجمرات الثلاث في كل يوم نبقى فيه للرمي."
+  ],
+  [
+    "مكة · طواف الوداع",
+    "قبل السفر نودّع مكة بطواف أخير حول الكعبة. بعض الحجّاج معذورون فلا يلزمهم."
+  ]
+],
       arafat:['هل لا بدّ من صعود الجبل؟','نعم، يجب صعوده','يكفي أن أكون داخل حدود عرفات'],
       ifadah:['أين أطوف طواف الإفاضة؟','حول الكعبة','حول خيام مِنى'],
-      detailA:['أرى موضع المبيت','أعود إلى المشهد الواسع'],detailB:['أرى الحصى','أعود إلى الجمرات'],sai:['أرى المسعى','أعود إلى الطواف','السعي يكون بين الصفا والمروة. في هذا المثال يؤدّيه الحاج بعد طواف الإفاضة.']
     },
     en:{
       title:'Follow the Hajj journey',back:'Back to Hajj',next:'Continue',finish:'Finish lesson',
-      intro:'Stops on the journey',opening:'Follow this simple example of a Hajj journey. Some Eid-day rites can be performed earlier or later.',
-      move:'Drag the marker to the highlighted number, or tap the marker.',position:'Stop',retry:'Read the description and try again.',
+      intro:'Stops on the journey',opening:"Follow the numbers to see one example of a Hajj journey.",
+      move:"Tap the pin or drag it to the glowing number.",position:'Stop',retry:'Read the description and try again.',
       recap:'Journey complete',summary:'I visited Makkah, Mina, Arafat and Muzdalifah, and learnt what pilgrims do at each stop.',
       sources:['The Prophet’s Hajj · Muslim','Hajj journey · Nusuk','Farewell tawaf · Al-Bukhari'],
       stops:[
-        ['Makkah','We reach Makkah, home to the Kaaba in Al-Masjid al-Haram. The arrival rites depend on the type of Hajj.'],
-        ['Mina · 8 Dhul-Hijjah','In this example, the pilgrim goes to Mina on the eighth and stays the night before Arafat.'],
-        ['Arafat · 9 Dhul-Hijjah','Pilgrims spend time within Arafat and ask Allah. They can do this sitting.'],
-        ['Muzdalifah · after sunset','After sunset on the day of Arafat, pilgrims go to Muzdalifah and spend the night.'],
-        ['Mina · Eid day','In Mina pilgrims stone Jamrat al-Aqabah. Men shave or trim their hair, women trim it. Those required to offer a sacrifice do so.'],
-        ['Makkah · Tawaf al-Ifadah','Pilgrims circle the Kaaba seven times in Tawaf al-Ifadah, one of the pillars of Hajj.'],
-        ['Mina · Days of Tashriq','Pilgrims return to Mina to stay overnight and stone the Jamarat.'],
-        ['Makkah · Farewell tawaf','At the end of the rites, pilgrims who are required to do the farewell tawaf do it before leaving Makkah.']
-      ],
+  [
+    "Makkah · the Kaaba",
+    "The Kaaba is in the Sacred Mosque. We face it when we pray."
+  ],
+  [
+    "Mina · day 8",
+    "Mina is a valley full of tents. On the eighth day of Dhul Hijjah we go there to spend the night."
+  ],
+  [
+    "Arafat · day 9",
+    "Arafat is a wide plain with the Hill of Mercy. We stay here and pray to Allah. We may sit down."
+  ],
+  [
+    "Muzdalifah · after sunset",
+    "Muzdalifah is between Arafat and Mina. We pray Maghrib and Isha here and stay for the night."
+  ],
+  [
+    "Mina · Eid morning",
+    "Day ten is the first day of Eid al-Adha. We return to Mina to throw pebbles at Jamrat al-Aqabah."
+  ],
+  [
+    "Makkah · Tawaf al-Ifadah",
+    "This is the tawaf of Hajj. One full circle around the Kaaba is one round."
+  ],
+  [
+    "Mina · days of Tashriq",
+    "These are the three days after Eid day. We stay in Mina and throw pebbles at all three places each day we stay for this rite."
+  ],
+  [
+    "Makkah · farewell tawaf",
+    "Before we go home, we walk around the Kaaba to say goodbye. Some pilgrims are excused."
+  ]
+],
       arafat:['Must I climb the hill?','Yes, I must climb it','I can stay anywhere within Arafat'],
       ifadah:['Where do I do Tawaf al-Ifadah?','Around the Kaaba','Around the tents in Mina'],
-      detailA:['See the resting area','Return to the wide view'],detailB:['See the pebbles','Return to the Jamarat'],sai:['See Safa and Marwa','Back to tawaf','Sa’i is between Safa and Marwa. In this example the pilgrim does it after Tawaf al-Ifadah.']
     },
     de:{
       title:'Den Hadsch-Weg verfolgen',back:'Zurück zur Hadsch',next:'Weiter',finish:'Lektion abschließen',
-      intro:'Stationen der Reise',opening:'Folge diesem vereinfachten Beispiel. Einige Riten am Festtag kann man vorziehen oder später tun.',
-      move:'Ziehe die Markierung zur hervorgehobenen Zahl oder tippe sie an.',position:'Station',retry:'Lies die Beschreibung und versuche es noch einmal.',
+      intro:'Stationen der Reise',opening:"Folge den Zahlen. So kann eine Hadsch ablaufen.",
+      move:"Tippe auf die Figur oder ziehe sie zur leuchtenden Zahl.",position:'Station',retry:'Lies die Beschreibung und versuche es noch einmal.',
       recap:'Die Reise ist geschafft',summary:'Ich kenne Mekka, Mina, Arafat und Muzdalifa und weiß, was Pilger an den Stationen tun.',
       sources:['Die Hadsch des Propheten · Muslim','Hadsch-Reise · Nusuk','Abschiedstawaf · Al-Buchari'],
       stops:[
-        ['Mekka','Wir kommen in Mekka an. Die Kaaba steht in der Heiligen Moschee. Die Riten bei der Ankunft hängen von der Hadsch-Art ab.'],
-        ['Mina · 8. Dhul-Hidscha','In diesem Beispiel gehen Pilger am achten Tag nach Mina und übernachten dort vor Arafat.'],
-        ['Arafat · 9. Dhul-Hidscha','Pilger bleiben innerhalb von Arafat und bitten Allah. Das geht auch im Sitzen.'],
-        ['Muzdalifa · nach Sonnenuntergang','Nach Sonnenuntergang am Tag von Arafat reisen Pilger nach Muzdalifa und übernachten dort.'],
-        ['Mina · Festtag','In Mina bewirft man die Dschamrat al-Aqaba. Männer rasieren oder kürzen ihr Haar, Frauen kürzen es. Wer dazu verpflichtet ist, opfert.'],
-        ['Mekka · Tawaf al-Ifada','Beim Tawaf al-Ifada umrunden Pilger die Kaaba siebenmal. Er ist eine der Säulen der Hadsch.'],
-        ['Mina · Taschriq-Tage','Pilger übernachten wieder in Mina und bewerfen die Dschamarat.'],
-        ['Mekka · Abschiedstawaf','Nach den Riten und vor der Abreise aus Mekka folgt der Abschiedstawaf für Pilger, für die er vorgeschrieben ist.']
-      ],
+  [
+    "Mekka · die Kaaba",
+    "Die Kaaba steht in der Heiligen Moschee. Beim Beten wenden wir uns zu ihr."
+  ],
+  [
+    "Mina · Tag 8",
+    "Mina ist ein Tal mit vielen Zelten. Am achten Tag des Monats Dhul-Hiddscha übernachten wir dort."
+  ],
+  [
+    "Arafat · Tag 9",
+    "Arafat ist eine weite Ebene mit dem Berg der Barmherzigkeit. Wir bleiben hier und bitten Allah. Wir dürfen auch sitzen."
+  ],
+  [
+    "Muzdalifa · nach Sonnenuntergang",
+    "Muzdalifa liegt zwischen Arafat und Mina. Hier beten wir das Abend- und Nachtgebet und übernachten."
+  ],
+  [
+    "Mina · Festmorgen",
+    "Tag zehn ist der erste Tag des Opferfests. In Mina werfen wir Kiesel an der Dschamrat al-Aqaba."
+  ],
+  [
+    "Mekka · Tawaf al-Ifada",
+    "Das ist die Umrundung zur Hadsch. Einmal ganz um die Kaaba ist eine Runde."
+  ],
+  [
+    "Mina · Taschriq-Tage",
+    "Das sind die drei Tage nach dem ersten Festtag. Wir übernachten in Mina und werfen an jedem weiteren Wurftag Kiesel an allen drei Stellen."
+  ],
+  [
+    "Mekka · Abschiedstawaf",
+    "Zum Abschied umrunden wir die Kaaba. Manche Pilger sind davon befreit."
+  ]
+],
       arafat:['Muss ich auf den Hügel steigen?','Ja, ich muss hinauf','Innerhalb von Arafat reicht es'],
       ifadah:['Wo mache ich den Tawaf al-Ifada?','Um die Kaaba','Um die Zelte in Mina'],
-      detailA:['Den Rastplatz ansehen','Zur Übersicht zurück'],detailB:['Die Kieselsteine ansehen','Zurück zu den Dschamarat'],sai:['Safa und Marwa ansehen','Zurück zum Tawaf','Der Sa’i führt zwischen Safa und Marwa. In diesem Beispiel folgt er auf den Tawaf al-Ifada.']
     }
   };
 
-  const art=['arrival','mina','arafat','muzdalifah','jamarat','ifadah','tashriq','farewell'];
+  const art=['arrival','mina','plain','muzdalifah','basin','mataf','tashriq','farewell'];
   const points=[[14,29],[38,29],[62,29],[86,29],[86,71],[62,71],[38,71],[14,71]];
   const references=['https://sunnah.com/muslim:1218a','https://hajj.nusuk.sa/Journey','https://sunnah.com/bukhari:1755'];
   const element=(tag,text='',className='')=>Object.assign(document.createElement(tag),{textContent:text,className});
@@ -96,10 +165,11 @@
     }
   }
 
-  window.HUDHUDHajjJourney={open(lang,onClose) {
+  window.HUDHUDHajjJourney={open(lang,onClose,practice) {
     if (document.querySelector('.hajj-journey[open]')) return;
     if (!Object.hasOwn(copy,lang)) lang='ar';
     const t=copy[lang];
+    const tr=(ar,en,de)=>({ar,en,de})[lang];
     const numbers=new Intl.NumberFormat(lang,{numberingSystem:lang==='ar'?'arab':'latn'});
     const dialog=element('dialog','','m09-hall-dialog ramadan-fast ramadan-breaks hajj-journey');
     dialog.lang=lang;
@@ -118,7 +188,7 @@
       meter.setAttribute('aria-label',t.title);
       const heading=element('h3',title);
       heading.tabIndex=-1;
-      main.replaceChildren(meter,heading,...contents);
+      main.replaceChildren(meter,heading,...contents);main.scrollTop=0;dialog.scrollTop=0;
       if (dialog.open) heading.focus({preventScroll:true});
     }
     function intro() {
@@ -143,77 +213,131 @@
       routeOverlay(scene,index,numbers);
       render(index+2,label,scene,element('p',t.move),next);
     }
-    function sai(){
-      const [title,start,end,prompt,again,finish]={
-        ar:['السعي في هذا المثال','الصفا','المروة','أبدأ من الصفا. كل انتقال شوط. إلى أين أتّجه؟','أتوجّه إلى الطرف الآخر.','سبعة أشواط من الصفا إلى المروة. الذهاب شوط والعودة شوط آخر.'],
-        en:['Sa’i in this example','Safa','Marwa','Start at Safa. Each crossing counts once. Where next?','Go to the other end.','Seven crossings, starting at Safa and ending at Marwa. Each direction counts once.'],
-        de:['Sa’i in diesem Beispiel','Safa','Marwa','Start bei Safa. Jeder Weg zählt einzeln. Wohin jetzt?','Gehe zum anderen Ende.','Sieben Wege von Safa bis Marwa. Hin- und Rückweg zählen jeweils einzeln.']
-      }[lang];
-      const status=element('p',prompt),choices=element('div','','ramadan-fast-actions');
-      status.setAttribute('role','status');
-      let n=0;
-      const next=button(t.next,()=>map(6),'m36-primary');
-      next.disabled=true;
-      const ends=[start,end];
-      const track=element('progress');
-      track.max=7;track.value=0;track.setAttribute('aria-label',title);
-      ends.forEach((label,k)=>{
-        const b=button(label,()=>{
-          if(n>=7)return;
-          if(k===n%2){status.textContent=ends[k]+' · '+again;sound('retry');return}
-          track.value=++n;sound(n===7?'correct':'place');
-          status.textContent=n===7?finish:label+' · '+numbers.format(n)+' / '+numbers.format(7);
-          if(n===7){choices.remove();next.disabled=false;next.focus({preventScroll:true})}
-        },'m36-slot');
-        choices.append(b);
-      });
-      const info=element('div');info.append(status,track);
-      render(7,title,picture('sai'),info,choices,next);
+    function card(i,title,asset,words,advance){
+      render(i+2,title,picture(asset),element('p',words),button(t.next,advance,'m36-primary'));
     }
-    function station(index) {
-      const [title,description]=t.stops[index];
-      const photo=picture(art[index]);
-      const status=element('p',description);
-      status.setAttribute('role','status');
-      const next=button(t.next,index===5?sai:index+1<art.length?()=>map(index+1):recap,'m36-primary');
-      const review=index===2?t.arafat:index===5?t.ifadah:null;
-      const detail=index===3?t.detailA:index===4?t.detailB:null;
-      function detailButton(labels,asset) {
-        let focused=false;
-        const toggle=button(labels[0],()=>{
-          focused=!focused;
-          photo.src='assets/ramadan/hajj-journey-'+(focused?asset:art[index])+'.webp';
-          toggle.textContent=labels[Number(focused)];
-          status.textContent=focused && labels[2]?labels[2]:description;
-          sound('page');
-        },'m36-slot');
-        return toggle;
-      }
-      if (review) {
-        const choices=element('div','','ramadan-fast-actions');
-        const right=index===2?1:0;
-        status.textContent=description+' '+review[0];
-        next.disabled=true;
-        for (const [choice,label] of review.slice(1).entries()) {
-          choices.append(button(label,()=>{
-            if (choice!==right) {
-              status.textContent=review[0]+' '+t.retry;
-              sound('retry');
-              return;
-            }
-            status.textContent=description;
-            choices.remove();
-            next.disabled=false;
-            sound('correct');
-            next.focus({preventScroll:true});
-          },'m36-slot'));
+    function station(i){
+      const [title,words]=t.stops[i];
+      const next=()=>i===7?recap():map(i+1);
+      const review=i===2?t.arafat:i===5?t.ifadah:null;
+      const after=i===4?rami:i===5?()=>game('tawaf',sai):i===6?three:next;
+      if(!review)return card(i,title,art[i],words,after);
+      card(i,title,art[i],words,()=>{
+        const status=element('p',review[0]),answers=element('div','','ramadan-fast-actions');
+        const go=button(t.next,after,'m36-primary');go.disabled=true;
+        status.setAttribute('role','status');
+        review.slice(1).forEach((label,k)=>answers.append(button(label,()=>{
+          if(k!==(i===2?1:0)){status.textContent=words;sound('retry');return}
+          answers.remove();status.textContent=label;go.disabled=false;sound('correct');go.focus({preventScroll:true});
+        },'m36-slot')));
+        render(i+2,title,picture(art[i]),status,answers,go);
+      });
+    }
+    function rami(){
+      card(4,tr('ما الجمرة؟','What is a jamrah?','Was ist eine Dschamra?'),'pebbles',
+        tr('الجمرة مكان نرمي فيه حصى صغيرة. نرمي طاعةً لله واقتداءً بنبيّنا ﷺ. نحن لا نرمي الشيطان.',
+           'A jamrah is a place for throwing small pebbles. We obey Allah and follow the Prophet ﷺ. We are not hitting the devil.',
+           'Die Dschamra ist eine Wurfstelle. Wir werfen kleine Steine, weil wir Allah gehorchen und dem Propheten ﷺ folgen. Wir werfen nicht auf den Teufel.'),
+        ()=>game('rami',()=>card(4,tr('ماذا بعد الرمي؟','After throwing','Nach dem Werfen'),'mina',
+          tr('الهَدْي ذبيحة يقدّمها من عليه هَدْي. يحلق الرجل شعره أو يقصّره، وتقصّ المرأة قليلاً من شعرها.',
+             'Hady is an animal offering some pilgrims must give. Men shave or trim their hair. Women trim a little.',
+             'Hady ist ein Tieropfer für bestimmte Pilger. Männer rasieren oder kürzen ihr Haar. Frauen kürzen es ein wenig.'),()=>map(5))));
+    }
+    function three(){
+      card(6,tr('ثلاثة أماكن للرمي','Three places to throw','Drei Wurfstellen'),'tashriq',
+        tr('نبدأ بالجمرة الصغرى، ثم الوسطى، ثم العقبة. نرمي سبع حصيات في كلّ مكان.',
+           'First the small jamrah, then the middle one, then Aqabah. Seven pebbles at each place.',
+           'Zuerst die kleine, dann die mittlere Dschamra, dann Aqaba. An jeder Stelle sieben Steinchen.'),()=>map(7));
+    }
+    function sai(){
+      card(5,tr('ما السعي؟','What is sa’i?','Was ist Sa’i?'),'sai',
+        tr('الصفا والمروة تَلّان صغيران. نمشي بينهما سبعة أشواط. الذهاب شوط، والعودة شوط آخر.',
+           'Safa and Marwa are two small hills. We walk between them seven times. Going there counts once, coming back counts again.',
+           'Safa und Marwa sind zwei kleine Hügel. Wir gehen sieben Strecken. Hin zählt einmal, zurück noch einmal.'),()=>card(5,tr('لماذا نسعى؟','Why do we walk here?','Warum gehen wir hier?'),'masaa',
+            tr('نسعى عبادةً لله. ونتذكّر هاجر، أمّ إسماعيل، حين بحثت عن الماء لطفلها بين الصفا والمروة.',
+               'We worship Allah and remember Hajar. She went between Safa and Marwa to find water for her baby, Ismail.',
+               'Wir dienen Allah und denken an Hadschar. Sie suchte zwischen Safa und Marwa Wasser für ihr Baby Ismail.'),
+            ()=>game('sai',()=>map(6))));
+    }
+    function game(kind,advance){
+      const tawaf=kind==='tawaf',throwing=kind==='rami',walk=kind==='sai';
+      const girl=window.HUDHUDPlayer.resolve()==='girl';
+      const title=throwing?tr('أرمي جمرة العقبة','Jamrat al-Aqabah','Dschamrat al-Aqaba'):tawaf?tr('أطوف حول الكعبة','Around the Kaaba','Rund um die Kaaba'):tr('أسعى بين الصفا والمروة','Safa and Marwa','Safa und Marwa');
+      const ends=[tr('الصفا','Safa','Safa'),tr('المروة','Marwa','Marwa')];
+      const hint=throwing?tr('المس الحوض لترمي حصاة. مع كلّ حصاة نقول «الله أكبر».','Tap the basin to throw one pebble. Say “Allahu akbar” with each throw.','Tippe aufs Becken. Sage bei jedem Stein „Allahu akbar“.'):
+        tawaf?tr('ابدأ عند خطّ الحجر الأسود. اجعل الكعبة عن يسارك. المس الطريق لشوط، أو استمرّ بالضغط.','Start in line with the Black Stone. Keep the Kaaba on your left. Tap for a round or hold to keep going.','Starte auf Höhe des Schwarzen Steins. Die Kaaba bleibt links. Tippe für eine Runde oder halte gedrückt.'):
+        girl?tr('أمشي بهدوء بين العلامتين الخضراوين أيضاً. يسرع الرجال هنا إذا أمكن.','I keep walking between the green lights. Men go faster here if they can.','Ich gehe auch zwischen den grünen Lichtern. Männer laufen hier schneller, wenn sie können.'):
+        tr('أمشي، وأسرع بين العلامتين الخضراوين إن استطعت. النساء يمشين هنا أيضاً.','I go faster between the green lights if I can. Women keep walking.','Zwischen den grünen Lichtern laufe ich schneller, wenn es geht. Frauen gehen weiter.');
+      const field=button('',()=>start(false),'hj-field hj-'+kind);
+      field.setAttribute('aria-label',title);field.dir='ltr';
+      const art=picture(throwing?'basin':tawaf?'mataf':'masaa');art.className='hj-back';field.append(art);
+      const add=(cls,txt='')=>{const el=element('span',txt,'hj-'+cls);field.append(el);return el};
+      if(tawaf){add('ring');add('line');add('arrow','➜')}
+      if(walk){add('lights');add('safa',ends[0]);add('marwa',ends[1]);add('road')}
+      if(throwing)add('aim');
+      const actor=add(throwing?'stone':'person '+(girl?'girl':'boy'));
+      if(!throwing)for(const part of ['foot a','foot b','robe','head'])actor.append(element('span','','hj-'+part));
+      const counter=element('div','','hj-score');counter.dir='ltr';counter.setAttribute('role','status');
+      const count=element('bdi'),dots=Array.from({length:7},()=>element('span'));
+      counter.append(...dots,count);
+      const status=element('p',hint,'hj-instruction');
+      const action=button('',()=>start(false),'m36-slot hj-start');
+      const next=button(t.next,advance,'m36-primary');next.disabled=true;next.hidden=true;
+      let n=0,running=false,held=false,ignore=false,origin=0,frame;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const num=v=>numbers.format(v);
+      function update(){
+        count.dir=dialog.dir;count.textContent=num(n)+tr(' من ',' of ',' von ')+num(7);
+        dots.forEach((dot,i)=>dot.classList.toggle('filled',i<n));
+        action.textContent=throwing?tr('أرمي حصاة','Throw a pebble','Stein werfen'):tawaf?tr('أمشي شوطاً','Walk one round','Eine Runde gehen'):tr('إلى ','To ','Nach ')+ends[1-n%2];
+        if(n===7){
+          held=false;field.disabled=true;action.remove();next.hidden=false;next.disabled=false;
+          status.textContent=throwing?tr('سبع حصيات، واحدةً بعد أخرى.','Seven pebbles, one at a time.','Sieben Steine, einer nach dem anderen.'):tawaf?tr('سبعة أشواط! عدنا إلى نقطة البداية.','Seven rounds! Back at the start.','Sieben Runden! Wieder am Start.'):tr('انتهى الشوط السابع عند المروة.','The seventh crossing ends at Marwa.','Der siebte Weg endet bei Marwa.');
+          next.focus({preventScroll:true});
         }
-        render(index+2,title,photo,status,choices,next);
-      } else if (detail) {
-        render(index+2,title,photo,status,detailButton(detail,index===3?'rest':'pebbles'),next);
-      } else {
-        render(index+2,title,photo,status,next);
       }
+      function position(el,x,y){el.style.left=x+'%';el.style.top=y+'%'}
+      function place(p){
+        if(tawaf){
+          const angle=Math.PI*2*p;
+          position(actor,50+34*Math.sin(angle),51+35*Math.cos(angle));
+        }else if(walk){
+          // Map elapsed time to distance. The middle section takes half as long for the boy.
+          const d=girl?p:p<.4?p*.85:p<.6?.34+(p-.4)*1.6:.66+(p-.6)*.85;
+          const x=10+80*(n%2?1-d:d);
+          position(actor,x,81);field.classList.toggle('in-green',x>=37.2&&x<=62.8);
+        }else{
+          const x=36+n*4.6;
+          position(actor,50+(x-50)*p,88-33*p-4*39*p*(1-p));
+          actor.style.transform='translate(-50%,-50%) scale('+(1-.6*p)+')';
+        }
+      }
+      function finish(){
+        if(throwing){const pebble=add('landed');position(pebble,36+n*4.6,55)}
+        running=false;n++;actor.classList.remove('moving');sound(n===7?'correct':'place');update();
+        if(n<7){place(0);if(held&&!throwing&&!reduced)start(true)}
+        else if(throwing)actor.hidden=true;
+      }
+      function tick(now){
+        if(!dialog.open)return;
+        const p=Math.min(1,(now-origin)/(throwing?620:tawaf?3300:girl?2650:2230));
+        place(p);if(p===1)finish();else frame=requestAnimationFrame(tick);
+      }
+      function start(continuous){
+        if(running||n>=7)return;
+        running=true;held=continuous;origin=performance.now();actor.classList.add('moving');
+        if(reduced){place(1);finish()}else frame=requestAnimationFrame(tick);
+      }
+      if(!throwing){
+        field.addEventListener('pointerdown',e=>{
+          if(!e.isPrimary||e.button!==0)return;
+          field.setPointerCapture(e.pointerId);ignore=true;held=true;start(true);
+        });
+        for(const name of ['pointerup','pointercancel','lostpointercapture'])field.addEventListener(name,()=>held=false);
+        field.onclick=e=>{if(!ignore||!e?.detail)start(false);ignore=false};
+      }
+      dialog.addEventListener('close',()=>{held=false;cancelAnimationFrame(frame)},{once:true});
+      render(throwing?6:7,title,field,counter,status,action,next);place(0);update();
     }
     function recap() {
       const sources=element('div','','ramadan-breaks-sources');
@@ -222,6 +346,9 @@
         Object.assign(link,{href:references[index],target:'_blank',rel:'noopener'});
         sources.append(link);
       }
+      const originLink=element('a',tr('قصة هاجر · البخاري','Hajar · Bukhari','Hadschar · Buchari'));
+      Object.assign(originLink,{href:'https://sunnah.com/bukhari:3364',target:'_blank',rel:'noopener'});
+      sources.append(originLink);
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m45');
@@ -230,8 +357,21 @@
       render(art.length+2,t.recap,picture('recap'),element('p',t.summary),sources,finish);
     }
 
-    intro();
+    if(practice==='tawaf'||practice==='sai'||practice==='rami')game(practice,()=>dialog.close());
+    else intro();
     document.body.append(dialog);
     dialog.showModal();
   }};
 })();
+
+// Shortcuts for practising a single rite never grant full lesson credit.
+window.addEventListener('load',()=>{
+ const scene=location.hash.slice(1);
+ if(!['hajj','rami','tawaf','sai','zakat'].includes(scene))return;
+ const query=new URLSearchParams(location.search);
+ const lang=['ar','en','de'].includes(query.get('lang'))?query.get('lang'):'ar';
+ const back=()=>window.HUDHUDSeasons.open(lang,'hajj',{ar:'مسار الحج',en:'Hajj',de:'Hadsch'}[lang]);
+ if(scene==='zakat')window.HUDHUDEidFitrZakat.open(lang);
+ else if(scene==='hajj')back();
+ else window.HUDHUDHajjJourney.open(lang,back,scene);
+},{once:true});

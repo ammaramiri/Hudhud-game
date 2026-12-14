@@ -97,7 +97,7 @@
       const art = element('div', 'bathroom-clean-art');
       const img = element('img');
       img.alt = '';
-      img.src = step === t.cards.length ? 'assets/world/bathroom-h4-perspective.webp' : 'assets/h14/' + photos[step] + '.webp';
+      img.src = step === t.cards.length ? 'assets/world/bathroom-h4-perspective.webp?v=0.38.23' : 'assets/h14/' + photos[step] + '.webp';
       art.append(img);
 
       const panel = element('section', 'l05-panel');

@@ -1,0 +1,38 @@
+#world-screen #lib-open:not([hidden]){flex:0 0 auto;max-width:42%;min-height:46px;margin-inline-end:8px;padding:5px 12px;border:2px solid #aa742e;color:#503710;background:#ffdf92;border-radius:14px;font:bold 16px/1.26 system-ui;cursor:pointer}
+#world-screen #lib-open[hidden]{display:none}
+#world-screen #lib-open:not([hidden])~#world-go{width:auto;flex:1;max-width:340px}
+#world-screen .home-stage-marker:is([data-area=library],[data-area=knowledge],[data-area=faith],[data-area=quran],[data-area=inquiry],[data-area=stories]){max-width:232px;width:max-content;font:750 20px/1.32 system-ui;padding:9px 13px;min-height:56px;box-sizing:border-box;text-wrap:balance}
+#world-screen .home-stage-marker[data-area=faith]{max-width:207px}
+#lib-book{margin:auto;padding:0 16px 18px;width:min(94vw,490px);max-width:96vw;max-height:90dvh;box-sizing:border-box;background:#fff8e9;color:#3e3022;border:3px solid #c6934d;border-radius:22px;overscroll-behavior:contain;overflow:auto;text-align:center;font:650 18px/1.55 system-ui}
+#lib-book::backdrop{background:#27201499}
+#lib-book header,#lib-book section button{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lib-book header{position:sticky;top:0;background:#fff8e9;padding:12px 0;border-bottom:1px solid #dbc694}
+#lib-book h2,#lib-book h3{color:#185b51;font-size:22px;margin:6px 0}
+#lib-book button{background:#196b5a;color:white;font:700 16px/1.4 system-ui;border:none;border-radius:12px;padding:10px;min-height:44px;cursor:pointer}
+#lib-book section{margin:14px 0;border:1px solid #e8d0a6;border-radius:16px;overflow:hidden}
+#lib-book section button{width:100%;border-radius:0;text-align:start}
+#lib-book section .lib-banner{height:104px;background-size:cover;background-position:center 36%;align-items:end;text-shadow:0 1px 5px #33270f;font-size:21px}
+#lib-book section button:not(.lib-banner){background:white;color:#186958;border-top:1px solid #eadabc}
+#lib-book section button:disabled{opacity:1;cursor:default}
+#lib-book section button:disabled:not(.lib-banner){color:#706453;background:#fffaf0}
+#lib-book span{font-size:14px;white-space:nowrap}
+#lib-book section button.unlocked{background:#fff0c1}
+#lib-book img{width:100%;max-height:43dvh;object-fit:contain;border-radius:16px}
+#lib-book .lib-back{width:100%}
+#world-overview.lib-plan{width:min(96vw,610px);max-width:96vw;height:auto;max-height:94dvh;padding:14px;box-sizing:border-box;overflow:auto;background:#fff8e9;border-radius:22px}
+#world-overview.lib-plan #overview-art{display:block;width:100%;height:auto;max-height:49dvh;object-fit:contain;border-radius:15px;margin:10px auto}
+#world-overview.lib-plan #destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#world-overview.lib-plan #destinations button{font:700 16px/1.3 system-ui;min-height:48px;color:white;background:#537436;border:none;border-radius:12px;padding:7px;white-space:normal}
+#world-overview.lib-plan #destinations button:nth-child(2){background:#386689}
+#world-overview.lib-plan #destinations button:nth-child(3){background:#17604b}
+#world-overview.lib-plan #destinations button:nth-child(4){background:#895313}
+#world-overview.lib-plan #destinations button:nth-child(5){background:#9e4935}
+#world-overview.lib-plan #destinations button:last-child{background:#eee3c8;color:#403727}
+#world-overview.lib-plan{min-height:0;block-size:fit-content;margin:auto}
+#world-screen:has(#lib-open:not([hidden])) .world-heading{min-width:0;flex:1 1 0;overflow-wrap:anywhere;white-space:normal}
+#world-screen:has(#lib-open:not([hidden])) #world-title{display:block;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:410px){
+ #world-screen:has(#lib-open:not([hidden])) .world-top{gap:4px;padding-inline:4px}
+ #world-screen:has(#lib-open:not([hidden])) #world-return{padding-inline:6px;font-size:14px}
+ #world-screen:has(#lib-open:not([hidden])) #world-title{font-size:16px}
+}

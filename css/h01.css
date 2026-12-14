@@ -1,0 +1,49 @@
+dialog#permission{--green:#196d5e;--cream:#fff8e9;position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:26px;background:var(--cream);color:#403529;width:min(100%,650px);max-width:100%;height:fit-content;max-height:100dvh;overflow:auto;overscroll-behavior:contain;text-align:center;font:700 clamp(17px,4.7vw,22px)/1.44 system-ui,sans-serif;box-shadow:0 12px 50px #33231145}
+#permission::backdrop{background:#37281399;backdrop-filter:blur(7px)}
+#permission *{box-sizing:border-box}
+#permission button{display:inline-flex;align-items:center;justify-content:center;min-height:47px;font:inherit;line-height:1.35;cursor:pointer;background:#fffdf6;padding:8px 13px;color:#23483f;border:2px solid #d5c9ab;border-radius:16px;box-shadow:0 3px #dacfaf;touch-action:manipulation;transition:scale .18s}
+#permission button:active{scale:.95}
+#permission button:focus-visible,#permission a:focus-visible{outline:4px solid #ff9a37;outline-offset:2px}
+#permission .phead{display:flex;align-items:center;justify-content:space-between;font-size:.86em;padding:9px 13px;gap:6px}
+#permission .phead button{font-size:.93em;box-shadow:none;background:#f2e9d2;border:none;color:var(--green);min-height:42px}
+#permission .phead span{white-space:nowrap;direction:ltr;color:var(--green)}
+#permission .pbar{height:6px;background:#efe1bf}
+#permission .pbar>div{height:100%;background:#26927c;transition:width .34s}
+#permission .pbody{display:grid;align-content:center;gap:clamp(10px,2dvh,20px);padding:clamp(10px,2.7vw,18px)}
+#permission .pstage{width:100%;aspect-ratio:1.5059;position:relative;overflow:hidden;border-radius:19px;isolation:isolate;direction:ltr;background:#f7d8a1;user-select:none;container-type:inline-size}
+#permission .pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;animation:pin .26s ease-out}
+#permission h2{color:var(--green);font:800 1.28em/1.35 system-ui;margin:0 0 4px}
+#permission .phint{max-width:42ch;margin:auto;font-weight:600;line-height:1.42}
+#permission .pchoices{display:grid;gap:10px}
+#permission .pchoices button:only-child,#permission .pgo{background:var(--green);color:white;box-shadow:0 3px #104b40;border-color:transparent}
+#permission .pchoices .pretry{background:#ffebc8;border-color:#cf8b45;box-shadow:none}
+#permission .pavatar{position:absolute;left:50%;bottom:3%;height:58%;width:26%;translate:-50% 0;object-fit:contain;object-position:center bottom;pointer-events:none;transition:left .45s,bottom .45s,height .45s;filter:drop-shadow(0 3px 2px #4e291536)}
+#permission .pstage button{position:absolute;translate:-50% -50%;padding:0;min-height:44px;min-width:44px;color:#fff;box-shadow:none}
+#permission .pstage .pside{top:85%;width:20%;height:18%;border-radius:50%;background:#176857bf;border:2px dashed #fffbdb;font-size:1.4em}
+#permission .pstage .pknock{width:29%;height:71%;top:46%;left:51%;border:0;background:transparent}
+#permission .pknock:before,#permission .pknock:after{content:'';position:absolute;width:44%;aspect-ratio:1;border:3px solid #fff9db;border-radius:50%;animation:pring 1.7s ease infinite;background:#faad4240}
+#permission .pknock:after{animation-delay:.75s}
+#permission .pstage .pperson{background:none;border:none;width:24%;height:58%;top:68%;left:50%;touch-action:none}
+#permission .pperson .pavatar{height:100%;width:100%;bottom:0}
+#permission .pbubble{position:absolute;top:7%;left:5%;width:90%;padding:7px 10px;background:#fffdf3f5;border:2px solid #dfbe82;border-radius:16px;color:#285447;font-size:.95em;box-shadow:0 4px 14px #48250926;animation:pin .23s}
+#permission .pstage .ppencil{width:31%;height:21%;border:0;background:transparent;touch-action:none}
+#permission .pstick{position:absolute;left:10%;width:80%;height:4.7cqw;background:linear-gradient(#65cdde,#1684a0 35%,#11627c 65%,#154c6c);border-radius:3px;box-shadow:0 3px 3px #622e0029;rotate:-20deg}
+#permission .pstick:before{content:'';position:absolute;inset:0 auto 0 -21%;width:22%;clip-path:polygon(0 50%,100% 0,100% 100%);background:linear-gradient(90deg,#36332b 30%,#eac58b 31%)}
+#permission .pstick:after{content:'';position:absolute;right:0;top:0;width:20%;height:100%;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#c9943b,#fff2b0 38%,#e29a5a 40%)}
+#permission .pstage .ppot{left:86%;top:14%;width:20%;height:24%;border:3px dashed #fff8cc;border-radius:50%;background:#16715b3b}
+#permission .pstage .ppaper{left:50%;top:49%;width:56%;height:55%;background:transparent;border:0;touch-action:none}
+#permission .ppaper svg,#permission .part{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#permission .pstage>.part{left:22%;top:21%;width:56%;height:55%}
+#permission .pfoot{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:.82em}
+#permission a{color:var(--green)}
+#permission .psteps{position:absolute;bottom:5%;left:50%;translate:-50%;display:flex;gap:7px;background:#fff7e6;padding:7px 11px;border-radius:24px}
+#permission .psteps i{width:15px;height:15px;border-radius:50%;background:#e5d6b7}
+#permission .psteps i.filled{background:#258676}
+@keyframes pin{from{opacity:.5}}
+@keyframes pring{0%{scale:.65;opacity:1}90%,100%{scale:1.65;opacity:0}}
+@media(max-height:650px){#permission .pbody{gap:9px}#permission .phead{padding:5px 10px}#permission .pchoices button{min-height:44px;padding:5px 10px}}
+@media(orientation:landscape) and (max-height:570px){dialog#permission{width:min(980px,100%);font-size:16px}#permission .pbody{grid-template-columns:52% 1fr;align-items:center}#permission .pstage{grid-area:1/1/5/2;max-width:calc((100dvh - 90px)*1.5);justify-self:center}#permission .pbody>:not(.pstage){grid-column:2}#permission .phead{padding:3px 13px}}
+@media(prefers-reduced-motion:reduce){#permission * ,#permission *:before,#permission *:after{animation:none!important;transition:none!important}}
+#permission .pdiary{position:absolute;left:34%;top:23%;width:32%;height:55%;border:2px solid #884b29;border-radius:6% 12% 12% 6%;background:linear-gradient(90deg,#93502f 9%,#ce784a 10%,#c46232 12%,#e08755 14%,#ba5126 92%,#e7b246 93%);box-shadow:0 4px #fff3d4,0 6px #9b5531,0 9px 10px #44230047;rotate:-9deg}
+#permission .pdiary:after{content:'';position:absolute;top:21%;left:29%;width:46%;height:24%;background:#ffefbe;border-radius:12%;border:2px solid #a95026}
+#permission .pdiary:before{content:'';position:absolute;top:67%;left:60%;width:12%;height:48%;background:#186e65;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}

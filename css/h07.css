@@ -1,0 +1,49 @@
+dialog#family7{--pine:#176e60;--ink:#493425;position:fixed;inset:0;margin:auto;padding:0;border:0;background:#fff7e6;color:var(--ink);width:min(100%,690px);max-width:100%;height:fit-content;max-height:100dvh;border-radius:26px;overflow:auto;overscroll-behavior:contain;font:700 clamp(17px,4.7vw,22px)/1.4 system-ui,sans-serif;box-shadow:0 12px 58px #39250f4d}
+#family7::backdrop{background:#3822109c;backdrop-filter:blur(7px)}
+#family7 *{box-sizing:border-box}
+#family7 button{border:0;cursor:pointer;min-height:44px;font:inherit;line-height:1.28;color:inherit;padding:0;background:none;box-shadow:none;border-radius:16px;touch-action:manipulation;transition:scale .16s}
+#family7 button:active{scale:.95}
+#family7 button:focus-visible{outline:4px solid #126556;outline-offset:2px}
+#family7 img{display:block;max-height:100%;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 2px #6a350628)}
+#family7 .fhead,#family7 .ftray,#family7 .frow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#family7 .fhead{padding:10px 14px;font-size:.86em;border-bottom:1px solid #e8d7b6}
+#family7 .fhead button{font-size:.92em;color:var(--pine);background:#efe7ce;padding:4px 13px}
+#family7 .fhead b{flex:1;text-align:center}
+#family7 .fnum{direction:ltr;color:var(--pine);white-space:nowrap}
+#family7 .fmeter{height:6px;background:#f0dfc0}
+#family7 .fmeter div{height:100%;background:#27967b;transition:width .35s}
+#family7 .fmain{text-align:center;padding:clamp(10px,2.7vw,20px);display:grid;gap:clamp(9px,2vh,20px);align-content:center}
+#family7 h2{margin:0;color:var(--pine);font:800 1.32em/1.35 system-ui}
+#family7 .fhint{margin:4px auto 0;max-width:42ch;font-weight:600;line-height:1.45}
+#family7 .fscene{position:relative;isolation:isolate;aspect-ratio:1.49;width:100%;background:center/100% 100% no-repeat;border-radius:21px;overflow:hidden;direction:ltr;animation:fshow .35s ease-out}
+#family7 .fitem{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-height:0;border-radius:50%;pointer-events:none}
+#family7 button.fitem{pointer-events:auto;min-width:42px;min-height:42px}
+#family7 button.fitem img,#family7 .ftray button img{animation:fbob 2s infinite ease-in-out}
+#family7 .ftray{justify-content:center;flex-wrap:wrap;min-height:55px;direction:ltr}
+#family7 .ftray button,#family7 .frow{background:#fffcf4;box-shadow:0 3px #dcb987;border:2px solid #ead3a6}
+#family7 .ftray button{height:clamp(65px,20vw,105px);width:calc(25% - 7px);padding:6px;max-width:130px}
+#family7 .ftray .fgo{font-size:1.1em;background:var(--pine);color:white;box-shadow:0 4px #0f5046;height:auto;min-height:54px;width:100%;max-width:none;padding:10px;border:none;direction:inherit}
+#family7 .frow{padding:5px 12px;width:100%;gap:4%;text-align:start;border-radius:22px}
+#family7 .frow>img{width:39%;height:clamp(88px,17dvh,155px);animation:fbob 3s infinite ease-in-out}
+#family7 .frow>span{display:grid;gap:7px;flex:1;color:var(--pine);font-size:1.14em}
+#family7 .fmini{display:flex;justify-content:center;align-items:center;gap:7px;direction:ltr}
+#family7 .frow .fmini{justify-content:flex-start}
+#family7 .fmini img{height:clamp(31px,9vw,54px);width:auto;max-width:23%}
+#family7 .fmini .got{opacity:.34}
+#family7 .fmini strong{color:var(--pine);font-size:1.3em}
+#family7 .fdoor{position:absolute;inset:0;background:linear-gradient(100deg,#59b4ab,#20786e);border:7px solid #95d5cc;color:white;font-size:1.35em;box-shadow:inset 0 -7px #18554857;transform-origin:left}
+#family7 .fdoor:after{content:'';position:absolute;right:9%;top:23%;width:4%;height:45%;background:#ffe5a0;border-radius:20px;box-shadow:3px 4px #47310d44}
+#family7 .ftarget{background:#fff8df75;border:3px dashed #227265}
+#family7 .fjet{position:absolute;left:46.5%;top:36%;height:36%;width:4%;background:repeating-linear-gradient(#a8efffc7,#fffc 20%,#85d5efba 40%);background-size:100% 60%;animation:fwater .38s linear infinite;border-radius:12px}
+#family7 .fdrop{position:absolute;border-radius:50%;background:#dffaffda;border:2px solid white;width:4%;aspect-ratio:1;animation:fbubble .75s infinite}
+#family7 .ftray .fdrag,#family7 .fdrag{touch-action:none;cursor:grab}
+#family7 .ffly{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 9px 5px #66300042)}
+#family7 .fcrumb{background:radial-gradient(circle,#fff1ad,#bf7335);box-shadow:5px -5px 0 -2px #c78446,-7px 3px 0 -2px #e6a959;border:2px solid #ae622e}
+#family7 .ftray .fcount{font-size:1.7em;color:var(--pine)}
+#family7 .fmedal{position:absolute;bottom:6%;left:10%;width:80%;background:#fffcf2;color:var(--pine);border-radius:16px;padding:7px}
+@keyframes fshow{from{opacity:.6;translate:0 5px}}
+@keyframes fbob{50%{translate:0 -3px;rotate:1.5deg}}
+@keyframes fwater{to{background-position:0 120%}}
+@keyframes fbubble{to{translate:5px -44px;opacity:0}}
+@media(max-height:610px) and (orientation:landscape){dialog#family7{width:min(940px,100%);font-size:16px}#family7 .fmain:not(.fpick){grid-template-columns:55% 1fr;gap:8px}#family7 .fscene{grid-area:1/1/5/2;align-self:center;max-width:calc((100dvh - 105px)*1.49);justify-self:center}#family7 .fmain:not(.fpick)>:not(.fscene){grid-column:2}#family7 .fhead{padding:3px 12px}#family7 .ftray button{height:60px}#family7 .fmini img{height:30px}#family7 .fpick{grid-template-columns:repeat(3,1fr)}#family7 .fpick>div{grid-column:1/-1}#family7 .frow{flex-direction:column;text-align:center}#family7 .frow>img{width:76%}#family7 .frow .fmini{justify-content:center}}
+@media(prefers-reduced-motion:reduce){#family7 *{animation:none!important;transition:none!important}}

@@ -167,5 +167,95 @@ dialog.m04-dialog button.m04-sunnah{order:8;min-height:40px;padding:4px 10px;fon
  dialog:is(.m12-dialog,.m15-dialog,.m31-dialog,.m01-dialog) .l05-panel{gap:5px}
  dialog:is(.m12-dialog,.m15-dialog,.m31-dialog,.m01-dialog) .l05-panel button{padding:5px 8px;min-height:40px}
 }
-.m04-frame.nose-left{transform:scaleX(-1)}
-.m04-frame.nose-left .m04-action-caption{scale:-1 1}
+
+/* 0.38.7: give illustrated lessons the unused portrait space. */
+@media (orientation:portrait) and (max-width:730px) {
+  dialog.l05-dialog.h11-dialog .l05-shell main:has(> .h11-art) {
+    display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto
+  }
+  dialog.l05-dialog.h11-dialog .l05-shell main:has(> .h11-art) > .l05-panel {flex:0 0 auto;box-sizing:border-box}
+  dialog.l05-dialog.h11-dialog .l05-shell main > .h11-art {flex:none;box-sizing:border-box}
+  dialog.l05-dialog.h11-dialog .l05-shell main > .h11-art img {
+    max-height:min(38dvh,calc(70dvh - 220px),360px);max-width:96%;margin:auto;object-fit:contain
+  }
+  dialog.m11v-dialog .m11v-layout:not(.m11v-layout-choices) {
+    justify-content:safe center;overflow-y:auto
+  }
+  dialog.m11v-dialog .m11v-layout .m11v-scene {
+    width:min(96%,54dvh);max-height:41dvh;flex:0 1 auto;min-height:23dvh
+  }
+  dialog.m11v-dialog .m11v-layout:has(.m11v-verses) .m11v-scene:not(.m11v-motion-scene) .m11v-main-avatar {transform:scale(1.23);transform-origin:center}
+}
+@media (orientation:portrait) and (max-height:560px) {
+  dialog.l05-dialog.h11-dialog .l05-shell main > .h11-art img {max-height:23dvh}
+}
+.m04-water-controls{display:flex;gap:8px;align-items:stretch}
+.m04-water-controls button{flex:1;min-width:0;line-height:1.3}
+.m04-dialog .m04-water-controls .m04-strong{background:#ffedc9;color:#433323}
+.m04-frame .m04-stream,.m04-frame .m04-hand-flow{
+  left:50%;transform:translateX(-50%);width:1.9%;background:linear-gradient(90deg,#96d8eaac,#eefeffe0,#64b8d5cc);
+  animation:none;overflow:visible
+}
+.m04-frame .m04-stream{top:39.6%;height:28.6%}
+.m04-frame .m04-stream.strong-flow{width:3.9%}
+.m04-frame .m04-stream::after,.m04-frame .m04-hand-flow::after{box-sizing:border-box;left:50%;transform:translateX(-50%);width:300%;height:4px;bottom:-2px}
+.m04-frame :is(.m04-stream,.m04-hand-flow)::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#ffffffbb,transparent) 0 0 / 100% 16px;animation:hud-flow .5s linear infinite}
+@keyframes hud-flow{to{background-position:0 32px}}
+@media(prefers-reduced-motion:reduce){.m04-frame :is(.m04-stream,.m04-hand-flow)::before{animation:none}}
+
+/* Hajj · bounded miniature scenes. */
+.hajj-journey .ramadan-main:has(.hj-field){display:flex;flex-direction:column;align-items:center;gap:8px;max-width:680px}
+.hajj-journey .ramadan-main:has(.hj-field)>progress{width:100%}
+.hajj-journey .ramadan-main:has(.hj-field)>button:not(.hj-field){width:100%}
+.hajj-journey .ramadan-main [hidden]{display:none!important}
+.hajj-journey button.hj-field{
+  container-type:inline-size;display:block;position:relative;overflow:hidden;touch-action:none;user-select:none;
+  width:min(100%,61dvh);aspect-ratio:3/2;flex:none;min-height:0;
+  border:none;padding:0;border-radius:17px;background:#edd3ae;box-shadow:0 2px 6px #57380e33;isolation:isolate;opacity:1
+}
+.hj-field:focus-visible{outline:3px solid #227568;outline-offset:3px}
+.hj-field img.hj-back{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+.hj-field span{position:absolute;display:block;pointer-events:none}
+.hj-ring{inset:16% 16% 14%;border:2px dashed #34796999;border-radius:50%}
+.hj-line{left:49.6%;bottom:8%;height:18%;width:.8%;background:#c38931}
+.hj-arrow{left:61%;top:75%;transform:rotate(-18deg);color:#006651;font:900 6cqw/1 system-ui}
+.hj-person{width:7%;height:19%;transform:translate(-50%,-93%);filter:drop-shadow(0 1px 1px #59331266)}
+.hj-person:before{content:'';position:absolute;bottom:-4%;width:112%;height:16%;left:-6%;border-radius:50%;background:#532b173f}
+.hj-head{width:83%;left:8%;height:46%;top:0;background:radial-gradient(circle at 30% 20%,#74422a,#3a261c 80%);box-shadow:inset 0 -1cqw #bd7648;border-radius:48%}
+.hj-robe{top:38%;height:50%;width:96%;left:2%;border-radius:32% 32% 19% 19%;background:linear-gradient(100deg,#cac2b5,#fff 40%,#faf8ef 64%,#c2b9ae);border:1px solid #9a8064;box-sizing:border-box}
+.hj-robe:before{content:'';position:absolute;left:2%;top:34%;width:96%;height:15%;background:#bbb4a7;transform:rotate(-24deg)}
+.girl .hj-robe{background:linear-gradient(100deg,#0d6258,#3caa98,#155f56);height:57%}
+.girl .hj-robe:before{display:none}
+.girl .hj-head{border-radius:55% 55% 40% 40%;height:59%;width:98%;left:1%;background:radial-gradient(ellipse at 34% 30%,#ffedcb,#edaa64);box-shadow:none}
+.hj-foot{bottom:0;width:32%;height:23%;border-radius:40%;background:#794529}
+.hj-foot.a{left:11%}.hj-foot.b{right:11%}
+.moving .hj-foot{animation:hj-step .36s infinite alternate}
+.moving .hj-foot.b{animation-delay:-.36s}
+.in-green .boy.moving .hj-foot{animation-duration:.18s}
+@keyframes hj-step{to{transform:translateY(-56%)}}
+.hj-sai .hj-person{width:9%;height:25%}
+.hj-lights{left:37.2%;right:37.2%;top:22%;bottom:14%;background:linear-gradient(#1fb76c33,transparent 58%,#3ad27544);border-top:1.6cqw solid #087549;border-radius:5px}
+.hj-lights:before,.hj-lights:after{content:'';position:absolute;top:-8%;width:3cqw;height:5cqw;background:#34bf65;border-radius:5px;box-shadow:0 0 7px #caffa2;border:2px solid white}
+.hj-lights:before{left:-2cqw}.hj-lights:after{right:-2cqw}
+.hj-road{left:10%;width:80%;bottom:19%;border-bottom:2px dashed #8f6e45}
+.hj-safa,.hj-marwa{top:28%;padding:1cqw 2cqw;font:700 clamp(14px,5cqw,22px)/1.4 system-ui;background:#fff9ec;color:#584129;border-radius:10px}
+.hj-safa{left:2%}.hj-marwa{right:2%}
+.hj-aim{left:30%;top:53%;width:40%;height:4%;border:2px dashed white;border-radius:50%;background:#235e4866}
+.hj-stone,.hj-landed{border-radius:43% 58% 47% 60%;background:radial-gradient(circle at 25% 20%,#ad9d85,#554436 68%);width:8%;aspect-ratio:1.25;box-shadow:0 1px 4px #47301e77}
+.hj-landed{width:3%;transform:translate(-50%,-50%)}
+.hj-score{display:flex;align-items:center;gap:6px;color:#216453;font-size:20px;font-weight:800}
+.hj-score span{width:12px;height:12px;border-radius:50%;background:#f8e5be;border:1px solid #b7975a}
+.hj-score span.filled{background:#237967;border-color:#1d5d51}
+.hj-score bdi{margin-left:7px}
+.hajj-journey .ramadan-main .hj-instruction{line-height:1.35;font-size:clamp(16px,2.4dvh,21px)}
+@media(max-height:650px){.hajj-journey .ramadan-main:has(.hj-field){gap:5px;padding:7px}}
+@media(orientation:landscape) and (max-height:520px){
+ .hajj-journey .ramadan-main:has(.hj-field){display:grid;grid-template-columns:48% 1fr}
+ .hajj-journey .ramadan-main:has(.hj-field)>progress{grid-column:1/-1}
+ .hajj-journey .ramadan-main>.hj-field{grid-area:2/1/6/2;width:100%}
+ .hj-score{justify-content:center}
+}
+.fitr-zakat .rice-pack .ramadan-motion-prop.is-open img{rotate:-15deg;animation:hj-dip .68s both}
+.fitr-zakat .rice-pack .ramadan-motion-prop.is-open::after{inset-inline-start:auto;left:36%;top:47%;animation-delay:.27s}
+@keyframes hj-dip{0%{translate:0 -16%;rotate:0deg}44%{translate:0 -18%;rotate:-35deg}100%{translate:0 0;rotate:-15deg}}
+@media(prefers-reduced-motion:reduce){.fitr-zakat .rice-pack .ramadan-motion-prop.is-open img{animation:none}}
