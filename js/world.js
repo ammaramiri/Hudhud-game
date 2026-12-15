@@ -34,7 +34,7 @@ maps.cooperation={art:'assets/world/cooperation-p2-v1.webp',spawn:'gate',goal:'p
 const quranStage='l10';
 const homeKeys={guests:['h22','h23'],play:['p1','p2'],cooperation:['p05','p06','p07','p08'],school:['s1','s2','s3','s4','s5','truthfulWitness','stopBullying'],classroom:['s01','s02','s03','s04'],market:['q1','q2','q3','q4','wealthZakat','honestTrade'],giving:['q11','q12','q13'],home:['h1','h2','h3','h4','h5','h6'],family:['gamesCorner','honorParents','guardSpeech','h19','h21'],bathroom:['h14','h15','h16'],bedroom:['h10','h11','h12'],hallway:['h01','h03'],kitchen:['h06','h07'],library:portals,...wings};
 const bedroomStages=window.HUDHUDH11?.playable || [];
-const availableHomeTargets=['gamesCorner','h23','h6','h22','h21','guardSpeech','h19','h5','honorParents','h1','h01','h03','h2','h3','h4','h14','h15','h16','h06','h07',...portals,'l01','l04','l05','q4','q13','s1','s03','p2','p08',quranStage,...bedroomStages];
+const availableHomeTargets=['gamesCorner','h23','h6','h22','h21','guardSpeech','h19','h5','honorParents','h1','h01','h03','h2','h3','h4','h14','h15','h16','h06','h07',...portals,'islamPillars','shahada','l01','l02','l03','l04','l05','q4','q13','s1','s03','p2','p08',quranStage,...bedroomStages];
 const homeNames={
  ar:{home:'البيت',kitchen:'المطبخ والمائدة',h1:'المدخل وممر الغرف',hallway:'المدخل وممر الغرف',h01:'أستأذن وأحترم الخصوصية',h03:'أدخل بيتي وأخرج منه',h2:'المطبخ والمائدة',h3:'غرفة النوم والملابس',h4:'الحمّام',bathroom:'الحمّام',h14:'آداب دخول الحمّام والخروج منه',h15:'أترك الحمّام نظيفاً',h16:'أعتني بنظافتي',h5:'غرفة الأسرة',h6:'غرفة الضيوف',h06:'آداب الطعام والشراب',h07:'أُعِدّ وجبةً لأسرتي',gate:'رجوع'},
  de:{home:'Zuhause',kitchen:'Küche und Esstisch',h1:'Eingang und Flur',hallway:'Eingang und Flur',h01:'Ich frage um Erlaubnis',h03:'Kommen und Gehen',h2:'Küche und Esstisch',h3:'Schlafzimmer und Kleidung',h4:'Badezimmer',bathroom:'Badezimmer',h14:'Benehmen im Bad',h15:'Ich hinterlasse das Bad sauber',h16:'Ich pflege mich',h5:'Familienzimmer',h6:'Gästezimmer',h06:'Essen und Trinken',h07:'Ich mache Essen für meine Familie',gate:'Zurück'},
@@ -275,7 +275,11 @@ if(scene==='kitchen'&&key==='h06')action=openH06;
 if(scene==='kitchen'&&key==='h07')action=trainH07;
 if(scene==='quran'&&key===quranStage)action=()=>window.HUDHUDL10?.open({lang,onClose:()=>$('world-view').focus({preventScroll:true}),onComplete:updateLabels});
 if(scene==='knowledge'&&key==='l01')action=()=>window.HUDHUDL01.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true})}});
+if(scene==='knowledge'&&key==='l02')action=()=>window.HUDHUDL02.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true})}});
+if(scene==='knowledge'&&key==='l03')action=()=>window.HUDHUDL03.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true})}});
 if(scene==='knowledge'&&key==='l04')action=()=>window.HUDHUDL04.open({lang,onClose:()=>{$('world-view').focus({preventScroll:true});},onComplete:updateLabels});
+if(scene==='faith'&&key==='islamPillars')action=()=>window.HUDHUDPillars.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}});
+if(scene==='faith'&&key==='shahada')action=()=>window.HUDHUDShahada.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}});
 if(scene==='faith'&&key==='l05')action=()=>window.HUDHUDL05.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});},onComplete:()=>{save();updateLabels();}});
 move(maps[scene].nodes[key],action,homeNames[lang][key]);return;}
 
@@ -324,69 +328,16 @@ function setScene(next,point,arrivalNode=null){
  }
 }
 function nearestForScene(point){return nearest(point).p;}
-let offsetX=0,offsetY=0,frameW=0,frameH=0,deck,pins=[];
+// One camera for every 1536 × 1024 map. Scale the stage, including the player.
 function resize(){
  if(!active)return;
  const view=$('world-view'),w=view.clientWidth,h=view.clientHeight;
  if(!w||!h)return;
- if(!deck){
-  deck=document.createElement('div');deck.id='room-keys';view.append(deck);
-  for(const event of ['pointerdown','pointermove','pointerup','pointercancel'])deck.addEventListener(event,e=>e.stopPropagation());
- }
- const stage=$('world-stage');
- const markers=[...stage.querySelectorAll('button:not([hidden])')].filter(b=>b!==gateHotspot&&b.id!=='world-hotspot');
- deck.replaceChildren();deck.dir=lang==='ar'?'rtl':'ltr';
- const wide=w/h>1.25,cols=wide?1:w<580?2:3;
- deck.className=wide?'beside':'below';
- const count=markers.length;
- let rail=wide?Math.min(w*.38,Math.max(205,w-h*1.5)):0;
- let bottom=wide?0:Math.min(h*.5,Math.ceil(count/cols)*59+16);
- frameW=w-rail;frameH=h-bottom;
- scale=Math.min(frameW/1536,frameH/1024);
- const mw=1536*scale,mh=1024*scale;
- offsetX=(frameW-mw)/2+(wide&&lang==='ar'?rail:0);
- offsetY=wide?(h-mh)/2:Math.max(0,(frameH-mh)*.48);
- Object.assign(deck.style,{width:(wide?rail:w)+'px',height:(wide?h:h-offsetY-mh)+'px',left:(wide&&lang!=='ar'?w-rail:0)+'px',gridTemplateColumns:'repeat('+cols+',minmax(0,1fr))'});
- stage.classList.add('compact-map');
- pins=[];const used=[],diam=Math.min(32,Math.max(22,mw*.075));
- const pinAnchor={home:{h1:[768,713],h2:[361,257],h3:[846,216],h4:[1260,209],h5:[315,649],h6:[1240,623]},kitchen:{h06:[835,555],h07:[1371,501]},bathroom:{h14:[1160,345],h15:[1325,671],h16:[770,373]}};
- markers.forEach((b,i)=>{
-  const key=b.dataset.stage||b.dataset.region;
-  const point=pinAnchor[scene]?.[key]||[parseFloat(b.style.left)||768,(parseFloat(b.style.top)||512)-80];
-  const label=b.getAttribute('aria-label')||b.textContent.trim()||b.title;
-  const n=(i+1).toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
-  const x=clamp(point[0]*scale,diam*.6,mw-diam*.6),y=clamp(point[1]*scale,diam*.6,mh-diam*.6);
-  let best=[x,y],score=Infinity;
-  for(let ix=-4;ix<=4;ix++)for(let iy=-4;iy<=4;iy++){
-   const X=x+ix*(diam+4),Y=y+iy*(diam+4),cost=ix*ix+iy*iy;
-   if(cost>=score||X<diam/2||Y<diam/2||X>mw-diam/2||Y>mh-diam/2||used.some(([a,c])=>Math.hypot(X-a,Y-c)<diam+2))continue;
-   score=cost;best=[X,Y]
-  }
-  used.push(best);pins.push({b,x:best[0],y:best[1],diam});
-  b.dataset.pin=n;b.style.setProperty('--pin-x',best[0]/scale+'px');b.style.setProperty('--pin-y',best[1]/scale+'px');
-  b.style.setProperty('--pin-size',diam/scale+'px');
-  const link=document.createElement('button');link.type='button';link.className=b.classList.contains('is-planned')?'future':'';
-  const badge=document.createElement('b');badge.textContent=n;
-  const name=document.createElement('span');name.textContent=b.firstChild?.nodeType===3&&b.firstChild.textContent.trim()?b.firstChild.textContent:label;
-  if(window.HUDHUDProgress?.isCompleted(key)&&!name.textContent.includes('✓'))name.textContent+=' ✓';
-  link.append(badge,name);link.onclick=()=>b.click();deck.append(link);
- });
- renderCamera(true)
+ scale=Math.max(w/1536,h/1024);
+ drag=null;
+ renderCamera(true);
 }
-function renderCamera(snap=false){
- camera.x=camera.y=0;
- $('world-stage').style.transform=`translate(${offsetX}px,${offsetY}px) scale(${scale})`;
- const avatar=$('world-avatar');
- avatar.style.left=pos[0]+'px';avatar.style.top=pos[1]+'px';
- const size=clamp(Math.min(frameW,frameH*1.5)*.165,48,107);
- const height=size*navigation.depthScale(scene,pos[1]);
- for(const dot of pins){
-  const near=Math.abs(dot.x-pos[0]*scale)<height*.26+dot.diam/2&&dot.y>=pos[1]*scale-height-dot.diam/2&&dot.y<=pos[1]*scale+dot.diam/2;
-  if(dot.near!==near){dot.near=near;dot.b.classList.toggle('over-player',near)}
- }
- avatar.style.transform=`translate(-50%,-93%) scale(${size*navigation.depthScale(scene,pos[1])/(141*scale)})`;
- renderOcclusion();
-}
+function renderCamera(snap=false){const w=$('world-view').clientWidth,h=$('world-view').clientHeight,maxX=Math.max(0,1536-w/scale),maxY=Math.max(0,1024-h/scale);if(following){let x=clamp(pos[0]-w/scale*.5,0,maxX),y=clamp(pos[1]-h/scale*.57,0,maxY);camera.x=snap?x:camera.x+(x-camera.x)*.13;camera.y=snap?y:camera.y+(y-camera.y)*.13;}camera.x=clamp(camera.x,0,maxX);camera.y=clamp(camera.y,0,maxY);$('world-stage').style.transform=`translate(${-camera.x*scale}px,${-camera.y*scale}px) scale(${scale})`;$('world-avatar').style.left=pos[0]+'px';$('world-avatar').style.top=pos[1]+'px';$('world-avatar').style.transform=`translate(-50%,-93%) scale(${navigation.depthScale(scene,pos[1])})`;renderOcclusion();}
 function faceMovement(dx,dy){
  if(Math.abs(dx)+Math.abs(dy)<.001)return;
  const horizontal=dx<0?'left':'right',vertical=dy<0?'back':'front';
@@ -482,7 +433,7 @@ const markerOffsets={
  l13:[-224,-86],l15:[5,-274],l16:[-54,-137],l17:[60,-88],l18:[-12,-74],l19:[56,-84],l20:[195,-385],
  h10:[-90,-80],h11:[42,-213],h12:[15,-109],q11:[-51,-153],q12:[60,-65],q13:[174,-164],
  gamesCorner:[0,-112],h22:[-32,-135],h23:[134,-195],h01:[0,-112],h03:[-116,-44],guardSpeech:[40,-120],honorParents:[-153,-72],h19:[135,-42],h21:[-156,-18],truthfulWitness:[0,-95],stopBullying:[0,36],honestTrade:[0,42]};
-for(const b of homeMarkers){const key=b.dataset.stage,p=maps[b.dataset.area].nodes[key],offset=markerOffsets[key]||[0,0];b.hidden=scene!==b.dataset.area;b.style.left=(p[0]+offset[0])+'px';b.style.top=(p[1]-28+offset[1])+'px';b.textContent=homeNames[lang][key]+(['honorParents','h19','guardSpeech','h21','h22','h23','l01','l04','l05','l10'].includes(key)&&window.HUDHUDProgress?.isCompleted(key)?' ✓':'')+(availableHomeTargets.includes(key)?'':' · '+orchardNames[lang].planned);}
+for(const b of homeMarkers){const key=b.dataset.stage,p=maps[b.dataset.area].nodes[key],offset=markerOffsets[key]||[0,0];b.hidden=scene!==b.dataset.area;b.style.left=(p[0]+offset[0])+'px';b.style.top=(p[1]-28+offset[1])+'px';b.textContent=homeNames[lang][key]+(['honorParents','h19','guardSpeech','h21','h22','h23','islamPillars','shahada','l01','l02','l03','l04','l05','l10'].includes(key)&&window.HUDHUDProgress?.isCompleted(key)?' ✓':'')+(availableHomeTargets.includes(key)?'':' · '+orchardNames[lang].planned);}
 if(homeKeys[scene]){$('world-title').textContent=homeNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(wingIds.includes(scene))?homeNames[lang].library:(['guests','family','hallway','kitchen','bedroom','bathroom'].includes(scene))?homeNames[lang].home:t().world;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}
 }
 function updateLabels(){
@@ -493,7 +444,7 @@ function updateLabels(){
  badge.textContent=mosqueNames[lang].wuduStart;
  b.prepend(badge);
 }}
-if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='mosque'?t().world:mosqueNames[lang].mosque;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang);resize()}
+if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='mosque'?t().world:mosqueNames[lang].mosque;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang)}
 function nearbyPlace(){
 if(scene==='world'&&!route.length&&distance(pos,maps.world.nodes.play)<80)return 'play';
 if(scene==='world'&&!route.length&&distance(pos,maps.world.nodes.school)<75)return 'school';
@@ -506,7 +457,7 @@ if(scene==='world'&&nearbyPlace()==='play'){$('world-go').hidden=false;$('world-
 if(scene==='world'&&nearbyPlace()==='school'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].school;$('world-hint').hidden=true;return;}
 if(scene==='world'&&nearbyPlace()==='south'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].market;$('world-hint').hidden=true;return;}
 if(scene==='world'&&nearbyPlace()==='library'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].library;$('world-hint').hidden=true;return;}
-if(homeKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint'),ready=(scene==='guests'&&['h22','h23'].includes(key))||key==='gate'||(scene==='play'&&key==='p2')||(scene==='cooperation'&&key==='p08')||(scene==='hallway'&&['h01','h03'].includes(key))||(scene==='family'&&['gamesCorner','honorParents','h19','guardSpeech','h21'].includes(key))||(scene==='home'&&['h1','h2','h3','h4','h5','h6'].includes(key))||(scene==='kitchen'&&['h06','h07'].includes(key))||(scene==='bathroom'&&['h14','h15','h16'].includes(key))||(scene==='bedroom'&&bedroomStages.includes(key))||(scene==='library'&&portals.includes(key))||(scene==='quran'&&key===quranStage)||(scene==='knowledge'&&['l01','l04'].includes(key))||(scene==='faith'&&key==='l05')||(scene==='market'&&key==='q4')||(scene==='giving'&&key==='q13')||(scene==='school'&&key==='s1')||(scene==='classroom'&&key==='s03');b.hidden=!ready;if(ready)b.textContent=key==='gate'?(scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(wingIds.includes(scene))?homeNames[lang].library:(['guests','family','hallway','kitchen','bedroom','bathroom'].includes(scene))?homeNames[lang].home:t().world):homeNames[lang][key];h.hidden=!key||ready;if(!h.hidden)h.textContent=homeNames[lang][key]+' · '+orchardNames[lang].planned;return;}
+if(homeKeys[scene]){const key=nearbyPlace(),b=$('world-go'),h=$('world-hint'),ready=(scene==='guests'&&['h22','h23'].includes(key))||key==='gate'||(scene==='play'&&key==='p2')||(scene==='cooperation'&&key==='p08')||(scene==='hallway'&&['h01','h03'].includes(key))||(scene==='family'&&['gamesCorner','honorParents','h19','guardSpeech','h21'].includes(key))||(scene==='home'&&['h1','h2','h3','h4','h5','h6'].includes(key))||(scene==='kitchen'&&['h06','h07'].includes(key))||(scene==='bathroom'&&['h14','h15','h16'].includes(key))||(scene==='bedroom'&&bedroomStages.includes(key))||(scene==='library'&&portals.includes(key))||(scene==='quran'&&key===quranStage)||(scene==='knowledge'&&['l01','l02','l03','l04'].includes(key))||(scene==='faith'&&['islamPillars','shahada','l05'].includes(key))||(scene==='market'&&key==='q4')||(scene==='giving'&&key==='q13')||(scene==='school'&&key==='s1')||(scene==='classroom'&&key==='s03');b.hidden=!ready;if(ready)b.textContent=key==='gate'?(scene==='cooperation'?homeNames[lang].play:scene==='classroom'?homeNames[lang].school:scene==='giving'?homeNames[lang].market:(wingIds.includes(scene))?homeNames[lang].library:(['guests','family','hallway','kitchen','bedroom','bathroom'].includes(scene))?homeNames[lang].home:t().world):homeNames[lang][key];h.hidden=!key||ready;if(!h.hidden)h.textContent=homeNames[lang][key]+' · '+orchardNames[lang].planned;return;}
 if(scene==='world'&&nearbyPlace()==='home'){$('world-go').hidden=false;$('world-go').textContent=homeNames[lang].home;$('world-hint').hidden=true;return;}
 if(mosqueKeys[scene]){
  const key=nearbyPlace(),b=$('world-go');
@@ -515,7 +466,7 @@ if(mosqueKeys[scene]){
  $('world-hint').hidden=true;
  return;
 }updateContextBase();if(scene==='world'&&nearbyPlace()==='mosque'){$('world-go').hidden=false;$('world-go').textContent=mosqueNames[lang].mosque;}}
-function enter(event){profile={...event.detail,character:window.HUDHUDPlayer.resolve(event.detail.character)};lang=texts[profile.language]?profile.language:'de';muted=profile.muted;let d=read();if(location.hash==='#l01'){d={...d,scene:'knowledge',position:maps.knowledge.nodes.l01,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}if(location.hash==='#library'){showLibraryPlan=true;d={...d,scene:'library',position:maps.library.nodes.hall,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}if(location.hash==='#games-corner'){d={...d,scene:'family',position:maps.family.nodes.gamesCorner,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}done=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('plant');watered=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('watering');$('opening-screen').hidden=true;$('game-shell').hidden=true;$('world-screen').hidden=false;document.body.classList.remove('opening-active');document.body.classList.add('world-active');facing=['front','right','back','left'].includes(d?.facing)?d.facing:'front';walkFrame=1;lastFrame='';displayDirection=directions.indexOf(facing)*2;strideDistance=0;loadSmooth(profile.character==='girl'?'girl':'boy');
+function enter(event){profile={...event.detail,character:window.HUDHUDPlayer.resolve(event.detail.character)};lang=texts[profile.language]?profile.language:'de';muted=profile.muted;let d=read();if(['#l01','#l02','#l03'].includes(location.hash)){d={...d,scene:'knowledge',position:maps.knowledge.nodes[location.hash.slice(1)],facing:'back'};history.replaceState(null,'',location.pathname+location.search)}if(location.hash==='#pillars'){d={...d,scene:'faith',position:maps.faith.nodes.islamPillars,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}if(location.hash==='#shahada'){d={...d,scene:'faith',position:maps.faith.nodes.shahada,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}if(location.hash==='#library'){showLibraryPlan=true;d={...d,scene:'library',position:maps.library.nodes.hall,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}if(location.hash==='#games-corner'){d={...d,scene:'family',position:maps.family.nodes.gamesCorner,facing:'back'};history.replaceState(null,'',location.pathname+location.search)}done=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('plant');watered=Array.isArray(d?.completedSteps)&&d.completedSteps.includes('watering');$('opening-screen').hidden=true;$('game-shell').hidden=true;$('world-screen').hidden=false;document.body.classList.remove('opening-active');document.body.classList.add('world-active');facing=['front','right','back','left'].includes(d?.facing)?d.facing:'front';walkFrame=1;lastFrame='';displayDirection=directions.indexOf(facing)*2;strideDistance=0;loadSmooth(profile.character==='girl'?'girl':'boy');
 const characterFrames=walkFrames[profile.character==='girl'?'girl':'boy'];
 $('world-avatar-image').src=characterFrames[facing][walkFrame];
 
@@ -544,7 +495,7 @@ function applyWardrobe(){
 }
 window.addEventListener('hudhud:wardrobe-change',applyWardrobe);
 window.addEventListener('hudhud:completion',()=>{
- if(active){window.HUDHUDProgress.render(scene,lang);resize();if(inLibrary(scene))window.HUDHUDLibrary.update(scene,lang,homeNames[lang],travel)}
+ if(active){window.HUDHUDProgress.render(scene,lang);if(inLibrary(scene))window.HUDHUDLibrary.update(scene,lang,homeNames[lang],travel)}
 });
 window.addEventListener('hudhud:rename',e=>{if(profile)profile.name=e.detail.name;});
 for(const id of ['bird','sky'])window.addEventListener('hudhud:'+id+'-progress',()=>window.HUDHUDProgress?.mark(id));
@@ -568,13 +519,7 @@ document.querySelectorAll('[data-world-lang]').forEach(b=>b.onclick=()=>{
 });
 $('world-sound').onclick=()=>{muted=!muted;document.querySelector('#mute').click();updateLabels();if(!muted)ping();};
 $('world-home').onclick=()=>{save();active=false;sceneRequest++;route=[];onArrival=null;$('world-settings').close();$('world-screen').hidden=true;document.body.classList.remove('world-active');document.body.classList.add('opening-active');$('opening-screen').hidden=false;$('game-shell').hidden=true;document.querySelector('[data-opening-lang="'+lang+'"]').click();window.scrollTo(0,0);};
-if(window.MutationObserver){
- const observeSpots=new MutationObserver(records=>{
-  if(active&&records.some(r=>r.target.dataset?.neighborhood||[...r.addedNodes,...r.removedNodes].some(n=>n.dataset?.neighborhood)))resize();
- });
- observeSpots.observe($('world-stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-label']});
-}
-const view=$('world-view');view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,moved:false};view.setPointerCapture(e.pointerId);});view.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9)drag.moved=true;if(drag.moved){following=false;camera.x=drag.cx-(e.clientX-drag.x)/scale;camera.y=drag.cy-(e.clientY-drag.y)/scale;renderCamera();}});view.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved){const bounds=view.getBoundingClientRect(),p=[(e.clientX-bounds.left-offsetX)/scale,(e.clientY-bounds.top-offsetY)/scale],n=nearest(p);if(n&&n.d<=Math.max(28,16/scale))move(n.p);}drag=null;});view.addEventListener('pointercancel',()=>drag=null);
+const view=$('world-view');view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,moved:false};view.setPointerCapture(e.pointerId);});view.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9)drag.moved=true;if(drag.moved){following=false;camera.x=drag.cx-(e.clientX-drag.x)/scale;camera.y=drag.cy-(e.clientY-drag.y)/scale;renderCamera();}});view.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved){const bounds=view.getBoundingClientRect(),p=[camera.x+(e.clientX-bounds.left)/scale,camera.y+(e.clientY-bounds.top)/scale],n=nearest(p);if(n&&n.d<=Math.max(28,16/scale))move(n.p);}drag=null;});view.addEventListener('pointercancel',()=>drag=null);
 view.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const dx=e.key==='ArrowLeft'?-80:e.key==='ArrowRight'?80:0,dy=e.key==='ArrowUp'?-80:e.key==='ArrowDown'?80:0;move([pos[0]+dx,pos[1]+dy]);}});
 const discoveryText={
  ar:{title:'من بذرة إلى زهرة',actions:['المس البذرة','المس النبتة','لنكتشف المزيد'],states:['بذرة','نبتة صغيرة','زهرة'],loading:'لحظة…',failed:'أعد المحاولة'},

@@ -1,0 +1,14 @@
+.shahadaLesson .hit{position:absolute;transform:translate(-50%,-50%);background:transparent;border:0;box-shadow:none;padding:0;min-width:44px}
+.shahadaLesson .hit:focus-visible,.shahadaLesson .hit:active{outline:3px solid ivory;box-shadow:0 0 0 6px #9f6027}
+.shahadaLesson .ribbon{border:1px solid #dfcfac;border-inline-start:7px solid #158776;color:#184d45;background:#fffdf6;border-radius:13px;font:700 1.08em/1.65 serif;padding:6px}
+.shahadaLesson .ribbon+.ribbon{border-inline-start-color:#ce841d}
+.shahadaLesson .three{grid-template-columns:repeat(3,1fr)}
+.shahadaLesson .study{padding:6px 2px;font-size:.91em}
+.shahadaLesson button[aria-pressed=true]{background:#e5efdb;box-shadow:none}
+.shahadaLesson .note:not(:empty){border-radius:13px;background:#ffedc7;padding:7px;margin-top:10px}
+.shahadaLesson .bar strong{font-size:.95em}
+@media(orientation:portrait){
+.shahadaLesson[data-mode=cards] .picture,.shahadaLesson[data-mode=read] .picture,.shahadaLesson[data-mode=match] .picture{width:min(100%,39dvh)}
+@media(max-height:710px){dialog.shahadaLesson{font-size:16px;line-height:1.32}.shahadaLesson .picture{width:min(100%,37dvh)}.shahadaLesson .bar{padding:4px 8px}.shahadaLesson h2{margin:5px 0}.shahadaLesson .tools{margin:5px 0}}
+}
+.shahadaLesson .rightHand{position:absolute;inset:17% 12% 13% 51%;border-radius:48%;box-shadow:0 0 0 3px #ffe2a1,0 0 0 100cqw #41230655}
