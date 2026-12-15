@@ -2,16 +2,16 @@
 (()=>{
 'use strict';
 const recipes=[
- ['breakfast','bread','cheese','cucumber'],
- ['fruit','apple','banana','berry'],
- ['sandwich','bread','cheese','tomato','cucumber']
+ ['fried','egg','tomato','cucumber'],
+ ['salad','apple','banana','berry'],
+ ['toast','bread','cheese','tomato','cucumber']
 ];
 const labels={
- ar:'المطبخ|أُعِدّ وجبةً لأسرتي|فطور الأسرة|سلطة الفواكه|شطائر الجبن|خبز|جبن|خيار|طماطم|تفاح|موز|فراولة|طبق|كوب ماء|علبة|غطاء|فوطة|سلّة|أكمل|وجبة أخرى|إلى المطبخ',
- de:'Küche|Essen für meine Familie|Frühstück|Obstsalat|Käsebrote|Brot|Käse|Gurke|Tomate|Apfel|Banane|Erdbeere|Teller|Wasser|Dose|Deckel|Tuch|Korb|Weiter|Noch ein Gericht|Zur Küche',
- en:'Kitchen|A family meal|Family breakfast|Fruit salad|Cheese sandwiches|Bread|Cheese|Cucumber|Tomato|Apple|Banana|Strawberry|Plate|Water|Box|Lid|Cloth|Basket|Next|Another meal|Back to kitchen'
+ ar:'المطبخ|أُعِدّ وجبةً لأسرتي|بيض مقليّ مع الخضار|سلطة الفواكه|شطائر الجبن|خبز|جبن|خيار|طماطم|تفاح|موز|فراولة|طبق|كوب ماء|علبة|غطاء|فوطة|سلّة|أكمل|وجبة أخرى|إلى المطبخ',
+ de:'Küche|Essen für meine Familie|Spiegelei mit Gemüse|Obstsalat|Käsebrote|Brot|Käse|Gurke|Tomate|Apfel|Banane|Erdbeere|Teller|Wasser|Dose|Deckel|Tuch|Korb|Weiter|Noch ein Gericht|Zur Küche',
+ en:'Kitchen|A family meal|Fried eggs with vegetables|Fruit salad|Cheese sandwiches|Bread|Cheese|Cucumber|Tomato|Apple|Banana|Strawberry|Plate|Water|Box|Lid|Cloth|Basket|Next|Another meal|Back to kitchen'
 };
-const names='exit title breakfast fruit sandwich bread cheese cucumber tomato apple banana berry plate water box lid cloth basket next replay back'.split(' ');
+const names='exit title fried salad toast bread cheese cucumber tomato apple banana berry plate water box lid cloth basket next replay back'.split(' ');
 const story=[
  ['ماذا نُحضّر اليوم؟','Was machen wir heute?','What shall we make?'],
  ['أختار وجبةً بعد غسل يديّ.','Hände gewaschen? Wähle ein Gericht.','Hands washed? Choose a meal.'],
@@ -23,12 +23,12 @@ const story=[
  ['لكلّ واحد منّا طبق. أختار عدد الحصص.','Ein Teller pro Person. Zähle die Teller.','One plate each. Count the plates.'],
  ['بقي طبق فارغ. جرّب عدّ الأطباق.','Ein Teller ist noch leer. Zähle noch einmal.','A plate is still empty. Count again.'],
  ['هذا أكثر ممّا نحتاج. أعدّ الأطباق.','Das ist zu viel. Zähle die Teller.','That is more than we need. Count the plates.'],
- ['أغسل الثمار','Ich wasche die Zutaten','I wash the produce'],
+ ['أغسل الفواكه','Ich wasche die Zutaten','I wash the produce'],
  ['أسحب كلّ ثمرة تحت الماء أو ألمسها.','Ziehe jede Zutat zum Wasser oder tippe sie an.','Drag each item under the water or tap it.'],
  ['أُحضّر الوجبة','Ich bereite das Essen vor','I prepare the meal'],
  ['ساعدني كبير في التقطيع. أضع المكوّنات في الطبق.','Beim Schneiden half ein Erwachsener. Lege alles auf den Teller.','A grown-up helped cut the food. Put it on the plate.'],
  ['أُجهّز المائدة','Ich decke den Tisch','I set the table'],
- ['أضع طبقاً ثمّ كوب ماء لكلّ شخص.','Erst die Teller, dann ein Glas Wasser für jeden.','Set the plates, then give everyone water.'],
+ ['أوزّع الأطباق، ثمّ أضع كوب ماء لكلّ شخص.','Erst die Teller, dann ein Glas Wasser für jeden.','Set the plates, then give everyone water.'],
  ['أُقدّم الطعام','Ich verteile das Essen','I serve the food'],
  ['لكلّ شخص حصة. ألمس طبقاً فارغاً.','Für jeden eine Portion. Tippe auf einen leeren Teller.','One serving each. Tap an empty plate.'],
  ['اجتمعنا على المائدة','Alle sind am Tisch','Together at the table'],
@@ -57,15 +57,19 @@ function open({lang='ar',onClose,onComplete}={}){
  if(!Object.hasOwn(labels,lang))lang='ar';
  const L=Object.fromEntries(labels[lang].split('|').map((s,i)=>[names[i],s]));
  const t=i=>story[i][['ar','de','en'].indexOf(lang)], num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
+ const say=(ar,de,en)=>({ar,de,en})[lang],fx=cue=>window.HUDHUDSfx?.play(cue,true);
+ Object.assign(L,{egg:say('بيض','Eier','Eggs'),slices:say('شرائح الخيار','Gurkenscheiben','Cucumber slices'),halves:say('قطع الفراولة','Erdbeerstücke','Strawberry pieces')});
+ L['greens-closed']=L['berries-closed']=L.box;
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
  const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src='assets/h07/'+k+'.webp';return a};
  const d=active=el(document.body,'dialog');d.id='family7';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
- const head=el(d,'div','fhead'),btn=(p,c,s,fn)=>{const b=el(p,'button',c,s);b.type='button';b.onclick=()=>{if(!busy&&d.open)fn()};return b};
+ const head=el(d,'div','fhead'),btn=(p,c,s,fn)=>{const b=el(p,'button',c,s);b.type='button';b.onclick=()=>{if(!busy&&d.open&&b.isConnected)fn()};return b};
  const leave=()=>d.close();
  if(!onClose)L.exit=L.back=({ar:'إغلاق',de:'Schließen',en:'Close'})[lang];
  let busy=false,step=0,r,n,food,items,done,scene,tray,hint,finished=false;
+ if(window.Image)for(const k of ['greens-open','greens-closed','berries-open','berries-closed','cooked','skillet','oak','crumbs','slices','halves']){const preload=new Image();preload.src='assets/h07/'+k+'.webp'}
  const back=btn(head,'',L.exit,leave);back.onclick=leave;
- el(head,'b','',L.title);const count=el(head,'span','fnum'),bar=el(el(d,'div','fmeter'),'div'),main=el(d,'div','fmain');
+ el(head,'b','',L.title);const count=el(head,'bdi','fnum'),bar=el(el(d,'div','fmeter'),'div'),main=el(d,'div','fmain');
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function wait(ms,fn){busy=true;const end=()=>{busy=false;if(d.open)fn()};if(reduced)end();else setTimeout(end,ms)}
@@ -83,14 +87,14 @@ function open({lang='ar',onClose,onComplete}={}){
  function move(b,target,fn,ms=370){
   if(!reduced){const a=b.getBoundingClientRect(),z=target.getBoundingClientRect();
    const x=z.left+z.width/2-a.left-a.width/2,y=z.top+z.height/2-a.top-a.height/2;
-   b.style.zIndex=8;b.animate([{translate:'0 0'},{translate:x/2+'px '+(y/2-25)+'px',rotate:'-10deg',offset:.48},{translate:x+'px '+y+'px',scale:.78}],{duration:ms,fill:'forwards'})}
+   b.style.zIndex=8;b.animate([{translate:'0 0'},{translate:x/2+'px '+(y/2-25)+'px',rotate:'-10deg',offset:.48},{translate:x+'px '+y+'px',scale:step===6?Math.min(1.7,z.width/a.width):.85}],{duration:ms,fill:'forwards'})}
   wait(ms,fn)
  }
  // Pointer movement uses a floating copy so a drag can cross the scene boundary.
  function drag(b,target,fn,scrub){
   let start,ghost,skip=false;
   b.classList.add('fdrag');
-  b.onclick=e=>{if(skip&&e?.detail){skip=false;return}if(!busy&&d.open)fn()};
+  b.onclick=e=>{if(skip&&e?.detail){skip=false;return}if(!busy&&d.open&&b.isConnected)fn()};
   b.onpointerdown=e=>{if(!e.isPrimary||busy||e.button!==0||start)return;skip=false;start=e;b.setPointerCapture(e.pointerId)};
   b.onpointermove=e=>{
    if(!start||e.pointerId!==start.pointerId)return;
@@ -102,17 +106,43 @@ function open({lang='ar',onClose,onComplete}={}){
    if(!start||e.pointerId!==start.pointerId)return;
    start=null;if(!ghost)return;
    ghost.remove();ghost=null;b.style.opacity=1;skip=true;
-   if(scrub||busy||e.type==='pointercancel')return;
+   if(scrub||busy||e.type==='pointercancel'||!d.open||!b.isConnected)return;
    const z=target.getBoundingClientRect();
    if(e.clientX>=z.left-16&&e.clientX<=z.right+16&&e.clientY>=z.top-16&&e.clientY<=z.bottom+16)fn();
    else hint.textContent=t(36)
   }
  }
  function tool(k,z,fn){
-  const b=btn(tray,'','',()=>{});pic(b,k);drag(b,z,()=>move(b,z,()=>{b.remove();fn()}));return b
+  const b=btn(tray,'','',()=>{});b.setAttribute('data-sfx','custom');pic(b,k);drag(b,z,()=>move(b,z,()=>{b.remove();if(k!=='egg'&&k!=='lid'&&step!==9&&step!==3)fx('place');fn()}));return b
  }
- function seats(fn){const xy=n===2?[[30,51],[68,51]]:n===3?[[49,25],[28,69],[68,69]]:[[30,27],[67,27],[30,71],[67,71]];xy.forEach(([x,y],i)=>fn(x,y,i))}
- function cover(x,y){item('box',x,y,34,41);item('lid',x,y-9,35,27)}
+ function seats(fn){
+  const xy=n===2?[[25,48],[66,48]]:n===3?[[46,27],[25,64],[66,64]]:[[25,27],[66,27],[25,64],[66,64]];
+  xy.forEach(([x,y],i)=>fn(x,y,i))
+ }
+ function plateSize(y){return n===2?34:y<40?26:29}
+ function cooking(){
+  const pan=item('skillet',52,48,76,96);
+  hint.textContent=say('أعطي شخصاً بالغاً بيضتين. هو يقليهما.','Gib einem Erwachsenen zwei Eier zum Braten.','Give two eggs to a grown-up to fry.');
+  for(let i=0;i<2;i++){
+   const b=tool('egg',pan,()=>{
+    fx('crack');pop(item('egg',35+done*18,48,16,27));
+    if(++done!==2)return;
+    hint.textContent=say('أنتظر بعيداً عن الموقد.','Ich warte in Abstand zum Herd.','I wait away from the stove.');
+    wait(420,()=>{
+     scene.replaceChildren();fx('sizzle');item('cooked',52,48,76,96,null,'fhot');
+     wait(1550,()=>{
+      scene.replaceChildren();item('cooked',28,50,47,70);const plate=item('plate',73,50,41,60);
+      hint.textContent=say('البيض جاهز. أُضيف الخيار والطماطم.','Die Eier sind fertig. Lege Gurken und Tomaten dazu.','The eggs are ready. Add cucumber and tomato.');
+      let sides=0;
+      for(const [k,x] of [['slices',65],['tomato',81]])tool(k,plate,()=>{
+       pop(item(k,x,50,16,23));if(++sides===2)wait(330,showMeal)
+      })
+     })
+    })
+   });b.setAttribute('aria-label',L.egg+' '+num(i+1))
+  }
+ }
+ function showMeal(){scene.replaceChildren();pop(item(r,50,48,63,90));fx('place');ready(32)}
  function draw(){
   main.replaceChildren();main.className='fmain';main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,12))+' / '+num(12);bar.style.width=(Math.min(12,step+1)/12*100)+'%';
@@ -120,7 +150,7 @@ function open({lang='ar',onClose,onComplete}={}){
   if(step===0){
    main.classList.add('fpick');title(0,1);
    recipes.forEach(([key,...list],i)=>{
-    const b=btn(main,'frow','',()=>{r=key;n=i+2;food=list;items=food.filter(k=>!['bread','cheese'].includes(k));next()});
+    const b=btn(main,'frow','',()=>{r=key;n=i+2;food=list;items=food.filter(k=>!['bread','cheese','egg'].includes(k));next()});
     pic(b,key).alt='';row(el(b,'span','',L[key]),list)
    });return
   }
@@ -139,70 +169,84 @@ function open({lang='ar',onClose,onComplete}={}){
     })
    }
   }else if(step===2){
-   title(6,7);bg('table');seats((x,y)=>item('plate',x,y,30,39));
+   title(6,7);bg('oak');seats((x,y)=>item('plate',x,y,plateSize(y),plateSize(y)*1.32));
    for(const v of [1,2,3,4])btn(tray,'fcount',num(v),()=>{if(v===n)next();else hint.textContent=t(v<n?8:9)})
   }else if(step===3){
-   title(10,11);bg('sink');const area=item('',50,68,40,47,null,'ftarget');
+   title(10,11);if(r!=='salad'&&lang==='ar'){main.querySelector('h2').textContent='أغسل الخضار';hint.textContent='أغسل الخيار والطماطم تحت الماء.'}bg('sink');const area=item('',49,65,41,43,null,'fwash');
    items.forEach(k=>tool(k,area,()=>{
-    const a=item(k,50,65,32,37),jet=el(scene,'div','fjet');
-    const drops=Array.from({length:8},(_,i)=>{const b=el(scene,'div','fdrop');b.style.left=(35+i*4)+'%';b.style.top=(73+i%3*5)+'%';b.style.animationDelay=i*.07+'s';return b});
+    fx('water');const a=item(k,49,65,29,35),jet=el(scene,'div','fjet');
+    const drops=Array.from({length:8},(_,i)=>{const b=el(scene,'div','fdrop');b.style.left=(38+i*3)+'%';b.style.top=(73+i%3*5)+'%';b.style.animationDelay=i*.07+'s';return b});
     wait(920,()=>{jet.remove();drops.forEach(b=>b.remove());a.remove();item(k,19+done*17,82,16,21);if(++done===items.length)ready(34)})
    }))
   }else if(step===4){
-   title(12,13);if(r==='fruit')hint.textContent=({ar:'قطّع كبير الفواكه وأضاف الكيوي. أضع الباقي في الطبق.',de:'Ein Erwachsener hat Kiwi geschnitten. Gib das andere Obst dazu.',en:'A grown-up cut up a kiwi. Add the other fruit.'})[lang];bg('board');const plate=item('plate',51,50,57,79);
-   food.forEach((k,i)=>tool(k,plate,()=>{
-    pop(item(k,41+(i%2)*19,39+Math.floor(i/2)*23,17,23));
-    if(++done===food.length)wait(390,()=>{scene.replaceChildren();pop(item(r,50,50,63,83));ready(32)})
+   title(12,13);bg('board');
+   if(r==='fried'){cooking();return}
+   const plate=item('plate',51,50,57,79);
+   food.forEach((k,i)=>tool(k==='cucumber'?'slices':k==='berry'?'halves':k,plate,()=>{
+    const fruit=r==='salad';
+    pop(item(k==='cucumber'?'slices':k==='berry'?'halves':k,fruit?[40,61,51][i]:41+i%2*19,fruit?[42,42,61][i]:39+Math.floor(i/2)*23,18,24));
+    if(++done===food.length)wait(390,showMeal)
    }))
   }else if(step===5){
-   title(14,15);bg('table');
+   title(14,15);bg('oak');
    const slots=[];seats((x,y)=>slots.push([x,y]));let z;
    function set(){tray.replaceChildren();
     const cup=done>=n,[x,y]=slots[done%n],k=cup?'water':'plate';
-    const X=x+(cup?15:0),Y=y-(cup?10:0);
-    z=item('',X,Y,cup?13:26,cup?23:35,null,'ftarget');
-    tool(k,z,()=>{z.remove();pop(item(k,X,Y,cup?11:25,cup?22:34));if(++done===2*n)ready(33);else set()});
+    const X=x+(cup?18:0),Y=y-(cup?7:0),w=plateSize(y);
+    z=item('',X,Y,cup?12:w,cup?20:w*1.32,null,'ftarget');
+    tool(k,z,()=>{z.remove();pop(item(k,X,Y,cup?10:w,cup?20:w*1.32));if(++done===2*n)ready(33);else set()});
     el(tray,'strong','fnum',num(done%n)+' / '+num(n))
    }
    set()
   }else if(step===6){
-   title(16,17);bg('table');const portions=row(tray,Array(n).fill(r));
+   title(16,17);bg('oak');const portions=row(tray,Array(n).fill(r));
+   tray.querySelector('.fmini').className='fportions';
    seats((x,y,i)=>{
-    const b=item('plate',x,y,25,34,()=>move(portions[done],b,()=>{
-     b.remove();if(r==='sandwich')item('plate',x,y,26,35);portions[done].style.visibility='hidden';pop(item(r,x,y,r==='sandwich'?20:27,r==='sandwich'?25:36));if(++done===n)ready(18,t(19))
-    }));item('water',x+15,y-10,11,22)
+    const w=plateSize(y);
+    const b=item('plate',x,y,w,w*1.32,()=>move(portions[done],b,()=>{
+     b.remove();portions[done].style.visibility='hidden';fx('place');
+     pop(item(r,x,y-1,w*1.09,w*1.36,null,'fserved'));
+     if(++done===n)ready(18,t(19))
+    }));
+    b.setAttribute('aria-label',L.plate+' '+num(i+1));item('water',x+18,y-7,10,20)
    })
   }else if(step===7){
-   title(20,21);bg('board');const box=item('box',65,55,47,63);item('plate',25,44,32,41);
-   for(const i of [0,1]){
-    const k=items.at(-1),b=item(k,24+i*3,37+i*15,18,18,()=>{});
-    drag(b,box,()=>move(b,box,()=>{b.remove();item(k,59+i*11,47,15,19);if(++done===2)wait(420,next)}))
-   }
+   title(20,21);bg('board');const box=item('box',67,52,48,71);item('plate',24,52,35,48);
+   const k=r==='salad'?'halves':'slices',b=item(k,24,51,26,34,()=>{});
+   drag(b,box,()=>move(b,box,()=>{
+    b.remove();box.remove();fx('place');item(r==='salad'?'berries-open':'greens-open',67,52,52,77);
+    wait(780,next)
+   }))
   }else if(step===8){
-   title(22,23);bg('board');const box=item('box',50,55,49,65);
-   for(const x of [44,56])item(items.at(-1),x,49,16,21);
-   tool('lid',box,()=>{pop(item('lid',50,43,51,43));wait(510,next)})
+   title(22,23);bg('board');const kind=r==='salad'?'berries':'greens';
+   const box=item(kind+'-open',50,50,58,87);
+   const target=item('',50,41,56,52);
+   tool('lid',target,()=>{
+    box.remove();const closed=item(kind+'-closed',50,50,58,87);
+    fx('snap');if(!reduced)closed.animate([{scale:'1 1'},{scale:'1.01 .965'},{scale:'1 1'}],{duration:230});
+    wait(820,next)
+   })
   }else if(step===9){
-   title(24,25);bg('fridge');const spot=item('',51,25,41,31,null,'ftarget');
-   const b=tool('box',spot,()=>{spot.remove();cover(51,25);wait(600,next)});
-   b.style.position='relative';Object.assign(pic(b,'lid').style,{position:'absolute',height:'65%',top:'3%',left:0});
+   title(24,25);bg('fridge');const spot=item('',51,25,34,31,null,'ftarget');
+   const kind=r==='salad'?'berries-closed':'greens-closed';
+   tool(kind,spot,()=>{spot.remove();item(kind,51,24,26,38);fx('place');wait(670,next)});
   }else if(step===10){
-   title(26,27);bg('table');const sink=el(tray,'div');sink.style.height='68px';pic(sink,'sink').style.borderRadius='14px';
+   title(26,27);bg('oak');const sink=el(tray,'div');sink.style.height='68px';pic(sink,'sink').style.borderRadius='14px';
    seats((x,y)=>{for(const k of ['plate','water']){
-    const c=k==='water',b=item(k,x+(c?15:0),y-(c?10:0),c?11:25,c?22:34,()=>{});
+    const c=k==='water',b=item(k,x+(c?18:0),y-(c?7:0),c?10:plateSize(y),c?20:plateSize(y)*1.32,()=>{});
     drag(b,sink,()=>move(b,sink,()=>{b.remove();pop(sink);if(++done===2*n)next()}))
    }})
   }else if(step===11){
-   title(28,29);bg('table');const crumbs=new Set(),cloth=item('cloth',49,80,25,28,()=>{});
-   function wipe(z){if(!crumbs.delete(z))return;z.remove();if(!crumbs.size)wait(380,next)}
+   title(28,29);bg('oak');const crumbs=new Set(),cloth=item('cloth',49,80,25,28,()=>{});
+   function wipe(z){if(!crumbs.delete(z))return;fx('cloth');z.remove();if(!crumbs.size)wait(380,next)}
    function sweep(z){if(!z)return;move(cloth,z,()=>{cloth.getAnimations?.().forEach(a=>a.cancel());cloth.style.left=z.style.left;cloth.style.top=z.style.top;wipe(z)},245)}
    for(const [x,y] of [[22,38],[51,24],[76,43],[33,62],[67,70]]){
-    const b=item('',x,y,14,21,()=>sweep(b));b.setAttribute('aria-label',t(35));place(el(b,'span','fitem fcrumb'),50,50,33,29);crumbs.add(b)
+    const b=item('',x,y,14,21,()=>sweep(b));b.setAttribute('aria-label',t(35));const flecks=pic(b,'crumbs');flecks.style.transform='rotate('+x*5+'deg) scale('+(x%2?.74:.93)+')';crumbs.add(b)
    }
    drag(cloth,scene,()=>sweep([...crumbs][0]),e=>{for(const b of crumbs){const z=b.getBoundingClientRect();if(Math.hypot(e.clientX-z.left-z.width/2,e.clientY-z.top-z.height/2)<z.width*.84)wipe(b)}});
    el(tray,'span','',L.cloth)
   }else{
-   title(30,31);bg('table');pop(item(r,50,41,49,67));el(scene,'div','fmedal',L[r]);
+   title(30,31);bg('oak');pop(item(r,50,41,49,67));el(scene,'div','fmedal',L[r]);
    btn(tray,'fgo',L.back,leave);btn(main,'',L.replay,()=>{step=0;draw()});
    if(!finished){finished=true;window.HUDHUDProgress?.mark('h07');onComplete?.()}
   }

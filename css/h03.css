@@ -58,3 +58,16 @@ dialog#trip3{--pine:#176e60;--ink:#493425;position:fixed;inset:0;margin:auto;pad
 #trip3 .refs a{color:#176e60}
 #trip3 .ftray{direction:inherit}
 @media(prefers-reduced-motion:reduce){#trip3 .walker{transition:none}}
+
+#trip3 .mat29{aspect-ratio:1226/948;background-color:#d29545}
+#trip3 .leg29{position:absolute;top:0;width:50.1%;height:100%;background:url('../assets/h03/steps.webp') no-repeat;background-size:300% 100%;transform-origin:50% 100%;pointer-events:none}
+#trip3 .mat29 .side{z-index:3;pointer-events:none;color:#4e321b;box-shadow:0 2px 6px #50230040}
+#trip3 .mat29 .shoe29{z-index:2;border-radius:20px}
+#trip3 .mat29 .shoe29:disabled{opacity:1}
+#trip3 .pack29{border-radius:0;filter:drop-shadow(0 6px 4px #5f340934)}
+#trip3 .pack29>img{position:absolute;inset:0;filter:none}
+#trip3 .pocket29{position:absolute;inset:0;clip-path:polygon(17% 0,83% 0,83% 45%,78% 49%,70% 53%,61% 55%,50% 56%,36% 55%,26% 52%,17% 46%)}
+#trip3 .pocket29 img{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(1px 3px 4px #170e0777) brightness(.91)}
+#trip3 .pack29 img.closed29{z-index:4}
+#trip3 [data-step="1"] .ftray .fdrag{position:relative;z-index:5;overflow:visible}
+#trip3 [data-step="1"] .fdrag img{animation:none}

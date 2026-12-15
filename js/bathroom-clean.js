@@ -119,6 +119,9 @@
       img.width = img.height = 512;
       const sceneArt = 'assets/' + content.folder + '/' + (current?.art || 'done') + '.webp';
       img.src = !current && content.doneArt ? content.doneArt : sceneArt+'?v=0.38.0';
+      if(content.stage==='h16'&&(!current||current.art==='brushing-close-up')){
+        img.src='assets/details/teeth-'+(current?'center':'done')+'.webp?v=0.38.29'
+      }
       art.append(img);
 
       const panel = element('section', 'l05-panel');
@@ -140,7 +143,7 @@
         next.disabled = true;
         const gesture = gestures[current.art];
         const paired = current.art === 'wipe' || current.art === 'brushing-close-up';
-        const framePath = variant => `assets/${content.folder}/${current.art}-motion-${variant}.webp?v=0.38.0`;
+        const framePath = variant => current.art==='brushing-close-up'?'assets/details/teeth-'+variant+'.webp?v=0.38.29':`assets/${content.folder}/${current.art}-motion-${variant}.webp?v=0.38.0`;
         const variants = paired ? ['left','right'] : ['done'];
         for (const variant of variants) {
           const preload = new Image();
@@ -175,8 +178,8 @@
         if (gesture) bindDrag(hotspot, gesture, apply);
         hotspot.setAttribute('aria-label', target);
         hotspot.title = target;
-        hotspot.style.left = current.x + '%';
-        hotspot.style.top = current.y + '%';
+        hotspot.style.left = (current.art==='brushing-close-up'?79:current.x) + '%';
+        hotspot.style.top = (current.art==='brushing-close-up'?43:current.y) + '%';
         art.append(hotspot);
         panel.append(element('p', 'l05-text', [instruction, dragHints[lang][current.art]].filter(Boolean).join(' ')), feedback, next);
       } else {

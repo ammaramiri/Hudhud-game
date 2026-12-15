@@ -148,7 +148,7 @@ function schedule(delay=700){
  if(preview)return;
  clearTimeout(timer);
  timer=setTimeout(()=>{
-  check();if(panel?.open)return;
+  check();if(panel?.open)return;if(document.querySelector('#hh-result[open]')){schedule(500);return}
   const s=state(),id=ids.find(k=>s.awards[k]&&!s.awards[k].seen);
   if(id)celebrate(id,true)
  },delay)

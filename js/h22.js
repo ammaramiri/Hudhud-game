@@ -33,7 +33,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function show(i,title,line){
   el(main,'div','chapter',t(chapter));
   el(main,'h2','',t(title));hint=el(main,'div','fhint',t(line));hint.setAttribute('role','status');
-  scene=el(main,"div","fscene");scene.style.backgroundImage="url(assets/h22/visits.webp)";
+  scene=el(main,"div","fscene");scene.style.backgroundImage="url(assets/h22/visits.webp?v=0.38.29)";
   scene.style.backgroundPosition=(i%2?'100%':'0%')+' '+(i%4>1?'100%':'0%');
   tray=el(main,'div','ftray');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
  }
@@ -93,7 +93,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   switch(step){
   case 0:
    show(1,'صديقي مريض|Mein Freund ist krank|My friend is ill','غاب سامي عن المدرسة. سأسأل أهله مع أمّي عن وقت مناسب للزيارة. المس الهاتف.|Sami fehlt in der Schule. Tippe auf das Telefon. Mama und ich fragen nach einem Besuch.|Sami missed school. Tap the phone to ask his family with Mum if we can visit.');
-   tap(5,50,55,36,'call',()=>{bubble('سامي يحتاج إلى الراحة اليوم.|Sami braucht heute Ruhe.|Sami needs rest today.',50,19,88);done('سمعتُ جواب أهله.|Jetzt kenne ich die Antwort.|Now I know how he feels.')});break;
+   tap(5,50,51,43,'call',()=>{bubble('سامي يحتاج إلى الراحة اليوم.|Sami braucht heute Ruhe.|Sami needs rest today.',50,19,88);done('سمعتُ جواب أهله.|Jetzt kenne ich die Antwort.|Now I know how he feels.')});break;
   case 1:
    show(3,'الراحة أولاً|Ruhe geht vor|Rest comes first','اشتقتُ إليه، لكنّه نائم. ماذا أفعل؟|Ich vermisse ihn, aber er schläft. Was nun?|I miss him, but he’s asleep. What can I do?');
    choose('أُعدّ له بطاقة يقرؤها لاحقاً.|Ich bastle eine Karte für später.|Make a card he can read later.','أطلب أن يوقظوه لأراه.|Ich lasse ihn wecken.|Ask them to wake him.','يمكنني إسعاده من بعيد.|Auch von zu Hause kann ich ihm Freude machen.|I can cheer him up from home.','كيف أُفرحه من دون إيقاظه؟|Wie kann er weiterschlafen?|How can I let him sleep?');break;
@@ -114,7 +114,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    tap(2,50,51,43,'open',b=>{b.remove();note('شكراً! هل تزورني قليلاً؟|Danke! Kommst du kurz vorbei?|Thanks! Can you visit for a little while?',50,50);done('اتّفقت أمي مع أهله على زيارة قصيرة.|Mama hat einen kurzen Besuch vereinbart.|Mum arranged a short visit with his family.')});break;
   case 6:{
    show(0,'وصلنا معاً|Wir sind da|We’ve arrived','المس حلقة الباب لتطرق برفق.|Tippe auf den Ring, um leise anzuklopfen.|Tap the door knocker gently.');
-   const ring=layer(50,49,16,24,'knock','knock','',()=>{ring.disabled=true;sound('tap');animate(ring,[{scale:1},{scale:.72},{scale:1}],480,()=>{ring.remove();done('أنتظر عند الباب.|Ich warte an der Tür.|I wait at the door.')})});ring.setAttribute('aria-label',t('أطرق الباب|Anklopfen|Knock'));break}
+   const ring=layer(50,55,15,22,'knock','knock','',()=>{ring.disabled=true;sound('tap');animate(ring,[{scale:1},{scale:.72},{scale:1}],480,()=>{ring.remove();done('أنتظر عند الباب.|Ich warte an der Tür.|I wait at the door.')})});ring.setAttribute('aria-label',t('أطرق الباب|Anklopfen|Knock'));break}
   case 7:
    show(0,'أستأذن|Darf ich hinein?|May I come in?','سمعتُ «مَن بالباب؟». المس الفقاعة لتطلب الإذن.|„Wer ist da?“ Tippe auf die Sprechblase.|“Who’s there?” Tap the bubble to ask permission.');
    {const b=bubble('السلام عليكم، جئنا لزيارة سامي. هل ندخل؟|Salam! Wir besuchen Sami. Dürfen wir rein?|Salam! We’re here to see Sami. May we come in?',50,50,85,()=>{b.disabled=true;b.textContent=t('وعليكم السلام، تفضّلوا.|Wa alaikum salam, kommt herein!|Wa alaykum assalam, come in!');done('الآن ندخل.|Jetzt dürfen wir hinein.|Now we can enter.')},'ask')}break;
@@ -134,20 +134,20 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   case 11:
    show(2,'أسأله قبل أن أساعده|Erst fragen|Ask before helping','اختر سؤالاً واقرأ جواب سامي.|Wähle eine Frage und lies Samis Antwort.|Choose a question and read Sami’s reply.');
    for(const [i,s] of ['هل أقرّب لك شيئاً؟|Soll ich dir etwas reichen?|Can I bring you something?','هل تحبّ أن أقرأ لك؟|Soll ich dir vorlesen?|Would you like me to read to you?'].entries())action('offer'+i,s,()=>{
-    request=i;bubble(i?'نعم، أحضر كتاب القمر.|Ja, das Mondbuch bitte.|Yes, the moon book, please.':'المناديل، من فضلك.|Taschentücher, bitte.|Tissues, please.',48,16,84);done('سأتذكّر ما طلبه.|Ich merke mir seinen Wunsch.|I’ll remember what he asked for.')
+    request=i;bubble(i?'نعم، أحضر كتاب الطائرة الورقية.|Ja, das Buch mit dem Papierflieger bitte.|Yes, the paper plane book, please.':'المناديل، من فضلك.|Taschentücher, bitte.|Tissues, please.',48,16,84);done('سأتذكّر ما طلبه.|Ich merke mir seinen Wunsch.|I’ll remember what he asked for.')
    });break;
   case 12:{
    show(2,'ماذا طلب سامي؟|Was wollte Sami?|What did Sami ask for?','المس الغرض الذي طلبه.|Tippe auf den gewünschten Gegenstand.|Tap the item he wanted.');
    const choices=[0,1,5].map((k,i)=>icon(k,16+i*25,74,24,()=>{
-    if(k!==request)return tell(request?'تذكّر غلاف القمر.|Denk an den Mond.|Remember the moon cover.':'طلب علبة المناديل.|Er bat um Taschentücher.|He asked for tissues.');
-    choices.forEach(a=>a.disabled=true);choices.forEach((a,j)=>{if(j!==i)a.remove()});fly(choices[i],22,54,()=>done(request?'وجدتُ الكتاب.|Da ist das Buch.|I found the book.':'وجدتُ المناديل.|Da sind die Taschentücher.|I found the tissues.'))
+    if(k!==request)return tell(request?'ابحث عن الطائرة البرتقالية.|Suche den orangefarbenen Papierflieger.|Look for the orange paper plane.':'طلب علبة المناديل.|Er bat um Taschentücher.|He asked for tissues.');
+    choices.forEach(a=>a.disabled=true);choices.forEach((a,j)=>{if(j!==i)a.remove()});fly(choices[i],20,69,()=>done(request?'وجدتُ الكتاب.|Da ist das Buch.|I found the book.':'وجدتُ المناديل.|Da sind die Taschentücher.|I found the tissues.'))
    },'item'+k));break}
   case 13:
    show(2,request?'نقرأ معاً|Wir lesen zusammen|Reading together':'أقرّب المناديل|In Reichweite|Within reach',request?'اسحب الكتاب إلى الطاولة أو المسه واقرأ أول سطر.|Zieh das Buch zum Tisch oder tippe darauf. Lies die erste Zeile.|Drag the book to the table or tap it. Read the first line.':'اسحب العلبة إلى طرف الطاولة أو المسها.|Zieh die Box an den Tischrand oder tippe sie an.|Drag the box to the table edge or tap it.');
-   send(request,80,81,23,26,58,request?'«أطلّ القمر من خلف الغيمة، فأنار دربنا».|„Der Mond kam hinter der Wolke hervor und erhellte unseren Weg.“|“The moon came out from behind a cloud and lit our way.”':'الآن يستطيع سامي الوصول إليها.|Jetzt kommt Sami gut heran.|Now Sami can reach them.');break;
+   send(request,80,81,21,21,69,request?'«حلّقت طائرتي الورقية فوق الأزهار».|„Mein Papierflieger flog über die Blumen.“|“My paper plane flew over the flowers.”':'الآن يستطيع سامي الوصول إليها.|Jetzt kommt Sami gut heran.|Now Sami can reach them.');break;
   case 14:{
    show(2,'خصوصية صديقي|Samis Privatsphäre|Sami’s privacy','طلب زميل صورة لسامي وهو مريض. ماذا أفعل؟|Ein Kind aus der Klasse möchte ein Foto vom kranken Sami. Was tue ich?|A classmate wants a photo of Sami while he’s ill. What do I do?');
-   icon(5,19,55,26);
+   icon(5,18,53,28);
    choose('أترك الهاتف وأقترح أن نرسل له سلامنا.|Wir schicken lieber Grüße.|Put the phone away and send greetings instead.','أصوّره دون أن ينتبه.|Ich fotografiere ihn heimlich.|Take a photo without telling him.','أحفظ خصوصيّته.|Seine Privatsphäre bleibt geschützt.|I respected his privacy.','هو يثق بي. هل أحتاج إلى صورة؟|Er vertraut mir. Brauche ich ein Foto?|He trusts me. Do I need a photo?');break}
   case 15:{
    show(2,'ألاحظ ما تغيّر|Was hat sich verändert?|What changed?','المس كلام سامي وانتبه لما يطلبه.|Tippe auf Samis Worte. Was braucht er jetzt?|Tap Sami’s words. What does he need now?');

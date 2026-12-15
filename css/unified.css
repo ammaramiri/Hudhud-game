@@ -1,0 +1,45 @@
+#permission .pstage .hh-fist,.bathroom-clean-art img.hh-fist{position:absolute;inset:auto 0 0 auto;width:61%;height:auto;max-height:none;z-index:5;pointer-events:none;transform-origin:100% 100%;animation:hhRap .32s ease-in-out 2}
+#permission .pstage .hh-fist{width:53%;animation-delay:.1s}
+@keyframes hhRap{0%,100%{transform:translate(6%,7%) rotate(5deg)}44%{transform:translate(0,0) rotate(-3deg)}}
+#permission .pstage .pbg{transition:transform .19s ease-out}
+#permission .pstage .hh-sister-door,.hh-bath-leaf{position:absolute;pointer-events:none;transform-origin:0 50%;backface-visibility:hidden}
+#permission .pstage .hh-sister-door{left:34%;top:8%;width:39%;height:80%;background:url('../assets/h01/closed.webp') 56% 40%/257% 125%;border-radius:46% 46% 0 0 / 13% 13% 0 0;animation:openSis .8s ease-in-out forwards}
+@keyframes openSis{0%{transform:perspective(620px) rotateY(0)}94%{opacity:1}100%{transform:perspective(620px) rotateY(87deg);opacity:0}}
+.bathroom-clean-art{overflow:hidden;border-radius:1rem}
+.hh-bath-leaf{left:36.8%;top:7%;width:40.8%;height:83.8%;background:url('../assets/h14/door.webp') 62.4% 43%/245% 119%;transform:perspective(750px) rotateY(72deg);box-shadow:3px 1px 5px #4c240840;transition:transform .68s ease-in-out}
+.hh-bath-leaf.closing{transform:perspective(750px) rotateY(0deg)}
+@media(prefers-reduced-motion:reduce){#permission .pstage .hh-sister-door{display:none}#permission .pstage .hh-fist,.bathroom-clean-art img.hh-fist{animation:none}.hh-bath-leaf,#permission .pstage .pbg{transition:none}}
+#world-screen #world-view{background:linear-gradient(#ffefd3,#fff8eb 65%);isolation:isolate}
+#world-screen #world-stage.compact-map{overflow:hidden;left:0;top:0;direction:ltr}
+#world-screen #world-stage.compact-map #world-gate-hotspot{display:none!important}
+#world-screen #world-stage.compact-map>button[data-pin]:not([hidden]){
+ position:absolute!important;left:var(--pin-x)!important;top:var(--pin-y)!important;transform:translate(-50%,-50%)!important;
+ display:grid!important;place-items:center;min-height:0!important;min-width:0!important;max-width:none!important;width:var(--pin-size)!important;height:var(--pin-size)!important;
+ font-size:0!important;color:transparent!important;line-height:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+ background:#176c60!important;box-shadow:0 4px 10px #4e291653,inset 0 0 0 calc(var(--pin-size)*.073) #fff9e9!important;overflow:hidden
+}
+#world-screen #world-stage.compact-map>button[data-pin]>*,#world-screen #world-stage.compact-map>button[data-pin]:after{display:none!important}
+#world-screen #world-stage.compact-map>button[data-pin]:before{content:attr(data-pin)!important;position:static!important;display:block!important;transform:none!important;font:bold calc(var(--pin-size)*.55)/1 system-ui!important;color:white!important;background:none!important}
+#world-screen #world-stage.compact-map>button[data-pin].is-planned{background:#876742!important}
+#room-keys{box-sizing:border-box;position:absolute;bottom:0;display:grid;align-content:safe center;gap:7px;padding:8px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#room-keys button{display:flex;align-items:center;text-align:start;gap:7px;border-radius:14px;min-height:46px;padding:6px;border:1px solid #d5c6a9;color:#175d51;background:#fffcf4;box-shadow:0 2px #ddccab;font:700 clamp(14px,3.8vw,18px)/1.27 system-ui;overflow-wrap:anywhere;cursor:pointer}
+#room-keys b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#176c60;color:white;flex:none}
+#room-keys .future b{background:#876742}
+#room-keys .future{color:#736349;background:#f7ecd5}
+#room-keys button:active{background:#dcebd6}
+#hh-result{box-sizing:border-box;width:min(90vw,390px);max-height:93dvh;padding:28px 22px 24px;text-align:center;border:3px solid #e6c691;border-radius:28px;background:radial-gradient(ellipse at top,#ffedc5,#fff9eb 65%);color:#205845;font:700 19px/1.45 system-ui;box-shadow:0 12px 40px #33241655}
+#hh-result::backdrop{background:#29221799;backdrop-filter:blur(8px)}
+#hh-result .hh-seal{display:grid;place-items:center;font:bold 46px/1 system-ui;width:82px;height:82px;color:#fff8df;background:#217665;margin:auto;border:6px solid #efbc57;border-radius:50%;box-shadow:0 5px #bf8737}
+#hh-result h2{margin:18px 0 0;font-size:1.55em}
+#hh-result p{margin:3px auto 16px}
+#hh-result .hh-balance{margin:10px auto 18px;font-size:17px;background:#ffedc2;color:#704412;padding:7px 15px;border-radius:22px;width:fit-content}
+#hh-result button{display:block;width:100%;border:0;border-radius:16px;background:#217665;font:inherit;color:white;min-height:50px;padding:8px;cursor:pointer}
+#hh-result button+button{margin-top:8px;background:#ede8d5;color:#205845;font-size:16px}
+@media(prefers-reduced-motion:no-preference){#hh-result .hh-seal{animation:hhAward .46s ease-out}@keyframes hhAward{0%{scale:.68;rotate:-15deg}70%{scale:1.1}100%{scale:1}}}
+#world-screen #world-stage.compact-map #world-avatar{width:94px;height:141px;transform-origin:50% 93%}
+#world-screen #world-stage.compact-map>button[data-pin].over-player{opacity:.22}
+#room-keys button:focus-visible{outline:3px solid #ba5b20;outline-offset:1px}
+.bathroom-clean-art .bathroom-clean-target{z-index:3}
+#world-screen #world-stage.compact-map>button[data-pin][hidden]{display:none!important}
+#world-screen #world-view{touch-action:pan-y}
+#world-screen #world-stage.compact-map{touch-action:none}

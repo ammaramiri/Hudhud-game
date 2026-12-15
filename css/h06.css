@@ -7,26 +7,21 @@
 .meal06 .remind{color:#914518}
 .meal06 summary{cursor:pointer;color:#196355;text-decoration:underline}
 .meal06 .meal-board>:is(img,button,bdi){position:absolute;transform:translate(-50%,-50%)}
-.meal06 .meal-rice{width:60%;left:49%;top:60%;filter:drop-shadow(0 5px 3px #63381342)}
-.meal06 .meal-water{width:26%;top:59%;left:85%}
 .meal06 .meal-pair{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:2%;gap:2%;background:#fff1d38f}
 .meal06 .meal-pair button{padding:4px;overflow:hidden;font-size:clamp(15px,5cqw,20px)}
 .meal06 .meal-pair img{border-radius:10px;margin-bottom:4px}
 .meal06 .mirror{transform:scaleX(-1)}
 .meal06 .meal-hand{width:57%;left:76%;top:78%}
 .meal06 .meal-example{left:50%;top:50%;width:79%;border:5px solid white;border-radius:20px}
-.meal06 .meal-inset{width:42%;left:24%;top:25%;border:3px solid white;border-radius:50%}
-.meal06 .meal-counter{top:73%;left:24%;background:#fff8e6;border-radius:30px;font-size:clamp(16px,6cqw,24px);padding:4px 12px}
 .meal06 button.meal-hit,.meal06 button.meal-move{background:transparent;padding:0;border:0;min-height:0;touch-action:none}
-.meal06 .meal-hit{left:49%;width:55%;height:25%;border-radius:40%}
-.meal06 .meal-hit.near{top:72.5%}
-.meal06 .meal-hit.far{top:47.5%}
+.meal06 .meal-hit{left:45%;width:70%;height:21%;border-radius:18%}
+.meal06 .meal-hit.near{top:74.5%}
+.meal06 .meal-hit.far{top:53.5%}
 .meal06 .meal-show .meal-hit{box-shadow:inset 0 0 0 3px #fff7db}
 .meal06 .meal-move{cursor:grab;filter:drop-shadow(0 5px 3px #5c371943);transition:top .28s,left .28s;z-index:2}
 .meal06 .meal-move.dragging{transition:none;cursor:grabbing}
 .meal06 .meal-move:disabled{opacity:1}
 .meal06 .meal-spoon{width:32%}
-.meal06 .meal-glass{width:42%}
 @media(prefers-reduced-motion:no-preference){
  .meal06 .meal-hand{animation:meal-take .55s ease-out}
  @keyframes meal-take{from{left:114%;top:113%}}
@@ -36,3 +31,10 @@
  .meal06 section{font-size:15px;overflow:auto;align-content:safe center}
  .meal06 .meal-options button{min-height:38px}
 }
+
+.meal06 .meal-board>button.sip-photo{inset:0;transform:none;width:100%;height:100%;padding:0;border:0;background:transparent;opacity:1;touch-action:manipulation;outline-offset:-5px}
+.meal06 .sip-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meal06 .sip-photo img:last-child{opacity:0}
+.meal06 .sip-photo.drinking img:last-child{opacity:1}
+.meal06 .sip-action{touch-action:manipulation}
+@media(prefers-reduced-motion:no-preference){.meal06 .sip-photo img:last-child{transition:opacity .12s}}

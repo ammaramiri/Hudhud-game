@@ -324,8 +324,69 @@ function setScene(next,point,arrivalNode=null){
  }
 }
 function nearestForScene(point){return nearest(point).p;}
-function resize(){if(!active)return;scale=Math.max($('world-view').clientWidth/1536,$('world-view').clientHeight/1024,scene==='hallway'?Math.min(.78,innerHeight/880):(scene==='knowledge'||scene==='quran')?.70:innerWidth<760?.78:.85);renderCamera(true);}
-function renderCamera(snap=false){const w=$('world-view').clientWidth,h=$('world-view').clientHeight,maxX=Math.max(0,1536-w/scale),maxY=Math.max(0,1024-h/scale);if(following){let x=clamp(pos[0]-w/scale*.5,0,maxX),y=clamp(pos[1]-h/scale*.57,0,maxY);camera.x=snap?x:camera.x+(x-camera.x)*.13;camera.y=snap?y:camera.y+(y-camera.y)*.13;}camera.x=clamp(camera.x,0,maxX);camera.y=clamp(camera.y,0,maxY);$('world-stage').style.transform=`translate(${-camera.x*scale}px,${-camera.y*scale}px) scale(${scale})`;$('world-avatar').style.left=pos[0]+'px';$('world-avatar').style.top=pos[1]+'px';$('world-avatar').style.transform=`translate(-50%,-93%) scale(${navigation.depthScale(scene,pos[1])})`;renderOcclusion();}
+let offsetX=0,offsetY=0,frameW=0,frameH=0,deck,pins=[];
+function resize(){
+ if(!active)return;
+ const view=$('world-view'),w=view.clientWidth,h=view.clientHeight;
+ if(!w||!h)return;
+ if(!deck){
+  deck=document.createElement('div');deck.id='room-keys';view.append(deck);
+  for(const event of ['pointerdown','pointermove','pointerup','pointercancel'])deck.addEventListener(event,e=>e.stopPropagation());
+ }
+ const stage=$('world-stage');
+ const markers=[...stage.querySelectorAll('button:not([hidden])')].filter(b=>b!==gateHotspot&&b.id!=='world-hotspot');
+ deck.replaceChildren();deck.dir=lang==='ar'?'rtl':'ltr';
+ const wide=w/h>1.25,cols=wide?1:w<580?2:3;
+ deck.className=wide?'beside':'below';
+ const count=markers.length;
+ let rail=wide?Math.min(w*.38,Math.max(205,w-h*1.5)):0;
+ let bottom=wide?0:Math.min(h*.5,Math.ceil(count/cols)*59+16);
+ frameW=w-rail;frameH=h-bottom;
+ scale=Math.min(frameW/1536,frameH/1024);
+ const mw=1536*scale,mh=1024*scale;
+ offsetX=(frameW-mw)/2+(wide&&lang==='ar'?rail:0);
+ offsetY=wide?(h-mh)/2:Math.max(0,(frameH-mh)*.48);
+ Object.assign(deck.style,{width:(wide?rail:w)+'px',height:(wide?h:h-offsetY-mh)+'px',left:(wide&&lang!=='ar'?w-rail:0)+'px',gridTemplateColumns:'repeat('+cols+',minmax(0,1fr))'});
+ stage.classList.add('compact-map');
+ pins=[];const used=[],diam=Math.min(32,Math.max(22,mw*.075));
+ const pinAnchor={home:{h1:[768,713],h2:[361,257],h3:[846,216],h4:[1260,209],h5:[315,649],h6:[1240,623]},kitchen:{h06:[835,555],h07:[1371,501]},bathroom:{h14:[1160,345],h15:[1325,671],h16:[770,373]}};
+ markers.forEach((b,i)=>{
+  const key=b.dataset.stage||b.dataset.region;
+  const point=pinAnchor[scene]?.[key]||[parseFloat(b.style.left)||768,(parseFloat(b.style.top)||512)-80];
+  const label=b.getAttribute('aria-label')||b.textContent.trim()||b.title;
+  const n=(i+1).toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
+  const x=clamp(point[0]*scale,diam*.6,mw-diam*.6),y=clamp(point[1]*scale,diam*.6,mh-diam*.6);
+  let best=[x,y],score=Infinity;
+  for(let ix=-4;ix<=4;ix++)for(let iy=-4;iy<=4;iy++){
+   const X=x+ix*(diam+4),Y=y+iy*(diam+4),cost=ix*ix+iy*iy;
+   if(cost>=score||X<diam/2||Y<diam/2||X>mw-diam/2||Y>mh-diam/2||used.some(([a,c])=>Math.hypot(X-a,Y-c)<diam+2))continue;
+   score=cost;best=[X,Y]
+  }
+  used.push(best);pins.push({b,x:best[0],y:best[1],diam});
+  b.dataset.pin=n;b.style.setProperty('--pin-x',best[0]/scale+'px');b.style.setProperty('--pin-y',best[1]/scale+'px');
+  b.style.setProperty('--pin-size',diam/scale+'px');
+  const link=document.createElement('button');link.type='button';link.className=b.classList.contains('is-planned')?'future':'';
+  const badge=document.createElement('b');badge.textContent=n;
+  const name=document.createElement('span');name.textContent=b.firstChild?.nodeType===3&&b.firstChild.textContent.trim()?b.firstChild.textContent:label;
+  if(window.HUDHUDProgress?.isCompleted(key)&&!name.textContent.includes('✓'))name.textContent+=' ✓';
+  link.append(badge,name);link.onclick=()=>b.click();deck.append(link);
+ });
+ renderCamera(true)
+}
+function renderCamera(snap=false){
+ camera.x=camera.y=0;
+ $('world-stage').style.transform=`translate(${offsetX}px,${offsetY}px) scale(${scale})`;
+ const avatar=$('world-avatar');
+ avatar.style.left=pos[0]+'px';avatar.style.top=pos[1]+'px';
+ const size=clamp(Math.min(frameW,frameH*1.5)*.165,48,107);
+ const height=size*navigation.depthScale(scene,pos[1]);
+ for(const dot of pins){
+  const near=Math.abs(dot.x-pos[0]*scale)<height*.26+dot.diam/2&&dot.y>=pos[1]*scale-height-dot.diam/2&&dot.y<=pos[1]*scale+dot.diam/2;
+  if(dot.near!==near){dot.near=near;dot.b.classList.toggle('over-player',near)}
+ }
+ avatar.style.transform=`translate(-50%,-93%) scale(${size*navigation.depthScale(scene,pos[1])/(141*scale)})`;
+ renderOcclusion();
+}
 function faceMovement(dx,dy){
  if(Math.abs(dx)+Math.abs(dy)<.001)return;
  const horizontal=dx<0?'left':'right',vertical=dy<0?'back':'front';
@@ -432,7 +493,7 @@ function updateLabels(){
  badge.textContent=mosqueNames[lang].wuduStart;
  b.prepend(badge);
 }}
-if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='mosque'?t().world:mosqueNames[lang].mosque;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang);}
+if(mosqueKeys[scene]){$('world-title').textContent=mosqueNames[lang][scene];$('world-return').hidden=false;$('world-return').textContent=scene==='mosque'?t().world:mosqueNames[lang].mosque;$('world-return').setAttribute('aria-label',$('world-return').textContent);gateHotspot.hidden=false;gateHotspot.style.left=Math.max(130,maps[scene].nodes.gate[0])+'px';gateHotspot.style.top=(maps[scene].nodes.gate[1]-15)+'px';gateHotspot.textContent=$('world-return').textContent;if(scene==='cooperation'){gateHotspot.style.left='160px';gateHotspot.style.top='575px';gateHotspot.textContent='← '+({ar:'الخروج إلى ساحة الألعاب',en:'Exit to playground',de:'Zum Spielplatz'}[lang]);}}updateContext();updateChallengeBadges();window.HUDHUDProgress?.render(scene,lang);resize()}
 function nearbyPlace(){
 if(scene==='world'&&!route.length&&distance(pos,maps.world.nodes.play)<80)return 'play';
 if(scene==='world'&&!route.length&&distance(pos,maps.world.nodes.school)<75)return 'school';
@@ -483,7 +544,7 @@ function applyWardrobe(){
 }
 window.addEventListener('hudhud:wardrobe-change',applyWardrobe);
 window.addEventListener('hudhud:completion',()=>{
- if(active){window.HUDHUDProgress.render(scene,lang);if(inLibrary(scene))window.HUDHUDLibrary.update(scene,lang,homeNames[lang],travel)}
+ if(active){window.HUDHUDProgress.render(scene,lang);resize();if(inLibrary(scene))window.HUDHUDLibrary.update(scene,lang,homeNames[lang],travel)}
 });
 window.addEventListener('hudhud:rename',e=>{if(profile)profile.name=e.detail.name;});
 for(const id of ['bird','sky'])window.addEventListener('hudhud:'+id+'-progress',()=>window.HUDHUDProgress?.mark(id));
@@ -507,7 +568,13 @@ document.querySelectorAll('[data-world-lang]').forEach(b=>b.onclick=()=>{
 });
 $('world-sound').onclick=()=>{muted=!muted;document.querySelector('#mute').click();updateLabels();if(!muted)ping();};
 $('world-home').onclick=()=>{save();active=false;sceneRequest++;route=[];onArrival=null;$('world-settings').close();$('world-screen').hidden=true;document.body.classList.remove('world-active');document.body.classList.add('opening-active');$('opening-screen').hidden=false;$('game-shell').hidden=true;document.querySelector('[data-opening-lang="'+lang+'"]').click();window.scrollTo(0,0);};
-const view=$('world-view');view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,moved:false};view.setPointerCapture(e.pointerId);});view.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9)drag.moved=true;if(drag.moved){following=false;camera.x=drag.cx-(e.clientX-drag.x)/scale;camera.y=drag.cy-(e.clientY-drag.y)/scale;renderCamera();}});view.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved){const bounds=view.getBoundingClientRect(),p=[camera.x+(e.clientX-bounds.left)/scale,camera.y+(e.clientY-bounds.top)/scale],n=nearest(p);if(n&&n.d<=28)move(n.p);}drag=null;});view.addEventListener('pointercancel',()=>drag=null);
+if(window.MutationObserver){
+ const observeSpots=new MutationObserver(records=>{
+  if(active&&records.some(r=>r.target.dataset?.neighborhood||[...r.addedNodes,...r.removedNodes].some(n=>n.dataset?.neighborhood)))resize();
+ });
+ observeSpots.observe($('world-stage'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-label']});
+}
+const view=$('world-view');view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y,moved:false};view.setPointerCapture(e.pointerId);});view.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9)drag.moved=true;if(drag.moved){following=false;camera.x=drag.cx-(e.clientX-drag.x)/scale;camera.y=drag.cy-(e.clientY-drag.y)/scale;renderCamera();}});view.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved){const bounds=view.getBoundingClientRect(),p=[(e.clientX-bounds.left-offsetX)/scale,(e.clientY-bounds.top-offsetY)/scale],n=nearest(p);if(n&&n.d<=Math.max(28,16/scale))move(n.p);}drag=null;});view.addEventListener('pointercancel',()=>drag=null);
 view.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const dx=e.key==='ArrowLeft'?-80:e.key==='ArrowRight'?80:0,dy=e.key==='ArrowUp'?-80:e.key==='ArrowDown'?80:0;move([pos[0]+dx,pos[1]+dy]);}});
 const discoveryText={
  ar:{title:'من بذرة إلى زهرة',actions:['المس البذرة','المس النبتة','لنكتشف المزيد'],states:['بذرة','نبتة صغيرة','زهرة'],loading:'لحظة…',failed:'أعد المحاولة'},

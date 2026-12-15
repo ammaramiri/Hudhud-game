@@ -9,7 +9,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  let timer,route,fresh,apart;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
- const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src=(k==='train'?'assets/parents/':k==='cloth'?'assets/h07/':'assets/h19/')+k+'.webp';return a};
+ const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src=(k==='train'?'assets/parents/':k==='cloth'?'assets/h07/':'assets/h19/')+k+'.webp'+(['car','beam','cube','roof'].includes(k)?'?v=0.38.31':'');return a};
  const d=active=el(document.body,'dialog');d.id='mend19';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
  const head=el(d,'div','fhead'),btn=(p,c,s,fn)=>{const b=el(p,'button',c,s);b.type='button';b.onclick=()=>{if(!busy&&d.open)fn()};return b};
  const leave=()=>d.close();
@@ -108,8 +108,8 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    wait(830,()=>ready(back?'عاد الدور إلى أخي.|Mein Bruder ist wieder dran.|It’s my brother’s turn again.':'وصلت السيارة إليّ!|Jetzt habe ich das Auto!|The car reached me!'))
   })
  }
- const tower=[['beam',50,80,30,20],['cube',50,59,15.2,22.5],['roof',50,37,21,24]];
- const fallen=[['beam',32,80,30,20],['cube',59,81,15.2,22.5],['roof',79,69,21,24]];
+ const tower=[['beam',50,82,22,17],['cube',50,65,12.5,19],['roof',50,49.5,17,14.5]];
+ const fallen=[['beam',53,82,22,17],['cube',32,80,12.5,19],['roof',77,77,17,14.5]];
  function pile(parts){return parts.map(a=>item(...a))}
  function build(){
   let stage=0,target;
@@ -121,9 +121,9 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(k!==tower[stage][0]){pop(b);say(prompts[stage]);return}
    move(b,target,()=>{b.remove();target.remove();sound('place');pop(item(...tower[stage++]));if(stage===1&&!apart){
       say('أخي يضع المكعب، وأنا أضع السقف.|Mein Bruder setzt den Würfel auf. Ich lege das Dach darauf.|My brother adds the cube. I’ll add the roof.');
-      const cube=item('cube',81,76,15.2,22.5);
-      if(!reduced)cube.animate([{left:'81%',top:'76%'},{left:'64%',top:'34%'},{left:'50%',top:'59%'}],{duration:790,fill:'forwards'});
-      else place(cube,50,59,15.2,22.5);
+      const cube=item('cube',81,76,...tower[1].slice(3));
+      if(!reduced)cube.animate([{left:'81%',top:'76%'},{left:'64%',top:'34%'},{left:'50%',top:tower[1][2]+'%'}],{duration:790,fill:'forwards'});
+      else place(cube,...tower[1].slice(1));
       wait(920,()=>{stage++;slot();bind()});
      }else if(stage<3){slot();bind()}else ready('عاد البرج من جديد!|Der Turm steht wieder!|The tower is back up!')})
   })}
@@ -171,27 +171,34 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
       const strip=item(null,50,94,34,4,null,'sand');if(!reduced)strip.animate([{scale:'1 1'},{scale:'0 1'}],{duration:1900,fill:'forwards'});
       wait(1900,()=>{strip.remove();ready('انتهى دور أخي. الآن دوري.|Jetzt bin ich dran.|My turn now.')})
      }),'clock',L.clock)
-    }else if(route===1){item('cube',50,29,13,19);deliver('roof',[55,79,21,24],[50,12,16,17],'نرسل السيارة من بيت إلى بيت.|Wir schicken das Auto von Haus zu Haus.|Let’s send the car from house to house.')}
+    }else if(route===1){item('cube',50,29,13,19);deliver('roof',[55,79,21,24],[50,13.2,16,14],'نرسل السيارة من بيت إلى بيت.|Wir schicken das Auto von Haus zu Haus.|Let’s send the car from house to house.')}
     else deliver('train',[80,23,20,25],[18,23,20,25],'أعطيتُ أخي القطار برضاه.|Wir haben den Tausch vereinbart.|We agreed to trade toys.');break}
    case 3:case 4:{
     const back=step===4;
     show('road',back?['أحفظ دوري ودوره|Wir wechseln uns ab|We take turns','نعيد السيارة معاً|Zurück geht’s|Back we go','انتهى التبادل|Wir tauschen zurück|We swap back'][route]:'دوري الآن|Jetzt bin ich dran|My turn',back?'أُعيد السيارة لأخي. اسحبها أو المسها.|Bring das Auto zurück. Ziehen oder antippen.|Drag or tap the car to return it.':'حرّك السيارة نحوي بالسحب أو اللمس.|Zieh das Auto zu mir oder tippe es an.|Drag the car to me or tap it.');
-    if(route===1){item('cube',50,29,13,19);item('roof',50,12,16,17)}
+    if(route===1){item('cube',50,29,13,19);item('roof',50,13.2,16,14)}
     if(route===2)item('train',18,23,20,25,null,'swapTrain');
     if(route===0)item('clock',50,77,15,30);
     run(back);break}
    case 5:{
     show('rug','بنيتُ برجاً|Mein Turm|My tower','دفع أخي السيارة نحو البرج. المس السيارة لترى ما حدث.|Mein Bruder hat das Auto angestoßen. Tippe darauf.|My brother pushed the car. Tap it to see what happened.');
-    const blocks=pile(tower),car=tag(item('car',13,82,23,20,()=>{
-     car.disabled=true;car.style.left='29%';wait(520,()=>{
-      sound('place');car.style.left='16%';
+    const blocks=pile(tower),car=tag(item('car',13,84,17,13,()=>{
+     car.disabled=true;car.style.left='31%';wait(500,()=>{
+      sound('place');car.style.left='14%';
       blocks.forEach((b,i)=>{const [,x,y,w,h]=fallen[i];place(b,x,y,w,h);
-       if(!reduced)b.animate([{left:'50%',top:tower[i][2]+'%'},{left:x+'%',top:y+'%',rotate:(i===2?360:0)+'deg'}],{duration:550+i*115,easing:'ease-in'})});
+       if(!reduced){
+        const end={left:x+'%',top:y+'%',rotate:'0deg'};
+        const frames=i===0?[{left:'50%'},{left:x+'%'}]:[
+         {left:'50%',top:tower[i][2]+'%',rotate:'0deg'},
+         {left:(50+x)/2+'%',top:(tower[i][2]-5)+'%',rotate:(i===1?-30:35)+'deg',offset:.33},
+         {...end,offset:.77},{...end,top:(y-2)+'%',rotate:(i===1?4:-5)+'deg',offset:.89},end];
+        b.animate(frames,{duration:[220,610,755][i],easing:'ease-in-out'})
+       }});
       wait(800,()=>ready('سقط برجي. أشعر بالغضب!|Mein Turm ist umgefallen. Ich bin wütend!|My tower fell. I feel angry!'))
      })
     }),'bump',L.car);break}
    case 6:
-    show('rug','أتوقّف قبل أن أردّ|Erst mal Abstand|I pause before replying','المس الدائرة لأبتعد عن البرج قليلاً.|Tippe auf den Kreis für etwas Abstand.|Tap the circle to step away.');pile(fallen);walk([46,99,44],[[18,65,33]]);break;
+    show('rug','أتوقّف قبل أن أردّ|Erst mal Abstand|I pause before replying','المس الدائرة لأبتعد عن البرج قليلاً.|Tippe auf den Kreis für etwas Abstand.|Tap the circle to step away.');pile(fallen);walk([15,97,40],[[18,65,33]]);break;
    case 7:{
     show('calm','أستعيذ بالله|Ich suche Schutz bei Allah|I seek refuge in Allah','أقول بهدوء، ثم آخذ وقتي.|Ich spreche in Ruhe und lasse mir Zeit.|I say these words and take my time.');
     el(tray,'div','verse','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ').lang='ar';

@@ -17,7 +17,7 @@ window.addEventListener('storage',event=>{
 });
 function save(){try{localStorage.setItem(KEY,JSON.stringify(earned))}catch{}}
 const completed=id=>earned[id] || (id==='stopBullying'&&earned.s17) || (id==='honestTrade'&&earned.q04&&earned.q05&&earned.q06) || (id==='m30'&&earned.m29);
-function mark(id,quiet=false){if(completed(id))return;if((id==='m30'&&earned.m29)||(id==='m29'&&earned.m30))return;if(earned[id])return;Object.assign(earned,readEarned());if(earned[id]||(id==="m30"&&earned.m29)||(id==="m29"&&earned.m30))return;earned[id]=true;save();window.dispatchEvent(new CustomEvent('hudhud:completion',{detail:{id,quiet}}));}
+function mark(id,quiet=false){if(!quiet)window.HUDHUDFinish?.(id);if(completed(id))return;if((id==='m30'&&earned.m29)||(id==='m29'&&earned.m30))return;if(earned[id])return;Object.assign(earned,readEarned());if(earned[id]||(id==="m30"&&earned.m29)||(id==="m29"&&earned.m30))return;earned[id]=true;save();window.dispatchEvent(new CustomEvent('hudhud:completion',{detail:{id,quiet}}));}
 function importOld(){
  for(const [id,key] of [['h10','hudhud-wake-v1'],['h11','hudhud-h11-v2']]){
   try{if(JSON.parse(localStorage.getItem(key))?.complete)mark(id,true)}catch{}

@@ -62,6 +62,7 @@
     function advance() {
       if(step===art.length) {
         // Optional extension of M04, with no second reward.
+        window.HUDHUDFinish?.('m31');
         dialog.close();
         return;
       }

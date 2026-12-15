@@ -3,7 +3,7 @@
 'use strict';
 const base=new URL('../assets/h06/',document.currentScript.src).href;
 const src=n=>base+n+'.webp';
-const names=['breakfast','garden','soup','finished','rice','spoon','bite','glass','hand'];
+const names=['breakfast','garden','soup','finished','rice-table','spoon','bite','hand'];
 const texts={
 ar:[
 'آداب الطعام والشراب','تحدّي المائدة','إلى المطبخ','أكمل','من جديد','جرّب التحدّي','أحسنت!','أغسل يديّ قبل الطعام.','ماذا أقول قبل أول لقمة؟','أبدأ بذكر اسم الله.','أبدأ بصمت','أسمّي بعد الأكل',
@@ -72,10 +72,8 @@ function open(o={}){
   const next=button(t[3],()=>{if(!ready||stamp!==version)return;step++;if(step<sequence.length)o.record?.(step,false);render()},'share-next');
   next.hidden=true;msg.setAttribute('role','status');h.tabIndex=-1;
   scene.dir='ltr';frame.append(scene);side.append(h,opts,msg,next);main.replaceChildren(frame,side);
-  const bg=i===1||i===5?'soup':end||i===8?'finished':challenge?'garden':'breakfast';
+  const bg=[0,2,3,4].includes(i)?'rice-table':i===1||i===5?'soup':end||i===8?'finished':challenge?'garden':'breakfast';
   scene.style.backgroundImage='url("'+src(bg)+'")';
-  if([0,2,3,4].includes(i))scene.append(art('rice','meal-rice'));
-  if(i===0)scene.append(art('glass','meal-water'));
   function pose(p,img=node('img','meal-pose')){
    img.alt='';const url=src('drink-'+who+'-'+p);
    if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,url,who);else img.src=url;
@@ -156,39 +154,50 @@ function open(o={}){
    h.textContent=t[challenge?61:21];if(!challenge)msg.textContent=t[22];
    function bite(){
     if(ready)return;
-    spoon.img.src=src('bite');spoon.move(57,73);sound('scoop');pass(23);
+    spoon.img.src=src('bite');spoon.move(55,74);sound('scoop');pass(23);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)spoon.b.animate?.([{transform:'translate(-50%,-50%)'},{transform:'translate(-20%,0) scale(1.3)'}],{duration:720,fill:'forwards'});
    }
    for(const near of [false,true]){
     const hit=button('',near?bite:()=>hint(23),'meal-hit '+(near?'near':'far'));
     hit.setAttribute('aria-label',t[near?24:25]);scene.append(hit);
    }
-   const spoon=movable('spoon',t[21],83,84,(x,y)=>x>=21&&x<=82&&y>=60&&y<=88?bite():hint(23),()=>{msg.textContent=t[22];scene.classList.add('meal-show')});
+   const spoon=movable('spoon',t[21],83,84,(x,y)=>x>=10&&x<=80&&y>=64&&y<=85?bite():hint(23),()=>{msg.textContent=t[22];scene.classList.add('meal-show')});
   }
   if(i===7){
-   h.textContent=t[challenge?59:40];
-   const example=pose('pause'),counter=node('bdi','meal-counter','0 / 3');
-   example.className='meal-inset';scene.append(example,counter);
-   let until=0;
-   function toggle(){
-    if(ready||Date.now()<until)return;
-    raised=!raised;until=Date.now()+(raised?320:780);
-    cup.move(66,raised?24:77);pose(raised?'seated':'pause',example);
-    if(raised){sips++;sound('sip');counter.textContent=sips+' / 3'}
-    else sound(sips===3?'place':'pause');
-    if(!raised&&sips===3){cup.b.disabled=true;pass(46);return}
-    const instruction=t[raised?(sips===3?43:42):41];
-    cup.b.setAttribute('aria-label',instruction);
-    msg.textContent=raised?instruction:t[44]+' '+instruction;
+   h.textContent=t[40];
+   const prompts={
+    ar:['آخذ الرشفة الأولى','آخذ الرشفة الثانية','آخذ الرشفة الثالثة'],
+    de:['Erster Schluck','Zweiter Schluck','Dritter Schluck'],
+    en:['Take the first sip','Take the second sip','Take the third sip']
+   }[lang];
+   const rest=pose('pause'),drink=pose('seated');
+   const photo=button('',sip,'sip-photo'),control=button(prompts[0],sip,'share-next sip-action');
+   photo.setAttribute('aria-label',prompts[0]);
+   photo.append(rest,drink);scene.append(photo);opts.append(control);
+   function sip(){
+    if(raised||ready||stamp!==version||sips>=3)return;
+    raised=true;sips++;sound('sip');
+    photo.disabled=control.disabled=true;
+    photo.classList.add('drinking');
+    setTimeout(()=>{
+     if(stamp!==version||closed)return;
+     photo.classList.remove('drinking');sound('pause');
+     msg.textContent=t[44];
+     setTimeout(()=>{
+      if(stamp!==version||closed)return;
+      raised=false;
+      if(sips===3){pass(46);return}
+      photo.disabled=control.disabled=false;
+      control.textContent=prompts[sips];photo.setAttribute('aria-label',prompts[sips]);
+     },420);
+    },680);
    }
-   const cup=movable('glass',t[41],66,77,(x,y,dy)=>{if((raised?dy:-dy)>12)toggle();else hint(raised?sips===3?43:42:41)},toggle);
-   msg.textContent=challenge?t[45]:t[41]+'. '+t[45];
   }
   if(end){
    h.textContent=t[challenge?53:52];msg.textContent=t[54];
    if(!completed){
     completed=true;
-    if(challenge)saved=o.record?.(0,true)!==false;
+    if(challenge)window.HUDHUDFinish?.('h06');if(challenge)saved=o.record?.(0,true)!==false;
     else{
      try{localStorage.setItem('hudhud-h06-v1',JSON.stringify({completed:true,date:new Date().toISOString()}))}catch{saved=false}
      o.onComplete?.();

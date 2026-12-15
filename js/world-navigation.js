@@ -103,14 +103,19 @@ layouts.market.nodes.wealthZakat=[770,685];
 layouts.market.edges=layouts.market.edges.filter(([a,b])=>a!=='entry'||b!=='center');
 layouts.market.edges.push(['entry','wealthZakat'],['wealthZakat','center']);
 function configure(maps){for(const[name,map]of Object.entries(maps)){if(!layouts[name])throw Error('Missing navigation layout: '+name);Object.assign(map,layouts[name]);for(const[a,b]of map.edges)if(!map.nodes[a]||!map.nodes[b]||dist(map.nodes[a],map.nodes[b])<.01)throw Error('Invalid floor lane: '+name);}}
+// Keep feet on the open floor above the guest wall and inside the kitchen jamb.
+Object.assign(layouts.home.nodes,{cross:[770,410],kitchenFront:[643,413],h2:[564,391],bedFront:[901,399],h3:[900,366],washFront:[1130,379],h4:[1168,368],h5:[484,652],h6:[1110,693]});
+Object.assign(layouts.kitchen.nodes,{entry:[1368,861],frontRight:[1174,891],frontLeft:[539,891],prepTurn:[533,804],leftLane:[509,698],back:[855,419],h07:[1210,607],rightLane:[1186,754]});
+layouts.kitchen.nodes.jamb=[1355,771];
+layouts.kitchen.nodes.pass=[1240,768];
+layouts.kitchen.edges=layouts.kitchen.edges.filter(([a,b])=>a!=='entry'||b!=='frontRight');
+layouts.kitchen.edges.push(['entry','jamb'],['jamb','pass'],['pass','rightLane']);
+layouts.bedroom.nodes.h11=[570,686];
+layouts.knowledge.nodes.leftFront=[419,782];
+masks.home.push({id:'guest-back',line:[[1018,481],[1500,481]],d:'M1018 438 Q1028 425 1050 425 L1309 425 L1333 405 L1490 405 L1490 476 L1056 476 Z'});
 function depthScale(scene,y){
- if(scene==='bathroom')return .58+Math.max(0,Math.min(1,(y-550)/430))*.88;
  const depth=Math.max(0,Math.min(1,y/1024));
- const base=scene==='world'?.40+.35*depth:.48+.44*depth;
- // Interior artwork uses a closer camera than the outdoor hubs.
- // Scale around the existing feet anchor so paths and occlusion stay aligned.
- const roomScale=scene==='cooperation'?1.2:scene==='classroom'?1.7:scene==='school'?1.35:scene==='giving'?1.35:scene==='market'?1.1:scene==='home'?1.55:scene==='guests'?1.8:scene==='family'?1.83:scene==='hallway'?1.86:scene==='kitchen'?1.9:['quran','knowledge','faith','inquiry','stories'].includes(scene)?1.78:scene==='library'?1.25:scene==='seasons'?1.65:1;
- return base*roomScale;
+ return scene==='world'?.40+.35*depth:.48+.44*depth;
 }
 window.HUDHUDNavigation={version:2,layouts,masks,nearest,path,behind,configure,depthScale};
 })();

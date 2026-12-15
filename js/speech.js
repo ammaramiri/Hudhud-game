@@ -36,6 +36,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   el(main,'h2','',t(title));hint=el(main,'div','fhint',t(line));hint.setAttribute('role','status');
   scene=el(main,'div','fscene');scene.style.backgroundImage='url("assets/speech/'+(i<4?'talk':'trust')+'.webp")';
   scene.style.backgroundPosition=(i%2?'100%':'0%')+' '+(i%4>1?'100%':'0%');
+  if([4,5,6].includes(step)){
+   scene.style.backgroundImage='url("assets/speech/friends.webp")';
+   scene.style.backgroundPosition=step===4?'0% 0%':step===5?'100% 100%':'100% 0%';
+  }
   tray=el(main,'div','ftray');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
  }
  function layer(x,y,w,h,cls,id,txt,fn){
@@ -46,7 +50,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   return layer(x,y,w,1,'speech '+cls,id,t(s),fn)
  }
  function icon(k,x,y,w,fn,id='item'){
-  const b=layer(x,y,w,w*1.5,'parcel',id,'',fn);if(fn)b.setAttribute('aria-label',t(names[k]));
+  const b=layer(x,y,w,w*1.5,'parcel',id,'',fn);b.dataset.art=k;if(fn)b.setAttribute('aria-label',t(names[k]));
   const a=el(b,'span','sprite');a.style.backgroundPosition=(k%3*50)+'% '+(k<3?'0%':'100%');return b
  }
  function animate(b,frames,ms,after){
@@ -82,12 +86,18 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   fly(b,67,25,()=>{sound('turn');after(b)},760)
  }
  function phrase(parts,msg){
-  const live=bubble('…|…|…',50,27,84);let n=0;
+  const live=bubble('…|…|…',50,step===19?19:22,89);let n=0;
   [1,2,0].forEach(i=>{
    const b=action('part'+i,parts[i],()=>{
     if(n!==i){tell('جرّب بداية أخرى للجملة.|Welcher Teil kommt jetzt?|Which part comes next?');return}
     feedback.textContent='';b.remove();live.textContent=parts.slice(0,++n).map(t).join(' ');
-    if(n===3)done(msg)
+    if(n===3){
+     if(step===6){
+      scene.style.backgroundPosition='0% 100%';
+      if(!reduced)live.animate([{opacity:.25},{opacity:1}],{duration:420});
+     }
+     done(msg)
+    }
    })
   })
  }
@@ -148,7 +158,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     send(1,35,54,22,89,63,'شكراً لأنك أعرتِني قلمك.|Danke, dass ich ihn leihen durfte.|Thank you for lending me your pencil.');break;
    case 12:{
     show(4,'ضاع الهدف|Knapp daneben|A missed goal','أخطأ زيد التسديدة. كيف أردّ؟|Zaid schießt daneben. Was sage ich?|Zaid misses the goal. What do I say?');
-    const ball=icon(2,52,79,20);fly(ball,83,42,()=>{
+    const ball=icon(2,65,73,16);
+    if(!reduced)ball.querySelector('.sprite').animate([{rotate:'0deg',scale:1},{rotate:'320deg',scale:.68}],{duration:550,fill:'forwards'});
+    else ball.querySelector('.sprite').style.scale='.68';
+    fly(ball,65,53,()=>{
      retry('laugh','أقلّد حركته ليضحك الآخرون.|Ich mache ihn nach, damit alle lachen.|I copy him so everyone laughs.','هذه سخرية. أضحك عليه وقد أجرحه.|So mache ich ihn lächerlich. Das kann wehtun.|That mocks him. It can hurt.');
      action('cheer','كِدْتَ تسجّل يا زيد! جرّب مرّة أخرى.|Fast ein Tor, Zaid! Versuch’s noch mal!|So close, Zaid! Try again!',()=>{bubble('شكراً لتشجيعك!|Danke fürs Anfeuern!|Thanks for cheering me on!');done('السخرية أن أجعل غيري موضع ضحك. اخترتُ التشجيع.|Statt ihn auszulachen, habe ich ihn ermutigt.|Mocking makes someone the joke. I encouraged him instead.')})
     });break}
@@ -157,7 +170,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     const b=bubble('يا بطيء!|Schnecke!|Slowpoke!',46,23,60,()=>replace(b,'يا زيد!|Zaid!|Zaid!','التنابز بالألقاب أن ننادي بعضنا بما نكره. أستخدم اسمه.|Ein verletzender Spitzname tut weh. Ich nehme seinen Namen.|Hurtful nicknames upset people. I use his name.'),'rename','warm');break}
    case 14:
     show(4,'أدعوه للعب|Ich lade ihn ein|I invite him','مرّر الكرة إلى زيد في اليمين بالسحب أو اللمس.|Spiel Zaid rechts den Ball zu. Ziehen oder tippen.|Pass to Zaid on the right. Drag or tap.');bubble('دورك يا زيد!|Du bist dran, Zaid!|Your turn, Zaid!');
-    send(2,29,79,20,68,79,'استعملتُ اسمه وأشركته في اللعب.|Ich habe ihn beim Namen genannt und mitspielen lassen.|I used his name and included him.');break;
+    send(2,41,76,16,65,73,'استعملتُ اسمه وأشركته في اللعب.|Ich habe ihn beim Namen genannt und mitspielen lassen.|I used his name and included him.');break;
    case 15:{
     show(5,'مفاجأة لجدّتي|Für Oma|A surprise for Grandma','سنعطي جدّتي هدية مساءً. طلبت أختي ألّا أخبرها الآن.|Oma bekommt heute Abend ein Geschenk. Es soll eine Überraschung sein.|We have a gift for Grandma tonight. My sister wants it to be a surprise.');
     icon(4,42,65,30);
@@ -177,7 +190,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     action('teacher','أخبر معلّمتي.|Ich erzähle es meiner Lehrerin.|I tell my teacher.',()=>{adult=1;next()});
     action('trusted','أخبر شخصاً كبيراً آخر أثق به.|Ich sage es einer anderen erwachsenen Vertrauensperson.|I tell another adult I trust.',()=>{adult=2;next()});break;
    case 19:
-    show([6,7,0][adult],'أطلب المساعدة|Ich bitte um Hilfe|I ask for help','رتّب مثالاً لطلب المساعدة. يمكنك أن تقوله بطريقتك.|Ordne das Beispiel. Du darfst auch eigene Worte nehmen.|Put the example in order. You can use your own words.');
+    show([6,7,0][adult],'أطلب المساعدة|Ich bitte um Hilfe|I ask for help','رتّب الجملة. يمكنك طلب المساعدة بكلماتك.|Ordne das Beispiel. Du darfst auch eigene Worte nehmen.|Put the example in order. You can use your own words.');
     phrase(['أحتاج إلى مساعدة.|Ich brauche Hilfe.|I need help.','طفل يدفعني|Ein Kind schubst mich|A child pushes me','كل يوم.|jeden Tag.|every day.'],'أستطيع أيضاً أن أكتب أو أرسم ما حدث.|Ich kann es auch aufschreiben oder malen.|I can also write or draw what happened.');break;
    case 20:
     show(adult===1?6:7,'وإذا لم أجد المساعدة؟|Und wenn niemand hilft?|What if I still need help?','لم يساعدني أول شخص أخبرتُه. ما زال الأذى يحدث.|Die erste Person hat nicht geholfen. Es passiert noch immer.|The first person didn’t help. It’s still happening.');
@@ -210,7 +223,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    case 23:
     show(0,'أثر كلمتي|Was meine Worte bewirken|What my words can do',kind?'أوصل الكتاب إلى مريم.|Bring Mariam das Buch.|Give Mariam the book.':'أوصل الزهرة إلى مريم.|Bring Mariam die Blume.|Give Mariam the flower.');
     bubble(kind?'لنقرأ معاً!|Lesen wir zusammen!|Let’s read together!':'أعجبني اجتهادك!|Toll, wie du geübt hast!|You worked so hard!',40,22,69);
-    send(kind?0:5,28,72,23,71,72,kind?'قالت مريم «سأقرأ لك أولاً».|„Ich lese dir zuerst vor.“|“I’ll read to you first,” says Mariam.':'قالت مريم «شكراً، سأتابع التدرّب».|„Danke, ich übe weiter!“|“Thank you. I’ll keep practising!”');break;
+    send(kind?0:5,29,73,21,69,72,kind?'قالت مريم «سأقرأ لك أولاً».|„Ich lese dir zuerst vor.“|“I’ll read to you first,” says Mariam.':'قالت مريم «شكراً، سأتابع التدرّب».|„Danke, ich übe weiter!“|“Thank you. I’ll keep practising!”');break;
    case 24:{
     show(0,'أحفظ لساني|Ich achte auf meine Worte|I watch my words',passed?'صحّحتُ كلامي، وطلبتُ الحماية وشجّعتُ مريم.|Ich habe meine Worte berichtigt, Hilfe geholt und Mariam ermutigt.|I corrected my words, asked for help and encouraged Mariam.':'أوقفتُ الغِيبة، وطلبتُ الحماية وشجّعتُ مريم.|Ich habe Gerede gestoppt, Hilfe geholt und Mariam ermutigt.|I stopped gossip, asked for help and encouraged Mariam.');
     icon(kind?0:5,50,66,33);bubble('أتكلّم بخير، وأطلب العون عند الأذى.|Ich spreche freundlich und hole Hilfe, wenn mir jemand wehtut.|I speak kindly and get help when someone hurts me.',50,24,85);
@@ -222,7 +235,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('guardSpeech');onComplete?.()}break}
   }
  }
- draw();d.showModal()
+ d.showModal();draw()
 }
 window.HUDHUDSpeech={open,close:()=>active?.close()};
 window.addEventListener('load',()=>{if(location.hash==='#kind-words')open({lang:new URLSearchParams(location.search).get('lang')||'ar'})},{once:true})

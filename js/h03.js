@@ -9,7 +9,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  let park=false,timer;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
- const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src='assets/h03/'+k+'.webp'+(k==='../h01/hall'?'?v=0.38.23':'');return a};
+ const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src='assets/h03/'+k+'.webp'+(k==='../h01/hall'?'?v=0.38.23':'?v=0.38.29');return a};
  const d=active=el(document.body,'dialog');d.id='trip3';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
  const head=el(d,'div','fhead'),btn=(p,c,s,fn)=>{const b=el(p,'button',c,s);b.type='button';b.onclick=()=>{if(!busy&&d.open)fn()};return b};
  const leave=()=>d.close();
@@ -88,16 +88,25 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const sides=[t('يسار|Links|Left'),t('يمين|Rechts|Right')];
   let right=!off,remaining=2;
   const prompt=()=>right?'المس الحذاء الأيمن.|Tippe auf den rechten Schuh.|Tap the right shoe.':'المس الحذاء الأيسر.|Tippe auf den linken Schuh.|Tap the left shoe.';
-  show('feet',off?'أخلع حذائي|Ich ziehe die Schuhe aus|Shoes off':'ألبس حذائي|Ich ziehe die Schuhe an|Shoes on',prompt());
-  scene.style.aspectRatio='2';
-  [34,66].forEach((x,i)=>{
+  show('steps',off?'أخلع حذائي|Ich ziehe die Schuhe aus|Shoes off':'ألبس حذائي|Ich ziehe die Schuhe an|Shoes on',prompt());
+  scene.style.backgroundImage='none';scene.classList.add('mat29');
+  
+  [25,75].forEach((x,i)=>{
+   const leg=el(scene,'div','leg29');
+   leg.style.left=(i*50)+'%';if(!i)leg.style.transform='scaleX(-1)';
+   const pose=n=>leg.style.backgroundPosition=n*50+'% 50%';
+   pose(off?2:0);
+   const b=tag(item(null,x,off?68:31,37,60,()=>{
+    if(right!==!!i){hint.textContent=t(prompt());pop(leg);return}
+    b.disabled=true;sound('cloth');
+    if(!reduced)leg.animate([{transformOrigin:'50% 100%',scale:1},{scale:1.04},{scale:1}],{duration:480});
+    wait(145,()=>{pose(1);wait(230,()=>{
+     pose(off?0:2);right=!right;
+     if(--remaining)hint.textContent=t(prompt());
+     else ready('ألبس باليمين وأخلع باليسار أولاً.|Anziehen zuerst rechts, ausziehen zuerst links.|Right first to put them on, left first to take them off.')
+    })})
+   },'shoe29'),i?'right':'left',sides[i]);
    el(scene,'span','side',sides[i]).style[i?'right':'left']='2%';
-   const y=off?76:24;
-   const b=tag(item('shoe',x,y,21,43,()=>{
-    if(right!==!!i){hint.textContent=t(prompt());pop(b);return}
-    b.disabled=true;sound('cloth');b.style.transition=reduced?'none':'top .46s';b.style.top=(100-y)+'%';
-    wait(480,()=>{right=!right;if(--remaining)hint.textContent=t(prompt());else ready('ألبس باليمين وأخلع باليسار أولاً.|Anziehen zuerst rechts, ausziehen zuerst links.|Right first to put them on, left first to take them off.')})
-   }),i?'right':'left',sides[i])
   })
  }
  function say(k,a,b,words,label){
@@ -113,12 +122,33 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     ['book','ball'].forEach((k,i)=>{const s=t(i?'الحديقة|Park|Park':'المدرسة|Schule|School'),b=tag(btn(tray,'route','',()=>{park=!!i;next()}),k,s);pic(b,k);el(b,'div','',s)});break;
    case 1:{
     show('bench',park?'حقيبة الحديقة|Für den Park|Park bag':'حقيبة المدرسة|Für die Schule|School bag','اسحب أغراضي إلى الحقيبة أو المسها.|Zieh die Sachen in den Rucksack oder tippe sie an.|Drag my things into the bag or tap them.');
-    const bag=item('bag',49,44,40,52),ks=park?['ball','water','hat']:['book','water'];let packed=0;
-    ks.forEach(k=>send(k,null,bag,()=>{
-     pop(item(k,49+(packed-(ks.length-1)/2)*8,34,11,21));
-     item('bag',49,44,40,52).style.clipPath='inset(45% 0 0 0)';
-     if(++packed===ks.length)ready('حقيبتي جاهزة.|Mein Rucksack ist gepackt.|My bag is packed.')
-    }));break}
+    const bag=item('openbag',50,42,46,68.54,null,'pack29');
+    const ks=park?['ball','water','hat']:['book','water'];
+    const pocket=el(bag,'div','pocket29');
+    const slots={book:[42,49,49,47],water:[69,49,19,49],ball:[39,45,43,43],hat:[53,56,47,30]};
+    let packed=0;
+    ks.forEach(k=>{
+     const b=tag(btn(tray,'','',()=>{}),k,L[k]);pic(b,k);
+     drag(b,bag,()=>{
+      if(b.disabled||busy)return;
+      b.disabled=true;
+      const [x,y,w,h]=slots[k],obj=place(pic(pocket,k),x,y,w,h);
+      obj.style.zIndex=k==='hat'?3:k==='water'?2:1;
+      if(!reduced){
+       const from=b.getBoundingClientRect(),to=obj.getBoundingClientRect();
+       const dx=from.left+from.width/2-to.left-to.width/2,dy=from.top+from.height/2-to.top-to.height/2;
+       const flight=b.querySelector('img');flight.style.animation='none';
+       flight.animate([{translate:'0 0'},{translate:dx+'px '+(dy-to.height*.7)+'px',scale:.84,offset:.82},{opacity:0,translate:dx+'px '+(dy-to.height*.5)+'px',scale:.8}],{duration:355,fill:'forwards'});
+       obj.animate([{top:'-12%',opacity:0},{top:'12%',opacity:1,offset:.3},{top:(y+3)+'%'},{top:y+'%'}],{delay:274,duration:355,fill:'both',easing:'ease-out'});
+      }
+      wait(635,()=>{
+       b.remove();sound('place');if(++packed!==ks.length)return;
+       const closed=pic(bag,'bag');closed.className='closed29';
+       if(!reduced)closed.animate([{clipPath:'inset(100% 0 0)'},{clipPath:'inset(0 0 0)'}],{delay:430,duration:375,fill:'both'});
+       wait(810,()=>{bag.replaceChildren(closed);sound('shut');ready('حقيبتي جاهزة.|Mein Rucksack ist gepackt.|My bag is packed.')})
+      })
+     })
+    });break}
    case 2:case 10:shoes(step===10);break;
    case 3:say('exit','دعاء الخروج|Beim Verlassen des Hauses|Leaving home','أستعين بالله وأتوكل عليه.|Ich bitte Allah um Hilfe und vertraue Ihm.|I ask Allah for help and trust Him.','بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.','قلتُ الدعاء|Ich habe das Bittgebet gesprochen|I said the prayer');break;
    case 4:show('exit','أخرج من بيتي|Ich gehe hinaus|I step outside','المس الدائرة لأخرج من الباب.|Tippe auf den Kreis an der Tür.|Tap the circle to walk out.');walk([45,99,51],[[46,48,25]]);break;

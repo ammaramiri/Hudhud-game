@@ -94,3 +94,6 @@ dialog#mend19{--pine:#176e60;--ink:#493425;position:fixed;inset:0;margin:auto;pa
 #mend19 .fmain{gap:clamp(7px,1.45vh,14px)}
 #mend19 .fhead b{line-height:1.2}
 #mend19 .ftray .answer{min-height:46px}
+#mend19 .fitem[data-action=bump]{transition:left .5s ease-in;min-height:0;min-width:0}
+#mend19 .fitem[data-action=bump]::before{content:'';position:absolute;inset:-10px -3px}
+#mend19 .fitem[data-action=bump] img{animation:none}

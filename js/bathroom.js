@@ -99,6 +99,13 @@
       img.alt = '';
       img.src = step === t.cards.length ? 'assets/world/bathroom-h4-perspective.webp?v=0.38.23' : 'assets/h14/' + photos[step] + '.webp';
       art.append(img);
+      let leaf;
+      if(step===2){
+        img.src='assets/details/inside.webp';
+        leaf=element('div','hh-bath-leaf');art.append(leaf);
+        if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+          leaf.animate?.([{transform:'perspective(750px) rotateY(0)'},{transform:'perspective(750px) rotateY(72deg)'}],{duration:570,easing:'ease-out'});
+      }
 
       const panel = element('section', 'l05-panel');
       const card = t.cards[step];
@@ -123,21 +130,34 @@
           panel.append(link);
         }
         const actions = element('div', 'l05-actions h11-reading-actions');
-        const motion = ({0:['door',55,40],2:['privacy',58,52],4:['flush',56,24],5:['soap',46,57]})[step];
+        const motion = ({0:['door',55,40],2:['privacy',44,49],4:['flush',56,24],5:['soap',46,57]})[step];
         const continueLabel = {ar:'أكمل',en:'Continue',de:'Weiter'}[lang];
         const next = button(step === t.cards.length - 1 ? card[2] + ' · ' + t.finish : motion ? continueLabel : card[2], advance);
         if (motion) {
           const [name,x,y] = motion;
           const frame = new Image();
-          frame.src = `assets/h14/${name}-motion-done.webp`;
+          if(step>2)frame.src = `assets/h14/${name}-motion-done.webp`;
           next.disabled = true;
           const hotspot = button('', () => {
-            img.src = frame.src;
             hotspot.hidden = hotspot.disabled = true;
-            next.disabled = false;
-            next.focus({preventScroll:true});
+            const enable=()=>{next.disabled=false;if(dialog.open)next.focus({preventScroll:true})};
+            if(name==='door'){
+              actions.querySelector?.('.l05-back')?.remove();
+              const fist=element('img','hh-fist');fist.src='assets/details/knock.webp';fist.alt='';
+              art.append(fist);
+              setTimeout(()=>{if(dialog.open)window.HUDHUDSfx?.play('knock')},310);
+              setTimeout(()=>{
+                fist.remove();
+                if(!dialog.open)return;
+                panel.append(element('p','l05-text',{ar:'انتظرتُ حتى تأكّدتُ أن الحمّام فارغ.',en:'I waited until I knew the bathroom was empty.',de:'Ich habe gewartet, bis das Bad frei war.'}[lang]));
+                enable();
+              },850);
+            }else if(name==='privacy'){
+              leaf.getAnimations?.().forEach(a=>a.finish());leaf.classList.add('closing');
+              setTimeout(()=>{if(dialog.open)window.HUDHUDSfx?.play('shut');enable()},720)
+            }else{img.src=frame.src;enable()}
           },'bathroom-clean-target');
-          hotspot.dataset.sfx = {door:'knock',privacy:'shut',flush:'flush',soap:'water'}[name];
+          hotspot.dataset.sfx = {door:'knock',privacy:'turn',flush:'flush',soap:'water'}[name];
           hotspot.setAttribute('aria-label',card[2]);
           hotspot.style.left = x + '%';
           hotspot.style.top = y + '%';

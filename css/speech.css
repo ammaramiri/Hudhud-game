@@ -31,7 +31,7 @@ dialog:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip){--pine:#176e60;--ink:#49342
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .speech.right:after{left:75%}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .speech.warm{background:#ffe5af}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .speech.warm:after{background:#ffe5af}
-:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .sprite{display:block;width:100%;height:100%;background:url('../assets/speech/items.webp') no-repeat;background-size:300% 200%;pointer-events:none;filter:drop-shadow(0 3px 2px #3b271f40)}
+:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .sprite{display:block;width:100%;height:100%;background:url('../assets/speech/items.webp?v=0.38.30') no-repeat;background-size:300% 200%;pointer-events:none;filter:drop-shadow(0 3px 2px #3b271f40)}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .parcel{grid-template-columns:100%;grid-template-rows:100%}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .zone{background:#fff5cb66;border:3px dashed #fff8e4;box-shadow:0 0 0 2px #905823;border-radius:22px}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .hot{background:#126955eb;color:white;box-shadow:0 0 0 3px #fff3cc,0 4px 12px #50301744;font-weight:800;font-size:.95em;border-radius:25px;padding:2px 6px}
@@ -49,7 +49,7 @@ dialog:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip){--pine:#176e60;--ink:#49342
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .fscene .piece{touch-action:none}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .piece[disabled]{opacity:1;cursor:default}
 :is(#wordTrip,#taskTrip,#visitTrip,#guestTrip) .ftray .chosen{background:#ffdf9a}
-#taskTrip .sprite{background-image:url('../assets/h21/tasks.webp')}
+#taskTrip .sprite{background-image:url('../assets/h21/tasks.webp?v=0.38.31')}
 #taskTrip .person{background:url('../assets/h21/people.webp') no-repeat;background-size:300% 100%;pointer-events:none}
 #taskTrip .card{border-radius:16%;background-color:#fff9e9;box-shadow:0 3px 4px #47260f55;padding:1%}
 #taskTrip .marked{outline:4px solid #19755b}
@@ -60,7 +60,7 @@ dialog:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip){--pine:#176e60;--ink:#49342
 #taskTrip .speech{z-index:3}
 #taskTrip .ftray .feedback{font-size:.96em}
 #taskTrip .fnum{unicode-bidi:isolate-override;direction:ltr}
-#visitTrip .sprite{background-image:url('../assets/h22/items.webp')}
+#visitTrip .sprite{background-image:url('../assets/h22/items.webp?v=0.38.30')}
 #visitTrip .fnum{unicode-bidi:isolate-override;direction:ltr}
 #visitTrip .speech{z-index:3}
 #visitTrip .note{font-size:clamp(16px,5cqw,26px);color:#553212;line-height:1.35;overflow-wrap:anywhere}
@@ -71,8 +71,8 @@ dialog:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip){--pine:#176e60;--ink:#49342
 #visitTrip .refs{padding:4px}
 #visitTrip .letters{background:#fffaee;border:2px solid #97652d;border-radius:14px;padding:.3em}
 #visitTrip .ftray button{overflow-wrap:anywhere}
-#guestTrip .sprite{background-image:url('../assets/h23/things.webp')}
-#guestTrip .other{background-image:url('../assets/h22/items.webp')}
+#guestTrip .sprite{background-image:url('../assets/h23/things.webp?v=0.38.30')}
+#guestTrip .other{background-image:url('../assets/h22/items.webp?v=0.38.30')}
 #guestTrip .relative{background:url('../assets/h23/kin.webp') no-repeat;background-size:300% 100%;filter:drop-shadow(0 3px 2px #5432093d)}
 #guestTrip .fnum{unicode-bidi:isolate-override;direction:ltr}
 #guestTrip .speech{z-index:3}
@@ -83,3 +83,41 @@ dialog:is(#wordTrip,#taskTrip,#visitTrip,#guestTrip){--pine:#176e60;--ink:#49342
 #guestTrip .fscene .parcel:not(button){pointer-events:none}
 #guestTrip .ftray .main{width:100%}
 #guestTrip .score{color:#176e60;font-size:.95em}
+
+#visitTrip .sprite{filter:drop-shadow(0 3px 2px #35190645)}
+#visitTrip .piece.parcel:disabled{opacity:1}
+#visitTrip [data-action="call"] .sprite{transform:rotate(-6deg)}
+#visitTrip .fscene .knock{border-width:2px;background:transparent}
+
+#guestTrip .before30{position:absolute;inset:0;background-size:201% 201%;pointer-events:none;z-index:2}
+#guestTrip .door30{position:absolute;left:30.3%;top:0;width:38%;height:92%;background:url('../assets/h23/arrival.webp') 18.7% 0/526.32% 217.39%;transform-origin:0 50%;border-radius:50% 50% 0 0/30% 30% 0 0;pointer-events:none;z-index:4}
+#guestTrip .fscene .handle30,#guestTrip .fscene .greet30{border:0;background:none;box-shadow:none;padding:0;min-width:40px;border-radius:20px;cursor:pointer}
+#guestTrip .fscene .handle30:before,#guestTrip .fscene .greet30:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(23px,7cqw,38px);aspect-ratio:1;border:3px solid ivory;box-shadow:0 0 0 2px #187666,0 2px 6px #35260060;border-radius:50%;background:#ffde7733;animation:pulse30 1.5s ease-in-out infinite}
+#guestTrip .fscene .greet30:after{top:68%}
+#guestTrip .fscene .greet30.checked:after{content:'✓';background:#187666;color:white;font:700 18px/1 system-ui;display:grid;place-items:center;animation:none}
+#guestTrip .reply30{z-index:5}
+@keyframes pulse30{50%{box-shadow:0 0 0 2px #187666,0 0 0 8px #fff7be65}}
+#guestTrip .sprite,#wordTrip [data-art="5"] .sprite{filter:drop-shadow(0 3px 2px #41270950)}
+#wordTrip [data-art="2"] .sprite{filter:drop-shadow(0 4px 2px #46300060)}
+#wordTrip [data-art="2"]{min-width:42px}
+#wordTrip [data-step="19"] .chapter{display:none}
+#wordTrip [data-step="19"] .ftray{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#wordTrip [data-step="19"] .ftray :is(.feedback,.main,[data-action="part0"]){grid-column:1/-1}
+#wordTrip [data-step="19"] .ftray button{padding:5px 6px;line-height:1.26;min-height:44px}
+#wordTrip [data-step="19"] .feedback{padding:4px 7px;font-size:.94em}
+#wordTrip [data-step="19"] .fhint{margin:0 auto}
+#wordTrip [data-step="19"]{gap:6px;padding-block:8px}
+@media (orientation:portrait){
+ #wordTrip [data-step="19"] .fscene{width:min(100%,max(210px,calc((100dvh - 360px)*1.5)));justify-self:center}
+ #guestTrip .fmain:is([data-step="2"],[data-step="4"]) .ftray{gap:5px}
+ #guestTrip .fmain:is([data-step="2"],[data-step="4"]) .feedback{padding:4px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #wordTrip [data-step="19"] .ftray button{font-size:16px}
+ #wordTrip [data-step="19"] .fhint{font-size:16px}
+}
+
+#taskTrip .parcel[data-action=move]{z-index:2}
+#taskTrip .parcel[data-action=move] .sprite{filter:drop-shadow(0 2px 1px #44220e55)}
+#taskTrip .card{background:linear-gradient(145deg,#fffef7,#f9e6c6);border:1px solid #fff9eb;box-shadow:0 3px 0 #c69861,0 6px 9px #50280844}
+#taskTrip .wet{mix-blend-mode:multiply;background:radial-gradient(ellipse,#4a26138a,transparent 71%)}

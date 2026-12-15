@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const effects = {
+    crack:[.19,4100,.46], snap:[.145,2500,.53], sizzle:[1.48,5700,.19],
     tap: [.055, 1050, .32], turn: [.12, 740, .35],
     water: [.42, 1550, .34], shut: [.09, 660, .38],
     cloth: [.17, 460, .34], brush: [.13, 1180, .30],
@@ -49,6 +50,18 @@
           const pulse = name === 'rain' ? .62 + .38 * Math.sin(phase * 130) :
             name === 'water' || name === 'flush' ? .7 + .3 * Math.sin(phase * 53) : 1;
           const knock = name === 'knock' ? Math.sin(i / context.sampleRate * 2 * Math.PI * 135) * .30 : 0;
+          if(name==='sizzle'){
+            const fizz=.42+.15*Math.sin(phase*43)+.12*Math.sin(phase*71);
+            const pop=Math.random()<.003 ? (Math.random()-.5)*2 : 0;
+            samples[i]=(sample*fizz+pop)*attack*Math.min(1,(1-phase)*6)*volume;
+            continue;
+          }
+          if(name==='snap'||name==='crack'){
+            const lid=name==='snap',t=i/context.sampleRate;
+            const click=Math.exp(-phase*21)+(phase>.36?.74*Math.exp(-21*(phase-.36)):0);
+            samples[i]=(sample+(lid?.45*Math.sin(2*Math.PI*320*t):0))*click*volume;
+            continue;
+          }
           samples[i] = (sample * pulse + knock) * attack * decay * volume;
         }
         buffers.set(name,buffer);

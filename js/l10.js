@@ -49,7 +49,7 @@
     const last = t.questions.length + 1;
     let step = 0;
     function finish() {
-      if (state.complete === true) return;
+      if (state.complete === true) {onComplete?.();return;}
       state.complete = true;
       state.exercises = t.questions.map((_, index) => index);
       try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
