@@ -93,7 +93,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   
   [25,75].forEach((x,i)=>{
    const leg=el(scene,'div','leg29');
-   leg.style.left=(i*50)+'%';if(!i)leg.style.transform='scaleX(-1)';
+   leg.style.left=(i*50)+'%';if(i===1)leg.style.transform='scaleX(-1)';
    const pose=n=>leg.style.backgroundPosition=n*50+'% 50%';
    pose(off?2:0);
    const b=tag(item(null,x,off?68:31,37,60,()=>{

@@ -654,3 +654,13 @@
   font-weight: 700;
   pointer-events: none;
 }
+
+.prayer-hub .hall39{display:flex;align-items:end;justify-content:center;min-height:min(65dvh,540px);padding:clamp(110px,29dvh,260px) 12px 14px;background:linear-gradient(transparent 25%,#492b105c),url('../assets/m09/hall-v1.webp') center/cover}
+.prayer-hub .hall39-actions,.prayer-hub .hall39-grid{display:grid;gap:10px;width:100%;max-width:620px}
+.prayer-hub .hall39-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prayer-hub .hall39 button{font:700 clamp(16px,3vw,19px)/1.4 system-ui;min-height:54px;padding:8px;border:1px solid #dfc798;background:#fffaed;color:#16594f;border-radius:16px;box-shadow:0 3px 0 #80512173;overflow-wrap:anywhere;cursor:pointer}
+.prayer-hub .hall39 button.hall39-main{background:#146b5d;color:white;font-size:22px;min-height:62px}
+.prayer-hub .hall39 button:active{translate:0 2px}
+.prayer-hub .hall39 button:focus-visible{outline:3px solid #ffb34e}
+.prayer-hub .m11-route-list{list-style:none}
+@media(max-height:520px){.prayer-hub .hall39{padding-top:36px;min-height:0}}

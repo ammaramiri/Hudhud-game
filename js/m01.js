@@ -93,7 +93,7 @@
         heading.textContent=q;
         const art=el('div','','l04-art h11-art');
         const image=el('img');image.alt='';
-        image.src=step===5?'assets/m06/next.webp':'assets/m14/standing.webp';
+        image.src=step===5?'assets/m06/next.webp?v=0.38.38':'assets/m14/standing.webp';
         art.append(image);main.append(art);
         const ref=el('a',t.source,'l04-verse');
         Object.assign(ref,{target:'_blank',rel:'noopener',href:'https://sunnah.com/'+(step===5?'bukhari:444':'muslim:710a')});

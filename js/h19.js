@@ -40,6 +40,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  // Pointer movement uses a floating copy so a drag can cross the scene boundary.
  function drag(b,target,fn,scrub){
   let start,ghost,skip=false;
+  function reset(){ghost?.remove();ghost=null;start=null;b.style.opacity=1}
+  b.addEventListener('lostpointercapture',reset);
+  b.addEventListener('pointercancel',reset);
+
   b.classList.add('fdrag');
   b.onclick=e=>{if(skip&&e?.detail){skip=false;return}if(!busy&&d.open)fn()};
   b.onpointerdown=e=>{if(!e.isPrimary||busy||e.button!==0||start)return;skip=false;start=e;b.setPointerCapture(e.pointerId)};
@@ -143,6 +147,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   return [[59,46],[34,33],[46,62]].map(([x,y])=>item(null,x,y,26,24,null,'water'))
  }
  function draw(){
+  d.querySelectorAll('.ffly').forEach(copy=>copy.remove());
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,18))+' / '+num(18);
   bar.style.width=Math.min(100,(step+1)*100/18)+'%';
@@ -264,7 +269,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      },'paintHere'),'part'+i,t(label))
     });break}
    case 17:
-    show('calm','أترك لها وقتاً|Ich gebe ihr Zeit|I give her time','قالت «شكراً لمساعدتك. ما زلتُ حزينة وأريد بعض الوقت».|„Danke. Ich bin noch traurig und brauche Zeit.“|“Thank you. I’m still sad and need some time.”');
+    show('listening','أترك لها وقتاً|Ich gebe ihr Zeit|I give her time','قالت «شكراً لمساعدتك. ما زلتُ حزينة وأريد بعض الوقت».|„Danke. Ich bin noch traurig und brauche Zeit.“|“Thank you. I’m still sad and need some time.”');
     choice('force','اعتذرتُ، سامحيني الآن!|Ich habe mich entschuldigt. Verzeih mir sofort!|I said sorry. Forgive me now!',()=>say('يمكنها أن تحتاج إلى وقت، حتى بعد اعتذاري.|Sie darf sich Zeit lassen.|She can take her time, even after I apologise.'));
     choice('respect','خذي وقتك، أنا هنا حين تريدين الكلام.|Lass dir Zeit. Ich bin da, wenn du reden möchtest.|Take your time. I’m here when you want to talk.',next);break;
    case 18:

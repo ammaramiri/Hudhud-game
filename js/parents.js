@@ -125,9 +125,17 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     }break;
    case 5:{
     show('../h07/table','نرتّب معاً|Wir packen aus|We unpack together','ضع التفاحة والخيارة في السلة.|Lege Apfel und Gurke in den Korb.|Put the apple and cucumber in the basket.');
-    const basket=item('basket',50,58,56,60);let amount=0;
+    const basket=item('basket',50,58,40,60);
+    const rim=item('basket',50,58,40,60);
+    rim.setAttribute('aria-hidden','true');
+    Object.assign(rim.style,{zIndex:3,clipPath:'polygon(0 46%,12% 46%,17% 56%,28% 62%,43% 65%,55% 65%,72% 62%,83% 56%,90% 46%,100% 46%,100% 100%,0 100%)'});
+    rim.firstChild.style.filter='none';
+    let amount=0;
     ['apple','cucumber'].forEach((k,i)=>send(k,null,basket,()=>{
-     pop(item(k,42+16*i,48,20,28));if(++amount===2)ready('انتهينا معاً. شكراً يا أمي ويا أبي!|Fertig! Danke, Mama und Papa!|All done. Thank you, Mum and Dad!')
+     const fruit=item(k,i?56.5:43.7,i?59.5:58.2,i?18:16,i?24:25);
+     fruit.style.zIndex=i?1:2;
+     if(!reduced)fruit.animate([{translate:'0 -28%'},{translate:'0 0'}],{duration:180,easing:'ease-in'});
+     if(++amount===2)ready('انتهينا معاً. شكراً يا أمي ويا أبي!|Fertig! Danke, Mama und Papa!|All done. Thank you, Mum and Dad!')
     }));break}
    case 6:{
     show('rest','أمي تستريح|Mama ruht sich aus|Mum is resting','الصوت مرتفع. خفّضه درجتين.|Es ist laut. Stell zwei Stufen leiser.|It’s loud. Turn it down two steps.');

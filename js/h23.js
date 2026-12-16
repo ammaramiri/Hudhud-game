@@ -66,6 +66,17 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const b=layer(x,y,w,w*1.5,'parcel',id,'',fn);if(fn)b.setAttribute('aria-label',t(names[k]));
   const a=el(b,"span",k>=6?"sprite other":"sprite");a.style.backgroundPosition=(k%3*50)+'% '+(k%6<3?'0%':'100%');return b
  }
+ // Each sprite has transparent padding. Anchor its visible base on the oval tabletop.
+ function serveTable(){
+  const placeSetting=(k,x,base,w,bottom,footprint)=>{
+   const shadow=layer(x,base-.32,footprint,2.4,'tableContact',null,'');
+   Object.assign(shadow.style,{pointerEvents:'none',background:'radial-gradient(ellipse,#431d0ebe 0%,#56270763 45%,transparent 72%)'});
+   const dish=icon(k,x,base-(bottom-.5)*w*1.5,w);
+   dish.firstChild.style.filter='drop-shadow(0 1px 1px #49200938)';
+  };
+  placeSetting(1,46.8,76.8,14.4,.82,13.4);
+  placeSetting(0,61.2,76.2,10.6,.91,6.6);
+ }
  function animate(b,frames,ms,after){
   if(!reduced)b.animate(frames,{duration:ms,easing:'ease-in-out',fill:'forwards'});
   wait(ms,after)
@@ -166,13 +177,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     if(k!==(first?1:0)){tell(first?'خالتي طلبت تمراً.|Meine Tante möchte Datteln.|Auntie asked for dates.':'يزن يريد ماء فقط.|Yazan möchte nur Wasser.|Yazan wants only water.');return}
     const a=picks[i];a.disabled=true;feedback.textContent='';sound('place');
     fly(a,first?65:35,42,()=>{if(first){first=false;hint.textContent=t('والآن طلب يزن.|Jetzt ist Yazan dran.|Now Yazan’s turn.')}else{picks.forEach(p=>p.remove());changeShot('host',1);
-     const dates=icon(1,43,67,17),water=icon(0,61,63,12);
-     if(!reduced)for(const obj of [dates,water])obj.animate([{translate:'0 50px',opacity:0},{translate:'0 0',opacity:1}],{duration:510});
+     serveTable();
+     hint.textContent=t('الصينية جاهزة.|Das Tablett ist fertig.|The tray is ready.');
      done('قدّمتُ لكل ضيف ما طلبه مع أمّي.|Mama und ich bringen jedem das Gewünschte.|Mum and I served each guest what they wanted.')}})
    },'tray'+k));break}
   case 6:
    show(1,'شكراً، اكتفيتُ|Danke, das reicht|Thank you, I’ve had enough','عرضتُ التمر على يزن فقال «لا، شكراً».|Yazan sagt zu den Datteln „Nein, danke“.|I offered dates to Yazan. He said “No, thank you.”');
-   icon(1,44,68,17);icon(0,61,63,12);
+   serveTable();
    choose('أقول «على راحتك».|Ich sage „Wie du möchtest“.|Say “That’s fine.”','أكرّر الطلب حتى يأكل.|Ich frage, bis er isst.|Keep asking until he eats.','أحترم اختياره.|Ich respektiere seine Entscheidung.|I respect his choice.','لقد أجابني. هل أحتاج أن أسأله ثانية؟|Er hat schon geantwortet.|He already answered me.');break;
   case 7:
    show(1,'هدية من خالتي|Ein Geschenk|A gift from Auntie','المس الهدية لتفتحها.|Tippe auf das Geschenk, um es zu öffnen.|Tap the gift to open it.');

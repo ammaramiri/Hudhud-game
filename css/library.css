@@ -19,16 +19,16 @@
 #lib-book section button.unlocked{background:#fff0c1}
 #lib-book img{width:100%;max-height:43dvh;object-fit:contain;border-radius:16px}
 #lib-book .lib-back{width:100%}
-#world-overview.lib-plan{width:min(96vw,610px);max-width:96vw;height:auto;max-height:94dvh;padding:14px;box-sizing:border-box;overflow:auto;background:#fff8e9;border-radius:22px}
-#world-overview.lib-plan #overview-art{display:block;width:100%;height:auto;max-height:49dvh;object-fit:contain;border-radius:15px;margin:10px auto}
-#world-overview.lib-plan #destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#world-overview.lib-plan #destinations button{font:700 16px/1.3 system-ui;min-height:48px;color:white;background:#537436;border:none;border-radius:12px;padding:7px;white-space:normal}
-#world-overview.lib-plan #destinations button:nth-child(2){background:#386689}
-#world-overview.lib-plan #destinations button:nth-child(3){background:#17604b}
-#world-overview.lib-plan #destinations button:nth-child(4){background:#895313}
-#world-overview.lib-plan #destinations button:nth-child(5){background:#9e4935}
-#world-overview.lib-plan #destinations button:last-child{background:#eee3c8;color:#403727}
-#world-overview.lib-plan{min-height:0;block-size:fit-content;margin:auto}
+
+
+
+
+
+
+
+
+
+
 #world-screen:has(#lib-open:not([hidden])) .world-heading{min-width:0;flex:1 1 0;overflow-wrap:anywhere;white-space:normal}
 #world-screen:has(#lib-open:not([hidden])) #world-title{display:block;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:410px){
@@ -36,3 +36,11 @@
  #world-screen:has(#lib-open:not([hidden])) #world-return{padding-inline:6px;font-size:14px}
  #world-screen:has(#lib-open:not([hidden])) #world-title{font-size:16px}
 }
+
+#world-overview.world-dialog{width:min(97vw,900px);max-width:97vw;max-height:95dvh;padding:8px;overflow:auto;box-sizing:border-box}
+#world-overview .overview39{position:relative;width:100%;aspect-ratio:3/2;min-width:330px;overflow:hidden;border-radius:14px}
+#world-overview #overview-art{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;object-fit:fill;margin:0}
+#world-overview #destinations{position:absolute;inset:0;display:block;margin:0;padding:0;overflow:hidden;max-height:none}
+#world-overview #destinations button,.hnh-dialog .hnh-submap button.hnh-stage-pin{position:absolute!important;transform:translate(-50%,-50%)!important;width:max-content!important;height:auto!important;max-width:30%!important;min-height:32px!important;margin:0!important;padding:4px 7px!important;font:700 clamp(12px,2.4vw,16px)/1.22 system-ui!important;overflow-wrap:anywhere;white-space:normal!important;color:#fff!important;background:#146956f5!important;border:1.5px solid white!important;border-radius:11px!important;box-shadow:0 2px 6px #40200844!important}
+.hnh-dialog .hnh-submap button.hnh-stage-pin{max-width:44%!important;font-size:15px!important}
+.hnh-dialog .hnh-submap button.hnh-stage-pin:disabled{background:#fffaed!important;color:#513921!important;opacity:.96}
