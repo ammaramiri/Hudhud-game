@@ -72,12 +72,8 @@
       return node;
     }
     function summary(){
-      const reference=element('a',t.source);
-      reference.href='https://sunnah.com/tirmidhi:415';
-      reference.target='_blank';
-      reference.rel='noopener';
       const finish=button(t.finish,()=>{window.HUDHUDProgress?.mark('m36');dialog.close();},'m36-primary');
-      main.replaceChildren(element('h3',t.summary),reference,finish);
+      main.replaceChildren(element('h3',t.summary),finish);
       finish.focus();
     }
     function round(index){

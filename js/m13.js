@@ -113,11 +113,7 @@
         if (match) panel.append(element('p', 'l05-text', t.clues[step]));
         panel.append(choices, feedback, next);
       } else {
-        const reference = element('a', 'l04-ref', t.source);
-        reference.href = 'https://sunnah.com/muslim:612d';
-        reference.target = '_blank';
-        reference.rel = 'noopener noreferrer';
-        panel.append(element('p','l05-text',t.timetable), reference, button(t.finish, () => {
+        panel.append(element('p','l05-text',t.timetable), button(t.finish, () => {
           window.HUDHUDProgress?.mark('m13');
           dialog.close();
         }));

@@ -148,12 +148,9 @@
       slider.focus({preventScroll:true});
     }
     function summary(){
-      const reference=element('a',t.source);
-      reference.href='https://quran.com/2/187';
-      reference.target='_blank';reference.rel='noopener';
       const finish=button(t.finish,()=>{window.HUDHUDProgress?.mark('m38');dialog.close();},'m36-primary');
       main.classList.remove('ramadan-timeline');
-      main.replaceChildren(element('h3',t.summary),reference,finish);
+      main.replaceChildren(element('h3',t.summary),finish);
       dialog.scrollTop=0;
       finish.focus({preventScroll:true});
     }

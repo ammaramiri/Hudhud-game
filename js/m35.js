@@ -117,11 +117,7 @@
     }
     function story(path) {
       const route=routes[path];
-      const reference=element('a',t.source);
-      reference.href='https://sunnah.com/'+route.reference;
-      reference.target='_blank';
-      reference.rel='noopener';
-      main.replaceChildren(element('h3',t[path]),picture(route.start),element('p',t.stories[path],'m35-copy'),reference,
+      main.replaceChildren(element('h3',t[path]),picture(route.start),element('p',t.stories[path],'m35-copy'),
         button(t.next,()=>step(path,0,route.start),true),button(t.map,map));
       main.querySelector('button')?.focus();
     }

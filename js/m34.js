@@ -156,24 +156,6 @@
           actions.append(choice);
         }
         panel.append(showButton,description,actions,feedback,nextButton);
-        if (step===cases.length-1) {
-          const source = make('details');
-          const links = [
-            [references,recap ? 'https://islamqa.info/ar/answers/111837' : 'https://islamqa.info/ar/answers/87749'],
-            [bukhari,'https://sunnah.com/bukhari:137']
-          ];
-          source.append(make('summary',references));
-          for (const [label,url] of links) {
-            const link = make('a',label,'l04-verse');
-            link.href=url;
-            link.target='_blank';
-            link.rel='noopener';
-            const line=make('p');
-            line.append(link);
-            source.append(line);
-          }
-          panel.append(source);
-        }
       }
       main.append(art,panel);
       shell.append(header,main);

@@ -103,10 +103,6 @@
       card.focus({preventScroll:true});
     }
     function why(){
-      const reference=element('a',t.source);
-      reference.href='https://quran.com/2/183';
-      reference.target='_blank';
-      reference.rel='noopener';
       const status=element('p');
       status.setAttribute('role','status');
       const finish=button(t.finish,()=>{window.HUDHUDProgress?.mark('m37');dialog.close();},'m36-primary');
@@ -127,7 +123,6 @@
       art.src='assets/ramadan/before-iftar.webp';
       art.alt='';
       const note=element('p',t.lesson+' ');
-      note.append(reference);
       const choices=element('div','','ramadan-fast-actions');
       choices.append(wrong,correct);
       render(3,art,story,choices,status,note,finish);

@@ -163,14 +163,12 @@
     }
 
     function recap() {
-      const reference=element('a',t.source);
-      Object.assign(reference,{href:'https://quran.com/2/185-187',target:'_blank',rel:'noopener'});
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m41');
         dialog.close();
       },'m36-primary');
-      render(t.scenes.length+1,t.recap,element('p',t.summary),reference,finish);
+      render(t.scenes.length+1,t.recap,element('p',t.summary),finish);
     }
 
     arrange();

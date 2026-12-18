@@ -36,7 +36,12 @@
   const feathers = amount => '🪶 '+formatNumber(amount);
   const state = () => {
     const saved = read(key);
-    return {awards:saved.awards || {}, owned:saved.owned || {}, equipped:saved.equipped || {}};
+    const next={awards:saved.awards||{},owned:saved.owned||{},equipped:saved.equipped||{},avatars:saved.avatars||{}};
+    for(const base of ['boy','girl']){
+      const id=next.equipped[base];
+      if(id?.startsWith(base+'-avatar-')){next.avatars[base]=id;delete next.equipped[base];}
+    }
+    return next;
   };
   function balance() {
     const earned = read('hudhud-completions-v1');
@@ -44,26 +49,41 @@
     const seasons=(window.HUDHUDSeasons?.ids||[]).filter(id=>earned[id]).length;
     const s=state();return total+2*seasons+(window.HUDHUDAwards?.bonus(s)||0)-Object.values(s.owned).reduce((sum,n) => sum+(typeof n==="number"?n:0),0);
   }
-  function activeLook(base) {
-    const saved = state(), id = saved.equipped[base];
-    return saved.owned[id] ? catalog.find(item=>item.id===id && item.character===base) : undefined;
+  function selection(base) {
+    const s=state();
+    const get=(id,kind)=>s.owned[id]&&catalog.find(x=>x.id===id&&x.character===base&&x.kind===kind);
+    const avatar=get(s.avatars[base],'avatar'),outfit=get(s.equipped[base],'outfit');
+    return {avatar,outfit,key:[base,avatar?.id,outfit?.id].join('|')};
   }
-  const activeArt = base => activeLook(base)?.art;
-  function walkArt(base,direction,frame) {
-    const look=activeLook(base);
-    if(!look)return undefined;
-    const art=window.HUDHUDAppearance?.[look.id]?.direction?.[direction];
-    if(!art)return look.art;
-    const src=frame===undefined||art.length===1 ? art[0] : art[1+frame%(art.length-1)];
-    return src+'?v=0.38.0';
+  const prepared=new Map();
+  function prepare(base){
+    const sel=selection(base);
+    if(!sel.avatar&&!sel.outfit)return Promise.resolve(null);
+    if(!window.HUDHUDWardrobeWalk)return new Promise(resolve=>window.addEventListener('DOMContentLoaded',()=>resolve(prepare(base)),{once:true}));
+    if(!prepared.has(sel.key)){
+      if(prepared.size>=3)prepared.delete(prepared.keys().next().value);
+      const entry={};
+      entry.ready=window.HUDHUDWardrobeWalk.build(base,sel).then(walk=>{
+        entry.walk=walk;return walk;
+      }).catch(e=>{prepared.delete(sel.key);throw e});
+      prepared.set(sel.key,entry);
+    }
+    return prepared.get(sel.key).ready;
   }
-  function hasWalkFrames(base,direction) {
-    const id=activeLook(base)?.id;
-    return (window.HUDHUDAppearance?.[id]?.direction?.[direction]?.length || 0)>1;
+  function walkArt(base,direction,frame){
+    const sel=selection(base),look=sel.outfit||sel.avatar;
+    if(!look)return;
+    const walk=prepared.get(sel.key)?.walk;
+    if(walk)return walk.url(direction,frame);
+    if(window.HUDHUDWardrobeWalk)prepare(base).catch(()=>{});
+    return window.HUDHUDAppearance?.[look.id]?.direction?.[direction]?.[0]||look.art;
   }
+  const activeArt=base=>walkArt(base,'front');
+  const hasWalkFrames=base=>!!prepared.get(selection(base).key)?.walk;
   function sceneArt(base,source,pose) {
-    const look=activeLook(base);
-    return look ? window.HUDHUDAppearance?.[look.id]?.scene?.[source+'-'+pose] : undefined;
+    const {avatar,outfit}=selection(base);
+    if(avatar&&outfit)return;
+    return window.HUDHUDAppearance?.[(outfit||avatar)?.id]?.scene?.[source+'-'+pose];
   }
   const original = base => 'assets/HUDHUD_HOME_'+base.toUpperCase()+'_CUTOUT_v001.webp?v=0.38.0';
   function save(next) {
@@ -87,7 +107,7 @@
     const amount = rewards[id] || (window.HUDHUDSeasons?.ids.includes(id)?2:0);
     if (!amount) return;
     updateCount();
-    if (event.detail?.quiet) return;
+    if (event.detail?.quiet || window.HUDHUDFinish?.busy) return;
     queueMicrotask(() => {
       const host = [...document.querySelectorAll('dialog[open]')].at(-1) || document.body;
       host.querySelector('.feather-award')?.remove();
@@ -119,20 +139,24 @@
     dialog.showModal();
   }
   function render() {
-    const saved=state(), cash=balance(), selected=saved.equipped[character];
+    const saved=state(), cash=balance(), slot=kind==='avatar'?'avatars':'equipped', selected=saved[slot][character];
     const head=el('header');
     head.append(el('h1','',t().title),el('strong','wardrobe-balance',feathers(cash)),button(t().close,()=>dialog.close()));
     const profile=el('section','wardrobe-profile');
     const figure=el('img');
     figure.src=activeArt(character)||original(character);
     figure.alt='';
+    prepare(character).then(w=>{if(w&&figure.isConnected)figure.src=w.url('front')}).catch(()=>{});
     const form=el('form');
     const label=el('label','',t().name), input=el('input');
     input.maxLength=24;
     input.required=true;
     input.dir='auto';
     input.value=read(profileKey).name||'';
-    label.append(input);
+    const edit=el('div','wardrobe-name-edit');
+    label.htmlFor=input.id='wardrobe-player-name';
+    input.autocomplete='off';input.enterKeyHint='done';input.spellcheck=false;
+    label.textContent=({ar:'اسم اللاعب',de:'Spielername',en:'Player name'})[lang];
     const submit=el('button','',t().save);
     submit.type='submit';
     const status=el('p','wardrobe-status');
@@ -145,13 +169,36 @@
       try{
         localStorage.setItem(profileKey,JSON.stringify({...read(profileKey),version:1,character,name,language:lang}));
         window.dispatchEvent(new CustomEvent('hudhud:rename',{detail:{name}}));
-        status.textContent=t().saved;
+        input.value=name;status.textContent=t().saved;
       }catch{status.textContent=t().error;}
     };
-    form.append(label,submit,button(t().base,()=>change(()=>{const latest=state();delete latest.equipped[character];save(latest);})),status);
-    profile.append(figure,form);
+    edit.append(label,input,submit,status);
+    form.append(edit,button(({ar:'استعادة الأصل',de:'Zurücksetzen',en:'Reset'})[lang]+' · '+t()[kind],()=>change(()=>{const latest=state();delete latest[slot][character];save(latest);})));
+    const summary=el('div','wardrobe-current');
+    summary.style.cssText='width:100%;font-size:0.94em';
+    for(const [type,id] of [['avatar',saved.avatars[character]],['outfit',saved.equipped[character]]]){
+      const x=catalog.find(i=>i.id===id);
+      const label=type==='avatar'?({ar:'الشخصية ولون البشرة',de:'Figur und Hautton',en:'Character and skin tone'})[lang]:t().outfit;
+      summary.append(el('div','',label+' · '+(x?t().groups[x.group.split('-')[1]]+' '+new Intl.NumberFormat(lang).format(x.index+1+(x.group.endsWith('-cloak')?4:0)):({ar:'الأصلي',en:'Default',de:'Standard'})[lang])));
+    }
+    const tones=el('div','wardrobe-tones');
+    tones.style.cssText='display:flex;flex-wrap:wrap;gap:4px;width:100%';
+    for(const a of [null,...catalog.filter(i=>i.kind==='avatar'&&i.character===character&&saved.owned[i.id])]){
+      const chosen=saved.avatars[character]===a?.id;
+      const title=a?t().avatar+' '+(a.index+1):({ar:'البشرة الأصلية',en:'Default skin',de:'Standardhautton'})[lang];
+      const b=button('',()=>change(()=>{
+        const next=state();
+        if(a)next.avatars[character]=a.id;else delete next.avatars[character];
+        save(next);
+      }));
+      b.title=title;b.setAttribute('aria-label',title);b.setAttribute('aria-pressed',String(chosen));
+      b.style.cssText='border-radius:50%;width:44px;height:44px;padding:6px;border:3px solid '+(chosen?'#136c65':'#f1dfbf');
+      const dot=el('span');dot.style.cssText='display:block;width:100%;height:100%;border-radius:50%;background:'+ (a?['#98502f','#ffca9b','#bf7644','#e4a365'][a.index]:'#f6b579');
+      b.append(dot);tones.append(b);
+    }
+    form.append(summary,tones);profile.append(figure,form);
     const nav=el('nav','wardrobe-tabs');
-    for(const [value,label,action,active] of [['shop',t().shop,()=>tab='shop',tab],['collection',t().collection,()=>tab='collection',tab],['outfit',t().outfit,()=>kind='outfit',kind],['avatar',t().avatar,()=>kind='avatar',kind]]){
+    for(const [value,label,action,active] of [['shop',t().shop,()=>tab='shop',tab],['collection',t().collection,()=>tab='collection',tab],['outfit',t().outfit,()=>kind='outfit',kind],['avatar',({ar:'الشخصية والبشرة',de:'Figur & Hautton',en:'Character & skin'})[lang],()=>kind='avatar',kind]]){
       const b=button(label,()=>{action();render();});
       b.setAttribute('aria-pressed',String(value===active));
       nav.append(b);
@@ -172,7 +219,7 @@
           if(balance()<item.price)return;
           next.owned[item.id]=item.price;
         }
-        next.equipped[character]=item.id;
+        next[slot][character]=item.id;
         save(next);
       }));
       action.disabled=selected===item.id||(!owned&&cash<item.price);
@@ -182,7 +229,7 @@
     }
     const medals=window.HUDHUDAwards?.entry(lang,character);dialog.replaceChildren(head,...(medals?[medals]:[]),profile,nav,grid);
   }
-  window.HUDHUDWardrobe={awardStore:{state,save,catalog,updateCount,refresh:()=>{if(dialog?.open)render()}},open,activeArt,walkArt,hasWalkFrames,sceneArt,balance};
+  window.HUDHUDWardrobe={selection,prepare,rewardFor:id=>rewards[id]||(window.HUDHUDSeasons?.ids.includes(id)?2:0),awardStore:{state,save,catalog,updateCount,refresh:()=>{if(dialog?.open)render()}},open,activeArt,walkArt,hasWalkFrames,sceneArt,balance};
   window.addEventListener('hudhud:completion',reward);
   window.addEventListener('hudhud:wardrobe-change',updateCount);
   for(const name of ['hudhud:profile-ready','hudhud:resume'])window.addEventListener(name,event=>{
@@ -200,15 +247,22 @@
       render();
     }
   });
+  function syncPortrait(node,base,fallback){
+    const stamp=selection(base).key;
+    node.src=activeArt(base)||fallback;
+    prepare(base).then(w=>{
+      if(w&&node.isConnected&&stamp===selection(base).key)node.src=w.url('front');
+    }).catch(()=>{});
+  }
   function refreshPortraits(){
     for(const choice of document.querySelectorAll('[data-character] .portrait')){
       const base=choice.closest('[data-character]').dataset.character;
       choice.dataset.original ||= choice.getAttribute('src');
-      choice.src=activeArt(base)||choice.dataset.original;
+      syncPortrait(choice,base,choice.dataset.original);
     }
     const portrait=document.getElementById('returning-portrait');
     const base=read(profileKey).character;
-    if(portrait && ['boy','girl'].includes(base))portrait.src=activeArt(base)||original(base);
+    if(portrait && ['boy','girl'].includes(base))syncPortrait(portrait,base,original(base));
   }
   refreshPortraits();
   window.addEventListener('hudhud:wardrobe-change',refreshPortraits);

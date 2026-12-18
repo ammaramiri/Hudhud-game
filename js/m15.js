@@ -109,11 +109,7 @@
           updateCount();
           panel.append(counter, status);
         }
-        const reference = element('a', 'l04-ref', t.refs[current.source]);
-        reference.href = sources[current.source];
-        reference.target = '_blank';
-        reference.rel = 'noopener noreferrer';
-        panel.append(reference, next);
+        panel.append(next);
       } else {
         panel.append(element('p', 'l05-text', t.end), button(t.back, () => dialog.close()));
       }

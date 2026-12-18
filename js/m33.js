@@ -90,11 +90,7 @@
         main.append(art);
         panel.append(make('p',scene[2][loc],'l05-text'));
         if (step === scenes.length-1) {
-          const ref = make('a',reference,'l04-verse');
-          ref.href = 'https://islamqa.info/ar/answers/65847';
-          ref.target = '_blank';
-          ref.rel = 'noopener';
-          panel.append(make('p',summary,'l05-text'),ref);
+          panel.append(make('p',summary,'l05-text'));
         }
       } else {
         const choices = make('div','','m33-choices');

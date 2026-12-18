@@ -161,20 +161,12 @@
     }
 
     function recap() {
-      const citations = node('div','','ramadan-breaks-sources');
-      [t.verse,t.hadith,t.vomiting].forEach((label,index)=>{
-        const link=node('a',label);
-        link.href=sources[index];
-        link.target='_blank';
-        link.rel='noopener';
-        citations.append(link);
-      });
       const finish = button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m39');
         dialog.close();
       },'m36-primary');
-      render(t.scenes.length,node('h3',t.recap),node('p',t.summary),citations,finish);
+      render(t.scenes.length,node('h3',t.recap),node('p',t.summary),finish);
       finish.focus({preventScroll:true});
     }
 

@@ -157,18 +157,12 @@
     }
 
     function recap() {
-      const sources=element('div','','ramadan-breaks-sources');
-      t.sources.forEach((label,index)=>{
-        const link=element('a',label);
-        Object.assign(link,{href:links[index],target:'_blank',rel:'noopener'});
-        sources.append(link);
-      });
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m40');
         dialog.close();
       },'m36-primary');
-      render(4,t.recap,element('p',t.summary),sources,finish);
+      render(4,t.recap,element('p',t.summary),finish);
     }
 
     play(0);

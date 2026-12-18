@@ -173,13 +173,6 @@
         panel.append(feedback,advance);
       } else {
         panel.append(element('p','l05-text',summary));
-        for (const [label,id] of [[rowsRef,722],[imamRef,689]]) {
-          const link = element('a','l04-ref',label);
-          link.href = 'https://sunnah.com/bukhari:' + id;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          panel.append(link);
-        }
         panel.append(button(finish, () => {
           window.HUDHUDProgress?.mark('m14');
           dialog.close();

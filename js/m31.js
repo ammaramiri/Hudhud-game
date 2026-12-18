@@ -62,7 +62,7 @@
     function advance() {
       if(step===art.length) {
         // Optional extension of M04, with no second reward.
-        window.HUDHUDFinish?.('m31');
+        window.HUDHUDProgress.mark('m31');
         dialog.close();
         return;
       }
@@ -180,11 +180,6 @@
           const reveal=button(label,()=>{verse.hidden=false;note.hidden=lang==='ar';reveal.disabled=true;done();});
           panel.append(reveal,verse,note);
         }
-        const ref=el('a',t.source,'l04-verse');
-        ref.href=links[step];
-        ref.target='_blank';
-        ref.rel='noopener';
-        panel.append(ref);
       }
       panel.append(feedback,next);
       main.append(scene,panel);

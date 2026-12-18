@@ -23,7 +23,7 @@ function launchLesson(id,title){
  window.HUDHUDPrayerLesson.open(id,{lang:l,title,onClose:()=>open({lang:l,path:true})});
 }
 function addPath(host,t){const d=element('div','m09-prayer-path');d.append(element('h3','',t.path));const list=element('ul','m11-route-list');const routes=['m11','m23','m24','m30','m27','m28'];t.lessons.forEach((x,i)=>{const ready=i<routes.length;const li=element('li',ready?'is-ready':'');const finished=ready&&window.HUDHUDProgress?.isCompleted?.(routes[i]);const label=x+(finished?' ✓':ready?'':' — '+t.soon);const b=button(label,()=>{if(i===0)launchM11();else if(ready)launchLesson(routes[i],x)},ready?'is-ready':'');b.disabled=!ready;li.append(b);list.append(li)});d.append(list);host.append(d);list.querySelector('button')?.focus({preventScroll:true})}
-function open(options={}){close();if(titles[options.lang])roomLang=options.lang;const l=lang(),t=titles[l],d=element('dialog','m09-hall-dialog');d.dir=l==='ar'?'rtl':'ltr';d.lang=l;d.setAttribute('aria-label',t.hall);
+function open(options={}){if(window.HUDHUDFinish.busy)return;close();if(titles[options.lang])roomLang=options.lang;const l=lang(),t=titles[l],d=element('dialog','m09-hall-dialog');d.dir=l==='ar'?'rtl':'ltr';d.lang=l;d.setAttribute('aria-label',t.hall);
 const head=element('header','m09-hall-head');head.append(button(t.back,()=>{close();roomLang=undefined;document.getElementById('world-view')?.focus({preventScroll:true});},''),element('h2','',t.hall));d.append(head);
 const ids=['M09','M10','M11','M12','M13','M14','M15'];
 const groups=[

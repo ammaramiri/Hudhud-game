@@ -41,13 +41,6 @@
     node.addEventListener('click',action);
     return node;
   }
-  function reference(label, href) {
-    const link = element('a','l04-ref',label);
-    link.href = href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    return link;
-  }
   function open({lang = 'ar', onClose} = {}) {
     if (document.querySelector('.m08-dialog[open]')) return;
     if (!Object.hasOwn(words,lang)) lang = 'ar';
@@ -98,7 +91,7 @@
           window.HUDHUDProgress?.mark('m08');
           dialog.close();
         });
-        panel.append(element('p','l05-text',t.recap),reference(t.verse,'https://quran.com/5/6'),reference(t.hadith,'https://sunnah.com/bukhari:338'),finish);
+        panel.append(element('p','l05-text',t.recap),finish);
       } else {
         const status = element('p','l05-text');
         status.setAttribute('role','status');

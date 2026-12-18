@@ -228,10 +228,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     show(0,'أحفظ لساني|Ich achte auf meine Worte|I watch my words',passed?'صحّحتُ كلامي، وطلبتُ الحماية وشجّعتُ مريم.|Ich habe meine Worte berichtigt, Hilfe geholt und Mariam ermutigt.|I corrected my words, asked for help and encouraged Mariam.':'أوقفتُ الغِيبة، وطلبتُ الحماية وشجّعتُ مريم.|Ich habe Gerede gestoppt, Hilfe geholt und Mariam ermutigt.|I stopped gossip, asked for help and encouraged Mariam.');
     icon(kind?0:5,50,66,33);bubble('أتكلّم بخير، وأطلب العون عند الأذى.|Ich spreche freundlich und hole Hilfe, wenn mir jemand wehtut.|I speak kindly and get help when someone hurts me.',50,24,85);
     mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب طريقاً آخر|Noch einmal anders|Try a different path',()=>{step=passed=adult=kind=0;draw()});
-    const refs=el(main,'div','refs');
-    for(const [text,url] of [['الحجرات ١١–١٢|Al-Hudschurāt 11–12|Al-Hujurat 11–12','quran.com/49/11-12'],['الغِيبة والبهتان|Verleumdung|Backbiting','sunnah.com/muslim:2589'],['النميمة|Zwietracht|Tale-bearing','sunnah.com/bukhari:6056'],['الكلمة الطيبة|Gutes Wort|Kind words','sunnah.com/bukhari:2989']]){
-     const link=el(refs,'a','',t(text));link.href='https://'+url;link.target='_blank';link.rel='noopener noreferrer'
-    }
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('guardSpeech');onComplete?.()}break}
   }
  }

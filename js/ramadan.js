@@ -35,7 +35,9 @@
     eidAdha: [['m47','HUDHUDEidAdhaMorning'],['m48','HUDHUDEidAdhaSharing']]
   };
 
-  window.HUDHUDSeasons = {ids:Object.values(lessons).flat().map(([id])=>id),open(lang, path, title) {
+  window.HUDHUDSeasons = {replay(id,lang){
+ const row=Object.values(lessons).flat().find(x=>x[0]===id);window[row[1]].open(lang,()=>{});
+ },ids:Object.values(lessons).flat().map(([id])=>id),open(lang, path, title) {
     if (!paths[path] || document.querySelector('.season-path[open]')) return;
     const index = lang === 'ar' ? 0 : lang === 'en' ? 1 : 2;
     const [back, status] = labels[lang] || labels.de;
@@ -66,7 +68,7 @@
         start.textContent=step[index]+(window.HUDHUDProgress?.isCompleted(id)?' ✓':'');
         start.onclick=()=>{
           dialog.close();
-          lesson.open(lang,()=>window.HUDHUDSeasons.open(lang,path,title));
+          lesson.open(lang,()=>{if(!window.HUDHUDFinish.busy)window.HUDHUDSeasons.open(lang,path,title)});
         };
         row.append(start);
       }else row.textContent=step[index]+' · '+status;

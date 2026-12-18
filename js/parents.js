@@ -184,7 +184,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     item('train',11,47,14,16);
     el(tray,'div','verse','رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا').lang='ar';
     if(lang!=='ar')el(tray,'div','',t('|Mein Herr, erbarme Dich ihrer, wie sie mich als kleines Kind aufgezogen haben.|My Lord, have mercy on them as they raised me when I was little.'));
-    const a=el(tray,'a','source',t('سورة الإسراء، ٢٤|Al-Isrāʾ, 24|Al-Isrāʾ, 24'));a.href='https://quran.com/17/24';a.target='_blank';a.rel='noopener';
     choice('prayer','دعوتُ لهما|Ich habe für sie gebetet|I prayed for them',next,'fgo');break}
    case 14:
     show('room','يوم مع أسرتي|Ein Tag mit meiner Familie|A day with my family',clearPath?'أخليتُ الطريق وراعيتُ راحة أمي وتكلّمتُ بلطف.|Ich habe Platz gemacht, Rücksicht genommen und freundlich gesprochen.|I cleared the path, let Mum rest and spoke kindly.':'حملتُ الخضار وراعيتُ راحة أمي وتكلّمتُ بلطف.|Ich habe Gemüse getragen, Rücksicht genommen und freundlich gesprochen.|I carried vegetables, let Mum rest and spoke kindly.');
