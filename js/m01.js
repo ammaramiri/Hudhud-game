@@ -95,12 +95,9 @@
         const image=el('img');image.alt='';
         image.src=step===5?'assets/m06/next.webp?v=0.38.38':'assets/m14/standing.webp';
         art.append(image);main.append(art);
-        const ref=el('a',t.source,'l04-verse');
-        Object.assign(ref,{target:'_blank',rel:'noopener',href:'https://sunnah.com/'+(step===5?'bukhari:444':'muslim:710a')});
         const right=button(yes,()=>{right.disabled=wrong.disabled=true;done(why)});
         const wrong=button(no,()=>{feedback.textContent=t.retry});
         if(step===5)panel.append(right,wrong);else panel.append(wrong,right);
-        panel.append(ref);
       }else if(step<4) {
         const art=el('div','','l04-art h11-art');
         const image=el('img');
@@ -113,12 +110,9 @@
           prayer.lang='ar';prayer.dir='rtl';prayer.hidden=true;
           const translation=el('p',lang==='ar'?'':other,'l05-text');
           translation.hidden=true;
-          const ref=el('a',t.source,'l04-verse');
-          ref.href='https://sunnah.com/muslim:713a';
-          ref.target='_blank';ref.rel='noopener';ref.hidden=true;
           const door=button('',()=>{
             door.disabled=true;
-            prayer.hidden=ref.hidden=false;
+            prayer.hidden=false;
             translation.hidden=lang==='ar';
             if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
               image.animate?.([{opacity:.65},{opacity:1}],{duration:420});
@@ -127,7 +121,7 @@
           door.setAttribute('aria-label',label);
           door.append(image,el('span',label,'m01-door-label'));
           art.append(door);
-          panel.append(prayer,translation,ref);
+          panel.append(prayer,translation);
         } else {
           art.append(image);
           const right=button(label,()=>{

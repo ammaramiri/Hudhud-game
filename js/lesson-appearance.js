@@ -107,10 +107,12 @@
     return ctx.canvas.toDataURL('image/webp',.87);
   }
 
-  function set(image, original, character, direction) {
+  async function set(image, original, character, direction) {
     const request={};
     requests.set(image,request);
     const wardrobe=window.HUDHUDWardrobe;
+    await wardrobe?.prepare?.(character).catch(()=>{});
+    if(requests.get(image)!==request)return;
     const front=wardrobe?.walkArt(character,'front');
     const selected=direction ? wardrobe?.walkArt(character,direction) : front;
     // The girl's close-up has warm fabric, skin and background in the same hue range.
@@ -153,3 +155,4 @@
 
   window.HUDHUDLessonLook={set};
 })();
+

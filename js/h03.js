@@ -172,10 +172,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     show('bench','عدتُ بالسلامة|Wieder da!|Home again!','ذكرتُ الله وسلّمتُ على أهلي ورتّبتُ أغراضي.|Ich habe an Allah gedacht, gegrüßt und aufgeräumt.|I remembered Allah, greeted my family and tidied up.');
     item('bag',24,31,34,48);
     btn(tray,'fgo',L.exit,leave);btn(main,'again',t('رحلة أخرى|Noch ein Ausflug|Another trip'),()=>{step=0;draw()});
-    const refs=el(main,'div','refs');
-    for(const [key,url] of [['الخروج|Hinausgehen|Leaving','sunnah.com/abudawud:5095'],['الدخول|Eintreten|Entering','sunnah.com/muslim:2018a'],['السلام|Gruß|Greeting','quran.com/24/61'],['الحذاء|Schuhe|Shoes','sunnah.com/bukhari:5855']]){
-     const a=el(refs,'a','',t(key));a.href='https://'+url;a.target='_blank';a.rel='noopener noreferrer'
-    }
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h03');onComplete?.()}break}
   }
  }

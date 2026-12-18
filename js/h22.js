@@ -163,10 +163,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   case 18:{
    show(1,'راعيتُ راحة صديقي|Ich habe auf Sami geachtet|I cared for Sami','سألتُ قبل الزيارة، وأصغيتُ إليه، وتركتُه يرتاح.|Ich habe vorher gefragt, zugehört und Sami ruhen lassen.|I asked first, listened and let Sami rest.');card();
    mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أصنع بطاقة أخرى|Neue Karte gestalten|Make another card',()=>{step=request=message=0;sticker=3;draw()});
-   const refs=el(main,'div','refs');
-   for(const [s,u] of [['عيادة المريض|Krankenbesuch|Visiting the sick','sunnah.com/bukhari:5649'],['لا بأس طهور|Trost|Comfort','sunnah.com/bukhari:5656'],['الاستئذان|Erlaubnis|Permission','quran.com/24/27-28']]){
-    const a=el(refs,'a','',t(s));a.href='https://'+u;a.target='_blank';a.rel='noopener noreferrer'
-   }
    if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h22');onComplete?.()}break}
   }
  }

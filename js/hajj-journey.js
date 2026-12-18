@@ -340,21 +340,12 @@
       render(throwing?6:7,title,field,counter,status,action,next);place(0);update();
     }
     function recap() {
-      const sources=element('div','','ramadan-breaks-sources');
-      for (const [index,label] of t.sources.entries()) {
-        const link=element('a',label);
-        Object.assign(link,{href:references[index],target:'_blank',rel:'noopener'});
-        sources.append(link);
-      }
-      const originLink=element('a',tr('قصة هاجر · البخاري','Hajar · Bukhari','Hadschar · Buchari'));
-      Object.assign(originLink,{href:'https://sunnah.com/bukhari:3364',target:'_blank',rel:'noopener'});
-      sources.append(originLink);
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m45');
         dialog.close();
       },'m36-primary');
-      render(art.length+2,t.recap,picture('recap'),element('p',t.summary),sources,finish);
+      render(art.length+2,t.recap,picture('recap'),element('p',t.summary),finish);
     }
 
     if(practice==='tawaf'||practice==='sai'||practice==='rami')game(practice,()=>dialog.close());

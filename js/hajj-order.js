@@ -181,18 +181,12 @@
       render(4+index,t.review,picture('hajj-journey-'+['plain','farewell','masaa'][index]),status,choices,next);
     }
     function recap() {
-      const sources=element('div','','ramadan-breaks-sources');
-      for (const [index,label] of t.sources.entries()) {
-        const link=element('a',label);
-        Object.assign(link,{href:references[index],target:'_blank',rel:'noopener'});
-        sources.append(link);
-      }
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m46');
         dialog.close();
       },'m36-primary');
-      render(7,t.recap,picture('hajj-order-intro'),element('p',t.summary),sources,finish);
+      render(7,t.recap,picture('hajj-order-intro'),element('p',t.summary),finish);
     }
 
     intro();

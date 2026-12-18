@@ -81,17 +81,7 @@
       if (finished) {
         panel.append(node('p','l05-text',t.summary));
         const refs = ['bukhari:135','tirmidhi:96','muslim:277'];
-        const sources = node('ul','l05-text');
-        refs.forEach((ref,index)=>{
-          const item = node('li');
-          const link = node('a','l04-ref',t.refs[index]);
-          link.href = 'https://sunnah.com/' + ref;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          item.append(link);
-          sources.append(item);
-        });
-        panel.append(sources,button(t.finish,()=>{
+        panel.append(button(t.finish,()=>{
           window.HUDHUDProgress?.mark('m06');
           dialog.close();
         }));

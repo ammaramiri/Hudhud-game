@@ -226,11 +226,6 @@
         if(i===7)drag(prompt,[27,74,38],[77,47,25],pic('folded',50,50,100,'cloth-icon'),()=>{place();done()});
         else{
           place();
-          const nav=node('nav');
-          for(const [text,href] of [[t.source,'https://sunnah.com/abudawud:4141'],[t.source2,'https://www.islamweb.net/ar/library/content/14/1622/']]){
-            nav.append(Object.assign(node('a','',text),{href,target:'_blank',rel:'noopener noreferrer'}));
-          }
-          side.append(nav);
         }
       }
       side.append(next);main.replaceChildren(frame,side);h.focus({preventScroll:true});

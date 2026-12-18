@@ -184,13 +184,6 @@
         panel.append(element('p', 'l05-text', [instruction, dragHints[lang][current.art]].filter(Boolean).join(' ')), feedback, next);
       } else {
         panel.append(element('p', 'l05-text', t.summary), button(t.back, back));
-        for (const [label, url] of content.sources || []) {
-          const link = element('a', 'l04-verse', label);
-          link.href = url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          panel.append(link);
-        }
       }
       main.append(art, panel);
       shell.append(header, main);

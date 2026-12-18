@@ -117,8 +117,8 @@ function celebrate(id,fresh){
   const item=avatars.find(x=>x.id===a.gift);
   if(item)portrait(panel,item);
   el(panel,'p','',t('شخصيتك محفوظة في مجموعتك.|Die Figur ist in deiner Sammlung.|Your character is in your collection.'));
-  if(!preview&&item&&character===item.character&&s.equipped[character]!==item.id)
-   button(panel,t('ألعب بها الآن|Jetzt auswählen|Use now'),()=>{const latest=state();latest.equipped[character]=item.id;if(save(latest))close()},'primary')
+  if(!preview&&item&&character===item.character&&(item.kind==='avatar'?s.avatars:s.equipped)[character]!==item.id)
+   button(panel,t('ألعب بها الآن|Jetzt auswählen|Use now'),()=>{const latest=state();(item.kind==='avatar'?latest.avatars:latest.equipped)[character]=item.id;if(save(latest))close()},'primary')
  }else{
   const available=free(s,a.character);
   if(available.length)button(panel,t('أختار شخصية مجانية|Gratisfigur wählen|Choose a free character'),()=>picker(id,a.character),'primary');
@@ -168,3 +168,4 @@ window.addEventListener('load',()=>{
  check();store.updateCount();if(window.HUDHUDWorld?.getState().active)schedule()
 },{once:true});
 })();
+

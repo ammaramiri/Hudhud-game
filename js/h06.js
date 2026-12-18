@@ -204,13 +204,6 @@ function open(o={}){
     }
    }
    if(!saved)msg.append(node('strong','',t[58]));
-   if(!challenge){
-    const refs=node('nav');
-    for(const [id,title] of [['bukhari:5376',['الطعام','Essen','Eating']],['abudawud:3767',['التسمية','Bismillah','Bismillah']],['muslim:2028a',['الشرب','Trinken','Drinking']],['tirmidhi:3458',['الحمد','Dank','Thanks']]]){
-     refs.append(Object.assign(node('a','',title[['ar','de','en'].indexOf(lang)]),{href:'https://sunnah.com/'+id,target:'_blank',rel:'noopener noreferrer'}));
-    }
-    side.append(refs);
-   }
    if(!challenge)opts.append(button(t[5],()=>window.HUDHUDChallenges.open('h06',{lang,character:who,fromTraining:true}),'share-next meal-start'));
    opts.append(button(t[4],()=>{step=0;completed=false;errors=0;render()},'meal-replay'),button(exit,close));
   }

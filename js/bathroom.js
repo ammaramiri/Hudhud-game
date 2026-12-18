@@ -121,14 +121,6 @@
           if (t.meanings?.[step]) panel.append(element('p', 'prayer-meaning', t.meanings[step]));
         }
         panel.append(element('p', 'l05-text', card[1]));
-        if (sources[step]) {
-          const [name, path] = sources[step];
-          const link = element('a', 'l04-verse', lang === 'ar' ? name : path.startsWith('http') ? name : path.replace(':', ' '));
-          link.href = path.startsWith('http') ? path : 'https://sunnah.com/' + path;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          panel.append(link);
-        }
         const actions = element('div', 'l05-actions h11-reading-actions');
         const motion = ({0:['door',55,40],2:['privacy',44,49],4:['flush',56,24],5:['soap',46,57]})[step];
         const continueLabel = {ar:'أكمل',en:'Continue',de:'Weiter'}[lang];

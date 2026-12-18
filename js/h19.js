@@ -96,7 +96,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   send(k,pos,z,()=>{z.remove();pop(item(k,...to));ready(message)})
  }
  const say=s=>{hint.textContent=t(s)};
- const source=(id,label)=>{const a=el(tray,'a','source',t(label));a.href='https://sunnah.com/bukhari:'+id;a.target='_blank';a.rel='noopener'};
  function road(x){
   const c=item('car',x,48,28,25);
   for(const [a,b] of [[15,'أخي|Bruder|Brother'],[85,'أنا|Ich|Me']])item(null,a,71,26,13,null,'owner').textContent=t(b);
@@ -208,7 +207,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     show('calm','أستعيذ بالله|Ich suche Schutz bei Allah|I seek refuge in Allah','أقول بهدوء، ثم آخذ وقتي.|Ich spreche in Ruhe und lasse mir Zeit.|I say these words and take my time.');
     el(tray,'div','verse','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ').lang='ar';
     if(lang!=='ar')el(tray,'div','',t('|Ich suche bei Allah Schutz vor dem verfluchten Satan.|I seek refuge in Allah from the accursed Satan.'));
-    source(3282,'صحيح البخاري ٣٢٨٢|Bukhari 3282|Bukhari 3282');
     choice('pause','أحتاج لحظة أخرى.|Ich brauche noch Zeit.|I need a moment.',()=>{say('لا بأس، أتكلم حين أكون مستعدّاً.|Ich darf mir Zeit lassen.|I can take my time.');pop(scene)});
     choice('talk','يمكنني الكلام الآن.|Jetzt kann ich reden.|I can talk now.',next,'fgo');break}
    case 8:
@@ -276,7 +274,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     show('rug','أصلحتُ خطئي|Ich habe es wiedergutgemacht|I made amends',fresh?'اتفقنا على اللعب، وبنينا البرج ورسمنا رسمة جديدة.|Wir haben uns geeinigt, gebaut und neu gemalt.|We agreed on a game, rebuilt and drew a new picture.':'اتفقنا على اللعب وعاد البرج وأصلحنا الرسمة.|Wir haben uns geeinigt, gebaut und das Bild gerettet.|We agreed on a game, rebuilt and restored the picture.');
     pile(tower);item('car',17,79,22,20);item('clock',83,70,15,32);
     btn(tray,'fgo',L.exit,leave);choice('again','أجرّب حلاً آخر|Anders spielen|Try another solution',()=>{step=0;draw()});
-    source(6114,'حديث ضبط الغضب|Umgang mit Wut|Controlling anger');
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h19');onComplete?.()}break
   }
  }

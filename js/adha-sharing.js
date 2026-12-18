@@ -117,12 +117,7 @@
         if(under)scene.append(image(under,'share-under'));
       }else{
         scene=image(art[i],'share-photo');
-        if(last){
-          const sources=node('nav');
-          links.forEach((url,k)=>{
-            const a=node('a','',t.refs[k]);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a);
-          });body.append(sources);
-        }else{
+        if(!last){
           const answersEl=node('div','share-choices');
           action.forEach((label,k)=>answersEl.append(button(label,()=>{
             if(k!==answers[i]){

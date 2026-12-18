@@ -196,7 +196,6 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    show(0,'وفيتُ بوعدَيّ|Beide Versprechen gehalten|Both promises kept','أخطّط، وأفي بوعدي، وأطلب المساعدة عند الحاجة.|Ich plane, halte mein Wort und bitte bei Bedarf um Hilfe.|I make a plan, keep my word and ask for help when I need it.');
    order.forEach((k,i)=>{const a=icon(k===0?1:k,29+i*24,50,21);a.classList.add('card');el(a,'b','number',num(i+1))});
    mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب خطّة أخرى|Anderer Plan|Try another plan',()=>{step=plan=0;order=[];draw()});
-   const ref=el(main,'a','chapter',t('الوفاء بالعهد · الإسراء ٣٤|Versprechen halten · Al-Isrā 34|Keeping promises · Al-Isra 34'));ref.href='https://quran.com/17/34';ref.target='_blank';ref.rel='noopener noreferrer';
    if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h21');onComplete?.()}break}
   }
  }

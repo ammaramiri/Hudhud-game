@@ -80,11 +80,16 @@ function open({lang='ar',onClose,onComplete}={}){
    case 7:[27,73].forEach(x=>hot(x,53,35,'طبق|Teller|Plate',a=>{item(0,x-6,43,20);item(1,x+6,63,22);sound('place');pair(a)}));break;
    case 8:case 10:{
     const ball=i===10;
+    if(ball){
+     // Exact same scene layer as the background: front weave occludes the balls.
+     const rim=el(view,'span','gBasketFront');
+     Object.assign(rim.style,{position:'absolute',inset:'0',pointerEvents:'none',zIndex:'3',backgroundImage:'inherit',backgroundSize:'inherit',backgroundPosition:'inherit',backgroundRepeat:'no-repeat',clipPath:'polygon(82.1% 49.3%,83.4% 51%,86.1% 52.1%,89.5% 52.5%,92.4% 52%,95.1% 50.8%,96.5% 49.1%,96.7% 66.8%,81.8% 66.8%)'});
+    }
     (ball?[4,5]:[2]).forEach((id,j)=>{
-     let x=ball?24+j*32:12,y=ball?82:54,tx=ball?88:52,ty=ball?54:68;
+     let x=ball?24+j*32:12,y=ball?82:54,tx=ball?89:52,ty=ball?51:68;
      let label=ball?'كرة|Ball|Ball':'برتقالة|Orange|Orange';
      const a=hot(x,y,ball?17:23,label,()=>{},'gSprite');a.style.backgroundPosition=(id%3*50)+'% '+(ball?100:0)+'%';
-     move(a,x,y,tx,ty,b=>{b.disabled=true;b.classList.add('gMove');Object.assign(b.style,{left:(tx+(ball?j*5-2:0))+'%',top:ty+'%',width:ball?'10%':'22%'});sound('place');if(++count===(ball?2:1))win()})
+     move(a,x,y,tx,ty,b=>{b.disabled=true;b.classList.add('gMove');Object.assign(b.style,{left:(tx+(ball?j*5.2-2.6:0))+'%',top:(ty+(ball?j*.4:0))+'%',width:ball?'8.5%':'22%',...(ball?{minWidth:'0',zIndex:'2',filter:'none',pointerEvents:'none'}:{})});sound('place');if(++count===(ball?2:1))win()})
     });break}
    case 9:[31,76].forEach((x,j)=>hot(x,67,31,j?'أتمدد|Dehnen|Stretch':'أمشي|Gehen|Walk',a=>{a.classList.add('gHit');win();hint.textContent=T(j?'أتمدّد برفق وأحمد الله على العافية.|Ich dehne mich sanft und danke Allah.|I stretch gently and thank Allah.':'أمشي مع أسرتي وأحمد الله على العافية.|Ich gehe mit meiner Familie und danke Allah.|I walk with my family and thank Allah.')}));break;
    case 11:choices(['أصغي|Zuhören|Listen','أشارك|Teilen|Share','أساعد|Helfen|Help']);break
@@ -95,7 +100,7 @@ function open({lang='ar',onClose,onComplete}={}){
  document.body.append(d);d.showModal();render()
 }
 window.HUDHUDL01={open};
-if(['#l01','#library'].includes(location.hash)){
+if(['#l01','#library','#quran'].includes(location.hash)){
  const start=location.hash==='#l01',param=new URLSearchParams(location.search).get('lang');
  let profile={},prefs={};try{profile=JSON.parse(localStorage.getItem('hudhud-home-profile-v1'))||{};prefs=JSON.parse(localStorage.getItem('hudhud-home-settings-v1'))||{}}catch{}
  const lang=['ar','en','de'].includes(param)?param:profile.language||'ar';

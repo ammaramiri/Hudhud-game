@@ -224,18 +224,12 @@
       render(5,t.talbiyah,picture('hajj-talbiyah'),show,next);
     }
     function recap() {
-      const sources=element('div','','ramadan-breaks-sources');
-      for (const [index,label] of t.sources.entries()) {
-        const link=element('a',label);
-        Object.assign(link,{href:references[index],target:'_blank',rel:'noopener'});
-        sources.append(link);
-      }
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m44');
         dialog.close();
       },'m36-primary');
-      render(6,t.recap,picture('hajj-ready'),element('p',t.summary),sources,finish);
+      render(6,t.recap,picture('hajj-ready'),element('p',t.summary),finish);
     }
 
     intro();

@@ -72,7 +72,7 @@
     }
   };
   const sleepActions = [
-    {art:'sleep-wudu',source:247,wudu:true,copy:{
+    {art:'sleep-wudu',source:247,copy:{
       ar:['أتوضّأ قبل النوم','أتوضّأ كما أتوضّأ للصلاة قبل أن آوي إلى فراشي.'],
       en:['Make wudu before bed','Before I go to bed, I make wudu as I do for prayer.'],
       de:['Vor dem Schlafen Wudu machen','Vor dem Schlafengehen mache ich Wudu wie für das Gebet.']
@@ -99,16 +99,16 @@
       en:['Wash my hands three times','I wash my hands at the tap. The hadith teaches washing three times before dipping a hand into a vessel of water.','Wash my hands'],
       de:['Meine Hände dreimal waschen','Ich wasche meine Hände am Wasserhahn. Der Hadith lehrt, die Hände dreimal zu waschen, bevor man sie in ein Wassergefäß taucht.','Hände waschen']
     }},
-    {art:'wake-nose',motion:'nose',source:3295,count:true,wudu:true,copy:{
+    {art:'wake-nose',motion:'nose',source:3295,count:true,copy:{
       ar:['أستنثر ثلاثاً في الوضوء','إذا توضّأت بعد الاستيقاظ، أستنشق الماء برفق ثم أخرجه من أنفي، وأكرّر ذلك ثلاثاً.','أستنشق وأستنثر'],
       en:['Clear my nose three times during wudu','When I make wudu after waking, I gently draw water into my nose and blow it out. I do this three times.','Draw in and blow out the water'],
       de:['Bei Wudu die Nase dreimal reinigen','Wenn ich nach dem Aufwachen Wudu mache, ziehe ich vorsichtig etwas Wasser in die Nase und schnäuze es aus. Das mache ich dreimal.','Wasser einziehen und ausschnäuzen']
     }}
   ];
   const controls = {
-    ar:{wudu:'أفتح درس الوضوء',muslim:'صحيح مسلم',finish:'أنهي المرحلة',side:['الجانب الأيسر','الجانب الأيمن'],sideRetry:'أجرّب الجانب الآخر.',sidePrompt:'على أي جانب أبدأ؟'},
-    en:{wudu:'Open the wudu lesson',muslim:'Sahih Muslim',finish:'Finish',side:['Left side','Right side'],sideRetry:'Try the other side.',sidePrompt:'Which side do I start on?'},
-    de:{wudu:'Die Wudu-Lektion öffnen',muslim:'Sahih Muslim',finish:'Abschließen',side:['Linke Seite','Rechte Seite'],sideRetry:'Versuch es mit der anderen Seite.',sidePrompt:'Auf welcher Seite beginne ich?'}
+    ar:{finish:'أنهي المرحلة',side:['الجانب الأيسر','الجانب الأيمن'],sideRetry:'أجرّب الجانب الآخر.',sidePrompt:'على أي جانب أبدأ؟'},
+    en:{finish:'Finish',side:['Left side','Right side'],sideRetry:'Try the other side.',sidePrompt:'Which side do I start on?'},
+    de:{finish:'Abschließen',side:['Linke Seite','Rechte Seite'],sideRetry:'Versuch es mit der anderen Seite.',sidePrompt:'Auf welcher Seite beginne ich?'}
   };
   const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp?v=0.38.0`;
   const bedroomArt = name => `assets/h11/${name}.webp`;
@@ -138,7 +138,7 @@
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; }
     catch { return {}; }
   }
-  function open({lang = 'ar', stage = 'h11', character: requested, onClose, onComplete, onWudu} = {}) {
+  function open({lang = 'ar', stage = 'h11', character: requested, onClose, onComplete} = {}) {
     if (document.querySelector('.h11-dialog[open]')) return;
     if (!Object.hasOwn(lessons,lang)) lang = 'ar';
     if (!playable.includes(stage)) return;
@@ -214,14 +214,9 @@
         const words = el('p', 'h11-words', card.words);
         words.lang = 'ar';
         words.dir = 'rtl';
-        const source = el('a', 'l04-verse', `${card.collection === 'muslim' ? ui.muslim : card.collection === 'abudawud' ? t.abuDawud : t.source} ${card.source}`);
-        source.href = `https://sunnah.com/${card.collection || 'bukhari'}:${card.source}`;
-        source.target = '_blank';
-        source.rel = 'noopener';
         const actions = el('div', 'l05-actions h11-reading-actions');
         const next = button(step === pages.length ? ui.finish : t.next, () => go(step + 1), 'l05-primary');
         actions.append(next);
-        if (card.wudu && onWudu) actions.prepend(button(ui.wudu, onWudu, 'l05-back'));
         const hints = gestures[lang];
         const format = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-arab' : lang);
         const feedback = el('p','l05-text');
@@ -257,7 +252,7 @@
             choice.setAttribute('aria-pressed', 'false');
             choices.append(choice);
           });
-          panel.append(el('h1','',title),el('p','l05-text',ui.sidePrompt),choices,feedback,source,actions);
+          panel.append(el('h1','',title),el('p','l05-text',ui.sidePrompt),choices,feedback,actions);
         } else if (card === cards[1]) {
           const poses = ['sleep-palms-apart','sleep-palms-together','sleep-palms-wipe'].map(bedroomArt);
           preload(poses);
@@ -272,7 +267,7 @@
             feedback.textContent = format.format(rounds) + ' / ' + format.format(3);
             if (rounds === 3 && phase === 0) {spot.disabled = true;enable();}
           });
-          panel.append(el('h1','',title),words,el('p','l05-text',description),feedback,source,actions);
+          panel.append(el('h1','',title),words,el('p','l05-text',description),feedback,actions);
         } else if (interactive) {
           const isBed = card === sleepActions[1], isFace = card === wakeFace;
           const axis = isFace || card.motion === 'nose' ? 'clientY' : 'clientX';
@@ -304,19 +299,19 @@
             card === sleepActions[0] ? '＋' : axis === 'clientY' ? '↕' : '↔');
           spot.dataset.sfx = 'custom';
           if (card !== sleepActions[0]) bindGesture(spot,axis,stroke);
-          panel.append(el('h1','',title),el('p','l05-text',description),el('p','l05-text',hint),feedback,source,actions);
+          panel.append(el('h1','',title),el('p','l05-text',description),el('p','l05-text',hint),feedback,actions);
         } else if (card.recall) {
-          words.hidden = source.hidden = next.disabled = true;
+          words.hidden = next.disabled = true;
           const choices = el('div','l05-actions h11-reading-actions');
           const wrong = button(t.options[0],()=>{feedback.textContent=t.retry;},'l05-back');
           const correct = button(t.options[1],()=>{
-            words.hidden = source.hidden = false;
+            words.hidden = false;
             feedback.textContent = '';
             wrong.disabled = correct.disabled = true;
             enable();
           },'l05-back');
           choices.append(wrong,correct);
-          panel.append(el('h1','',title),el('p','l05-text',description),choices,feedback,words,source,actions);
+          panel.append(el('h1','',title),el('p','l05-text',description),choices,feedback,words,actions);
         } else if (card.surahs) {
           let rounds = 0;
           const count = button('',()=>{
@@ -337,13 +332,13 @@
             panel.append(section);
           }
           panel.append(count);
-          panel.append(source, actions);
+          panel.append(actions);
         } else {
           panel.append(el('h1', '', title));
           if (card.words) panel.append(words);
           const meaning = t.meanings?.[original];
           if (meaning) panel.append(el('p', 'prayer-meaning', meaning));
-          panel.append(el('p', 'l05-text', description), source, actions);
+          panel.append(el('p', 'l05-text', description), actions);
         }
       } else if (step === 0) {
         panel.append(el('h1', '', t.title), el('p', 'l05-text', t.intro), button(t.start, () => go(1), 'l05-primary'));

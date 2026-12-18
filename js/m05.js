@@ -153,11 +153,6 @@
         panel.append(slots,options);
       }
       if(step===4) {
-        const source=el('a',t.source,'l04-verse');
-        source.href='https://sunnah.com/bukhari:165';
-        source.target='_blank';
-        source.rel='noopener';
-        panel.append(source);
       }
       panel.append(feedback,next);
       main.append(panel);

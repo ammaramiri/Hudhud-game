@@ -158,18 +158,12 @@
       quiz(6,'adha-morning-prayer',t.order,()=>move(7,3,recap));
     }
     function recap() {
-      const sources=element('div','','ramadan-breaks-sources');
-      for (const [index,label] of t.sources.entries()) {
-        const link=element('a',label);
-        Object.assign(link,{href:links[index],target:'_blank',rel:'noopener'});
-        sources.append(link);
-      }
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m47');
         dialog.close();
       },'m36-primary');
-      render(8,t.recap,photo('adha-morning-greeting'),element('p',t.summary),sources,finish);
+      render(8,t.recap,photo('adha-morning-greeting'),element('p',t.summary),finish);
     }
     function breakfast() {
       quiz(2,'eid-morning-breakfast',t.food,()=>move(3,1,takbir));

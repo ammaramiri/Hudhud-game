@@ -211,8 +211,6 @@ function open({lang='ar',character,onComplete,onClose,muted=false}={}){
    case 13:{
     start('hall',who==='girl'?65:54,55);const child=person(scene,50);child.style.height='43%';child.style.bottom='14%';
     button(choices,'',onClose?0:58,()=>d.close());button(choices,'',57,()=>go(0));
-    const links=el(body,'div','pfoot');
-    ['https://quran.com/24/27-28','https://sunnah.com/bukhari:6245','https://sunnah.com/abudawud:5186'].forEach((href,i)=>Object.assign(el(links,'a','',t(59+i)),{href,target:'_blank',rel:'noopener noreferrer'}));
     if(!finished){finished=true;if(!window.HUDHUDProgress.isCompleted('h01'))sound('reward');window.HUDHUDProgress.mark('h01');onComplete?.()}
    }
   }

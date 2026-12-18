@@ -119,11 +119,7 @@
         if(i===0)panel.append(el('p','l05-eyebrow',t.intro));
         panel.append(el('h1','',names[i]));
         if(lang!=='ar')panel.append(el('p','l05-eyebrow',label(i)));
-        const verse = el('a','l04-verse',references[lang][i]);
-        verse.href = 'https://quran.com/' + verses[i];
-        verse.target = '_blank';
-        verse.rel = 'noopener';
-        panel.append(el('p','l05-text',t.lines[i]),verse,button(i===3?t.start:t.next,advance,'l05-primary'));
+        panel.append(el('p','l05-text',t.lines[i]),button(i===3?t.start:t.next,advance,'l05-primary'));
       }else{
         const actions = el('div','l05-actions'), feedback = el('p','l05-feedback');
         feedback.setAttribute('role','status');

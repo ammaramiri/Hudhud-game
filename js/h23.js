@@ -269,10 +269,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    [0,1,2].forEach((i)=>relative(i,23+27*i,56,24));
    if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h23');onComplete?.()}
    mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب اختيارات أخرى|Anders spielen|Try another path',()=>{step=0;letter=story=false;decoration=9;draw()});
-   const refs=el(main,'div','refs');
-   for(const [s,u] of [['إكرام الضيف|Gastfreundschaft|Hospitality','bukhari:6138'],['صلة الرحم|Familie|Family ties','bukhari:5991'],['الشكر|Dank|Gratitude','abudawud:4811']]){
-    const a=el(refs,'a','',t(s));a.href='https://sunnah.com/'+u;a.target='_blank';a.rel='noopener noreferrer'
-   }break}
+   break}
   }
  }
  draw();d.showModal()

@@ -1,47 +1,38 @@
-/* One result per lesson visit. Progress owns rewards, including replays. */
 (()=>{
- 'use strict';
- const words={
- ar:['أحسنت!','أتممت المرحلة','عودة','تفاصيل المرحلة','رصيد الريش'],
- en:['Well done!','Stage complete','Back','Stage details','My feathers'],
- de:['Gut gemacht!','Aufgabe geschafft','Zurück','Details zur Aufgabe','Meine Federn']
- };
- let pending=false;
- function finish(id){
-  if(pending||document.querySelector('#hh-result[open]'))return;
-  const dialogs=[...document.querySelectorAll('dialog[open]')];
-  const source=dialogs.find(d=>d.contains(document.activeElement))||dialogs.at(-1);
-  if(!source)return;
-  const lang=words[source.lang]?source.lang:(words[document.documentElement.lang]?document.documentElement.lang:'ar');
-  const t=words[lang],before=window.HUDHUDWardrobe?.balance?.();
-  pending=true;
-  queueMicrotask(()=>{
-   pending=false;
-   const box=document.createElement('dialog');box.id='hh-result';box.lang=lang;box.dir=lang==='ar'?'rtl':'ltr';
-   box.setAttribute('aria-labelledby','hh-result-title');
-   const add=(tag,txt)=>{const a=document.createElement(tag);a.textContent=txt;box.append(a);return a};
-   const seal=add('div','✓');seal.className='hh-seal';seal.setAttribute('aria-hidden','true');
-   add('h2',t[0]).id='hh-result-title';add('p',t[1]);
-   const balance=window.HUDHUDWardrobe?.balance?.();
-   if(Number.isFinite(balance)){
-    const fmt=n=>n.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
-    const counter=add('div',t[4]+' · '+fmt(balance));counter.className='hh-balance';
-    if(balance>before){const b=document.createElement('bdi');b.textContent=' +'+fmt(balance-before);counter.append(b)}
-   }
-   function exit(){
-    box.close();
-    if(source.open){
-     if(source.dispatchEvent(new Event('cancel',{cancelable:true}))&&source.open)source.close();
-    }
-   }
-   add('button',t[2]).onclick=exit;
-   if(source.open&&source.querySelector('a[href],details,[data-challenge],.meal-start,.hc-launch,.pc-next,.water-finish,.plant-action')||source.open&&['l05','q13','s03','p08','g01','g04','m04'].includes(id)){
-    add('button',t[3]).onclick=()=>box.close()
-   }
-   box.addEventListener('cancel',e=>{e.preventDefault();exit()});
-   box.addEventListener('close',()=>box.remove(),{once:true});
-   document.body.append(box);box.showModal();
-  })
- }
- window.HUDHUDFinish=finish;
+'use strict';
+let busy=false;
+function finish(id){
+ const lang=document.documentElement.lang||'ar',page=window.HUDHUDBook?.data(id,lang);
+ if(!page||busy)return;
+ const t=x=>x.split('|')[['ar','de','en'].indexOf(lang)];
+ const first=!HUDHUDProgress.isCompleted(id);
+ const sources=Array.from(document.querySelectorAll('dialog[open]')).reverse();
+ busy=true;
+ queueMicrotask(()=>{
+  const box=document.createElement('dialog');box.id='hh-result';box.lang=lang;box.dir=lang==='ar'?'rtl':'ltr';
+  box.setAttribute('aria-labelledby','hh-done');box.dataset.group=page.group;
+  function add(tag,txt,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;box.append(e);return e}
+  const photo=add('div','','hh-photo');photo.style.backgroundImage='linear-gradient(0deg,#281b0ddd,transparent 95%),url("'+page.art+'")';
+  const heading=add('h2',t('أحسنت!|Gut gemacht!|Well done!'));heading.id='hh-done';photo.append(heading);
+  add('h3',page.title);add('strong',page.lesson);add('p',page.summary);
+  const n=first&&HUDHUDProgress.isCompleted(id)&&HUDHUDWardrobe.rewardFor(id);
+  if(n)add('div',t((n===2?'حصلت على ريشتين':'حصلت على '+n.toLocaleString('ar-EG')+' ريشات')+'|Du hast '+n+' Federn erhalten!|You earned '+n+' feathers!'),'hh-balance');
+  function exit(restart){
+   if(!box.open)return;
+   box.close();box.remove();busy=false;
+   if(HUDHUDWorld.getState().active)HUDHUDWorld.refresh();
+   if(restart)HUDHUDBook.replay(page);
+   else document.getElementById('world-view')?.focus({preventScroll:true});
+  }
+  add('button',t('العودة إلى الخريطة|Zurück zur Karte|Back to the map')).onclick=()=>exit(false);
+  add('button',page.again).onclick=()=>exit(true);
+  box.oncancel=e=>{e.preventDefault();exit(false)};
+  for(const d of sources)if(d.open){
+   d.dispatchEvent(new Event('cancel',{cancelable:true}));
+   if(d.open)d.close();
+  }
+  document.body.append(box);box.showModal();
+ });
+}
+Object.defineProperty(finish,'busy',{get:()=>busy});window.HUDHUDFinish=finish;
 })();
