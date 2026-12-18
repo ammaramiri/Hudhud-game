@@ -368,3 +368,4 @@
   outline: 2px solid #205b4f;
   outline-offset: -2px;
 }
+.h11-dialog .h11-reading-actions > .l05-primary:only-child{grid-column:1/-1;width:100%}

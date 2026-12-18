@@ -40,3 +40,21 @@
 @keyframes wardrobe-step-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .hud-p08-sprite.wardrobe-step-bob{animation:wardrobe-step-bob .26s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.hud-p08-sprite.wardrobe-step-bob{animation:none}}
+
+/* Keep the caption outside the input and reserve space for its focus ring. */
+.wardrobe-profile form{flex:1 1 auto;min-width:0;align-items:center}
+.wardrobe-name-edit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 14px;box-sizing:border-box;flex:0 0 100%;min-width:0;padding:4px 5px 8px;text-align:start}
+.wardrobe-profile .wardrobe-name-edit label{grid-column:1/-1;display:block;position:static;transform:none;font:700 18px/1.4 system-ui;color:#423224;margin:0;padding:0}
+.wardrobe-profile #wardrobe-player-name{display:block;width:100%;margin:0;padding:10px 14px;min-height:54px;font:600 21px/1.4 system-ui;border-radius:12px;border:2px solid #948673;background:#fff;color:#302720;text-align:start;scroll-margin-block:70px}
+.wardrobe-profile #wardrobe-player-name:focus{border-color:#196655;outline:3px solid #addbd2;outline-offset:2px}
+.wardrobe-name-edit button[type=submit]{background:#196655;color:#fff;border:0;min-height:52px;font-weight:700}
+.wardrobe-name-edit .wardrobe-status{grid-column:1/-1;color:#175d51}
+.wardrobe-name-edit .wardrobe-status:empty{display:none}
+@media(max-width:680px){
+ .wardrobe-profile .wardrobe-name-edit{grid-template-columns:minmax(0,1fr)}
+ .wardrobe-name-edit button[type=submit]{width:100%}
+ .wardrobe-profile{align-items:flex-start}
+ .wardrobe-profile img{max-width:22%;height:130px}
+}
+#profile-form #name-label{margin-block-end:12px;line-height:1.4}
+#profile-form #player-name:focus{outline:3px solid #83c2b5;outline-offset:2px}

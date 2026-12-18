@@ -1,6 +1,3 @@
-#world-screen #lib-open:not([hidden]){flex:0 0 auto;max-width:42%;min-height:46px;margin-inline-end:8px;padding:5px 12px;border:2px solid #aa742e;color:#503710;background:#ffdf92;border-radius:14px;font:bold 16px/1.26 system-ui;cursor:pointer}
-#world-screen #lib-open[hidden]{display:none}
-#world-screen #lib-open:not([hidden])~#world-go{width:auto;flex:1;max-width:340px}
 #world-screen .home-stage-marker:is([data-area=library],[data-area=knowledge],[data-area=faith],[data-area=quran],[data-area=inquiry],[data-area=stories]){max-width:232px;width:max-content;font:750 20px/1.32 system-ui;padding:9px 13px;min-height:56px;box-sizing:border-box;text-wrap:balance}
 #world-screen .home-stage-marker[data-area=faith]{max-width:207px}
 #lib-book{margin:auto;padding:0 16px 18px;width:min(94vw,490px);max-width:96vw;max-height:90dvh;box-sizing:border-box;background:#fff8e9;color:#3e3022;border:3px solid #c6934d;border-radius:22px;overscroll-behavior:contain;overflow:auto;text-align:center;font:650 18px/1.55 system-ui}
@@ -29,12 +26,7 @@
 
 
 
-#world-screen:has(#lib-open:not([hidden])) .world-heading{min-width:0;flex:1 1 0;overflow-wrap:anywhere;white-space:normal}
-#world-screen:has(#lib-open:not([hidden])) #world-title{display:block;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:410px){
- #world-screen:has(#lib-open:not([hidden])) .world-top{gap:4px;padding-inline:4px}
- #world-screen:has(#lib-open:not([hidden])) #world-return{padding-inline:6px;font-size:14px}
- #world-screen:has(#lib-open:not([hidden])) #world-title{font-size:16px}
 }
 
 #world-overview.world-dialog{width:min(97vw,900px);max-width:97vw;max-height:95dvh;padding:8px;overflow:auto;box-sizing:border-box}
@@ -44,3 +36,29 @@
 #world-overview #destinations button,.hnh-dialog .hnh-submap button.hnh-stage-pin{position:absolute!important;transform:translate(-50%,-50%)!important;width:max-content!important;height:auto!important;max-width:30%!important;min-height:32px!important;margin:0!important;padding:4px 7px!important;font:700 clamp(12px,2.4vw,16px)/1.22 system-ui!important;overflow-wrap:anywhere;white-space:normal!important;color:#fff!important;background:#146956f5!important;border:1.5px solid white!important;border-radius:11px!important;box-shadow:0 2px 6px #40200844!important}
 .hnh-dialog .hnh-submap button.hnh-stage-pin{max-width:44%!important;font-size:15px!important}
 .hnh-dialog .hnh-submap button.hnh-stage-pin:disabled{background:#fffaed!important;color:#513921!important;opacity:.96}
+#world-settings{max-height:94dvh;overflow-y:auto}
+#world-settings #lib-open{background:#ffdf92;color:#503710;border:1px solid #b77929}
+#lib-book header{z-index:1}
+#lib-book section h3{margin:0;padding:40px 14px 10px;color:white;background-size:cover;background-position:center;text-shadow:0 1px 5px #261809}
+#lib-book section button.unlocked{background:#fffcf4;padding:12px 15px}
+#lib-book section button.unlocked span{font-size:25px;line-height:1}
+#lib-book img{display:block;max-height:32dvh;object-fit:cover;margin:12px auto}
+#lib-book .lib-play,#lib-book .lib-back{width:100%;margin-top:7px}
+#lib-book .lib-back{background:#ede8d5;color:#205845}
+#lib-book p,body #hh-result p{font:600 clamp(17px,2.4vh,20px)/1.52 system-ui;margin:4px auto 12px;text-wrap:pretty}
+body #hh-result{margin:auto;box-sizing:border-box;background:#fff9eb;padding:0 18px 17px;color:#422e1c;max-height:95dvh;width:min(94vw,440px);overflow:auto;border:0;border-radius:26px;text-align:center}
+body #hh-result .hh-photo{display:grid;align-items:end;background-size:cover;background-position:50% 49%;height:clamp(84px,21dvh,165px);margin:0 -18px 12px}
+body #hh-result .hh-photo h2{color:white;font:bold 29px/1.3 system-ui;margin:0 0 10px;text-shadow:0 1px 6px #302010}
+body #hh-result h3{font:bold 22px/1.35 system-ui;color:#155f54;margin:0 auto 10px;text-wrap:balance}
+body #hh-result strong,#lib-book strong{color:#886021;font:700 16px/1.4 system-ui}
+body #hh-result .hh-balance{margin:8px auto 12px;display:table;padding:5px 16px}
+@media(max-height:500px){
+ body #hh-result{width:min(96vw,660px);padding:10px 14px 10px min(32vw,220px);position:fixed;max-height:96dvh}
+ body #hh-result .hh-photo{position:absolute;inset:0 auto 0 0;width:31%;height:100%;margin:0}
+ body #hh-result .hh-photo h2{font-size:21px}
+ body #hh-result h3{font-size:18px;margin:0 0 3px}
+ body #hh-result p{font-size:16px;line-height:1.28;margin:3px 0}
+ body #hh-result button{min-height:42px;padding:7px;font-size:16px}
+ body #hh-result .hh-balance{margin:5px auto;padding:3px 8px}
+}
+#world-screen:has(.home-stage-marker:is([data-area=library],[data-area=quran],[data-area=knowledge],[data-area=faith],[data-area=inquiry],[data-area=stories]):not([hidden])) .world-bottom:has(#world-go[hidden]):has(#world-hint[hidden]){display:none}
