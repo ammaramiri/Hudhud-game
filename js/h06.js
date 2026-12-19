@@ -9,7 +9,7 @@ ar:[
 'آداب الطعام والشراب','تحدّي المائدة','إلى المطبخ','أكمل','من جديد','جرّب التحدّي','أحسنت!','أغسل يديّ قبل الطعام.','ماذا أقول قبل أول لقمة؟','أبدأ بذكر اسم الله.','أبدأ بصمت','أسمّي بعد الأكل',
 'الحساء ساخن جداً. ماذا أفعل؟','أنتظر حتى يبرد قليلاً','أنفخ فيه','أتذوقه فوراً','أتركه يبرد دون أن أنفخ فيه.',
 'بأيّ يد آكل وأشرب؟','اليسرى','اليمنى','آكل وأشرب بيميني.',
-'من أين آخذ لقمتي؟','أسحب الملعقة أو ألمس الأرز.','آكل ممّا يليني، من جهتي أسفل الطبق.','قريب مني','بعيد عني',
+'من أين آخذ لقمتي؟','آكل ممّا يليني. ألمس الأرز داخل العلامة أمامي.','آكل ممّا يليني، من جهتي أسفل الطبق.','قريب مني','بعيد عني',
 'في وجبة أخرى نسيت التسمية وتذكّرت أثناء الأكل.','ماذا أقول الآن؟','أنتظر الوجبة التالية','أعيد الأكل من البداية','أسمّي حين أتذكّر.',
 'عُرض عليّ طبق لا أحبّه. ماذا أقول؟','هذا سيّئ!','شكراً، أكتفي بما عندي.','كيف تأكلون هذا؟','أعتذر بلطف دون أن أعيب الطعام.',
 'كيف يُفضّل أن أشرب؟','واقفاً','جالساً','يجوز الشرب واقفاً، والجلوس أفضل.',
@@ -20,7 +20,7 @@ de:[
 'Essen und Trinken','Am Tisch','Zur Küche','Weiter','Noch einmal','Zur Herausforderung','Gut gemacht!','Vor dem Essen wasche ich meine Hände.','Was sage ich vor dem ersten Bissen?','Ich beginne mit Allahs Namen.','Ich fange still an','Erst danach sage ich Bismillah',
 'Die Suppe ist sehr heiß. Was tue ich?','Ich lasse sie abkühlen','Ich puste hinein','Ich probiere sofort','Ich warte, ohne in die Suppe zu pusten.',
 'Mit welcher Hand esse und trinke ich?','Links','Rechts','Ich esse und trinke mit rechts.',
-'Wo nehme ich mir Reis?','Zieh den Löffel oder tippe auf den Reis.','Ich nehme Reis von meiner Seite unten am Teller.','Nah bei mir','Weit weg',
+'Wo nehme ich mir Reis?','Iss von deiner Seite. Tippe auf den markierten Reis direkt vor dir.','Ich nehme Reis von meiner Seite unten am Teller.','Nah bei mir','Weit weg',
 'Bei einem anderen Essen fällt mir ein, dass ich Bismillah vergessen habe.','Was sage ich jetzt?','Ich warte bis morgen','Ich fange von vorne an','Ich sage es, sobald es mir einfällt.',
 'Mir wird etwas angeboten, das ich nicht mag.','Das ist schlecht!','Danke, ich habe genug.','Wie könnt ihr das essen?','Ich lehne freundlich ab, ohne über das Essen zu schimpfen.',
 'Wie trinke ich am besten?','Im Stehen','Im Sitzen','Ich darf im Stehen trinken. Im Sitzen ist es besser.',
@@ -31,7 +31,7 @@ en:[
 'Eating and drinking','Table challenge','To the kitchen','Continue','Play again','Try the challenge','Well done!','I wash my hands before eating.','What do I say before my first bite?','I start in the name of Allah.','I start silently','I say Bismillah afterwards',
 'The soup is very hot. What do I do?','Let it cool','Blow on it','Taste it right away','I let it cool without blowing on it.',
 'Which hand do I use to eat and drink?','Left','Right','I eat and drink with my right hand.',
-'Where do I take my bite from?','Drag the spoon or tap the rice.','Take rice from your side at the bottom of the dish.','Near me','Far away',
+'Where do I take my bite from?','Eat from your side. Tap the marked rice closest to you.','Take rice from your side at the bottom of the dish.','Near me','Far away',
 'At another meal I remember halfway through that I forgot Bismillah.','What do I say now?','Wait until tomorrow','Start all over again','I say it as soon as I remember.',
 'I am offered a dish I don’t like. What do I say?','This is awful!','Thanks, I have enough.','How can you eat that?','I decline politely without finding fault with the food.',
 'Which way of drinking is better?','Standing','Sitting','Standing is allowed. Sitting is better.',
@@ -151,17 +151,23 @@ function open(o={}){
    scene.append(pair);
   }
   if(i===3){
-   h.textContent=t[challenge?61:21];if(!challenge)msg.textContent=t[22];
+   h.textContent=t[challenge?61:21];msg.textContent=t[22];
+   const cx=45,cy=72,rx=18,ry=7;
+   const inside=(x,y)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
    function bite(){
     if(ready)return;
-    spoon.img.src=src('bite');spoon.move(55,74);sound('scoop');pass(23);
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)spoon.b.animate?.([{transform:'translate(-50%,-50%)'},{transform:'translate(-20%,0) scale(1.3)'}],{duration:720,fill:'forwards'});
+    scene.classList.add('scooped');
+    spoon.b.disabled=true;spoon.img.src=src('bite');
+    spoon.move(cx+6.6,cy+6.5);sound('scoop');pass(23);
    }
-   for(const near of [false,true]){
-    const hit=button('',near?bite:()=>hint(23),'meal-hit '+(near?'near':'far'));
-    hit.setAttribute('aria-label',t[near?24:25]);scene.append(hit);
-   }
-   const spoon=movable('spoon',t[21],83,84,(x,y)=>x>=10&&x<=80&&y>=64&&y<=85?bite():hint(23),()=>{msg.textContent=t[22];scene.classList.add('meal-show')});
+   const far=button('',()=>hint(23),'meal-hit far');
+   far.setAttribute('aria-label',t[25]);
+   const near=button('',bite,'meal-hit near');
+   near.setAttribute('aria-label',t[24]);
+   Object.assign(near.style,{left:cx+'%',top:cy+'%',width:2*rx+'%',height:2*ry+'%'});
+   const label=node('span','meal-near-label',t[24]);
+   scene.append(far,near,label);
+   const spoon=movable('spoon',t[21],83,84,(x,y)=>inside(x,y)?bite():hint(23),()=>{msg.textContent=t[22];near.focus({preventScroll:true})});
   }
   if(i===7){
    h.textContent=t[40];

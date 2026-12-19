@@ -3,7 +3,7 @@
 const progress=window.HUDHUDProgress, wings=progress.wings, areas=Object.keys(wings);
 const names={
  l02:'أعبد الله وحده|Ich bete Allah allein an|I worship Allah alone',
- mushafGuide:'أتعرّف على مصحفي|Ich erkunde meinen Koran|Exploring my Quran',
+ mushafGuide:'أكتشف مصحفي|Ich entdecke meinen Koran|Explore my Quran',
  tajwid:'أكتشف التجويد|Ich entdecke Tadschwīd|Discovering tajwid',
  l21:'صبر أيوب عليه السلام|Die Geduld von Ayyub|The patience of Ayyub',
  l1:'معرفة الله|Allah kennenlernen|Knowing Allah',l2:'الإسلام والإيمان|Islam und Glaube|Islam and faith',l3:'القرآن الكريم|Der Koran|The Quran',l4:'أفكّر وأتحقّق|Nachdenken und prüfen|Think and check',l5:'عالم الحكايات|Geschichten|Story world',
@@ -242,6 +242,50 @@ const rows={
   "Allah erschuf die Engel aus Licht. Sie gehorchen ihm.",
   "Allah created angels from light. They obey Him."
  ],
+ "l07": [
+  "faith",
+  "الإيمان بالكتب والرسل",
+  "Bücher und Gesandte",
+  "Books and messengers",
+  "أؤمن بجميع كتب الله ورسله. أقرأ القرآن وأعمل به، ومن ذلك ردّ الأمانة إلى صاحبها.",
+  "Ich glaube an alle Bücher und Gesandten Allahs. Ich folge dem Koran und gebe zurück, was mir anvertraut wurde.",
+  "I believe in all of Allah’s books and messengers. I follow the Quran by returning what people entrust to me."
+ ],
+ "l08": [
+  "faith",
+  "الإيمان باليوم الآخر",
+  "Der Jüngste Tag",
+  "The Last Day",
+  "يحيينا الله بعد الموت ويجمعنا ويحاسبنا بالعدل. أعمل الخير ولو كان صغيراً، وإذا أخطأت أتوب وأصلح ما أستطيع.",
+  "Allah erweckt uns nach dem Tod, versammelt uns und beurteilt uns gerecht. Auch kleine gute Taten zählen. Fehler mache ich wieder gut.",
+  "Allah raises us after death, gathers us and judges us fairly. Even small acts of kindness count. When I do wrong, I turn to Allah and make things right."
+ ],
+ "l09": [
+  "faith",
+  "الإيمان بالقدر خيره وشرّه",
+  "Allahs Bestimmung",
+  "Belief in Allah’s decree",
+  "أؤمن بالقدر خيره وشرّه. أستعين بالله وأبذل جهدي. أشكر عند الفرح وأصبر عند الشدّة وأصلح خطئي.",
+  "Ich glaube an Allahs Bestimmung im Guten wie im Schlechten. Ich bitte Allah um Hilfe, tue mein Bestes und mache Fehler wieder gut.",
+  "I believe in Allah’s decree, both good and bad. I ask Allah for help, do my best and make things right when I make a mistake."
+ ],
+ "l11": [
+  "quran",
+  "القرآن كتاب الله",
+  "Der Koran ist Allahs Buch",
+  "The Quran is Allah’s Book",
+  "القرآن كلام الله. أنزله على محمد ﷺ بالعربية لهداية الناس. أقرأه وأفهم معناه وأعمل به، فأقول للناس كلاماً طيباً وأتعاون معهم على الخير.",
+  "Der Koran ist Allahs Wort. Allah offenbarte ihn Muhammad ﷺ auf Arabisch. Ich lese ihn und handle danach. Ich spreche freundlich und helfe anderen, Gutes zu tun.",
+  "The Quran is Allah’s word. Allah revealed it in Arabic to Muhammad ﷺ to guide people. I read it and act on it by speaking kindly and helping others do good."
+ ],
+ "tajwid": ["quran","أكتشف التجويد","Ich entdecke Tadschwīd","Discover tajwid",
+ "أعرف موضع الحرف، وألاحظ ما يليه. أستمع وأقرأ على معلّمي.",
+ "Ich achte auf den Lautort und den nächsten Buchstaben. Ich höre zu und lese meiner Lehrkraft vor.",
+ "I check the articulation point and the next letter. I listen and read to my teacher."],
+ "mushafGuide": ["quran","أكتشف مصحفي","Ich entdecke meinen Koran","Explore my Quran",
+ "أبحث عن السورة في الفهرس. أجد رقم الآية في نهايتها وأضع فاصلاً لأعود إليها.",
+ "Ich finde die Sure im Verzeichnis. Die Nummer steht am Versende. Mit einem Lesezeichen finde ich die Stelle wieder.",
+ "I find the surah in the index. The verse number is at the end. I can bookmark a verse to return to it."],
  "s03": [
   "classroom",
   "أستمع ولا أقاطع",
@@ -677,7 +721,7 @@ const rows={
 };
 const groups={home:['hallway','kitchen','bedroom','bathroom','family','guests'],mosque:['mosque','wudu','seasons'],library:areas,school:['classroom'],play:['cooperation'],market:['giving'],garden:['garden','orchard'],world:['world']};
 const namesByGroup={home:'البيت|Zuhause|Home',mosque:'المسجد|Moschee|Mosque',library:'المكتبة|Bibliothek|Library',school:'المدرسة|Schule|School',market:'السوق|Markt|Market',garden:'الحديقة|Garten|Garden',play:'الملعب|Spielplatz|Playground',world:'الحيّ|Viertel|Neighbourhood'};
-const images={"h03": "h03/house", "h19": "h19/road", "h21": "h21/home", "h22": "h22/visits", "h23": "h23/salon", "guardSpeech": "speech/friends", "h10": "h11/wake-window", "m01": "m01/hall", "m08": "m08/courtyard", "m15": "m15/count", "m31": "m31/miswak", "m34": "m34/speech", "m36": "m36/study", "sky": "sky/day", "bird": "bird/garden-filled", "q13": "q13/bag-teal", "g04": "g04/nature-wide-v3", "g01": "g01/growth-v2", "m37": "ramadan/welcome", "m38": "ramadan/suhoor", "m39": "ramadan/fasting-forget", "m40": "ramadan/fasting-excuse-travel", "m41": "ramadan/daily-sharing", "m42": "ramadan/zakat-kitchen", "m43": "ramadan/eid-morning-greeting", "m44": "ramadan/hajj-map", "m45": "ramadan/hajj-journey-plain", "m46": "ramadan/hajj-order-intro", "m47": "ramadan/adha-morning-prayer", "m48": "ramadan/share-table",l01:'l01/care',l02:'l02/page',l03:'l03/page',l04:'l04/quiet-dua',l05:'l05/faith-book',l06:'l06/page',shahada:'shahada/page',islamPillars:'pillars/page',m04:'m04/station-wide-v1',m06:'m06/fountain-off',m10:'m10/hall-no-rug-v2',m14:'m14/standing',m33:'m33/intro',m35:'m35/hall',s03:'s03/presentation-v2',p08:'p08/course',plant:'plant/flower'};
+const images={"h03": "h03/house", "h19": "h19/road", "h21": "h21/home", "h22": "h22/visits", "h23": "h23/salon", "guardSpeech": "speech/friends", "h10": "h11/wake-window", "m01": "m01/hall", "m08": "m08/courtyard", "m15": "m15/count", "m31": "m31/miswak", "m34": "m34/speech", "m36": "m36/study", "sky": "sky/day", "bird": "bird/garden-filled", "q13": "q13/bag-teal", "g04": "g04/nature-wide-v3", "g01": "g01/growth-v2", "m37": "ramadan/welcome", "m38": "ramadan/suhoor", "m39": "ramadan/fasting-forget", "m40": "ramadan/fasting-excuse-travel", "m41": "ramadan/daily-sharing", "m42": "ramadan/zakat-kitchen", "m43": "ramadan/eid-morning-greeting", "m44": "ramadan/hajj-map", "m45": "ramadan/hajj-journey-plain", "m46": "ramadan/hajj-order-intro", "m47": "ramadan/adha-morning-prayer", "m48": "ramadan/share-table",l01:'l01/care',l02:'l02/page',l03:'l03/page',l04:'l04/quiet-dua',l05:'l05/faith-book',l06:'l06/page',l07:'l07/desk',l08:'l08/time',l09:'l09/sky',l11:'l11/cover',mushafGuide:'mushaf/cover',tajwid:'tajwid/cover',shahada:'shahada/page',islamPillars:'pillars/page',m04:'m04/station-wide-v1',m06:'m06/fountain-off',m10:'m10/hall-no-rug-v2',m14:'m14/standing',m33:'m33/intro',m35:'m35/hall',s03:'s03/presentation-v2',p08:'p08/course',plant:'plant/flower'};
 function data(id,lang){
  if(id==='m29')id='m30';
  if(!Object.hasOwn(rows,id))return;

@@ -1,0 +1,22 @@
+/* Keep both door planes in the square coordinates of the original photograph. */
+.bathroom-lesson .bathroom-clean-art.privacy-frame{
+ position:relative;align-self:center;justify-self:center;flex:none;aspect-ratio:1/1;
+ width:min(100%,42dvh,26rem);height:auto;min-height:0;overflow:hidden;isolation:isolate
+}
+.bathroom-lesson .privacy-frame>img:first-child{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.bathroom-lesson .privacy-frame .hh-bath-leaf{
+ left:37%;top:7%;width:40.7%;height:84%;background-size:245.7% 119.05%;
+ background-position:62.4% 43.75%;transform-origin:left center;transform:rotateY(72deg)
+}
+.bathroom-lesson .privacy-frame .hh-bath-leaf.closing{transform:rotateY(0)}
+.lesson-check{display:inline;color:inherit;white-space:nowrap;pointer-events:none;font-weight:900}
+#guestTrip .fscene.tidy49{background-size:242% 242%;background-position:100% 100%!important}
+#guestTrip .tidy49 .toy-basket,#guestTrip .tidy49::after{
+ position:absolute;left:2%;top:22%;width:42%;height:58%;pointer-events:none;
+ background:url('../assets/h23/salon.webp') 54.167% 54.936% / 1600% 1113.04% no-repeat;
+ border-radius:56% 37% 52% 47% / 47% 42% 57% 51%
+}
+#guestTrip .tidy49 .toy-basket{filter:drop-shadow(0 1.2cqw 1cqw #4c210b66)}
+#guestTrip .tidy49::after{content:'';z-index:4;clip-path:polygon(0 40%,10% 57%,20% 65%,35% 70%,49% 69%,65% 62%,79% 51%,90% 34%,100% 19%,100% 100%,0 100%)}
+#guestTrip .tidy49 .loose{z-index:2}
+#guestTrip .tidy49 .packed{pointer-events:none}

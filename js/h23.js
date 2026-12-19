@@ -223,8 +223,26 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    choose('نبقى في المجلس ونحترم خصوصيّتها.|Wir bleiben hier und respektieren ihre Privatsphäre.|Stay here and respect her privacy.','أفتح له لأنّه ضيف.|Ich öffne, weil er Gast ist.|Open it because he’s our guest.','أرحّب بضيفي وأحفظ خصوصيّة أهلي.|Ich achte auf alle.|I can be kind to everyone.','لم تأذن لنا بالدخول.|Sie hat uns nicht hereingebeten.|She hasn’t invited us in.');break;
   case 14:{
    show(3,'نرتّب معاً|Wir räumen auf|Tidy up together','المس الغرضين بأيّ ترتيب ليعودا إلى السلّة.|Tippe beide Dinge an. Die Reihenfolge ist egal.|Tap both items in any order to put them away.');
-   let left=2;
-   (story?[7,9]:[3,4]).forEach((k,i)=>tap(k,33+37*i,57,28,'tidy'+i,a=>fly(a,10,14,()=>{a.remove();if(!--left)done('شكراً لمساعدتك يا يزن!|Danke fürs Helfen, Yazan!|Thanks for helping, Yazan!')})));break}
+   scene.classList.add('tidy49');
+   const basket=el(scene,'div','toy-basket');
+   basket.setAttribute('role','img');
+   const describe=()=>basket.setAttribute('aria-label',t('السلة|Korb|Basket')+' · '+num(stored)+' / '+num(2));
+   let stored=0;describe();
+   (story?[7,9]:[3,4]).forEach((k,i)=>{
+     const x=16+i*13,y=45+i*6;
+     const toy=icon(k,56+i*27,62-i*19,23,()=>{
+       toy.disabled=true;sound('tap');
+       const end={left:x+'%',top:y+'%',width:'20%',height:'30%'};
+       animate(toy,[{left:toy.style.left,top:toy.style.top,width:'23%',height:'34.5%'},end],460,()=>{
+         toy.remove();
+         const packed=icon(k,x,y,20);packed.classList.add('packed');
+         packed.style.zIndex=String(2+i);
+         stored++;describe();sound('place');
+         if(stored===2)done('شكراً لمساعدتك يا يزن!|Danke fürs Helfen, Yazan!|Thanks for helping, Yazan!')
+       })
+     },'tidy'+i);
+     toy.classList.add('loose')
+   });break}
   case 15:{
    show(0,'إلى اللقاء|Bis bald|See you soon','المس عبارة الوداع لترافق الضيفين إلى الباب.|Tippe auf den Abschiedsgruß.|Tap the farewell to walk your guests to the door.');
 

@@ -14,7 +14,7 @@ dialog#family7{--pine:#17665b;--ink:#463423;position:fixed;inset:0;margin:auto;p
 #family7 .fmain{text-align:center;padding:8px clamp(8px,2vw,18px) 12px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:8px}
 #family7 .fcaption{display:grid;align-content:center;min-height:5.5em}
 #family7 h2{color:var(--pine);font:800 1.24em/1.26 system-ui;margin:0}
-#family7 .fhint{margin:4px auto 0;max-width:54ch;line-height:1.32;text-wrap:pretty}
+#family7 .fhint{margin:4px auto 0;max-width:30em;line-height:1.32;text-wrap:pretty}
 #family7 .fscene{position:relative;isolation:isolate;aspect-ratio:3/2;width:min(100%,max(270px,calc((100dvh - 295px)*1.5)));background:center/cover no-repeat;border-radius:17px;overflow:hidden;direction:ltr;user-select:none}
 #family7 .fscene .fitem,#family7 .ftarget{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;min-width:0;min-height:0;height:auto;border:0;margin:0;padding:0;display:block;border-radius:50%;pointer-events:none;animation:none!important;scale:none!important;rotate:none!important;opacity:1;filter:none;background:none;box-shadow:none}
 #family7 .fscene button.fitem:enabled{pointer-events:auto;touch-action:none;cursor:pointer}
@@ -26,7 +26,7 @@ dialog#family7{--pine:#17665b;--ink:#463423;position:fixed;inset:0;margin:auto;p
 #family7 .ftray .fgo{font-size:1.05em;background:var(--pine);color:white;min-height:48px;flex:1;padding:8px 12px;max-width:460px}
 #family7 .flist{color:#513928}
 #family7 .flist.got{color:#17665b;text-decoration:line-through}
-#family7 .ftray .fcount{width:20%;max-width:95px;font-size:1.32em;color:var(--pine);background:#ede5cd}
+
 #family7 .frow{width:100%;text-align:start;border-radius:0;border-top:1px solid #ead9b9;justify-content:center;gap:6%}
 #family7 .frow>img{width:30%;height:clamp(72px,17dvh,154px)}
 #family7 .frow>span{display:grid;gap:6px;flex:1;color:var(--pine);font-size:1.1em}
@@ -35,7 +35,7 @@ dialog#family7{--pine:#17665b;--ink:#463423;position:fixed;inset:0;margin:auto;p
 #family7 .fdoor:after{content:'';position:absolute;right:9%;top:23%;width:4%;height:45%;background:#ffe5a0;border-radius:20px;box-shadow:3px 4px #47310d44}
 #family7 .ftarget{background:#fff8df55;border:2px dashed #1a665a}
 #family7 .ftarget.finvisible{visibility:hidden}
-#family7 .ftarget.fshelf{background:radial-gradient(ellipse,#fff9bdad,transparent 70%);border:0;border-bottom:3px solid #997035}
+
 #family7 .fjet{position:absolute;left:51.55%;top:25.5%;width:1.8%;height:28%;border-radius:0 0 42% 42%;background:linear-gradient(90deg,#efffffbd,#88d9f9b0 46%,#ffffffcc),repeating-linear-gradient(175deg,transparent 0 16%,#fff7 18%,transparent 23%);background-size:100% 55%;animation:h07water .4s linear infinite}
 #family7 .fjet:after{content:'';position:absolute;bottom:-4%;left:-110%;width:300%;height:7%;border:1px solid #efffffcc;border-radius:50%;background:#e8ffff8a}
 @keyframes h07water{to{background-position:0 122%}}
@@ -45,7 +45,7 @@ dialog#family7{--pine:#17665b;--ink:#463423;position:fixed;inset:0;margin:auto;p
  #family7 .fmain:not(.fpick){grid-template-columns:58% minmax(0,1fr);grid-template-rows:1fr 1fr}
  #family7 .fscene{grid-area:1/1/3/2;width:min(100%,calc((100dvh - 84px)*1.5))}
  #family7 .ftray{align-self:start;gap:6px}
- #family7 .ftray .fcount{width:21%}
+
  #family7 .fmain.fpick{grid-template-columns:repeat(3,minmax(0,1fr))}
  #family7 .fpick .fcaption{grid-column:1/-1;min-height:0}
  #family7 .frow{display:grid;text-align:center;gap:4px}
@@ -60,3 +60,6 @@ dialog#family7{--pine:#17665b;--ink:#463423;position:fixed;inset:0;margin:auto;p
 @media(max-height:610px) and (orientation:landscape){
  #family7 .fmain:not(.fpick) .fcaption{min-height:0}
 }
+
+#family7 .fscene .fraw img{filter:saturate(1.15);opacity:.78}
+#family7 .fcaption,#family7 .fhint{width:100%;min-width:0}

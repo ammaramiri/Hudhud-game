@@ -97,7 +97,7 @@ window.HUDHUDPrayerHall={open,close,getState:()=>({open:!!modal,version:'0.38.39
   const total=el('bdi');header.append(el('strong',title),total,exit);d.append(header);
   const grid=el('section');d.append(grid);
   const show=()=>{const s=window.HUDHUDProgress.stats('mosque');total.textContent=s.done+' / '+s.total;total.dir='ltr'};
-  const direct=(id,...name)=>grid.append(btn(pick(...name),()=>window['HUDHUD'+id].open({lang,onClose:show})));
+  const direct=(id,...name)=>grid.append(btn(pick(...name)+(window.HUDHUDProgress?.isCompleted(id.toLowerCase())?' ✓':''),()=>window['HUDHUD'+id].open({lang,onClose:show})));
   direct('M01','آداب المسجد','Mosque manners','Verhalten in der Moschee');
   grid.append(btn(pick('قاعة الصلاة','Prayer hall','Gebetssaal'),()=>window.HUDHUDPrayerHall.open({lang})));
   grid.append(btn(pick('أتعلّم الصلاة','Learn to pray','Beten lernen'),()=>window.HUDHUDPrayerHall.open({lang,path:true})));

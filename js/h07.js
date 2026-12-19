@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const recipes=[
- ['fried','egg','tomato','cucumber'],
+ ['fried','egg','egg','tomato','cucumber'],
  ['salad','apple','banana','berry'],
  ['toast','bread','cheese','tomato','cucumber']
 ];
@@ -19,10 +19,8 @@ const story=[
  ['أفتح الثلاجة','Kühlschrank öffnen','Open the fridge'],
  ['ألمس المكوّنات المطلوبة أو أسحبها إلى سطح العمل.','Tippe die Zutaten an oder ziehe sie auf die Arbeitsplatte.','Tap the listed foods or drag them to the counter.'],
  ['نترك هذا لوجبة أخرى. اختر من القائمة.','Das bleibt für später. Schau auf die Liste.','Save that for later. Check your list.'],
- ['كم حصة نحتاج؟','Wie viele Portionen?','How many portions?'],
- ['لكلّ واحد منّا طبق. أختار عدد الحصص.','Ein Teller pro Person. Zähle die Teller.','One plate each. Count the plates.'],
- ['بقي طبق فارغ. جرّب عدّ الأطباق.','Ein Teller ist noch leer. Zähle noch einmal.','A plate is still empty. Count again.'],
- ['هذا أكثر ممّا نحتاج. أعدّ الأطباق.','Das ist zu viel. Zähle die Teller.','That is more than we need. Count the plates.'],
+ // Reserved indices for the removed counting screen.
+ null,null,null,null,
  ['أغسل الفواكه','Ich wasche die Zutaten','I wash the produce'],
  ['أسحب كلّ ثمرة تحت الماء أو ألمسها.','Ziehe jede Zutat zum Wasser oder tippe sie an.','Drag each item under the water or tap it.'],
  ['أُحضّر الوجبة','Ich bereite das Essen vor','I prepare the meal'],
@@ -133,9 +131,14 @@ function open({lang='ar',onClose,onComplete}={}){
      if(!a.moving)return;skip=true;
      if(e.type!=='pointerup'||busy||!d.open){at(b,a.l,a.t);return}
      if(scrub)return;
-     const z=zone.getBoundingClientRect(),q=b.getBoundingClientRect();
-     const hit=(x,y)=>x>=z.left-12&&x<=z.right+12&&y>=z.top-12&&y<=z.bottom+12;
-     if(hit(e.clientX,e.clientY)||hit(q.left+q.width/2,q.top+q.height/2))accept();
+     const q=b.getBoundingClientRect();
+     const zones=Array.isArray(zone)?zone:[zone];
+     const hit=(x,y)=>zones.find(target=>{
+       const z=target.getBoundingClientRect();
+       return x>=z.left-12&&x<=z.right+12&&y>=z.top-12&&y<=z.bottom+12
+     });
+     const landing=hit(e.clientX,e.clientY)||hit(q.left+q.width/2,q.top+q.height/2);
+     if(landing)accept(landing);
      else{at(b,a.l,a.t);hint.textContent=say('يمكنك لمس العنصر لنقله.','Tippe zum Bewegen einfach auf den Gegenstand.','You can also tap the item to move it.')}
    }
  }
@@ -149,7 +152,7 @@ function open({lang='ar',onClose,onComplete}={}){
    const choices=[...food,...['apple','tomato','berry','cheese','cucumber','banana'].filter(k=>!food.includes(k))].slice(0,6);
    const counter=target(50,82,100,29,'finvisible');
    [2,4,0,5,1,3].forEach((j,i)=>{
-     const k=choices[j],a=food.indexOf(k);
+     const k=choices[j],a=j<food.length?j:-1;
      const foot={egg:.84,apple:.95,berry:.93,tomato:.98,banana:.88,bread:.86,cheese:.87,cucumber:.78};
      const b=item(k,25+25*(i%3),(i<3?31.5:55.5)-(foot[k]-.5)*sizes[k]*1.5,true);
      const x=50+(a-(food.length-1)/2)*21;
@@ -171,13 +174,14 @@ function open({lang='ar',onClose,onComplete}={}){
    })
  }
  function prepare(){
-   const cooked=r==='fried',fruit=r==='salad';
-   const plate=item('plate',cooked?72:50,49);
-   const px=cooked?72:50;
+   if(r==='fried')return eggs();
+   const fruit=r==='salad';
+   const plate=item('plate',50,49);
+   const px=50;
    function add(){
-     const parts=cooked?['slices','cut45-2']:fruit?['cut45-0','cut45-1','halves']:['bread','cheese','cut45-2','slices'];
-     const xy=cooked?[[59,79],[82,79]]:fruit?[[22,30],[22,68],[79,52]]:[[23,30],[23,68],[78,31],[78,66]];
-     const dest=fruit?[[-4,-3],[3,0],[-1,4]]:cooked?[[-3.4,-3],[3.4,-3]]:[[0,1],[0,0],[3,-2],[-3,2]];
+     const parts=fruit?['cut45-0','cut45-1','halves']:['bread','cheese','cut45-2','slices'];
+     const xy=fruit?[[22,30],[22,68],[79,52]]:[[23,30],[23,68],[78,31],[78,66]];
+     const dest=fruit?[[-4,-3],[3,0],[-1,4]]:[[0,1],[0,0],[3,-2],[-3,2]];
      const placed=[];
      parts.forEach((k,i)=>{
        const b=item(k,...xy[i],true);
@@ -185,26 +189,61 @@ function open({lang='ar',onClose,onComplete}={}){
          fx('place');placed.push(b);b.style.zIndex=String(1+i);
          if(placed.length===parts.length)wait(300,()=>{
            placed.forEach(a=>a.remove());fill(plate);
-           if(cooked){scene.querySelector('[data-item=skillet]')?.remove();scene.querySelector('[data-item="cut45-3"]')?.remove()}
+
            ready(32)
          })
        })
      })
    }
-   if(!cooked){add();return}
-   const pan=item('skillet',32,46);
+   add()
+ }
+ function eggs(){
+   const pan=item('skillet',32,46), plates=[item('plate',75,28),item('plate',75,66)], frying=[];
+   const spots=[[20,46],[33,46]];
    hint.textContent=say('أعطي شخصاً بالغاً بيضتين ليقليهما.','Gib einem Erwachsenen zwei Eier zum Braten.','Give two eggs to a grown-up to fry.');
-   for(const x of [23,41]){
-     const b=item('egg',x,81,true);
-     send(b,pan,27,46,()=>{
-       fx('crack');b.remove();
-       if(++done<2){hint.textContent=say('بقيت بيضة واحدة.','Noch ein Ei.','One more egg.');return}
+   for(const x of [21,38]){
+     const shell=item('egg',x,81,true);
+     send(shell,pan,x===21?20:33,46,()=>{
+       fx('crack');shell.remove();
+       const egg=item('cut45-3',...spots[Number(x===38)],true,'fraw');
+       egg.disabled=true;egg.setAttribute('aria-label',say('بيضة مقلية','Spiegelei','Fried egg'));
+       frying.push(egg);
+       if(frying.length===1){hint.textContent=say('أضيف البيضة الثانية.','Gib das zweite Ei dazu.','Add the second egg.');return}
        hint.textContent=say('أنتظر بعيداً عن الموقد.','Ich warte in Abstand zum Herd.','I wait away from the stove.');
-       pan.querySelector('img').src='assets/h07/cooked.webp';pan.dataset.item='cooked';fx('sizzle');
+       fx('sizzle');
        wait(1350,()=>{
-         pan.querySelector('img').src='assets/h07/skillet.webp';pan.dataset.item='skillet';
-         const cookedEgg=item('cut45-3',27,46);
-         slide(cookedEgg,72,53,()=>{hint.textContent=say('أضيف الخيار والطماطم إلى الطبق.','Lege Gurke und Tomate auf den Teller.','Add cucumber and tomato to the plate.');add()})})
+         hint.textContent=say('أضع بيضة في كلّ طبق.','Lege auf jeden Teller ein Ei.','Put one egg on each plate.');
+         const empty=plates.slice();
+         for(const b of frying){
+           b.classList.remove('fraw');b.disabled=false;
+           drag(b,empty,(plate=empty[0])=>{
+             empty.splice(empty.indexOf(plate),1);
+             lock(b);
+             slide(b,75,plate===plates[1]?70:32,()=>{
+               fx('place');
+               if(++done===1){
+                 hint.textContent=say('بقيت بيضة للطبق الثاني.','Noch ein Ei für den zweiten Teller.','One egg left for the second plate.');
+                 return
+               }
+               garnish()
+             })
+           })
+         }
+       })
+     })
+   }
+   function garnish(){
+     hint.textContent=say('أضيف الخيار والطماطم إلى الطبقين.','Gib Gurke und Tomate auf beide Teller.','Add cucumber and tomato to both plates.');
+     let placed=0;const zone=target(75,47,25,72,'finvisible');
+     ['slices','cut45-2'].forEach((k,i)=>{
+       const b=item(k,28+i*19,82,true);
+       send(b,zone,71+i*8,23,()=>{
+         item(k,71+i*8,61);fx('place');
+         if(++placed===2)wait(300,()=>{
+           scene.querySelectorAll('[data-item="cut45-3"],[data-item="slices"],[data-item="cut45-2"]').forEach(a=>a.remove());
+           plates.forEach(fill);ready(32)
+         })
+       })
      })
    }
  }
@@ -267,46 +306,43 @@ function open({lang='ar',onClose,onComplete}={}){
  }
  function draw(){
    main.replaceChildren();main.className='fmain';main.dataset.step=step;held=null;
-   count.textContent=num(Math.min(step+1,12))+' / '+num(12);bar.style.width=(Math.min(12,step+1)/12*100)+'%';
+   count.textContent=num(Math.min(step+1,11))+' / '+num(11);bar.style.width=(Math.min(11,step+1)/11*100)+'%';
    done=0;
    const kind=r==='salad'?'berries':'greens';
    if(step===0){
      main.classList.add('fpick');title(0,1);
      recipes.forEach(([key,...list],i)=>{
        const b=btn(main,'frow','',()=>{r=key;n=i+2;food=list;items=food.filter(k=>!['bread','cheese','egg'].includes(k));next()});
-       pic(b,key).alt='';const desc=el(b,'span','',L[key]);el(desc,'small','',list.map(k=>L[k]).join(' · '))
+       pic(b,key).alt='';const desc=el(b,'span','',L[key]);el(desc,'small','',[...new Set(list)].map(k=>L[k]).join(' · '))
      });return
    }
    if(step===1){
      title(2,3);bg('cold45');
      const door=btn(scene,'fdoor',t(3),()=>{door.remove();stock()});
-     for(const k of food)el(tray,'span','flist',L[k])
+     for(const k of food)el(tray,'span','flist',k==='egg'?say('بيضة','Ei','Egg'):L[k])
    }else if(step===2){
-     title(6,7);bg('oak');seats((x,y)=>item('plate',x,y));
-     for(const v of [1,2,3,4])btn(tray,'fcount',num(v),()=>{if(v===n)next();else hint.textContent=t(v<n?8:9)})
-   }else if(step===3){
      title(10,11);if(r!=='salad'&&lang==='ar')main.querySelector('h2').textContent='أغسل الخضار';
      bg('wash45');wash()
-   }else if(step===4){
+   }else if(step===3){
      title(12,13);bg('board');prepare()
-   }else if(step===5){
+   }else if(step===4){
      title(14,15);bg('oak');setTable()
-   }else if(step===6){
+   }else if(step===5){
      title(16,17);bg('oak');serve()
-   }else if(step===7){
+   }else if(step===6){
      title(20,21);bg('board');const box=item('box',67,52);item('plate',30,52);
      const b=item(r==='salad'?'halves':'slices',30,51,true);
      send(b,box,67,51,()=>{b.remove();box.remove();fx('place');item(kind+'-open',67,52);wait(600,next)})
-   }else if(step===8){
+   }else if(step===7){
      title(22,23);bg('board');const box=item(kind+'-open',67,52);
      const lid=item('lid',30,50,true);
      send(lid,box,67,46,()=>{box.remove();lid.remove();item(kind+'-closed',67,52);fx('snap');wait(610,next)})
-   }else if(step===9){
-     title(24,25);bg('cold45');const spot=target(50,26,47,18,'fshelf');
+   }else if(step===8){
+     title(24,25);bg('cold45');const spot=target(50,20,78,26,'finvisible');
      const b=item(kind+'-closed',50,78,true);
      send(b,spot,50,19,()=>{spot.remove();fx('place');wait(620,next)})
-   }else if(step===10){title(26,27);bg('oak');clearTable()}
-   else if(step===11){title(28,29);bg('oak');clean()}
+   }else if(step===9){title(26,27);bg('oak');clearTable()}
+   else if(step===10){title(28,29);bg('oak');clean()}
    else{
      title(30,31);bg('oak');el(scene,'div','fmedal',L[r]);
      btn(tray,'fgo',L.back,leave);btn(tray,'freplay',L.replay,()=>{step=0;draw()});

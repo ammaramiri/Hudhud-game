@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const prices = {'boy-daily':4,'girl-daily':4,'boy-coat':6,'girl-coat':6,'boy-robe':6,'girl-robe':6,'boy-cloak':6,'boy-avatar':12,'girl-avatar':12};
-  const rewards = {h23:3,h22:3,h21:3,guardSpeech:3,h19:3,honorParents:3,h01:3,h03:3,h06:3,h07:3,h10:2,h11:2,h12:2,h15:2,h16:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l01:3,l02:3,l03:3,shahada:3,islamPillars:5,l04:2,l05:2,l06:3,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
+  const rewards = {h23:3,h22:3,h21:3,guardSpeech:3,h19:3,honorParents:3,h01:3,h03:3,h06:3,h07:3,h10:2,h11:2,h12:2,h15:2,h16:2,m04:3,m09:2,m10:2,m11:3,m23:2,m24:2,m25:2,m26:2,m29:2,m30:2,m27:3,m28:4,l01:3,l02:3,l03:3,shahada:3,islamPillars:5,l04:2,l05:2,l06:3,l07:3,l08:3,l09:3,l11:3,mushafGuide:3,tajwid:5,l10:2,g01:3,g04:2,s03:3,q13:3,p08:3,n02:2,plant:2,watering:2,bird:2,sky:2};
   // Include already completed lessons when upgrading an existing save.
   for(const id of ['h14','m01','m05','m06','m07','m08','m12','m13','m14','m15','m32','m33','m34','m35','m36']){
     rewards[id]=2;

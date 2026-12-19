@@ -14,10 +14,6 @@
 .meal06 .meal-hand{width:57%;left:76%;top:78%}
 .meal06 .meal-example{left:50%;top:50%;width:79%;border:5px solid white;border-radius:20px}
 .meal06 button.meal-hit,.meal06 button.meal-move{background:transparent;padding:0;border:0;min-height:0;touch-action:none}
-.meal06 .meal-hit{left:45%;width:70%;height:21%;border-radius:18%}
-.meal06 .meal-hit.near{top:74.5%}
-.meal06 .meal-hit.far{top:53.5%}
-.meal06 .meal-show .meal-hit{box-shadow:inset 0 0 0 3px #fff7db}
 .meal06 .meal-move{cursor:grab;filter:drop-shadow(0 5px 3px #5c371943);transition:top .28s,left .28s;z-index:2}
 .meal06 .meal-move.dragging{transition:none;cursor:grabbing}
 .meal06 .meal-move:disabled{opacity:1}
@@ -38,3 +34,14 @@
 .meal06 .sip-photo.drinking img:last-child{opacity:1}
 .meal06 .sip-action{touch-action:manipulation}
 @media(prefers-reduced-motion:no-preference){.meal06 .sip-photo img:last-child{transition:opacity .12s}}
+
+.meal06 .meal-board button.meal-hit{box-sizing:border-box;box-shadow:none;min-width:0;margin:0;cursor:pointer}
+.meal06 .meal-board button.far{left:45%;top:64%;width:70%;height:34%;clip-path:ellipse(50% 50%)}
+.meal06 .meal-board button.near{border-radius:50%;border:clamp(2px,1cqw,5px) solid #09645c;background:#ffd55e36;box-shadow:0 0 0 2px white,inset 0 0 0 2px white;z-index:1}
+.meal06 .meal-near-label{position:absolute;left:45%;top:89%;transform:translate(-50%,-50%);border-radius:2em;padding:.22em .85em;font:bold clamp(13px,4.6cqw,22px)/1.3 system-ui;background:#095e56;color:white;white-space:nowrap;pointer-events:none}
+.meal06 .meal-near-label:before{content:'';position:absolute;bottom:98%;left:50%;transform:translateX(-50%);border:2cqw solid transparent;border-top:0;border-bottom:3cqw solid #095e56}
+.meal06 .meal-board.scooped button.meal-hit{pointer-events:none}
+.meal06 .meal-board.scooped .near{background:transparent}
+.meal06 .meal-board button.meal-spoon{width:32%;aspect-ratio:1;margin:0;box-shadow:none}
+.meal06 .meal-board.scooped .meal-near-label{display:none}
+.share-eid.meal06 section p.meal-msg{max-width:26em}

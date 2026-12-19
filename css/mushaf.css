@@ -1,0 +1,97 @@
+@font-face{font-family:HHQuran;src:url(../assets/mushaf/scheherazade.woff2) format('woff2');font-display:swap}
+dialog.mg54{--pine:#12594f;--gold:#ab7324;position:fixed;inset:0;margin:auto;padding:0;width:min(1140px,98vw);height:min(880px,97dvh);max-height:100dvh;max-width:100vw;border:0;border-radius:20px;overflow:hidden;background:#fff8e9;color:#35291d;font:600 clamp(16px,1.9vw,20px)/1.44 system-ui}
+.mg54[open]{display:flex;flex-direction:column}
+.mg54::backdrop{background:#211b14c9}
+.mg54 *{box-sizing:border-box}
+.mg54 header,.mg54 footer,.mg54 .tabs{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 12px;color:var(--pine)}
+.mg54 header{font-size:.92em;text-align:center}
+.mg54 bdi{white-space:nowrap;direction:ltr}
+.mg54 button,.mg54 input{background:#fffef9;color:var(--pine);font:inherit;border:1px solid #d5bd90;border-radius:12px;padding:7px 12px;min-height:44px;cursor:pointer;line-height:1.26}
+.mg54 button:disabled{opacity:.5;cursor:default}
+.mg54 button[hidden]{display:none}
+.mg54 button:not(:disabled):hover,.mg54 button.guide{background:#ffedbb;color:#57380f;border-color:#976613}
+.mg54 :focus-visible{outline:3px solid #d28d33}
+.mg54 button.prime{background:var(--pine);color:white;border-color:transparent}
+.mg54 .mgBody{flex:1;min-height:0;display:grid;grid-template-columns:32% 1fr;background:#fdf4df}
+.mg54 .intro{grid-template-columns:1fr 1fr;align-items:center;overflow:auto;gap:4%;padding:4%;background:radial-gradient(at top,#fffbee,#f7e7c7)}
+.mg54 .intro img{width:100%;max-height:72dvh;object-fit:contain;border-radius:20px}
+.mg54 section{display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;min-height:0}
+.mg54 .intro h2,.mg54 .intro p{margin:0}
+.mg54 .intro h2{color:var(--pine)}
+.mg54 .panel{padding:14px;overflow:auto;justify-content:safe center}
+.mg54 .panel:before{content:'';display:block;background:url(../assets/mushaf/index.webp) center/cover;width:min(16vh,80%);aspect-ratio:1;border-radius:50%;margin:0 auto 6px;border:4px solid white;box-shadow:0 2px 8px #723e162b}
+.mg54 .panel:has(.save.guide,.return:not(:disabled)):before{background-image:url(../assets/mushaf/ribbon.webp)}
+.mg54 .tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mg54 .tools button{padding:6px;font-size:.86em;overflow-wrap:anywhere}
+.mg54 .notice{color:#884217;font-size:.9em}
+.mg54 .notice:empty{display:none}
+.mg54 .won .tip{color:var(--pine)}
+.mg54 .desk{min-width:0;min-height:0;display:flex;flex-direction:column;padding:15px 4% 0;background:#724c29 url(../assets/mushaf/wood.webp) center/cover}
+.mg54 .paper{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;background:linear-gradient(90deg,#f6e8cd,#fffdf4 5%,#fffdf4 96%,#f2dfbe);border:6px double #b99050;box-shadow:0 0 0 5px #15554c,0 6px 16px #28120480;border-radius:8px;padding:12px 5% 28px;color:#271c14;font:400 var(--sz)/2.14 HHQuran,serif;text-align:justify}
+.mg54 .pageTop{text-align:center;color:#79531b;font:600 16px/1.6 system-ui}
+.mg54 button.titleS{display:block;width:100%;margin:8px auto;background:#eef0dd;border:3px double #be9a52;font:700 1em/1.6 serif;min-height:48px;padding:0}
+.mg54 .basmala{text-align:center;font-size:.92em}
+.mg54 .words{cursor:pointer}
+.mg54 .number{font:600 .72em/1 system-ui;min-width:2em;min-height:2em;padding:1px;border:3px double #ac7c35;border-radius:50%;background:#fff7d9;vertical-align:middle}
+.mg54 .paper .lit{background:#ffea9f;color:#291c0b}
+.mg54 .paper .marked{border-bottom:3px solid #b55220}
+.mg54 footer{color:white;font-size:.86em;padding:10px 0 6px}
+.mg54 footer button{font-size:.95em;padding:5px}
+.mg54 .directory{position:absolute;inset:0;background:#fff9ed;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:auto}
+.mg54 .tabs{padding:0}
+.mg54 .tabs button{flex:1;padding:5px}
+.mg54 .tabs .close{flex:0 0 44px}
+.mg54 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px;overflow:auto;align-content:start}
+.mg54 .results button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+.mg54 .results small{width:100%;font-weight:500}
+@media(max-height:570px){.mg54 .panel:before{display:none}.mg54 header button,.mg54 footer button{min-height:36px}.mg54 .panel{gap:6px;padding:7px}.mg54 .intro{padding:2%}.mg54 .intro section{gap:5px}.mg54 .intro img{max-height:60dvh}}
+@media(max-width:680px) and (orientation:portrait){
+.mg54 .mgBody{display:flex;flex-direction:column}
+.mg54 .intro{justify-content:safe center;gap:10px}
+.mg54 .intro img{width:min(35dvh,85%)}
+.mg54 .intro section{min-height:auto;gap:7px}
+.mg54 .panel{min-height:auto;padding:6px 8px;gap:6px}
+.mg54 .panel:before{display:none}
+.mg54 .tools{grid-template-columns:repeat(4,1fr);gap:3px}
+.mg54 .tools button{padding:3px;font-size:13px}
+.mg54 .desk{flex:1;padding:9px 9px 0}
+.mg54 .paper{padding:6px 10px 24px}
+.mg54 .won .tools{display:none}
+.mg54 header{padding:4px 7px;font-size:14px}
+.mg54 .directory{padding:7px}
+.mg54 .tabs{font-size:14px}
+}
+.mg54 .paper{touch-action:pan-y pinch-zoom}
+.mg54 .help54{outline:2px solid #b66b17;background:#ffedbb}
+.mg54 .listen55:before{display:none}
+.mg54 .listen55{gap:7px;justify-content:safe center}
+.mg54 .listen55 .tip,.mg54 .listen55 .notice{font-size:14px}
+.mg54 .row55,.mg54 .cached55{display:flex;gap:6px}
+.mg54 .row55 button:not(.prime){font:26px/1 system-ui;padding:0;width:44px}
+.mg54 .row55 .prime,.mg54 .cached55 button:first-child{flex:1}
+.mg54 .config55{border:0;background:transparent;font-size:15px;min-height:36px;padding:4px}
+.mg54 .audioOpts{overflow:auto;display:block;padding:10px}
+.mg54 .aCard{display:grid;gap:11px;width:min(100%,520px);margin:auto;padding:12px;font-size:16px}
+.mg54 .aCard label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mg54 .aCard select{min-width:0;max-width:62%;font:inherit;color:#134e43;border:1px solid #d5bd90;background:white;border-radius:10px;padding:7px;min-height:44px}
+.mg54 .range55:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg54 .download55{display:grid;gap:9px;background:#f4e8cc;padding:12px;border-radius:14px}
+.mg54 .cached55{margin-top:5px;font-size:14px}
+.mg54 .intro section{min-height:min-content}
+@media(max-width:680px) and (orientation:portrait){
+.mg54 .listen55{gap:3px}
+.mg54 .listen55 .home{position:absolute;inset-inline-end:7px;top:3px;min-height:39px;font-size:13px;padding:3px}
+.mg54:has(.listen55) header bdi{visibility:hidden;width:84px}
+.mg54 .listen55 .tip{font-size:12px}
+.mg54 .sound55{display:flex;align-items:center;gap:5px}
+.mg54 .row55{flex:1}
+.mg54 .config55{max-width:35%;font-size:13px}
+.mg54 .row55 button{padding:4px;font-size:14px}
+}
+.mg54 .guide55{font-size:14px;color:#68461e;margin-bottom:5px}
+.mg54 .download55 small{font-weight:500;line-height:1.45}
+@media(max-width:680px) and (orientation:portrait){
+.mg54 .sound55{flex-wrap:wrap}
+.mg54 .guide55{width:100%;margin:0;font-size:12px}
+.mg54:has(.listen55) header strong{font-size:12px;max-width:40vw}
+}

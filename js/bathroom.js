@@ -101,10 +101,10 @@
       art.append(img);
       let leaf;
       if(step===2){
-        img.src='assets/details/inside.webp';
+        art.classList.add('privacy-frame');img.src='assets/details/inside.webp';
         leaf=element('div','hh-bath-leaf');art.append(leaf);
         if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-          leaf.animate?.([{transform:'perspective(750px) rotateY(0)'},{transform:'perspective(750px) rotateY(72deg)'}],{duration:570,easing:'ease-out'});
+          leaf.animate?.([{transform:'rotateY(0)'},{transform:'rotateY(72deg)'}],{duration:570,easing:'ease-out'});
       }
 
       const panel = element('section', 'l05-panel');
