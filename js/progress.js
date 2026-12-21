@@ -3,7 +3,7 @@
 const KEY='hudhud-completions-v1',ranges={bedroom:['h',10,12],bathroom:['h',14,16],classroom:['s',1,4],giving:['q',11,13],garden:['g',1,14],orchard:['g',1,4],world:['n',1,13],play:['p',1,8],cooperation:['p',5,8]};
 function readEarned(){
  try{
-  const saved=JSON.parse(localStorage.getItem(KEY));
+  const saved=JSON.parse(HUDHUDStore.get(KEY));
   if(saved&&typeof saved==='object'&&!Array.isArray(saved))return saved;
  }catch{}
  return {};
@@ -24,10 +24,10 @@ window.addEventListener('storage',event=>{
 });
 let pending=false;
 function save(){
- try{localStorage.setItem(KEY,JSON.stringify(earned));pending=false}
+ try{if(!HUDHUDStore.set(KEY,JSON.stringify(earned)))throw Error('Storage unavailable');pending=false}
  catch{pending=true;const note=document.getElementById('world-save-warning');if(note)note.hidden=false}
 }
-window.addEventListener('pagehide',()=>{if(pending){Object.assign(earned,readEarned());save()}});
+window.addEventListener('pagehide',()=>{if(pending&&!HUDHUDStore.restoring){Object.assign(earned,readEarned());save()}});
 
 const canonical=id=>({m1:'m01',seed:'plant',water:'watering',m29:'m30'})[id]||id;
 const completed=id=>earned[canonical(id)] || (id==='stopBullying'&&earned.s17) || (id==='honestTrade'&&earned.q04&&earned.q05&&earned.q06) || (canonical(id)==='m30'&&earned.m29);
@@ -89,12 +89,5 @@ for(const id of ['g01','g04','m04','h06','l04','l05','q13','s03','p08']){const a
 importOld();window.HUDHUDProgress={wings,mark,stats,render,refreshChecks,isCompleted:id=>!!completed(id)};
 })();
 
-/* HUDHUD 0.36.1 — updated loader and stable M11 refresh path. Existing production index already loads progress.js. */
-(()=>{'use strict';
-const B=new URL('../',document.currentScript.src);
-function addCss(path){const id='hudhud-'+path.replace(/[^a-z0-9]+/gi,'-');if(document.getElementById(id))return;const link=document.createElement('link');link.id=id;link.rel='stylesheet';link.href=new URL(path+'?v='+(path==='css/m09.css'?'0.38.39':'0.37.19'),B).href;document.head.append(link)}
-function addJs(path){const version='0.38.49';return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=new URL(path+'?v='+version,B).href;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
-addCss('css/neighborhood-hubs.css');addCss('css/n02.css');addCss('css/m09.css');addCss('css/m10.css');addCss('css/m11.css');
-const load=()=>Promise.all([addJs('js/n02.js').then(()=>addJs('js/neighborhood-hubs.js')),Promise.all([addJs('js/m09.js'),addJs('js/m10.js'),addJs('js/m11.js'),addJs('js/m12.js'),addJs('js/m15.js'),addJs('js/m13.js'),addJs('js/m14.js')]).then(()=>addJs('js/m09-hall.js'))]).catch(e=>console.error('HUDHUD optional stage load failed',e));
-if(document.getElementById('world-screen')){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();}
-})();
+
+if(location.hash==='#mosque')HUDHUDResources.use('mosque',()=>{});

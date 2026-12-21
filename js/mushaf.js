@@ -30,7 +30,8 @@ const steps=[
 'وجدتَ السورة والآية بنفسك. يمكنك الآن تصفّح المصحف وحفظ موضعك.|Du hast Sure und Vers selbst gefunden. Jetzt kannst du selbst blättern und deine Stelle markieren.|You found the surah and verse yourself. You can now browse and save your place.']
 ];
 let active;
-function open({lang='ar',onClose,onComplete}={}){
+function open(o={}){return HUDHUDResources.use("quran",()=>present(o),o.onClose,o.lang)}
+function present({lang='ar',onClose,onComplete}={}){
  if(active?.open)return;
  const {n,v,p,j}=window.HHMushafData;
  const t=x=>x.split('|')[{ar:0,de:1,en:2}[lang]??0],ar=i=>String(i).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]),num=i=>lang==='ar'?ar(i):i;
@@ -180,7 +181,7 @@ function open({lang='ar',onClose,onComplete}={}){
    }
    async function download(){
     if(job){job.ctrl.abort();return}
-    if(location.protocol==="https:"||location.hostname==="127.0.0.1"||location.hostname==="localhost")navigator.serviceWorker?.register("./reader55-sw.js").catch(()=>{});
+    if(location.protocol==="https:"||location.hostname==="127.0.0.1"||location.hostname==="localhost")navigator.serviceWorker?.ready.then(r=>r.active?.postMessage('reader55')).catch(()=>{});
     const r=reader,ctrl=new AbortController(),clips=[];let bytes=0;
     job={ctrl,progress:''};action.textContent=t('إلغاء التنزيل|Abbrechen|Cancel download');
     let error='';

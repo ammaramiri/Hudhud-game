@@ -11,7 +11,7 @@ const PREVIEW=document.body.dataset.previewState==='returning';
 let language='de',character=null,saved=null,storageOK=true,muted=true,audio=null,errorKey='',progress=null;
 const cleanName=value=>value.normalize('NFC').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().replace(/\s+/g,' ');
 const validName=value=>value.length<=24&&(!value||/^[\p{L}\p{M}\p{N} .’'\-]+$/u.test(value));
-function read(key){try{return JSON.parse(localStorage.getItem(key)||'null');}catch{storageOK=false;return null;}}
+function read(key){try{return JSON.parse(HUDHUDStore.get(key)||'null');}catch{storageOK=false;return null;}}
 const raw=read(PROFILE),prefs=read(SETTINGS),legacy=read('hudhud-aq01-v1'),world=read('hudhud-mobile-world-v1');
 if(raw&&TEXT[raw.language])language=raw.language;
 if(prefs&&TEXT[prefs.language])language=prefs.language;
@@ -21,7 +21,7 @@ if(world&&(world.visited||((Array.isArray(world.completedSteps)&&world.completed
 else if(legacy&&Number.isInteger(legacy.step)&&legacy.step>0&&legacy.step<=8)progress={source:'legacy',value:legacy};
 if(PREVIEW){language='ar';saved={version:1,character:'girl',name:'سارة',language:'ar'};character='girl';$('player-name').value=saved.name;progress={source:'preview',value:{completedSteps:['example']}};muted=true;}
 const t=()=>TEXT[language];
-function write(key,value){if(PREVIEW)return;try{localStorage.setItem(key,JSON.stringify(value));}catch{storageOK=false;}$('storage-note').hidden=storageOK;$('storage-note').textContent=t().storage;}
+function write(key,value){if(PREVIEW)return;try{if(!HUDHUDStore.set(key,JSON.stringify(value)))throw Error('Storage unavailable');}catch{storageOK=false;}$('storage-note').hidden=storageOK;$('storage-note').textContent=t().storage;}
 function saveSettings(){write(SETTINGS,{language,muted});}
 function ping(){if(muted)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(580,audio.currentTime);osc.frequency.exponentialRampToValueAtTime(780,audio.currentTime+.07);gain.gain.setValueAtTime(.025,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.11);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+.12);}catch{}}
 function updateMute(){$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',t()[muted?'unmute':'mute']);}
