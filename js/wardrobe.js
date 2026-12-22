@@ -8,7 +8,7 @@
   }
   const catalog = Object.entries(prices).flatMap(([group,price]) => Array.from({length:4},(_,index) => {
     const id = group + '-' + (index+1);
-    return {id, group, kind:group.endsWith('avatar')?'avatar':'outfit', character:group.split('-')[0], index, price:['boy-robe-2','boy-cloak-4'].includes(id)?8:price, art:'assets/wardrobe/'+id+'.webp?v=0.38.0'};
+    return {id, group, kind:group.endsWith('avatar')?'avatar':'outfit', character:group.split('-')[0], index, price:['boy-robe-2','boy-cloak-4'].includes(id)?8:price, art:'assets/wardrobe/'+id+'.webp'+window.HHAssetQuery};
   }));
   const labels = {
     ar:{title:'ركن اللاعب',name:'الاسم',save:'حفظ الاسم',shop:'المتجر',collection:'مكتبتي',outfit:'الأزياء',avatar:'الشخصيات',buy:'افتح',equip:'استخدم',worn:'مُستخدم',owned:'في مكتبتي',low:'تحتاج إلى مزيد من الريش',base:'الزي والشخصية الأساسيان',close:'إغلاق',balance:'الرصيد',saved:'تم حفظ الاسم',error:'تعذّر الحفظ',reward:'ريشات',groups:{daily:'زي يومي',coat:'سترة',robe:'جلابية أو عباءة',cloak:'جلابية أو عباءة',avatar:'شخصية'}},
@@ -85,7 +85,7 @@
     if(avatar&&outfit)return;
     return window.HUDHUDAppearance?.[(outfit||avatar)?.id]?.scene?.[source+'-'+pose];
   }
-  const original = base => 'assets/HUDHUD_HOME_'+base.toUpperCase()+'_CUTOUT_v001.webp?v=0.38.0';
+  const original = base => 'assets/HUDHUD_HOME_'+base.toUpperCase()+'_CUTOUT_v001.webp'+window.HHAssetQuery;
   function save(next) {
     localStorage.setItem(key,JSON.stringify(next));
     window.dispatchEvent(new Event('hudhud:wardrobe-change'));

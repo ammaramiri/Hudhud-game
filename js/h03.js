@@ -9,7 +9,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  let park=false,timer;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
- const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src='assets/h03/'+k+'.webp'+(k==='../h01/hall'?'?v=0.38.23':'?v=0.38.29');return a};
+ const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src='assets/h03/'+k+'.webp'+(k==='../h01/hall'?''+window.HHAssetQuery:''+window.HHAssetQuery);return a};
  const d=active=el(document.body,'dialog');d.id='trip3';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
  const head=el(d,'div','fhead'),btn=(p,c,s,fn)=>{const b=el(p,'button',c,s);b.type='button';b.onclick=()=>{if(!busy&&d.open)fn()};return b};
  const leave=()=>d.close();

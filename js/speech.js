@@ -20,7 +20,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function wait(ms,fn){busy=true;const end=()=>{busy=false;if(d.open)fn()};if(reduced)end();else setTimeout(end,ms)}
  function place(e,x,y,w,h){Object.assign(e.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});return e}
  let feedback,passed=false,adult=0,kind=0;
- const names=['الكتاب|Buch|Book','القلم|Stift|Pencil','الكرة|Ball|Ball','الظرف|Brief|Envelope','الهدية|Geschenk|Gift','الزهرة|Blume|Flower'];
+ const names=['الكتاب|Buch|Book','القلم|Stift|Pencil','الكرة|Ball|Ball','الظرف|Brief|Envelope','الهدية|Geschenk|Gift'];
  const chapters=['رحلة الكلمة|Wörter auf Reisen|Words travel','بين صديقين|Unter Freunden|Between friends','القلم المفقود|Der vermisste Stift|The missing pencil','في الملعب|Auf dem Platz|On the pitch','أسرار وأمان|Geheimnisse und Schutz|Secrets and safety','كلماتي بيدي|Meine Worte|My words'];
  const mark=(b,id,label)=>{b.setAttribute('data-action',id);b.setAttribute('aria-label',label);return b};
  const next=()=>{step++;draw()};
@@ -33,7 +33,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  }
  function show(i,title,line){
   el(main,'div','chapter',t(chapters[step<4?0:step<7?1:step<12?2:step<15?3:step<21?4:5]));
-  el(main,'h2','',t(title));hint=el(main,'div','fhint',t(line));hint.setAttribute('role','status');
+  el(main,'h2','',t(title));hint=el(main,'div','fhint',t(line));if(step>=22)hint.style.cssText='width:100%;max-width:28em;box-sizing:border-box;text-align:center;padding:0;justify-self:center;display:block';hint.setAttribute('role','status');
   scene=el(main,'div','fscene');scene.style.backgroundImage='url("assets/speech/'+(i<4?'talk':'trust')+'.webp")';
   scene.style.backgroundPosition=(i%2?'100%':'0%')+' '+(i%4>1?'100%':'0%');
   if([4,5,6].includes(step)){
@@ -60,6 +60,38 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function fly(b,x,y,fn,ms=550){
   const left=x+'%',top=y+'%';
   animate(b,[{left:b.style.left,top:b.style.top},{left,top}],ms,()=>{b.style.left=left;b.style.top=top;fn()})
+ }
+ function desk(frame){
+  scene.style.backgroundImage='url("assets/room71/desk.webp")';
+  scene.style.backgroundSize=['100% 285%','100% 321%','100% 302%'][frame];
+  scene.style.backgroundPosition='50% '+['0%','51.35%','100%'][frame]
+ }
+ function exchange(last,msg){
+   const frame=n=>{
+     scene.style.backgroundImage='url("assets/room71/pass.webp?v=0.46.2")';
+     scene.style.backgroundSize='304% 302%';
+     scene.style.backgroundPosition=(kind?'87.25%':'12.75%')+' '+[.12,50,99.9][n]+'%';
+   };
+   frame(last?2:0);
+   if(last)return;
+   let start=null;
+   const hit=layer(50,62,34,40,'offer71','move','',pass);
+   hit.setAttribute('aria-label',t(kind?'أعطي مريم الكتاب|Mariam das Buch geben|Give Mariam the book':'أعطي أختي مريم النجمة|Meiner Schwester Mariam den Stern geben|Give my sister Mariam the star'));
+   function pass(){
+     if(busy||hit.disabled)return;
+     hit.disabled=true;frame(1);sound('tap');
+     wait(620,()=>{
+       frame(2);hit.remove();
+       hint.textContent=t(kind?'نقرأ الصفحة معاً.|Wir lesen zusammen.|We read together.':'أخذت أختي النجمة.|Meine Schwester hat den Stern bekommen.|My sister has the star.');
+       scene.querySelector('.speech').remove();
+       bubble(kind?'سأقرأ لك أولاً!|Ich lese dir zuerst vor!|I’ll read to you first!':'شكراً، سأتابع التدرّب!|Danke, ich übe weiter!|Thanks, I’ll keep practising!',54,14,84,null,'reply','right');
+       done(msg)
+     })
+   }
+   hit.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;start=e;hit.setPointerCapture(e.pointerId)};
+   hit.onpointermove=e=>{if(start&&start.pointerId===e.pointerId&&e.clientX>start.clientX+5)frame(1)};
+   hit.onpointerup=e=>{if(start&&e.pointerId===start.pointerId){start=null;pass()}};
+   hit.onpointercancel=()=>{start=null;if(!hit.disabled)frame(0)}
  }
  function send(k,x,y,w,u,v,msg){
   const z=layer(u,v,w,w*1.5,'zone',null,'');
@@ -107,7 +139,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   bar.style.width=Math.min(100,(step+1)*100/24)+'%';
   switch(step){
    case 0:{
-    show(0,'إلى أين تذهب الكلمة؟|Wohin geht das Wort?|Where do words go?','قالت مريم شيئاً عن سامر الغائب. المس الفقاعة.|Mariam spricht über Samir. Er ist nicht da. Tippe auf die Blase.|Mariam talks about Samir while he’s away. Tap the bubble.');
+    show(0,'إلى أين تذهب الكلمة؟|Wohin geht das Wort?|Where do words go?','قالت أختي مريم شيئاً عن سامر الغائب. المس الفقاعة.|Meine Schwester Mariam spricht über Samir. Er ist nicht da. Tippe auf die Blase.|My sister Mariam talks about Samir while he’s away. Tap the bubble.');
     const b=bubble('سامر يقرأ ببطء.|Samir liest langsam.|Samir reads slowly.',63,23,65,()=>{b.disabled=true;fly(b,36,23,()=>done('سمعتُها الآن. سامر يكره أن نتكلّم عنه هكذا.|Jetzt weiß ich es. Samir mag es nicht, wenn wir so über ihn reden.|Now I’ve heard it. Samir dislikes us talking about him this way.'))},'hear','right');break}
    case 1:{
     show(0,'هل أنقلها؟|Weitersagen?|Pass it on?','الكلام صحيح، لكن سامر يكره ذكره. ماذا أفعل؟|Es stimmt, aber es verletzt Samir. Was tue ich?|It’s true, but it hurts Samir. What do I do?');
@@ -125,7 +157,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     retry('true','أكرّرها لأنها صحيحة.|Es stimmt, also wiederhole ich es.|It’s true, so I repeat it.','صدق الكلام لا يمنع أن يكون غِيبة.|Auch Wahres kann verletzen.|Even true words can hurt.');break}
    case 3:
     show(1,'كلمة طيّبة|Ein gutes Wort|A kind word','جاء سامر. اسحب الكتاب إلى العلامة أو المسه.|Samir ist da. Zieh das Buch zum Ziel oder tippe darauf.|Samir is here. Drag the book to the mark or tap it.');
-    bubble('هل نقرأ معاً يا سامر؟|Lesen wir zusammen, Samir?|Shall we read together, Samir?');send(0,25,74,24,71,72,'فرح سامر بالدعوة. الكلمة الطيّبة صدقة.|Samir freut sich. Ein gutes Wort ist eine gute Spende.|Samir likes the invitation. A kind word is charity.');break;
+    bubble('هل نقرأ معاً يا سامر؟|Lesen wir zusammen, Samir?|Shall we read together, Samir?');desk(0);scene.classList.add('reading71');send(0,26,60,21,72,60,'فرح سامر بالدعوة. الكلمة الطيّبة صدقة.|Samir freut sich. Ein gutes Wort ist eine gute Spende.|Samir likes the invitation. A kind word is charity.');break;
    case 4:{
     show(2,'ماذا قال عمر؟|Was sagte Omar?|What did Omar say?','المس كلام عمر لتعرف بقيّة الجملة.|Tippe auf Omars Worte für den ganzen Satz.|Tap Omar’s words to hear the rest.');
     const b=bubble('لا أريد اللعب مع ليث…|Ich will nicht mit Laith spielen …|I don’t want to play with Laith…',50,26,84,()=>{b.disabled=true;b.textContent=t('…الآن، لأنني متعب. سألعب معه غداً.|… jetzt, weil ich müde bin. Morgen spiele ich mit ihm.|…right now because I’m tired. I’ll play with him tomorrow.');done('لو نقلتُ نصف الجملة لتغيّر المعنى.|Der halbe Satz klingt ganz anders.|Half the sentence changes the meaning.')},'more');break}
@@ -141,21 +173,22 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     phrase(['ما رأيكما|Wollen wir|Shall we','أن نلعب|morgen|play together','معاً غداً؟|zusammen spielen?|tomorrow?'],'اقترحتُ موعداً دون نقل الكلام.|Ich habe ein Spiel vorgeschlagen, ohne zu tratschen.|I suggested a game without passing on gossip.');break;
    case 7:{
     show(3,'أين قلمي؟|Wo ist mein Stift?|Where’s my pencil?','قلتُ لأصدقائي إنّ ليلى أخذت قلمي. لم أرها تأخذه. فتّش المقلمة.|Ich sagte, Laila hätte meinen Stift genommen. Ich sah es nicht. Schau ins Mäppchen.|I told friends Laila took my pencil. I didn’t see her take it. Check my case.');
-    const b=layer(83,60,29,25,'hot','find',t('أفتّش|Suchen|Look'),()=>{b.remove();const pencil=icon(1,88,60,18);fly(pencil,49,59,()=>done('وجدته في مقلمتي! ليلى لم تأخذه.|Da ist er! Laila hat ihn nicht genommen.|It’s in my case! Laila didn’t take it.'))});break}
+    desk(1);
+    const b=layer(72,59,43,43,'case71','find','',()=>{b.remove();desk(2);sound('tap');wait(320,()=>done('وجدته في مقلمتي! ليلى لم تأخذه.|Da ist er! Laila hat ihn nicht genommen.|It’s in my case! Laila didn’t take it.'))});b.setAttribute('aria-label',t('أفتح المقلمة|Mäppchen öffnen|Open pencil case'));break}
    case 8:{
-    show(3,'هذا بُهتان|Falsch beschuldigt|A false accusation','نسبتُ إلى ليلى شيئاً لم تفعله. من يحتاج أن يسمع التصحيح؟|Ich habe Laila zu Unrecht beschuldigt. Wer muss die Wahrheit hören?|I blamed Laila for something she didn’t do. Who needs the correction?');icon(1,48,64,26);
+    show(3,'هذا بُهتان|Falsch beschuldigt|A false accusation','نسبتُ إلى ليلى شيئاً لم تفعله. من يحتاج أن يسمع التصحيح؟|Ich habe Laila zu Unrecht beschuldigt. Wer muss die Wahrheit hören?|I blamed Laila for something she didn’t do. Who needs the correction?');desk(2);
     retry('quiet','أكتفي بإرجاع القلم.|Ich lege nur den Stift zurück.|I just put the pencil away.','ما زال أصدقائي يظنون أنها أخذته.|Meine Freunde glauben es noch.|My friends still believe the accusation.');
     action('correct','أصحّح كلامي أمام من سمعه.|Ich berichtige es vor allen, die es gehört haben.|I correct it with everyone who heard me.',next);break}
    case 9:{
     show(0,'أصحّح كلامي|Ich stelle es richtig|I put it right','المس الفقاعتين ليصل التصحيح إلى الصديقين.|Tippe auf beide Blasen, damit beide die Wahrheit erfahren.|Tap both bubbles so both friends hear the truth.');
     let n=0;[24,76].forEach((x,i)=>{const b=bubble('أخبره|Erklären|Explain',x,22,43,()=>{b.disabled=true;b.textContent=t('ليلى لم تأخذه.|Laila war es nicht.|Laila didn’t take it.');sound('place');if(++n===2)done('وأقول لليلى «أعتذر، اتهمتُك دون دليل».|„Laila, es tut mir leid. Ich hatte keinen Beweis.“|“Laila, I’m sorry I blamed you without proof.”')},'friend'+i,i?'right':'')});break}
    case 10:
-    show(3,'هل أقول الحقيقة؟|Sage ich die Wahrheit?|Do I tell the truth?','استعرتُ قلماً بإذن أختي ونسيتُ إرجاعه. سألتني عنه.|Ich durfte ihren Stift leihen und habe ihn noch. Meine Schwester fragt danach.|I borrowed my sister’s pencil with permission. I forgot to return it. She asks for it.');icon(1,46,52,30);
+    show(3,'هل أقول الحقيقة؟|Sage ich die Wahrheit?|Do I tell the truth?','استعرتُ قلماً بإذن أختي ونسيتُ إرجاعه. سألتني عنه.|Ich durfte ihren Stift leihen und habe ihn noch. Meine Schwester fragt danach.|I borrowed my sister’s pencil with permission. I forgot to return it. She asks for it.');icon(1,35,54,22);
     action('honest','نعم، هو معي. نسيتُ إرجاعه.|Ja, ich habe ihn noch. Ich habe es vergessen.|Yes, I still have it. I forgot to give it back.',next);
     retry('lie','أقول إنني أعدته وأنا أعلم أنه معي.|Ich sage, ich hätte ihn schon zurückgegeben.|I say I already returned it.','هذا كذب. أقول شيئاً أعرف أنه غير صحيح.|Das wäre gelogen. Ich weiß, dass es nicht stimmt.|That’s a lie. I know it isn’t true.');break;
    case 11:
     show(3,'أردّ الأمانة|Zurückgeben|I give it back','الكذب أن أقول ما أعرف أنه غير صحيح. قلتُ الصدق، والآن أُعيد القلم إلى مقلمتها.|Lügen heißt, bewusst etwas Falsches zu sagen. Ich war ehrlich. Zurück ins Mäppchen!|Lying means saying what I know is false. I told the truth. Return the pencil to her case.');
-    send(1,35,54,22,89,63,'شكراً لأنك أعرتِني قلمك.|Danke, dass ich ihn leihen durfte.|Thank you for lending me your pencil.');break;
+    send(1,35,54,22,89,68,'شكراً لأنك أعرتِني قلمك.|Danke, dass ich ihn leihen durfte.|Thank you for lending me your pencil.');break;
    case 12:{
     show(4,'ضاع الهدف|Knapp daneben|A missed goal','أخطأ زيد التسديدة. كيف أردّ؟|Zaid schießt daneben. Was sage ich?|Zaid misses the goal. What do I say?');
     const ball=icon(2,65,73,16);
@@ -214,19 +247,19 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     action('private','لا أنشر الكلام.|Ich erzähle es nicht weiter.|I don’t spread it.',()=>pick(0));
     action('help','أخبر شخصاً كبيراً أثق به.|Ich hole Hilfe bei einer Vertrauensperson.|I tell an adult I trust.',()=>pick(1));break}
    case 22:{
-    show(0,'أُنصت أولاً|Erst zuhören|Listen first','بدأت مريم تتكلّم. المس الفقاعة لتسمعها إلى النهاية.|Mariam spricht. Tippe auf die Blase und lass sie ausreden.|Mariam is speaking. Tap the bubble and let her finish.');
-    const b=bubble('اليوم حاولتُ…|Heute habe ich versucht …|Today I tried…',62,23,68,()=>{
-     b.disabled=true;b.textContent=t('قرأتُ صفحة كاملة وحدي!|Ich habe eine ganze Seite allein gelesen!|I read a whole page by myself!');
-     action('effort','أعجبني اجتهادك يا مريم.|Du hast dir viel Mühe gegeben, Mariam!|You worked so hard, Mariam!',()=>{kind=0;next()});
-     action('read','هل نقرأ الصفحة التالية معاً؟|Lesen wir die nächste Seite zusammen?|Shall we read the next page together?',()=>{kind=1;next()})
+    show(0,'أُنصت أولاً|Erst zuhören|Listen first','بدأت أختي الصغيرة مريم تتكلّم. المس الفقاعة لتسمعها إلى النهاية.|Meine kleine Schwester Mariam erzählt etwas. Tippe auf die Blase und lass sie ausreden.|My little sister Mariam is speaking. Tap the bubble and let her finish.');
+    const b=bubble('اليوم…|Heute …|Today…',62,23,68,()=>{
+     b.disabled=true;b.textContent=t('قرأتُ اليوم صفحة كاملة بمفردي!|Heute habe ich eine ganze Seite allein gelesen!|Today I read a whole page by myself!');
+     action('effort','ما شاء الله، أعجبني اجتهادك!|Maschallah, du hast dir viel Mühe gegeben!|MashaAllah, you worked so hard!',()=>{kind=0;next()});
+     action('read','لنقرأ الصفحة التالية معاً.|Lesen wir die nächste Seite zusammen!|Let’s read the next page together!',()=>{kind=1;next()})
     },'listen','right');break}
    case 23:
-    show(0,'أثر كلمتي|Was meine Worte bewirken|What my words can do',kind?'أوصل الكتاب إلى مريم.|Bring Mariam das Buch.|Give Mariam the book.':'أوصل الزهرة إلى مريم.|Bring Mariam die Blume.|Give Mariam the flower.');
-    bubble(kind?'لنقرأ معاً!|Lesen wir zusammen!|Let’s read together!':'أعجبني اجتهادك!|Toll, wie du geübt hast!|You worked so hard!',40,22,69);
-    send(kind?0:5,29,73,21,69,72,kind?'قالت مريم «سأقرأ لك أولاً».|„Ich lese dir zuerst vor.“|“I’ll read to you first,” says Mariam.':'قالت مريم «شكراً، سأتابع التدرّب».|„Danke, ich übe weiter!“|“Thank you. I’ll keep practising!”');break;
+    show(0,'أثر كلمتي|Was meine Worte bewirken|What my words can do',kind?'المس الكتاب لتقرأ مع أختك مريم.|Tippe auf das Buch, um mit deiner Schwester Mariam zu lesen.|Tap the book to read with your sister Mariam.':'المس النجمة الذهبية لتقدّمها لأختك مريم.|Tippe auf den goldenen Stern, um ihn deiner Schwester Mariam zu geben.|Tap the golden star to give it to your sister Mariam.');
+    bubble(kind?'لنقرأ معاً!|Lesen wir zusammen!|Let’s read together!':'ما شاء الله، أعجبني اجتهادك!|Maschallah, du hast fleißig geübt!|MashaAllah, you worked so hard!',50,13,91);
+    exchange(false,'الكلمة الطيبة تسعد من حولي، وأهلي أولى بحسن كلامي.|Freundliche Worte machen anderen Freude. Besonders mit meiner Familie spreche ich freundlich.|Kind words make others happy. My family deserves my kindest words.');break;
    case 24:{
     show(0,'أحفظ لساني|Ich achte auf meine Worte|I watch my words',passed?'صحّحتُ كلامي، وطلبتُ الحماية وشجّعتُ مريم.|Ich habe meine Worte berichtigt, Hilfe geholt und Mariam ermutigt.|I corrected my words, asked for help and encouraged Mariam.':'أوقفتُ الغِيبة، وطلبتُ الحماية وشجّعتُ مريم.|Ich habe Gerede gestoppt, Hilfe geholt und Mariam ermutigt.|I stopped gossip, asked for help and encouraged Mariam.');
-    icon(kind?0:5,50,66,33);bubble('أتكلّم بخير، وأطلب العون عند الأذى.|Ich spreche freundlich und hole Hilfe, wenn mir jemand wehtut.|I speak kindly and get help when someone hurts me.',50,24,85);
+    exchange(true);bubble('أتكلّم بخير، وأطلب العون عند الأذى.|Ich spreche freundlich und hole Hilfe, wenn mir jemand wehtut.|I speak kindly and get help when someone hurts me.',50,13,94);
     mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب طريقاً آخر|Noch einmal anders|Try a different path',()=>{step=passed=adult=kind=0;draw()});
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('guardSpeech');onComplete?.()}break}
   }

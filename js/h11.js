@@ -110,7 +110,7 @@
     en:{finish:'Finish',side:['Left side','Right side'],sideRetry:'Try the other side.',sidePrompt:'Which side do I start on?'},
     de:{finish:'Abschließen',side:['Linke Seite','Rechte Seite'],sideRetry:'Versuch es mit der anderen Seite.',sidePrompt:'Auf welcher Seite beginne ich?'}
   };
-  const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp?v=0.38.0`;
+  const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp${window.HHAssetQuery}`;
   const bedroomArt = name => `assets/h11/${name}.webp`;
   const gestures = {
     ar:['اسحب العلامة فوق الفراش يميناً ويساراً.','اسحب العلامة فوق الوجه.','حرّك اليدين يميناً ويساراً.','حرّك يدك لأعلى ثم لأسفل.','اجمع الكفّين','أمسح بعد القراءة','أفرّق الكفّين','المس الحنفية داخل الصورة.'],

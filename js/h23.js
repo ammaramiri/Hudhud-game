@@ -108,7 +108,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   if([1,9,21].includes(step)){no();yes()}else{yes();no()}
  }
  function tap(k,x,y,w,id,fn){
-  const a=icon(k,x,y,w,()=>{a.disabled=true;sound('tap');animate(a,[{scale:1},{scale:.88},{scale:1}],300,()=>fn(a))},id);return a
+  const a=icon(k,x,y,w,()=>{a.disabled=true;sound('tap');animate(a,[{opacity:1},{opacity:.85},{opacity:1}],300,()=>fn(a))},id);return a
  }
  const kin=['خالتي|Meine Tante|My aunt','يزن|Yazan|Yazan','جدّي|Mein Opa|Grandpa'];
  function relative(i,x,y=58,w=25,fn){
@@ -187,7 +187,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    choose('أقول «على راحتك».|Ich sage „Wie du möchtest“.|Say “That’s fine.”','أكرّر الطلب حتى يأكل.|Ich frage, bis er isst.|Keep asking until he eats.','أحترم اختياره.|Ich respektiere seine Entscheidung.|I respect his choice.','لقد أجابني. هل أحتاج أن أسأله ثانية؟|Er hat schon geantwortet.|He already answered me.');break;
   case 7:
    show(1,'هدية من خالتي|Ein Geschenk|A gift from Auntie','المس الهدية لتفتحها.|Tippe auf das Geschenk, um es zu öffnen.|Tap the gift to open it.');
-   tap(5,49,66,23,'unwrap',a=>{a.remove();const book=icon(7,42,70,23);animate(book,[{scale:.5,left:"55%",rotate:"-10deg"},{scale:1,left:"42%",rotate:"0deg"}],610,()=>done('كتاب قصص! تذكّرت خالتي أنّني أحبّ القراءة.|Ein Buch! Sie weiß noch, dass ich gern lese.|A storybook! Auntie remembered I love reading.'))});break;
+   tap(5,49,66,23,'unwrap',a=>{a.remove();const book=icon(7,42,70,23);animate(book,[{scale:1,left:"55%",rotate:"-10deg"},{scale:1,left:"42%",rotate:"0deg"}],610,()=>done('كتاب قصص! تذكّرت خالتي أنّني أحبّ القراءة.|Ein Buch! Sie weiß noch, dass ich gern lese.|A storybook! Auntie remembered I love reading.'))});break;
   case 8:
    show(1,'أشكرها على اهتمامها|Ich bedanke mich|I thank her','رتّب جملة الشكر. ابدأ بكلمة «شكراً».|Beginne den Satz mit „Danke“.|Start the sentence with “Thank you”.');
    icon(7,49,72,22);
@@ -230,10 +230,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    let stored=0;describe();
    (story?[7,9]:[3,4]).forEach((k,i)=>{
      const x=16+i*13,y=45+i*6;
-     const toy=icon(k,56+i*27,62-i*19,23,()=>{
+     const toy=icon(k,56+i*27,62-i*19,20,()=>{
        toy.disabled=true;sound('tap');
        const end={left:x+'%',top:y+'%',width:'20%',height:'30%'};
-       animate(toy,[{left:toy.style.left,top:toy.style.top,width:'23%',height:'34.5%'},end],460,()=>{
+       animate(toy,[{left:toy.style.left,top:toy.style.top,width:'20%',height:'30%'},end],460,()=>{
          toy.remove();
          const packed=icon(k,x,y,20);packed.classList.add('packed');
          packed.style.zIndex=String(2+i);

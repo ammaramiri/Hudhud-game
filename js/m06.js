@@ -70,7 +70,7 @@
       const image = node('img');
       image.alt = '';
       image.width = image.height = 512;
-      image.src = 'assets/m06/' + (finished ? 'finish' : art[step]) + '.webp' + (!finished && art[step]==='next' ? '?v=0.38.38' : '');
+      image.src = 'assets/m06/' + (finished ? 'finish' : art[step]) + '.webp' + (!finished && art[step]==='next' ? ''+window.HHAssetQuery : '');
       const scene = node('div','m06-scene');
       scene.append(image);
       visual.append(scene);

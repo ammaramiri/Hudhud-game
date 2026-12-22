@@ -88,7 +88,7 @@ function open({lang='ar',onClose,onComplete}={}){
     (ball?[4,5]:[2]).forEach((id,j)=>{
      let x=ball?24+j*32:12,y=ball?82:54,tx=ball?89:52,ty=ball?51:68;
      let label=ball?'كرة|Ball|Ball':'برتقالة|Orange|Orange';
-     const a=hot(x,y,ball?17:23,label,()=>{},'gSprite');a.style.backgroundPosition=(id%3*50)+'% '+(ball?100:0)+'%';
+     const a=hot(x,y,ball?8.5:22,label,()=>{},'gSprite');if(ball)a.style.minWidth='0';a.style.backgroundPosition=(id%3*50)+'% '+(ball?100:0)+'%';
      move(a,x,y,tx,ty,b=>{b.disabled=true;b.classList.add('gMove');Object.assign(b.style,{left:(tx+(ball?j*5.2-2.6:0))+'%',top:(ty+(ball?j*.4:0))+'%',width:ball?'8.5%':'22%',...(ball?{minWidth:'0',zIndex:'2',filter:'none',pointerEvents:'none'}:{})});sound('place');if(++count===(ball?2:1))win()})
     });break}
    case 9:[31,76].forEach((x,j)=>hot(x,67,31,j?'أتمدد|Dehnen|Stretch':'أمشي|Gehen|Walk',a=>{a.classList.add('gHit');win();hint.textContent=T(j?'أتمدّد برفق وأحمد الله على العافية.|Ich dehne mich sanft und danke Allah.|I stretch gently and thank Allah.':'أمشي مع أسرتي وأحمد الله على العافية.|Ich gehe mit meiner Familie und danke Allah.|I walk with my family and thank Allah.')}));break;

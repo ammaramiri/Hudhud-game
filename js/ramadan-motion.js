@@ -67,7 +67,7 @@
       const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:240;
       setTimeout(()=>{
         if (!stage.isConnected) return;
-        backgroundImage.src='assets/ramadan/'+result+'.webp?v=82';
+        backgroundImage.src='assets/ramadan/'+result+'.webp'+window.HHAssetQuery;
         control.hidden=true;
         onDone();
       },delay);

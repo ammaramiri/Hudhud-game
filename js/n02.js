@@ -39,7 +39,7 @@ if(inside){source.style.removeProperty('--dx');source.style.removeProperty('--dy
 source.addEventListener('pointercancel',()=>{pointer=null;source.style.removeProperty('--dx');source.style.removeProperty('--dy')})}
 function buildScene(host){const scene=$('div','hn02-stage');host.append(scene);scene.append(img(ASSET+'n02-scene-v1.webp','hn02-background',''));
 const t=T(),lab=t.labels;
-const playerSrc=window.HUDHUDWardrobe?.activeArt(player)||AVATAR+(player==='boy'?'BOY':'GIRL')+'_CUTOUT_v001.webp?v=0.38.0';scene.append(img(playerSrc,'hn02-player'));
+const playerSrc=window.HUDHUDWardrobe?.activeArt(player)||AVATAR+(player==='boy'?'BOY':'GIRL')+'_CUTOUT_v001.webp'+window.HHAssetQuery;scene.append(img(playerSrc,'hn02-player'));
 // Scene details must match the individual teaching situation.
 const neighbour=step>=3&&step<=8&&step!==7?sprite(scene,(step===4||step===6)?'carry':'neighbor','hn02-neighbor'+((step===4||step===6)?' hn02-carry':''),{}):null;
 if(neighbour)neighbour.alt=lab.neighbour;

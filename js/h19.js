@@ -9,7 +9,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  let timer,route,fresh,apart;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
- const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src=(k==='train'?'assets/parents/':k==='cloth'?'assets/h07/':'assets/h19/')+k+'.webp'+(['car','beam','cube','roof'].includes(k)?'?v=0.38.31':'');return a};
+ const pic=(p,k)=>{const a=el(p,'img');a.alt=L[k]||'';a.draggable=false;a.src=['beam','cube','roof'].includes(k)?'assets/room71/'+k+'.svg':(k==='train'?'assets/parents/':k==='cloth'?'assets/h07/':'assets/h19/')+k+'.webp'+(['car','beam','cube','roof'].includes(k)?''+window.HHAssetQuery:'');return a};
  const d=active=el(document.body,'dialog');d.id='mend19';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
  const head=el(d,'div','fhead'),btn=(p,c,s,fn)=>{const b=el(p,'button',c,s);b.type='button';b.onclick=()=>{if(!busy&&d.open)fn()};return b};
  const leave=()=>d.close();
@@ -30,11 +30,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function bg(k){scene=el(main,'div','fscene');scene.style.backgroundImage='url("assets/h19/'+k+'.webp")';tray=el(main,'div','ftray')}
  function next(){step++;draw()}
  function ready(i,s=L.next){hint.textContent=t(i);tray.replaceChildren();btn(tray,'fgo',s,next)}
- function pop(e){if(!reduced)e.animate([{scale:.78},{scale:1.07},{scale:1}],{duration:340})}
+ function pop(e){if(!reduced)e.animate([{opacity:.85},{opacity:1}],{duration:340})}
  function move(b,target,fn,ms=370){
   if(!reduced){const a=b.getBoundingClientRect(),z=target.getBoundingClientRect();
    const x=z.left+z.width/2-a.left-a.width/2,y=z.top+z.height/2-a.top-a.height/2;
-   b.style.zIndex=8;b.animate([{translate:'0 0'},{translate:x/2+'px '+(y/2-25)+'px',rotate:'-10deg',offset:.48},{translate:x+'px '+y+'px',scale:.78}],{duration:ms,fill:'forwards'})}
+   b.style.zIndex=8;b.animate([{translate:'0 0'},{translate:x/2+'px '+(y/2-25)+'px',rotate:'-10deg',offset:.48},{translate:x+'px '+y+'px',scale:1}],{duration:ms,fill:'forwards'})}
   wait(ms,fn)
  }
  // Pointer movement uses a floating copy so a drag can cross the scene boundary.
@@ -92,8 +92,8 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const label=t(s);return tag(btn(tray,cls,label,()=>{sound('tap');fn()}),id,label)
  }
  function deliver(k,pos,to,message){
-  const z=item(null,...to,null,'zone');
-  send(k,pos,z,()=>{z.remove();pop(item(k,...to));ready(message)})
+  pos=[pos[0],pos[1],to[2],to[3]];const z=item(null,...to,null,'zone');
+  send(k,pos,z,()=>{z.remove();item(k,...to);ready(message)})
  }
  const say=s=>{hint.textContent=t(s)};
  function road(x){
@@ -111,21 +111,21 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    wait(830,()=>ready(back?'عاد الدور إلى أخي.|Mein Bruder ist wieder dran.|It’s my brother’s turn again.':'وصلت السيارة إليّ!|Jetzt habe ich das Auto!|The car reached me!'))
   })
  }
- const tower=[['beam',50,82,22,17],['cube',50,65,12.5,19],['roof',50,49.5,17,14.5]];
- const fallen=[['beam',53,82,22,17],['cube',32,80,12.5,19],['roof',77,77,17,14.5]];
+ const tower=[['beam',50,81,22,17],['cube',50,65.6,13,19],['roof',50,51.25,17,15]];
+ const fallen=[['beam',53,81,22,17],['cube',32,80,13,19],['roof',77,77,17,15]];
  function pile(parts){return parts.map(a=>item(...a))}
  function build(){
   let stage=0,target;
   const prompts=['أبدأ بقاعدة طويلة.|Zuerst der lange Stein.|Start with a long base.','الآن أضع المكعب.|Jetzt kommt der Würfel.|Now add the cube.','أضع السقف في الأعلى.|Zum Schluss das Dach.|Put the roof on top.'];
   function slot(){say(prompts[stage]);target=item(null,...tower[stage].slice(1),null,'zone')}
   slot();
-  const pieces=(apart?['roof','beam','cube']:['roof','beam']).map(k=>{const b=tag(btn(tray,'','',()=>{}),k,L[k]);pic(b,k);return [k,b]});
+  const pieces=(apart?['roof','beam','cube']:['roof','beam']).map(k=>{const b=tag(item(...(k==='beam'?['beam',17,79,22,17]:k==='cube'?['cube',34,78,13,19]:fallen[2]),()=>{},'block71'),k,L[k]);return [k,b]});
   function bind(){for(const [k,b] of pieces)drag(b,target,()=>{
    if(k!==tower[stage][0]){pop(b);say(prompts[stage]);return}
    move(b,target,()=>{b.remove();target.remove();sound('place');pop(item(...tower[stage++]));if(stage===1&&!apart){
       say('أخي يضع المكعب، وأنا أضع السقف.|Mein Bruder setzt den Würfel auf. Ich lege das Dach darauf.|My brother adds the cube. I’ll add the roof.');
-      const cube=item('cube',81,76,...tower[1].slice(3));
-      if(!reduced)cube.animate([{left:'81%',top:'76%'},{left:'64%',top:'34%'},{left:'50%',top:tower[1][2]+'%'}],{duration:790,fill:'forwards'});
+      const cube=item('cube',31,78,...tower[1].slice(3));
+      if(!reduced)cube.animate([{left:'31%',top:'78%'},{left:'41%',top:'48%'},{left:'50%',top:tower[1][2]+'%'}],{duration:790,fill:'forwards'});
       else place(cube,...tower[1].slice(1));
       wait(920,()=>{stage++;slot();bind()});
      }else if(stage<3){slot();bind()}else ready('عاد البرج من جديد!|Der Turm steht wieder!|The tower is back up!')})
@@ -133,16 +133,18 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   bind()
  }
  function paint(mode){
-  const parts=[['sun',30,29,14,21],['house',58,54,30,41],['grass',47,77,58,8]];
+  const parts=[['sun',30,29,14,21],['house',58,54,30,41],['grass',47,77,58,8],['sky',47,47,66,65]];
   return parts.map(([k,...box],i)=>{
-    const part=item(null,...box,null,'crayon '+k);el(part,'i');
+    const part=item(null,...box,null,'crayon '+k);el(part,'i');if(k==='sky')scene.prepend(part);
     if(mode==='wet'&&i!==2)part.classList.add('blurred');
     if(mode==='blank'||(mode==='dry'&&i!==2))part.classList.add('faint');
     return part
   })
  }
  function spill(){
-  const c=item('cup',86,53,22,32);c.style.scale='-1 1';
+  const c=item('cup',84,52,18,26,null,'tipped71');c.querySelector('img').style.scale='-1 1';
+  if(step===11&&!reduced)c.animate([{left:'90%',top:'41%',rotate:'90deg'},{left:'84%',top:'52%',rotate:'0deg'}],{duration:280,easing:'ease-in'});
+  item(null,71,52,17,5,null,'runoff71');
   return [[59,46],[34,33],[46,62]].map(([x,y])=>item(null,x,y,26,24,null,'water'))
  }
  function draw(){
@@ -187,7 +189,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    case 5:{
     show('rug','بنيتُ برجاً|Mein Turm|My tower','دفع أخي السيارة نحو البرج. المس السيارة لترى ما حدث.|Mein Bruder hat das Auto angestoßen. Tippe darauf.|My brother pushed the car. Tap it to see what happened.');
     const blocks=pile(tower),car=tag(item('car',13,84,17,13,()=>{
-     car.disabled=true;car.style.left='31%';wait(500,()=>{
+     car.disabled=true;car.style.left='32.7%';wait(500,()=>{
       sound('place');car.style.left='14%';
       blocks.forEach((b,i)=>{const [,x,y,w,h]=fallen[i];place(b,x,y,w,h);
        if(!reduced){
@@ -222,8 +224,8 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     show('rug',apart?'أعيد بناء البرج|Ich baue wieder auf|I rebuild':'نبني معاً|Wir bauen zusammen|We build together','اسحب القطع أو المسها.|Ziehen oder antippen.|Drag or tap the blocks.');build();break;
    case 11:{
     show('paper','رسمة أختي|Das Bild meiner Schwester|My sister’s picture','اصطدمتُ بالكوب وأنا وحدي. المسه لترى ما حدث.|Ich bin allein und stoße den Becher um. Tippe darauf.|I’m alone and knock over the cup. Tap it to see what happened.');
-    const art=paint('good'),cup=tag(item('cup',88,41,20,29,()=>{
-     cup.remove();sound('cloth');spill().forEach(b=>pop(b));art.slice(0,2).forEach(b=>b.classList.add('blurred'));ready('ابتلّت الورقة! أُجفّفها بسرعة.|Das Papier ist nass! Schnell trocknen.|The paper is wet! I’ll dry it quickly.')
+    const art=paint('good'),cup=tag(item('cup',90,41,18,26,()=>{
+     cup.remove();sound('cloth');spill().forEach(b=>pop(b));art.filter((_,i)=>i!==2).forEach(b=>b.classList.add('blurred'));ready('ابتلّت الورقة! أُجفّفها بسرعة.|Das Papier ist nass! Schnell trocknen.|The paper is wet! I’ll dry it quickly.')
     }),'cup',L.cup);cup.style.rotate='-90deg';break}
    case 12:{
     show('paper','أُجفّف الورقة|Vorsichtig trocknen|I blot the paper','المس كل بقعة أو اسحب المنديل إليها.|Tippe auf jeden Fleck oder zieh das Tuch darauf.|Tap each wet spot or drag the cloth onto it.');
@@ -255,13 +257,16 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    case 16:{
     show('paper',fresh?'قالت «نعم، ورقة جديدة».|„Ja, ein neues Blatt.“|“Yes, fresh paper.”':'قالت «نعم، نلوّنها».|„Ja, malen wir nach.“|“Yes, let’s restore it.”','اختر لوناً ثم المس الجزء الذي تريد تلوينه.|Wähle eine Farbe und tippe auf ein Motiv.|Pick a color, then tap a shape.');
     const pieces=paint(fresh?'blank':'dry'),colors=['#f7ad12','#db6124','#208577','#4f9ecc'];
-    let ink=null,left=fresh?3:2;
-    const swatches=['ذهبي|Gold|Gold','برتقالي|Orange|Orange','أخضر|Grün|Green','أزرق|Blau|Blue'].map((s,i)=>{
+    let ink=null,left=fresh?4:3;
+    const swatches=['أصفر|Gelb|Yellow','برتقالي|Orange|Orange','أخضر|Grün|Green','أزرق|Blau|Blue'].map((s,i)=>{
      const b=choice('ink'+i,s,()=>{ink=colors[i];swatches.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));say('الآن المس الشكل المنقّط.|Tippe auf eine gestrichelte Form.|Tap an outlined shape.')},'swatch');b.style.borderBottom='9px solid '+colors[i];return b
     });
-    ['الشمس|Sonne|Sun','البيت|Haus|House','العشب|Gras|Grass'].slice(0,left).forEach((label,i)=>{
-     const b=tag(item(null,...[[30,29,19,27],[58,49,32,45],[47,78,56,17]][i],()=>{
+    ['الشمس|Sonne|Sun','البيت|Haus|House','العشب|Gras|Grass','السماء|Himmel|Sky'].forEach((label,i)=>{if(!fresh&&i===2)return;
+     const b=tag(item(null,...[[30,29,19,27],[58,49,32,45],[47,78,56,13],[60,23,30,15]][i],()=>{
       if(!ink){say('اختر لوناً أولاً.|Wähle erst eine Farbe.|Choose a color first.');return}
+      if(ink!==colors[i]){
+        say(['الشمس صفراء.|Die Sonne ist gelb.|The sun is yellow.','البيت برتقالي.|Das Haus ist orange.|The house is orange.','العشب أخضر.|Das Gras ist grün.|The grass is green.','السماء زرقاء.|Der Himmel ist blau.|The sky is blue.'][i]);return
+      }
       pieces[i].style.setProperty('--ink19',ink);pieces[i].classList.remove('faint');b.remove();pop(pieces[i]);sound('place');
       if(!--left)ready('أكملنا رسمتنا معاً.|Wir sind fertig!|We finished our picture together!')
      },'paintHere'),'part'+i,t(label))

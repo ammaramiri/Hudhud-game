@@ -93,7 +93,7 @@
         heading.textContent=q;
         const art=el('div','','l04-art h11-art');
         const image=el('img');image.alt='';
-        image.src=step===5?'assets/m06/next.webp?v=0.38.38':'assets/m14/standing.webp';
+        image.src=step===5?'assets/m06/next.webp'+window.HHAssetQuery:'assets/m14/standing.webp';
         art.append(image);main.append(art);
         const right=button(yes,()=>{right.disabled=wrong.disabled=true;done(why)});
         const wrong=button(no,()=>{feedback.textContent=t.retry});

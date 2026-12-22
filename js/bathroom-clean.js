@@ -118,9 +118,9 @@
       img.alt = '';
       img.width = img.height = 512;
       const sceneArt = 'assets/' + content.folder + '/' + (current?.art || 'done') + '.webp';
-      img.src = !current && content.doneArt ? content.doneArt : sceneArt+'?v=0.38.0';
+      img.src = !current && content.doneArt ? content.doneArt : sceneArt+''+window.HHAssetQuery;
       if(content.stage==='h16'&&(!current||current.art==='brushing-close-up')){
-        img.src='assets/details/teeth-'+(current?'center':'done')+'.webp?v=0.38.29'
+        img.src='assets/details/teeth-'+(current?'center':'done')+'.webp'+window.HHAssetQuery
       }
       art.append(img);
 
@@ -143,7 +143,7 @@
         next.disabled = true;
         const gesture = gestures[current.art];
         const paired = current.art === 'wipe' || current.art === 'brushing-close-up';
-        const framePath = variant => current.art==='brushing-close-up'?'assets/details/teeth-'+variant+'.webp?v=0.38.29':`assets/${content.folder}/${current.art}-motion-${variant}.webp?v=0.38.0`;
+        const framePath = variant => current.art==='brushing-close-up'?'assets/details/teeth-'+variant+'.webp'+window.HHAssetQuery:`assets/${content.folder}/${current.art}-motion-${variant}.webp${window.HHAssetQuery}`;
         const variants = paired ? ['left','right'] : ['done'];
         for (const variant of variants) {
           const preload = new Image();

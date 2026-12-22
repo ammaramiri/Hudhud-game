@@ -5,7 +5,7 @@ const pending=new Map(), ready=new Set();
 function file(path,validate=()=>true){
  if(pending.has(path))return pending.get(path);
  const css=path.endsWith('.css'), tag=document.createElement(css?'link':'script');
- const src=new URL(path+'?v='+encodeURIComponent(version),document.baseURI).href;
+ const src=new URL(path+window.HHAssetQuery,document.baseURI).href;
  if(css){tag.rel='stylesheet';tag.href=src}else tag.src=src;
  const task=new Promise((ok,fail)=>{
    tag.onload=()=>validate()?ok():fail(new Error(path));

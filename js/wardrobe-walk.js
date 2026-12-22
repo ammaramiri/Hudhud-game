@@ -33,7 +33,7 @@
  async function build(base,{avatar,outfit}){
    const girl=base==='girl',long=outfit&&/robe|cloak/.test(outfit.group);
    const [sheet,heads,cloth]=await Promise.all([
-     load('assets/walk-directional/'+base+'-smooth-v1.webp?v=0.38.0'),
+     load('assets/walk-directional/'+base+'-smooth-v1.webp'+window.HHAssetQuery),
      avatar&&Promise.all(dirs.map(d=>portrait(avatar,d))),
      outfit&&Promise.all(dirs.map(d=>portrait(outfit,d)))
    ]);

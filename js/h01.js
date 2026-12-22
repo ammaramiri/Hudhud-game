@@ -92,7 +92,7 @@ function open({lang='ar',character,onComplete,onClose,muted=false}={}){
  function animate(e,frames,ms){if(!reduced)e.animate(frames,{duration:ms,easing:'ease-in-out'})}
  function person(p,x){const a=el(p,'img','pavatar');a.alt='';a.draggable=false;a.src=window.HUDHUDWardrobe?.walkArt(who,'back',0)||'assets/walk-directional/'+who+'-back-0.webp';a.style.left=x+'%';return a}
  function start(art,title,desc,child=false){
-  scene=el(body,'div','pstage');bg=el(scene,'img','pbg');bg.alt='';bg.src='assets/h01/'+art+'.webp'+(art==='hall'?'?v=0.38.23':'');bg.draggable=false;
+  scene=el(body,'div','pstage');bg=el(scene,'img','pbg');bg.alt='';bg.src='assets/h01/'+art+'.webp'+(art==='hall'?''+window.HHAssetQuery:'');bg.draggable=false;
   actor=child?person(scene,side):null;
   const text=el(body,'div');el(text,'h2','',t(title));hint=el(text,'div','phint',t(desc));hint.setAttribute('role','status');
   choices=el(body,'div','pchoices')

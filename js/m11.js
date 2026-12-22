@@ -142,7 +142,7 @@ const $=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=
 const btn=(name,fn,cls='')=>{const b=$('button',cls,name);b.type='button';b.addEventListener('click',fn);return b};
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({part:stage,solved,complete,sub}))}catch{}}
 function sceneSrc(key){
- if(key==='fidget')return BASE+character+'-fidget.webp?v=0.37.11';
+ if(key==='fidget')return BASE+character+'-fidget.webp'+window.HHAssetQuery;
  const pose=POSES.includes(key)?key:'rest';
  return BASE+'m11-'+character+'-'+pose+'-v4.webp';
 }

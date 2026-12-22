@@ -47,7 +47,8 @@ function render(){
 if(idx===6)return challenge();
 let r=cases[idx];
 frame(t(r[0]),N(step+1)+' / '+N(4),menu);
-layout(idx===0&&step>=2?9:step===1?[9,1,11,12,13,5][idx]:step===3?[9,10,2,3,4,14][idx]:step===2&&idx===5?14:idx);
+layout(idx===4&&step>=1?13:idx===0&&step>=2?9:step===1?[9,1,11,12,13,5][idx]:step===3?[9,10,2,3,4,14][idx]:step===2&&idx===5?14:idx);
+if(idx===4&&step>1)packGift(true);
 if(idx===0&&step>=2)for(let k=0;k<3;k++){
 let spine=E(photo,'div','book61 shelved tone'+k);spine.style.left=38+k*12+'%';spine.style.top='40%';spine.setAttribute('aria-hidden','true')
 }
@@ -109,8 +110,23 @@ if(seen.size===2){say(t('هنا عرفنا القصد لأنّ الراوي أخ
 }
 function basket(){
 head(t('جهّز السلّة. المس الخبز والبرتقال والتمر.|Packe Brot, Orangen und Datteln ein.|Pack the bread, oranges and dates.'));
-let n=0,line=E(R,'div','foods');let labels=t('خبز/برتقال/تمر|Brot/Orangen/Datteln|Bread/Oranges/Dates').split('/');
-for(let i=0;i<3;i++){let b=B(line,'',()=>{if(b.disabled)return;b.disabled=true;let f=E(photo,'div','produce fruit'+i);f.style.left=[52,32,70][i]+'%';f.style.top=[43,52,54][i]+'%';if(++n===3){line.remove();replaceArt(4);say(t('صارت الهدية جاهزة. أرسلها مع أهلي.|Der Korb ist fertig. Wir bringen ihn als Familie.|The basket is ready to deliver with my family.'),true);next()}},'food');E(b,'div','produce fruit'+i);E(b,'span','',labels[i])}
+packGift(false)
+}
+function packGift(full){
+let n=0,labels=t('خبز/برتقال/تمر|Brot/Orangen/Datteln|Bread/Oranges/Dates').split('/');
+for(let i=0;i<3;i++){
+ const b=full?E(photo,'div','food70'):B(photo,'',add,'food70');
+ b.setAttribute('aria-label',labels[i]);
+ E(b,'div','produce fruit'+i);
+ b.style.left=(full?[50,30,70][i]:[50,19,81][i])+'%';
+ b.style.top=(full?[50,53,53][i]:24)+'%';
+ function add(){
+  if(b.disabled)return;
+  b.disabled=true;b.style.left=[50,30,70][i]+'%';b.style.top=[50,53,53][i]+'%';
+  if(++n===3){say(t('صارت الهدية جاهزة. أرسلها مع أهلي.|Der Korb ist fertig. Wir bringen ihn als Familie.|The basket is ready to deliver with my family.'),true);next()}
+ }
+}
+E(photo,'div','basketLip70')
 }
 function plant(){
 head(t('أعد توجيه نيّتك ثم اسقِ النبتة.|Richte deine Absicht neu aus und gieße dann die Pflanze.|Renew your intention, then water the plant.'));

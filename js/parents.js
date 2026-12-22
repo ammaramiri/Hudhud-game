@@ -30,11 +30,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function bg(k){scene=el(main,'div','fscene');scene.style.backgroundImage='url("assets/parents/'+k+'.webp")';tray=el(main,'div','ftray')}
  function next(){step++;draw()}
  function ready(i,s=L.next){hint.textContent=t(i);tray.replaceChildren();btn(tray,'fgo',s,next)}
- function pop(e){if(!reduced)e.animate([{scale:.78},{scale:1.07},{scale:1}],{duration:340})}
+ function pop(e){if(!reduced)e.animate([{opacity:.85},{opacity:1}],{duration:340})}
  function move(b,target,fn,ms=370){
   if(!reduced){const a=b.getBoundingClientRect(),z=target.getBoundingClientRect();
    const x=z.left+z.width/2-a.left-a.width/2,y=z.top+z.height/2-a.top-a.height/2;
-   b.style.zIndex=8;b.animate([{translate:'0 0'},{translate:x/2+'px '+(y/2-25)+'px',rotate:'-10deg',offset:.48},{translate:x+'px '+y+'px',scale:.78}],{duration:ms,fill:'forwards'})}
+   b.style.zIndex=8;b.animate([{translate:'0 0'},{translate:x/2+'px '+(y/2-25)+'px',rotate:'-10deg',offset:.48},{translate:x+'px '+y+'px',scale:1}],{duration:ms,fill:'forwards'})}
   wait(ms,fn)
  }
  // Pointer movement uses a floating copy so a drag can cross the scene boundary.
@@ -88,8 +88,50 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const label=t(s);return tag(btn(tray,cls,label,()=>{sound('tap');fn()}),id,label)
  }
  function deliver(k,pos,to,message){
-  const z=item(null,...to,null,'zone');
-  send(k,pos,z,()=>{z.remove();pop(item(k,...to));ready(message)})
+  pos=[pos[0],pos[1],to[2],to[3]];const z=item(null,...to,null,'zone');
+  send(k,pos,z,()=>{z.remove();item(k,...to);ready(message)})
+ }
+ // Pieces keep their own scene-space dimensions through touch, drag and storage.
+ function bin(x,y,w){
+   const base=item('basket',x,y,w,w*1.49);
+   const rim=item('basket',x,y,w,w*1.49);
+   rim.setAttribute('aria-hidden','true');
+   Object.assign(rim.style,{zIndex:5,clipPath:'polygon(0 46%,12% 46%,17% 56%,28% 62%,43% 65%,55% 65%,72% 62%,83% 56%,90% 46%,100% 46%,100% 100%,0 100%)'});
+   rim.firstChild.style.filter='none';
+   return base
+ }
+ function pack(k,x,y,w,z,u,v,after,already=false){
+   const b=item(k,already?u:x,already?v:y,w,w*1.49,already?null:()=>{},'solid');
+   b.style.zIndex=k==='apple'||k==='blocks'?3:2;
+   if(already)return;
+   tag(b,k,L[k]);let start,ignore=false;
+   function stop(){
+     if(b.disabled||busy||!d.open)return;
+     b.disabled=true;b.style.pointerEvents='none';
+     if(!reduced)b.style.transition='left 310ms ease-in-out,top 310ms ease-in-out';
+     b.getBoundingClientRect();b.style.left=u+'%';b.style.top=v+'%';
+     wait(320,()=>{b.style.transition='';sound('place');after()})
+   }
+   b.onclick=e=>{if(!ignore||!e.detail)stop();ignore=false};
+   b.onpointerdown=e=>{
+     if(!e.isPrimary||e.button!==0||busy||start)return;
+     ignore=false;start=e;b.setPointerCapture(e.pointerId)
+   };
+   b.onpointermove=e=>{
+     if(!start||e.pointerId!==start.pointerId)return;
+     const dx=e.clientX-start.clientX,dy=e.clientY-start.clientY;
+     if(!ignore&&Math.hypot(dx,dy)<5)return;
+     ignore=true;const r=scene.getBoundingClientRect();
+     b.style.left=Math.max(w/2,Math.min(100-w/2,x+100*dx/r.width))+'%';
+     b.style.top=Math.max(.745*w,Math.min(100-.745*w,y+100*dy/r.height))+'%'
+   };
+   b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
+     if(!start||e.pointerId!==start.pointerId)return;
+     start=null;if(!ignore)return;
+     const r=z.getBoundingClientRect();
+     if(!busy&&e.type==='pointerup'&&e.clientX>=r.left-14&&e.clientX<=r.right+14&&e.clientY>=r.top-14&&e.clientY<=r.bottom+14)stop();
+     else place(b,x,y,w,w*1.49)
+   }
  }
  function draw(){
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
@@ -97,18 +139,18 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   switch(step){
    case 0:{
     show('play','أمي تناديني|Mama ruft mich|Mum calls me','«هل نرتّب المشتريات معاً؟». المس القطار ليتوقّف.|„Hilfst du beim Auspacken?“ Tippe auf den Zug, um ihn anzuhalten.|“Can you help me unpack?” Tap the train to stop it.');
-    const train=tag(item('train',54,79,24,32,()=>{
+    const train=tag(item('train',54,79,11,16.39,()=>{
      train.disabled=true;train.style.animationPlayState='paused';sound('tap');ready('سأكمل اللعب لاحقاً.|Ich spiele später weiter.|I can play again later.')
     },'train'),'stop',L.train);break}
    case 1:
     show('play','أجيب أمي|Ich antworte Mama|I answer Mum','كيف أردّ عليها بلطف؟|Wie antworte ich freundlich?|How can I answer kindly?');
-    item('train',18,79,23,30);
+    item('train',18,79,11,16.39);
     choice('coming','حاضر يا أمي، سآتي الآن.|Ja, Mama, ich komme!|Yes, Mum, I’m coming!',next);
     choice('later','لماذا الآن؟ أريد أن ألعب!|Warum jetzt? Ich will spielen!|Why now? I want to play!',()=>{hint.textContent=t('أفهم أنّك تريد اللعب. جرّب أن تطلب مهلة بلطف.|Du möchtest spielen. Bitte freundlich um etwas Zeit.|You want to play. Try asking kindly for a moment.')});
     choice('park','لحظة يا أمي، أضع القطار جانباً وآتي.|Einen Moment, ich stelle den Zug weg und komme.|One moment, Mum. I’ll put my train away and come.',next);break;
    case 2:
     show('play','أذهب إلى أمي|Ich gehe zu Mama|I go to Mum','المس الدائرة لأقترب من أمي.|Tippe auf den Kreis bei Mama.|Tap the circle near Mum.');
-    item('train',14,78,20,26);walk([69,98,46],[[49,67,30]]);break;
+    item('train',14,78,11,16.39);walk([69,98,46],[[49,67,30]]);break;
    case 3:
     show('help','يدا أبي مشغولتان|Papa hat beide Hände voll|Dad’s hands are full','ماذا أستطيع أن أفعل قبل أن يطلب أبي المساعدة؟|Wie kann ich von mir aus helfen?|How can I help without waiting to be asked?');
     item('blocks',63,83,18,24);item('light',20,77,18,30);item('heavy',40,75,20,33);
@@ -125,16 +167,9 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     }break;
    case 5:{
     show('../h07/table','نرتّب معاً|Wir packen aus|We unpack together','ضع التفاحة والخيارة في السلة.|Lege Apfel und Gurke in den Korb.|Put the apple and cucumber in the basket.');
-    const basket=item('basket',50,58,40,60);
-    const rim=item('basket',50,58,40,60);
-    rim.setAttribute('aria-hidden','true');
-    Object.assign(rim.style,{zIndex:3,clipPath:'polygon(0 46%,12% 46%,17% 56%,28% 62%,43% 65%,55% 65%,72% 62%,83% 56%,90% 46%,100% 46%,100% 100%,0 100%)'});
-    rim.firstChild.style.filter='none';
+    const basket=bin(50,45,43);
     let amount=0;
-    ['apple','cucumber'].forEach((k,i)=>send(k,null,basket,()=>{
-     const fruit=item(k,i?56.5:43.7,i?59.5:58.2,i?18:16,i?24:25);
-     fruit.style.zIndex=i?1:2;
-     if(!reduced)fruit.animate([{translate:'0 -28%'},{translate:'0 0'}],{duration:180,easing:'ease-in'});
+    ['apple','cucumber'].forEach((k,i)=>pack(k,i?70:30,81,i?18:15,basket,i?56:43,i?46:47,()=>{
      if(++amount===2)ready('انتهينا معاً. شكراً يا أمي ويا أبي!|Fertig! Danke, Mama und Papa!|All done. Thank you, Mum and Dad!')
     }));break}
    case 6:{
@@ -152,9 +187,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     }break}
    case 7:{
     show('rest','أجمع ألعابي بهدوء|Leise aufräumen|I tidy up quietly','أعِد اللعبتين إلى السلّة بالسحب أو اللمس.|Zieh beide Spielsachen in den Korb oder tippe sie an.|Drag both toys into the basket or tap them.');
-    const basket=item(null,10,74,19,27,null,'zone');let n=0;
-    ['train','blocks'].forEach((k,i)=>send(k,[37+28*i,83,22,28],basket,()=>{
-     pop(item(k,6+8*i,65,10,14));if(++n===2){basket.remove();ready('أصبح المكان مرتّباً.|Alles ist aufgeräumt.|All tidy now.')}
+    const basket=item(null,9,71,19,24);
+    const rim=el(scene,'div','wovenFront');
+    let n=0;
+    ['train','blocks'].forEach((k,i)=>pack(k,38+28*i,80,i?9:11,basket,i?12.8:6.4,i?68:67,()=>{
+     if(++n===2){basket.remove();ready('أصبح المكان مرتّباً.|Alles ist aufgeräumt.|All tidy now.')}
     }));break}
    case 8:
     show('rest','أقرّب الغطاء|Eine Decke für Mama|A blanket for Mum','أمي تريد غطاءً. ضعه بجانبها.|Mama möchte eine Decke. Leg sie neben sie.|Mum would like a blanket. Put it beside her.');
@@ -164,7 +201,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     item('blanket',56,47,24,18);walk([66,99,36],[[49,89,32],[29,71,26]]);break;
    case 10:
     show('night','حان وقت النوم|Zeit fürs Bett|Bedtime','قال أبي «نكمل اللعب غداً». كيف أشعر؟|Papa sagt: „Morgen spielen wir weiter.“ Wie fühle ich mich?|Dad says, “We’ll play again tomorrow.” How do I feel?');
-    item('train',44,81,19,23);
+    item('train',44,81,11,16.39);
     ['أشعر بالحزن|Traurig|Sad','أشعر بالغضب|Wütend|Angry','أشعر بالتعب|Müde|Tired','أشعر بالهدوء|Ruhig|Calm'].forEach((s,i)=>choice('mood'+i,s,()=>{feeling=i;next()},'answer pair'));break;
    case 11:
     show('night','أقول ما أشعر به|Ich sage, was ich fühle|I say how I feel',[
@@ -172,16 +209,16 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      'أشعر بالغضب. أتمهّل قبل أن أردّ.|Ich bin wütend. Ich halte kurz inne.|I feel angry. I pause before I speak.',
      'أشعر بالتعب. كيف أختم يومي؟|Ich bin müde. Wie beende ich den Tag?|I’m tired. How shall I end my day?',
      'أشعر بالهدوء. ماذا أقول لأبي؟|Ich bin ruhig. Was sage ich Papa?|I feel calm. What can I say to Dad?'][feeling]);
-    item('train',44,81,19,23);
+    item('train',44,81,11,16.39);
     choice('tomorrow','تمنّيتُ أن أكمل. هل نلعب غداً معاً؟|Ich wollte weiterspielen. Spielen wir morgen zusammen?|I wanted to keep playing. Can we play together tomorrow?',()=>{plan=true;next()});
     choice('shout','لن أُرتّب شيئاً!|Ich räume gar nichts auf!|I won’t put anything away!',()=>{hint.textContent=t('يمكنني أن أنزعج وأتكلم بلطف. أجرّب مرة أخرى.|Ich darf enttäuscht sein und freundlich bleiben.|I can be upset and still speak kindly. I’ll try again.')});
     choice('sleep','حسناً يا أبي، سأضع القطار مكانه.|Gut, Papa. Ich stelle den Zug weg.|Okay, Dad. I’ll put the train away.',()=>{plan=false;next()});break;
    case 12:
-    show('night',plan?'قال أبي «نعم، بعد المدرسة».|Papa sagt: „Ja, nach der Schule.“|Dad says, “Yes, after school.”':'أستعدّ للنوم|Ich mache mich bettfertig|I get ready for bed','ضع القطار على الرفّ للغد.|Stell den Zug für morgen ins Regal.|Put the train on the shelf for tomorrow.');
-    deliver('train',[45,82,23,27],[11,47,14,16],'سأجده هنا غداً.|Hier finde ich ihn morgen.|I’ll find it here tomorrow.');break;
+    show('night',plan?'قال أبي «نعم، بعد المدرسة».|Papa sagt: „Ja, nach der Schule.“|Dad says, “Yes, after school.”':'أستعدّ للنوم|Ich mache mich bettfertig|I get ready for bed','ضع القطار في السلّة للغد.|Lege den Zug für morgen in den Korb.|Put the train in the basket for tomorrow.');
+    pack('train',49,81,11,bin(18,73,28),18,75,()=>ready('سأجده هنا غداً.|Hier finde ich ihn morgen.|I’ll find it here tomorrow.'));break;
    case 13:{
     show('night','أدعو لوالديّ|Ich bete für meine Eltern|I pray for my parents','أقرأ وحدي أو مع أهلي.|Ich lese allein oder mit meiner Familie.|I read on my own or with my family.');
-    item('train',11,47,14,16);
+    pack('train',49,81,11,bin(18,73,28),18,75,null,true);
     el(tray,'div','verse','رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا').lang='ar';
     if(lang!=='ar')el(tray,'div','',t('|Mein Herr, erbarme Dich ihrer, wie sie mich als kleines Kind aufgezogen haben.|My Lord, have mercy on them as they raised me when I was little.'));
     choice('prayer','دعوتُ لهما|Ich habe für sie gebetet|I prayed for them',next,'fgo');break}

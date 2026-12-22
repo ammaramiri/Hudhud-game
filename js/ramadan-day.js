@@ -62,7 +62,7 @@
   }
   function picture(asset,className='ramadan-fast-art') {
     const image=element('img','',className);
-    image.src='assets/ramadan/'+asset+'.webp?v=82';
+    image.src='assets/ramadan/'+asset+'.webp'+window.HHAssetQuery;
     image.alt='';
     return image;
   }

@@ -46,6 +46,12 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  }
  function icon(k,x,y,w,fn,id='item'){
   const b=layer(x,y,w,w*1.5,'parcel',id,'',fn);if(fn)b.setAttribute('aria-label',t(names[k]));
+  if(k<2){
+    b.classList.add('basil');
+    const pot=el(b,'span','clay');
+    if(k===1)b.classList.add('grown');
+    return b
+  }
   const a=el(b,'span','sprite');a.style.backgroundPosition=(k%3*50)+'% '+(k<3?'0%':'100%');return b
  }
  function animate(b,frames,ms,after){
@@ -60,7 +66,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const z=layer(u,v,w,w*1.5,'zone',null,'');
   let drag=null,skip=false;
   const b=icon(k,x,y,w,()=>{},'move');
-  const sprite=b.querySelector('.sprite');
+  const sprite=b.querySelector('.sprite,.clay');
   if(k===3){sprite.style.width=sprite.style.height='68%';z.style.borderRadius='50%'}
   if(k===4){z.style.width='11%';z.style.height='16.5%';sprite.style.width=sprite.style.height='76%'}
   function finish(){
@@ -70,7 +76,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(k!==3&&k!==4)return fly(b,u,v,land);
    const from=parseFloat(b.style.left),top=parseFloat(b.style.top),end={left:u+'%',top:v+'%'};
    const middle={left:(from+u)/2+'%',top:((top+v)/2-(k===4?8:1.6))+'%'};
-   const pose=k===4?{scale:.68,rotate:'-8deg'}:{rotate:(u>from?1:-1)*Math.abs(u-from)*30+'deg'};
+   const pose=k===4?{scale:1,rotate:'-14deg'}:{rotate:(u>from?1:-1)*Math.abs(u-from)*30+'deg'};
    if(!reduced)sprite.animate([{scale:1,rotate:'0deg'},pose],{duration:610,easing:'ease-in-out'});
    animate(b,[{left:b.style.left,top:b.style.top},middle,end],610,()=>{
     Object.assign(b.style,end);Object.assign(sprite.style,pose);
@@ -126,32 +132,32 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    checklist([4,3,0],'سأتبع الترتيب الذي اخترتُه.|Ich halte mich an meinen Plan.|I’ll follow my plan.');break;
   case 2:{
    show(1,'هل تحتاج إلى الماء؟|Braucht sie Wasser?|Does it need water?','قالت جدّتي إنّني أسقيها إذا جفّت التربة. المس التراب.|Oma sagt, ich soll nur bei trockener Erde gießen. Tippe auf die Erde.|Grandma said to water only if the soil is dry. Touch the soil.');
-   icon(0,50,50,64);
-   const soil=layer(50,42,38,19,'zone','soil','',()=>{soil.remove();bubble('التربة جافّة|Die Erde ist trocken|The soil is dry',50,14);done('أحتاج إلى قليل من الماء.|Ich brauche etwas Wasser.|I need a little water.')});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
+   icon(0,33,61,36);
+   const soil=layer(33,56,20,10,'zone','soil','',()=>{soil.remove();bubble('التربة جافّة|Die Erde ist trocken|The soil is dry',50,14);done('أحتاج إلى قليل من الماء.|Ich brauche etwas Wasser.|I need a little water.')});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
   case 3:{
    show(1,'أسقي برفق|Vorsichtig gießen|Water gently','المس المرشّة لتسقي النبتة قليلاً.|Tippe auf die Kanne für etwas Wasser.|Tap the can to pour a little water.');
-   icon(0,31,61,44);
+   icon(0,33,61,36);
    const can=icon(2,79,64,32,()=>{
-    can.disabled=true;fly(can,54,24,()=>{
+    can.disabled=true;fly(can,51,25,()=>{
      can.querySelector('.sprite').style.rotate='-22deg';
-     const stream=layer(41,42,1.4,28,'pour',null,'');
-     wait(1050,()=>{stream.remove();can.querySelector('.sprite').style.rotate='0deg';layer(31,56,24,7,'wet',null,'');fly(can,79,64,()=>done('ابتلّت التربة. أتوقّف الآن.|Die Erde ist feucht. Jetzt höre ich auf.|The soil is damp. I’ll stop now.'))})
+     const stream=layer(38.6,44.5,1.1,23,'pour',null,'');
+     wait(1050,()=>{stream.remove();can.querySelector('.sprite').style.rotate='0deg';layer(33,56,19,3,'wet',null,'');fly(can,79,64,()=>done('ابتلّت التربة. أتوقّف الآن.|Die Erde ist feucht. Jetzt höre ich auf.|The soil is damp. I’ll stop now.'))})
     })
    },'water');break}
   case 4:
    show(1,'أعيد ما استخدمتُه|Zurück an den Platz|Put it back','اسحب المرشّة إلى مكانها أو المسها.|Ziehe die Kanne an ihren Platz oder tippe sie an.|Drag the can back to its spot or tap it.');
-   icon(0,48,53,35);send(2,18,70,26,82,70,'غداً أفحص التربة من جديد.|Morgen prüfe ich die Erde wieder.|I’ll check the soil again tomorrow.');break;
+   icon(0,33,61,36);send(2,60,64,32,79,64,'غداً أفحص التربة من جديد.|Morgen prüfe ich die Erde wieder.|I’ll check the soil again tomorrow.');break;
   case 5:{
    show(2,'أين كتاب سامي؟|Wo ist Samis Buch?|Where is Sami’s book?','أين وضعتُ الكتاب بعد القراءة؟ فتّش في المشهد.|Wo ist das Buch? Suche im Zimmer.|Where did I put the book? Search the room.');
    icon(3,24,74,16,()=>tell('جرّب الحقيبة.|Schau im Rucksack nach.|Try the backpack.'),'ball');
-   const bag=icon(5,68,65,41,()=>{bag.disabled=true;fly(bag,79,65,()=>{icon(4,45,63,21);done('وجدتُه! أتأكّد أنّه سليم.|Da ist es! Ich prüfe, ob es heil ist.|Found it! I’ll check it for damage.')})},'bag');break}
+   const bag=icon(5,68,65,41,()=>{bag.disabled=true;fly(bag,79,65,()=>{icon(4,45,63,13.68);done('وجدتُه! أتأكّد أنّه سليم.|Da ist es! Ich prüfe, ob es heil ist.|Found it! I’ll check it for damage.')})},'bag');break}
   case 6:
    show(2,'الكتاب أمانة|Das Buch ist geliehen|A book in my care','الكتاب سليم. طلب أخي أن يأخذه إلى المدرسة.|Das Buch ist heil. Mein Bruder möchte es zur Schule mitnehmen.|The book is fine. My brother wants to take it to school.');
-   person(2);icon(4,29,69,20);
+   person(2);icon(4,29,69,13.68);
    ask('أردّه لسامي، وأخي يسأله.|Ich gebe es zurück. Mein Bruder fragt Sami.|I’ll return it and my brother can ask Sami.','أعطيه لأخي دون إذن.|Ich gebe es ihm einfach.|I’ll lend it without asking.','سامي يقرّر لمن يُعير كتابه.|Sami entscheidet, wer es ausleiht.|Sami decides who can borrow his book.','من صاحب الكتاب؟|Wem gehört das Buch?|Whose book is it?');break;
   case 7:
    show(3,'جاء سامي|Sami ist da|Sami is here','أوصل الكتاب إلى صاحبه بالسحب أو اللمس.|Ziehe das Buch zu Sami oder tippe es an.|Drag the book to Sami or tap it.');
-   person(1);scene.querySelector('.person').style.zIndex=1;send(4,21,65,21,64.7,70,'قال سامي «شكراً! أحتاجه اليوم».|Sami sagt „Danke! Ich brauche es heute.“|Sami says “Thanks! I need it today.”');break;
+   person(1);scene.querySelector('.person').style.zIndex=1;send(4,21,78,18,67.2,76.2,'قال سامي «شكراً! أحتاجه اليوم».|Sami sagt „Danke! Ich brauche es heute.“|Sami says “Thanks! I need it today.”');break;
   case 8:{
    show(2,'حان وقت اللعب|Jetzt spielen wir|Time to play','مرّر الكرة بينك وبين سامي ثلاث مرّات. المسها أو اسحبها.|Spiele den Ball dreimal hin und her. Tippe oder ziehe ihn.|Pass the ball back and forth three times. Tap or drag it.');
    person(1);let turns=0;
@@ -160,11 +166,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    kick();break}
   case 9:{
    show(1,'يوم جديد|Ein neuer Tag|A new day','هل أسقيها اليوم أيضاً؟ افحص التربة أولاً.|Heute wieder gießen? Prüfe erst die Erde.|Water again today? Check the soil first.');
-   icon(0,50,50,64);
-   const soil=layer(50,42,38,19,'zone','soil','',()=>{soil.remove();layer(50,42,30,8,'wet',null,'');bubble('ما زالت رطبة|Noch feucht|Still damp',50,15);done('تذكّر ما قالت جدّتي.|Denk an Omas Rat.|Remember Grandma’s advice.')});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
+   icon(0,33,61,36);
+   const soil=layer(33,56,20,10,'zone','soil','',()=>{soil.remove();layer(33,56,19,3,'wet',null,'');bubble('ما زالت رطبة|Noch feucht|Still damp',50,15);done('تذكّر ما قالت جدّتي.|Denk an Omas Rat.|Remember Grandma’s advice.')});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
   case 10:
    show(1,'التربة رطبة|Feuchte Erde|Damp soil','ماذا تحتاج النبتة اليوم؟|Was braucht die Pflanze heute?|What does the plant need today?');
-   icon(0,30,59,48);layer(30,54,26,8,'wet',null,'');icon(2,77,66,33);
+   icon(0,33,61,36);layer(33,56,19,3,'wet',null,'');icon(2,79,64,32);
    ask('أتركها وأفحصها غداً.|Ich prüfe morgen wieder.|I’ll check again tomorrow.','أسقيها مثل أمس.|Ich gieße wie gestern.|Water it like yesterday.','فحصتُها، وهذا يكفي اليوم.|Heute reicht es, nachzusehen.|Checking was enough today.','التربة رطبة بالفعل.|Die Erde ist schon feucht.|The soil is already damp.');break;
   case 11:
    show(3,'غداً سنخرج باكراً|Morgen geht es früh los|An early trip tomorrow','سأغيب طوال اليوم. كيف أتذكّر النبتة؟|Morgen bin ich den ganzen Tag weg. Was mache ich mit der Pflanze?|I’ll be away all day. How can I keep my promise?');
@@ -179,19 +185,19 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   case 13:
    if(plan){
     show(2,'هل اتّفقنا؟|Abgemacht?|Do we have a plan?','المس الفقاعة لتقرأ جواب أخي.|Tippe auf die Blase für seine Antwort.|Tap the bubble to see his answer.');
-    person(2,76);icon(0,23,68,31);
+    person(2,76);icon(0,23,74,23);
     const b=bubble('جواب أخي|Seine Antwort|His reply',40,23,62,()=>{b.disabled=true;b.textContent=t('نعم، سأفحصها صباحاً.|Ja, ich schaue morgens nach.|Yes, I’ll check in the morning.');done('اتّفقنا أن يسقيها إذا جفّت التربة.|Er gießt nur, wenn die Erde trocken ist.|He’ll water it only if the soil is dry.')},'reply')
    }else{
     show(3,'صباح الرحلة|Am Ausflugstag|Trip morning','رأيتُ التذكير. المس ما أفعله قبل أخذ الحقيبة.|Die Notiz! Was kommt vor dem Rucksack? Tippe darauf.|There’s my note! Tap what comes before the bag.');
     icon(5,72,65,35,()=>tell('بقي فحص النبتة.|Erst die Pflanze.|Check the plant first.'),'pack');
-    const pot=icon(0,26,63,38,()=>{pot.disabled=true;done('فحصتُ التربة. ما زالت رطبة. الآن أخرج.|Die Erde ist noch feucht. Jetzt kann ich los.|The soil is still damp. Now I can leave.')},'check')
+    const pot=icon(0,26,74,23,()=>{pot.disabled=true;done('فحصتُ التربة. ما زالت رطبة. الآن أخرج.|Die Erde ist noch feucht. Jetzt kann ich los.|The soil is still damp. Now I can leave.')},'check')
    }break;
   case 14:{
    show(1,'بعد أسابيع|Wochen später|Weeks later','واصلنا العناية بالريحان. المس النبتة لترى ما تغيّر.|Wir haben uns weiter gekümmert. Tippe auf die Pflanze.|We kept caring for the basil. Tap to see what changed.');
-   const p=icon(0,50,62,38,()=>{p.disabled=true;animate(p,[{opacity:1},{opacity:0}],320,()=>{p.remove();const a=icon(1,50,51,58);animate(a,[{scale:.7,opacity:.2},{scale:1,opacity:1}],650,()=>done('كبرت أوراق الريحان!|Das Basilikum ist gewachsen!|The basil has grown!'))})},'grow');break}
+   const p=icon(0,33,61,36,()=>{p.disabled=true;p.classList.add('grown');wait(650,()=>done('كبرت أوراق الريحان!|Das Basilikum ist gewachsen!|The basil has grown!'))},'grow');break}
   case 15:
    show(2,'عادت جدّتي|Oma ist wieder da|Grandma is back','أرِ جدّتي نبتتها. اسحبها إلى جانبها أو المسها.|Zeig Oma die Pflanze. Ziehe sie zu ihr oder tippe sie an.|Show Grandma her plant. Drag it beside her or tap it.');
-   person(0);send(1,20,65,31,53,66,plan?'أخبرتُها كيف ساعدني أخي.|Ich erzähle ihr, wie mein Bruder half.|I told her how my brother helped.':'أخبرتُها كيف تذكّرتُها قبل الرحلة.|Ich erzähle ihr von meiner Notiz.|I told her how my note helped.');break;
+   person(0);send(1,20,74,23,53,74,plan?'أخبرتُها كيف ساعدني أخي.|Ich erzähle ihr, wie mein Bruder half.|I told her how my brother helped.':'أخبرتُها كيف تذكّرتُها قبل الرحلة.|Ich erzähle ihr von meiner Notiz.|I told her how my note helped.');break;
   case 16:{
    show(0,'وفيتُ بوعدَيّ|Beide Versprechen gehalten|Both promises kept','أخطّط، وأفي بوعدي، وأطلب المساعدة عند الحاجة.|Ich plane, halte mein Wort und bitte bei Bedarf um Hilfe.|I make a plan, keep my word and ask for help when I need it.');
    order.forEach((k,i)=>{const a=icon(k===0?1:k,29+i*24,50,21);a.classList.add('card');el(a,'b','number',num(i+1))});

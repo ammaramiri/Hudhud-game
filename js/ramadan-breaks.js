@@ -63,7 +63,7 @@
   }
   function picture(name) {
     const image = node('img','','ramadan-fast-art');
-    image.src='assets/ramadan/'+name+'.webp?v=82';
+    image.src='assets/ramadan/'+name+'.webp'+window.HHAssetQuery;
     image.alt='';
     image.width=768;
     image.height=512;

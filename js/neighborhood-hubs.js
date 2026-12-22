@@ -4,6 +4,19 @@
  */
 (()=>{'use strict';
 if(window.HUDHUDNeighborhood)return;
+function pictograms(map,id){
+ const signs={
+ n1:[425,36,68,24,0,[[155,292],[314,236],[206,148],[375,94]],'<path d="M-11 0l11-8 11 8v7H3V1h-6v6h-8Z"/>'],
+ n2:[374,78,90,27,4,[[150,162],[254,209],[379,259]],'<path d="M-17 8l6-15h4l-4 15zm8 0 4-15h4l-1 15zm8 0 2-15h4L6 8zm10 0L7-7h4l5 15z"/>'],
+ n4:[399,74,85,23,6,[[72,197],[164,124],[327,181]],'<path d="M-15-2H5v-6l12 8L5 8V2h-20Z"/>']};
+ if(!signs[id])return;
+ const [x,y,w,h,ang,dots,icon]=signs[id];
+ const overlay=E('div','hh-symbols');overlay.setAttribute('aria-hidden','true');
+ overlay.innerHTML='<svg viewBox="0 0 480 360" width="100%" height="100%"><defs><linearGradient id="hhBrass71" x2="0" y2="1"><stop stop-color="#ffe29a"/><stop offset="1" stop-color="#edaf57"/></linearGradient></defs>'+
+ '<g transform="translate('+x+' '+y+') rotate('+ang+')" fill="#764019"><rect x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="6" fill="url(#hhBrass71)" stroke="#bb7531"/>'+icon+'</g>'+
+ dots.map(([a,b])=>'<g transform="translate('+a+' '+b+')"><circle r="8" fill="#ffdf97"/><path d="M0-5L5 0 0 5-5 0Z" fill="#96511e"/></g>').join('')+'</svg>';
+ map.append(overlay)
+}
 const SPOTS=[
 {id:'n1',at:[303,703],art:'assets/neighborhood/neighbors-n1-v2.webp',stages:['n01','n02','n03','n04'],positions:[[24,81],[75,66],[43,40],[71,25]]},
 {id:'n2',at:[685,735],art:'assets/neighborhood/safe-road-n2-v2.webp',stages:['n05','n06','n07'],positions:[[26,43],[51,55],[74,73]]},
@@ -25,7 +38,7 @@ function completedN02(){if(window.HUDHUDProgress?.isCompleted('n02'))return true
 function stageClass(play){return play?' is-playable'+(completedN02()?' is-finished':''):''}
 function open(id){const i=SPOTS.findIndex(p=>p.id===id);if(i<0)return;dispose();currentZone=id;const t=L[lang()],spot=SPOTS[i];const d=E('dialog','hnh-dialog');d.dir=lang()==='ar'?'rtl':'ltr';d.lang=lang();d.setAttribute('aria-label',t.names[i]);
 const head=E('header','hnh-head');head.append(btn(t.back,dispose,'hnh-close'),E('h2','hnh-title',t.names[i]));d.append(head);
-if(spot.art){const map=E('div','hnh-submap');const image=E('img','hnh-submap-art');image.src=spot.art;image.alt=t.names[i];image.loading='eager';map.append(image);spot.stages.forEach((stage,n)=>{const play=stage==='n02';const dot=btn(t.stages[Number(stage.slice(1))-1],()=>play?launchN02():undefined,'hnh-stage-pin'+(play?stageClass(play):' is-planned'));
+if(spot.art){const map=E('div','hnh-submap');const image=E('img','hnh-submap-art');image.src=spot.art;image.alt=t.names[i];image.loading='eager';map.append(image);pictograms(map,spot.id);spot.stages.forEach((stage,n)=>{const play=stage==='n02';const dot=btn(t.stages[Number(stage.slice(1))-1],()=>play?launchN02():undefined,'hnh-stage-pin'+(play?stageClass(play):' is-planned'));
 if(play){dot.dataset.lessonCheck=stage;}dot.style.left=(spot.stages.length===4?[25,75,25,75]:[25,75,50])[n]+'%';dot.style.top=(spot.stages.length===4?[72,72,29,29]:[65,65,25])[n]+'%';dot.title=`${t.stages[Number(stage.slice(1))-1]} — ${play?(completedN02()?t.completed:t.ready):t.soon}`;dot.setAttribute('aria-label',dot.title);dot.disabled=!play;map.append(dot)});d.append(map);if(id==='n3')d.append(E('p','hnh-note',t.square))}else d.append(E('p','hnh-note',t.square));
 d.addEventListener('cancel',e=>{e.preventDefault();dispose()});document.body.append(d);dialog=d;window.HUDHUDProgress?.refreshChecks();d.showModal()}
 function launchN02(){if(!window.HUDHUDN02){console.error('HUDHUD N02 not loaded');return}const l=lang();dispose();window.HUDHUDN02.open({lang:l,onClose:()=>{if(!window.HUDHUDFinish.busy)open('n1')}})}

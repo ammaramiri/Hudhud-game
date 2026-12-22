@@ -33,7 +33,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function show(i,title,line){
   el(main,'div','chapter',t(chapter));
   el(main,'h2','',t(title));hint=el(main,'div','fhint',t(line));hint.setAttribute('role','status');
-  scene=el(main,"div","fscene");scene.style.backgroundImage="url(assets/h22/visits.webp?v=0.38.29)";
+  scene=el(main,"div","fscene");scene.style.backgroundImage="url(assets/h22/visits.webp"+window.HHAssetQuery+")";
   scene.style.backgroundPosition=(i%2?'100%':'0%')+' '+(i%4>1?'100%':'0%');
   tray=el(main,'div','ftray');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
  }
@@ -82,7 +82,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   if([1,8,16].includes(step)){no();yes()}else{yes();no()}
  }
  function tap(k,x,y,w,id,fn){
-  const a=icon(k,x,y,w,()=>{a.disabled=true;sound('tap');animate(a,[{scale:1},{scale:.88},{scale:1}],300,()=>fn(a))},id);return a
+  const a=icon(k,x,y,w,()=>{a.disabled=true;sound('tap');animate(a,[{opacity:1},{opacity:.85},{opacity:1}],300,()=>fn(a))},id);return a
  }
  const chunks=['لَا بَأْسَ','طَهُورٌ','إِنْ شَاءَ اللَّهُ'];
  function draw(){
