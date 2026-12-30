@@ -62,7 +62,7 @@ function choices(panel,entries,correct){const list=create('div','m09-choices');H
 function startFinishButton(panel,n){const b=button(txt().next,advance,'m09-next');b.disabled=!solved;panel.append(b)}
 function buildScene(host,panel){const s=create('div','m09-stage');host.append(s);s.append(img('hall-v1.webp','m09-art'));
 const original=`assets/prayer-avatars/${character}-front.webp`;
-const user=img(original,'m09-avatar');window.HUDHUDLessonLook?.set(user,original,character,'front');s.append(user);
+const user=img(original,'m09-avatar');s.append(user);
 function addAction(file,cls,x,y,w,tx,ty,text,after){const ob=prop(s,file,cls,x,y,w);const dest=marker(s,tx,ty,text,'m09-destination');const act=()=>put(ob,dest,after||approve);dest.onclick=act;drag(ob,dest,after||approve);panel.append(button(txt().motion[phase===6?4:phase],act,'m09-action'));}
 s.dataset.phase=phase;
 switch(phase){

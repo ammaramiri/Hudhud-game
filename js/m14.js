@@ -110,7 +110,7 @@ practice={
             background.alt = '';
             const child = element('img','m14-child');
             child.alt = '';
-            if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(child,avatar,who,'back');else child.src=avatar;
+            child.src=avatar;
             child.style.left = x + '%';
             child.style.top = y + '%';
             scene.append(background,child);
@@ -131,7 +131,7 @@ practice={
           target.setAttribute('aria-label',alignStep ? hints[2] : bow);
           if (alignStep) {
             const child = element('img');
-            if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(child,avatar,who,'back');else child.src=avatar;
+            child.src=avatar;
             child.alt = '';
             target.append(child);
             const line = element('span','m14-guide');

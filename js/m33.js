@@ -60,8 +60,7 @@ ui=[
       const img = make('img');
       img.alt = alt;
       const src = 'assets/' + (path || 'm33/intro') + '.webp';
-      if (path && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
-      else img.src=src;
+      img.src=src;
       return img;
     }
     const checkpoint=HHPlace.get('m33',scenes.length+reviews.length-1);

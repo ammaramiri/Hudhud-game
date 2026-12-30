@@ -15,7 +15,7 @@ function finish(id){
   const photo=add('div','','hh-photo');photo.style.backgroundImage='linear-gradient(0deg,#281b0ddd,transparent 95%),url("'+page.art+'")';
   const heading=add('h2',t('أحسنت!|Gut gemacht!|Well done!'));heading.id='hh-done';photo.append(heading);
   add('h3',page.title);add('strong',page.lesson);add('p',page.summary);
-  const n=first&&HUDHUDProgress.isCompleted(id)&&HUDHUDWardrobe.rewardFor(id);
+  const n=first&&HUDHUDProgress.isCompleted(id)&&HUDHUDRewards.rewardFor(id);
   if(n)add('div',t((n===2?'حصلت على ريشتين':'حصلت على '+n.toLocaleString('ar-EG')+' ريشات')+'|Du hast '+n+' Federn erhalten!|You earned '+n+' feathers!'),'hh-balance');
   function exit(restart){
    if(!box.open)return;

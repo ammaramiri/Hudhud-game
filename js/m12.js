@@ -115,7 +115,7 @@ words={
         const who=window.HUDHUDPlayer.resolve();
         const show=pose=>{
           const url='assets/'+pose.replace(':c',who)+'.webp';
-          if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,url,who);else img.src=url;
+          img.src=url;
         };
         show('m24/:c-prostrate');
         const status=element('p','l05-text');

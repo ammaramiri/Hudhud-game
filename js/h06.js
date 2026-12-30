@@ -80,7 +80,7 @@ function open(o={}){
   scene.style.backgroundImage='url("'+src(bg)+'")';
   function pose(p,img=node('img','meal-pose')){
    img.alt='';const url=src('drink-'+who+'-'+p);
-   if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,url,who);else img.src=url;
+   img.src=url;
    return img;
   }
   function hint(n){if(ready)return;errors++;msg.textContent=t[n];msg.className='meal-msg remind';sound('retry')}

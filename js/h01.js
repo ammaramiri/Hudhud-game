@@ -26,7 +26,7 @@ function open({lang='ar',character,onComplete,onClose,muted=false}={}){
   b.onclick=()=>{if(!locked&&d.open&&b.isConnected)fn(b)};return b
  }
  function animate(e,frames,ms){if(!reduced)e.animate(frames,{duration:ms,easing:'ease-in-out'})}
- function person(p,x){const a=el(p,'img','pavatar');a.alt='';a.draggable=false;a.src=window.HUDHUDWardrobe?.walkArt(who,'back',0)||'assets/walk-directional/'+who+'-back-0.webp';a.style.left=x+'%';return a}
+ function person(p,x){const a=el(p,'img','pavatar');a.alt='';a.draggable=false;a.src='assets/walk-directional/'+who+'-back-0.webp';a.style.left=x+'%';return a}
  function start(art,title,desc,child=false){
   scene=el(body,'div','pstage');bg=el(scene,'img','pbg');bg.alt='';bg.src='assets/h01/'+art+'.webp'+(art==='hall'?''+window.HHAssetQuery:'');bg.draggable=false;
   actor=child?person(scene,side):null;

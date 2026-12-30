@@ -46,7 +46,7 @@ const board=el('div','s03-board');board.append(el('span','s03-turn',st.phase<3?t
 const person=el('img','s03-person');person.src='assets/HUDHUD_HOME_'+(st.round%2?'GIRL':'BOY')+'_CUTOUT_v001.webp'+window.HHAssetQuery;person.alt=t().speaker;scene.append(person);
 const bubble=el('p','s03-bubble',st.phase===0?t().show[st.round]:st.phase===1?t().more[st.round]:t().finishTalk);scene.append(bubble);if(st.queued&&st.phase<3)scene.append(el('span','s03-requested',t().requested));
 if(st.phase>=3)scene.classList.add('is-my-turn');
-const me=el('img','s03-me');me.src=window.HUDHUDWardrobe?.activeArt(player)||'assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp'+window.HHAssetQuery;me.alt=t().you;scene.append(me);
+const me=el('img','s03-me');me.src='assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp'+window.HHAssetQuery;me.alt=t().you;scene.append(me);
 if(st.round>0)panel.append(el('p','s03-progress',t().challenge+' '+st.round+' / 3'));const title=el('h1','',st.phase<2?t().watch:st.phase===2?t().end:st.phase===3?t().myturn:st.phase===4?t().pass:t().good);title.tabIndex=-1;panel.append(title);
 if(st.round===0&&st.phase===0)panel.append(el('p','s03-note',t().lesson));if(st.round===1&&st.phase===0)panel.append(el('p','s03-note',t().rule));
 const actions=el('div','s03-actions');HUDHUDQuiz.mix(actions,'button:not([data-action=manner-next])');

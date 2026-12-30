@@ -160,7 +160,7 @@ function sceneSrc(key){
  const pose=POSES.includes(key)?key:'rest';
  return BASE+'m11-'+character+'-'+pose+'-v4.webp';
 }
-function setPose(image,src){if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(image,src,character);else image.src=src;}
+function setPose(image,src){image.src=src;}
 function figure(key='rest',cls='',detail=false){
  const main=cls.includes('m11v-main-avatar');
  const img=$('img',main?'m11v-scene-pose '+cls:'m11v-avatar '+cls);

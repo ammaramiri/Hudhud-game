@@ -104,8 +104,7 @@ words={
       const img=element('img');
       img.alt='';
       const src='assets/'+clips[pose].replace(':c',character)+'.webp';
-      if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(img,src,character);
-      else img.src=src;
+      img.src=src;
       return img;
     }
     function map() {keep(0);

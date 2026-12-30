@@ -208,8 +208,7 @@ gestures={
       const interactive = card && (card.chooseSide || card === cards[1] || card === wakeFace || card === sleepActions[0] || card === sleepActions[1] || card.motion);
       const replacement = card?.chooseSide ? 'sleep-neutral' : card === cards[1] ? 'sleep-palms-apart' : card === wakeFace ? 'wake-face-ready' : card === sleepActions[1] ? 'sleep-bed-left' : '';
       const src = replacement ? bedroomArt(replacement) : card?.motion ? motionFrame(card.motion,0) : card?.copy ? `assets/h11/${card.art}.webp` : card?.art || (card ? `assets/h11/${character}-${card.image}.webp` : room);
-      if(card?.image && !interactive && window.HUDHUDLessonLook) window.HUDHUDLessonLook.set(img,src,character);
-      else img.src = src;
+      img.src = src;
       img.alt = '';
       img.width = card?.copy ? 512 : card?.collection ? 768 : 1200;
       img.height = card?.copy ? 512 : card?.collection ? 1024 : 800;

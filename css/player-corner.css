@@ -1,0 +1,46 @@
+#world-screen .world-top #world-feathers{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ box-sizing:border-box;flex:0 0 auto;width:max-content;min-width:52px;max-width:min(36vw,12rem);
+ padding:0 6px;overflow:hidden;font-size:clamp(.78rem,3.8vw,1.05rem);
+ line-height:1;color:#322b26;background:#fff6e5;font-weight:800;
+}
+.world-feathers-icon{flex:0 0 auto;font-size:1.05em;line-height:1}
+.world-feathers-value{min-width:0;max-width:100%;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:normal;text-align:center;line-height:1.08}
+.player-corner-dialog{width:min(92vw,580px);max-height:90dvh;padding:18px;border:1px solid #f2dfc0;border-radius:24px;background:#fff6e5;color:#322b26;font:inherit}
+.player-corner-dialog::backdrop{background:#322b2699}
+.player-corner-dialog header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.player-corner-dialog h1{font-size:clamp(1.2rem,4vw,1.8rem);margin:0;margin-inline-end:auto}
+.player-corner-dialog button{font:inherit;border:1px solid #bfb49f;border-radius:12px;min-height:44px;padding:6px 12px;background:#fff;color:#322b26;cursor:pointer}
+.player-corner-balance{box-sizing:border-box;max-width:100%;padding:8px 10px;background:#f2dfc0;border-radius:20px;overflow-wrap:anywhere;unicode-bidi:isolate}
+.player-corner-profile{display:flex;align-items:center;gap:12px;margin-block:16px}
+.player-corner-profile img{width:clamp(70px,18vw,126px);height:145px;object-fit:contain}
+.player-corner-profile form{min-width:0;display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.player-corner-profile label{display:grid;gap:3px}
+.player-corner-profile input{font:inherit;width:min(210px,45vw);padding:8px;border:1px solid #bfb49f;border-radius:8px}
+.player-corner-status{margin:0}
+.player-corner-dialog :is(header,.player-corner-profile) > *{min-inline-size:0;max-inline-size:100%}
+.player-corner-dialog :is(button,h1,h2,small,label,.player-corner-status){overflow-wrap:anywhere;white-space:normal}
+.player-corner-profile label,.player-corner-profile input{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:480px){.player-corner-dialog{box-sizing:border-box;padding:12px}.player-corner-profile{gap:8px}}
+
+.feather-award{position:fixed;z-index:9999;inset-block-start:12px;inset-inline-end:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 24px);box-sizing:border-box;overflow-wrap:anywhere;border-radius:24px;padding:8px 14px;background:#fff6e5;color:#322b26;box-shadow:0 3px 14px #322b2650;pointer-events:none;font:700 1rem system-ui}
+.feather-award strong{color:#27584e;animation:feather-collect .72s cubic-bezier(.2,.75,.3,1) both}
+@keyframes feather-collect{from{transform:translateY(40dvh) scale(1.8);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.feather-award strong{animation:none}}
+/* Keep the caption outside the input and reserve space for its focus ring. */
+.player-corner-profile form{flex:1 1 auto;min-width:0;align-items:center}
+.player-corner-name-edit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 14px;box-sizing:border-box;flex:0 0 100%;min-width:0;padding:4px 5px 8px;text-align:start}
+.player-corner-profile .player-corner-name-edit label{grid-column:1/-1;display:block;position:static;transform:none;font:700 18px/1.4 system-ui;color:#423224;margin:0;padding:0}
+.player-corner-profile #player-corner-player-name{display:block;width:100%;margin:0;padding:10px 14px;min-height:54px;font:600 21px/1.4 system-ui;border-radius:12px;border:2px solid #948673;background:#fff;color:#302720;text-align:start;scroll-margin-block:70px}
+.player-corner-profile #player-corner-player-name:focus{border-color:#196655;outline:3px solid #addbd2;outline-offset:2px}
+.player-corner-name-edit button[type=submit]{background:#196655;color:#fff;border:0;min-height:52px;font-weight:700}
+.player-corner-name-edit .player-corner-status{grid-column:1/-1;color:#175d51}
+.player-corner-name-edit .player-corner-status:empty{display:none}
+@media(max-width:680px){
+ .player-corner-profile .player-corner-name-edit{grid-template-columns:minmax(0,1fr)}
+ .player-corner-name-edit button[type=submit]{width:100%}
+ .player-corner-profile{align-items:flex-start}
+ .player-corner-profile img{max-width:22%;height:130px}
+}
+#profile-form #name-label{margin-block-end:12px;line-height:1.4}
+#profile-form #player-name:focus{outline:3px solid #83c2b5;outline-offset:2px}

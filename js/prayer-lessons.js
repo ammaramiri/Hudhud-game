@@ -461,14 +461,11 @@ function translate(text, language) {
     if (text) element.textContent = t(text);
     return element;
   };
-  function setPose(img,src){if(window.HUDHUDLessonLook)return window.HUDHUDLessonLook.set(img,src,character);img.src=src;}
+  function setPose(img,src){img.src=src;}
   function makeImage(image, alt) {
     const img = create('img');
     const revisedSalam = image.source === 'prayer-motion' && image.name.startsWith('salam-');
-    const equippedArt = window.HUDHUDWardrobe?.sceneArt(character,image.source,image.name);
-    img.dataset.poseSource=equippedArt || imageUrl(image)+(revisedSalam?''+window.HHAssetQuery:'');
-    if(equippedArt) img.src=equippedArt;
-    else img.poseReady=setPose(img,img.dataset.poseSource);
+    setPose(img,imageUrl(image)+(revisedSalam?window.HHAssetQuery:''));
     img.alt = t(alt);
     img.width = 1448;
     img.height = 1086;
@@ -590,11 +587,10 @@ function translate(text, language) {
             replay.disabled = true;
             prepared ??= Promise.all(frames.map(async frame => {
               const source = makeImage(frame,'');
-              await source.poseReady;
               await source.decode().catch(() => {});
               return source.src;
             }));
-            const [sources] = await Promise.all([prepared,img.poseReady]);
+            const sources = await prepared;
             if (!img.isConnected) return;
             let index = 0;
             function advance() {

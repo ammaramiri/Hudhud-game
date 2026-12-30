@@ -71,7 +71,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const who=window.HUDHUDPlayer?.resolve(character)||'boy';
   const box=([x,y,h])=>[x,y-h/2,h*.67,h];
   const actor=item(null,...box(start),null,'walker'),img=el(actor,'img');
-  function frame(i){img.src=window.HUDHUDWardrobe?.walkArt(who,'back',i)||'assets/walk-directional/'+who+'-back-'+i+'.webp'}
+  function frame(i){img.src='assets/walk-directional/'+who+'-back-'+i+'.webp'}
   frame(0);
   function aim(){
    const p=points.shift();
