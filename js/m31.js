@@ -1,7 +1,10 @@
 (() => {
   'use strict';
-  const art = ['miswak','hands','feet','drops','finish'];
-  const links = ['https://dorar.net/h/tahxJCje/osoul','https://sunnah.com/bukhari:159','https://sunnah.com/bukhari:168','https://sunnah.com/bukhari:157','https://sunnah.com/muslim:234a'];
+  const steps = [
+    {art:'miswak',source:0}, {art:'hands',source:1}, {art:'feet',source:2},
+    {art:'drops',source:3}, {art:'finish',source:4}
+  ];
+  const links = ['https://dorar.net/h/tahxJCje/osoul','https://sunnah.com/bukhari:159','https://sunnah.com/bukhari:168','https://sunnah.com/bukhari:157','https://sunnah.com/muslim:234b'];
   const copy = {
     ar:{
       title:'سنن الوضوء',back:'إلى تدريب الوضوء',next:'أكمل',finish:'أنهي المرحلة',source:'المصدر',done:'أحسنت، أكملت هذه الخطوة.',retry:'أبدأ باليمين.',intro:'أكتشف أعمالاً مستحبّة في الوضوء، وأتدرّب عليها خطوة خطوة.',
@@ -60,7 +63,7 @@
     dialog.setAttribute('aria-label',t.title);
     let step=-1;
     function advance() {
-      if(step===art.length) {
+      if(step===steps.length) {
         // Optional extension of M04, with no second reward.
         window.HUDHUDProgress.mark('m31');
         dialog.close();
@@ -73,7 +76,7 @@
       const shell=el('div','','l05-shell');
       const header=el('header');
       const progress=el('progress','','l04-progress');
-      progress.max=art.length+1;
+      progress.max=steps.length+1;
       progress.value=step+1;
       progress.setAttribute('aria-label',t.title);
       header.append(button(t.back,()=>dialog.close()),el('strong',t.title),progress);
@@ -81,13 +84,13 @@
       const scene=el('div','','l04-art h11-art');
       const picture=el('img');
       picture.alt='';
-      picture.src=step>=0&&step<4?'assets/m31/'+art[step]+'.webp':'assets/m06/fountain.webp';
+      picture.src=step>=0&&step<4?'assets/m31/'+steps[step].art+'.webp':'assets/m06/fountain.webp';
       const panel=el('section','','l05-panel');
       const heading=el('h1',t.steps[step]?.[0]??(step<0?t.title:t.quiz[0]));
       heading.tabIndex=-1;
       const feedback=el('p','','l05-text');
       feedback.setAttribute('role','status');
-      const next=button(step===art.length?t.finish:t.next,advance,'l05-primary');
+      const next=button(step===steps.length?t.finish:t.next,advance,'l05-primary');
       next.disabled=step>=0;
       const done=(message=t.done)=>{feedback.textContent=message;next.disabled=false;};
       function effect(kind) {
@@ -99,7 +102,7 @@
       scene.append(picture);
       panel.append(heading);
       if(step<0)panel.append(el('p',t.intro,'l05-text'));
-      else if(step===art.length) {
+      else if(step===steps.length) {
         const right=button(t.quiz[1],()=>{
           right.disabled=wrong.disabled=true;
           done(t.quiz[3]);

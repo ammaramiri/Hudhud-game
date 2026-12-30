@@ -4,7 +4,7 @@
     ar: {
       title:'متى يُسمح بالفطر؟', back:'إلى مسار رمضان', next:'أكمل', finish:'أنهي المرحلة',
       retry:'تأمّل الموقف وحاول مرة أخرى.', reveal:'أكتشف الرحلة',
-      trip:'بدأت الأسرة سفراً في نهار رمضان. هل يجوز للمسافر أن يفطر؟',
+      trip:'الأسرة مسافرة منذ ما قبل الفجر في رمضان. هل يجوز للمسافر أن يفطر؟',
       day:'يوم قضاء', calendar:'تقويم القضاء', place:'ضع بطاقة «يوم قضاء» في التقويم.',
       placed:'أفطر مسافر بالغ يوماً من صومه الواجب، فيقضيه بعد رمضان عندما يستطيع.',
       recap:'أتذكّر الرخصة',
@@ -19,7 +19,7 @@
     en: {
       title:'When may I break my fast?', back:'Back to Ramadan', next:'Continue', finish:'Finish lesson',
       retry:'Look at the situation and try again.', reveal:'Discover the journey',
-      trip:'The family has started travelling. May a traveller break the fast?',
+      trip:'The family has been travelling since before dawn in Ramadan. May a traveller break the fast?',
       day:'Make-up day', calendar:'Make-up calendar', place:'Put the “Make-up day” card on the calendar.',
       placed:'An adult traveller missed one obligatory fast, so he fasts one day after Ramadan when he can.',
       recap:'Remember the permission',
@@ -34,7 +34,7 @@
     de: {
       title:'Wann darf ich das Fasten unterbrechen?', back:'Zurück zu Ramadan', next:'Weiter', finish:'Lektion abschließen',
       retry:'Schau dir die Szene an und versuche es erneut.', reveal:'Die Reise entdecken',
-      trip:'Die Familie ist auf Reisen. Darf jemand auf Reisen das Fasten unterbrechen?',
+      trip:'Die Familie ist im Ramadan schon seit vor der Morgendämmerung auf Reisen. Darf jemand auf Reisen das Fasten unterbrechen?',
       day:'Nachholtag', calendar:'Kalender zum Nachholen', place:'Setze die Karte „Nachholtag“ in den Kalender.',
       placed:'Ein erwachsener Reisender hat einen Pflichtfastentag versäumt. Nach Ramadan holt er ihn nach, sobald er kann.',
       recap:'Das merke ich mir',

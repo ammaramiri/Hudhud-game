@@ -197,7 +197,7 @@ function renderCurrent(scene,panel){
    phrase.lang='ar';
    phrase.dir='rtl';
    if(lang!=='ar'){
-    const meaning=$('span','prayer-meaning',lang==='en'?'Allah is greater.':'Allah ist größer.');
+    const meaning=$('span','prayer-meaning',lang==='en'?'Allah is the Greatest.':'Allah ist der Größte.');
     meaning.lang=lang;
     meaning.dir='ltr';
     phrase.append(meaning);

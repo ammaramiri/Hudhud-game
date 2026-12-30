@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const text='أفهم الشهادتين|Ich verstehe das Glaubensbekenntnis|I understand the two testimonies';
-const first='أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ';
+const first='أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ';
 const second='وَأَشْهَدُ أَنَّ مُحَمَّداً رَسُولُ اللَّهِ';
 const meanings=[
 'أُقِرُّ بأنّ الله وحده يستحقّ العبادة.|Ich bezeuge, dass nur Allah Anbetung verdient.|I bear witness that only Allah deserves worship.',

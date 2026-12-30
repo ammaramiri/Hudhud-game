@@ -20,7 +20,7 @@
     en: {
       title: 'Sunnahs before sleep', back: 'Back to the bedroom', start: 'Begin', next: 'Continue',
       done: 'You finished the bedtime remembrances', again: 'Read again', intro: 'Let’s learn what to do and say before sleep.',
-      source: 'Sahih al-Bukhari', meanings: ['In Your name, O Allah, I die and I live.', '', 'Glory be to Allah (33), praise be to Allah (33), and Allah is greater (34).'], cards: [
+      source: 'Sahih al-Bukhari', meanings: ['In Your name, O Allah, I die and I live.', '', 'Glory be to Allah (33), praise be to Allah (33), and Allah is the Greatest (34).'], cards: [
         ['Bedtime supplication', 'I say Allah’s name as I settle into bed.'],
         ['Read the three surahs', 'I cup my hands, blow gently into them, read the three surahs, and wipe as much of my body as I can. I repeat this three times.'],
         ['Glorify, praise and magnify Allah', 'I count on my fingers as I say each remembrance the number of times shown.']
@@ -29,7 +29,7 @@
     de: {
       title: 'Sunna vor dem Schlafen', back: 'Zurück ins Schlafzimmer', start: 'Beginnen', next: 'Weiter',
       done: 'Du hast die Gedenkformeln gelesen', again: 'Noch einmal lesen', intro: 'Wir lernen, was wir vor dem Schlafen tun und sagen.',
-      source: 'Sahih al-Bukhari', meanings: ['In Deinem Namen, o Allah, sterbe und lebe ich.', '', 'Gepriesen sei Allah (33), alles Lob gebührt Allah (33), und Allah ist größer (34).'], cards: [
+      source: 'Sahih al-Bukhari', meanings: ['In Deinem Namen, o Allah, sterbe und lebe ich.', '', 'Gepriesen sei Allah (33), alles Lob gebührt Allah (33), und Allah ist der Größte (34).'], cards: [
         ['Bittgebet vor dem Schlafen', 'Ich nenne Allahs Namen, wenn ich mich ins Bett lege.'],
         ['Die drei Suren lesen', 'Ich lege die Hände zusammen, hauche sanft hinein, lese die drei Suren und streiche mit den Händen so weit wie möglich über meinen Körper. Das wiederhole ich dreimal.'],
         ['Allah preisen, loben und verherrlichen', 'Ich zähle mit den Fingern und spreche jede Gedenkformel so oft, wie daneben steht.']

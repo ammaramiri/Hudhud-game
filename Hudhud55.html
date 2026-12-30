@@ -419,6 +419,15 @@ function open({lang='ar',onClose,onComplete}={}){
     }
     const wrap=el(sheet,'span','verse'+(selected===id?' lit':'')+(mark===id?' marked':''));wrap.dataset.v=id;
     const phrase=el(wrap,'span','words',words);phrase.setAttribute('role','button');phrase.tabIndex=0;
+    if(s===2 && a===72){
+     const token=words.match(/[^ ]*\u2009[^ ]*/u);
+     if(token){
+      const unit=document.createElement('span');
+      unit.style.whiteSpace='nowrap';
+      unit.textContent=token[0];
+      phrase.replaceChildren(words.slice(0,token.index),unit,words.slice(token.index+token[0].length));
+     }
+    }
     phrase.onclick=()=>choose(id,'v');phrase.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();phrase.click()}};
     wrap.append('\u00a0');const number=btn(wrap,ar(a),()=>choose(id,'n'),'number');number.setAttribute('aria-label','الآية '+ar(a));sheet.append(' ')
    }

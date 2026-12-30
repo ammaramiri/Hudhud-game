@@ -24,7 +24,7 @@
     en: {
       title:'Bathroom manners', back:'Back to the bathroom', finish:'Finish',
       done:'You finished the lesson', retry:'The door is closed. Knock gently and wait.',
-      meanings:{1:'O Allah, I seek Your protection from evil spirits.', 6:'I ask Your forgiveness.'},
+      meanings:{1:'O Allah, I seek Your protection from male and female devils.', 6:'I ask Your forgiveness.'},
       cards:[
         ['The door is closed', 'Someone might be inside. What should I do?', 'Knock and wait', 'Open the door straight away'],
         ['Say the dua before entering', 'I say the dua outside, then step in with my left foot first.', 'Say the dua and enter'],
@@ -38,7 +38,7 @@
     de: {
       title:'Benehmen im Bad', back:'Zurück ins Bad', finish:'Abschließen',
       done:'Du hast die Aufgabe geschafft', retry:'Die Tür ist zu. Klopfe leise und warte.',
-      meanings:{1:'O Allah, ich suche bei Dir Schutz vor bösen Geistern.', 6:'Ich bitte Dich um Vergebung.'},
+      meanings:{1:'O Allah, ich suche bei Dir Schutz vor männlichen und weiblichen Teufeln.', 6:'Ich bitte Dich um Vergebung.'},
       cards:[
         ['Die Tür ist zu', 'Vielleicht ist jemand im Bad. Was mache ich?', 'Klopfen und warten', 'Die Tür sofort öffnen'],
         ['Vor dem Eintreten ein Bittgebet sprechen', 'Ich spreche das Bittgebet vor der Tür. Dann trete ich mit dem linken Fuß zuerst ein.', 'Bittgebet sprechen und eintreten'],
