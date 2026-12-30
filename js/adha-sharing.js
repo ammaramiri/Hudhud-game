@@ -87,6 +87,7 @@ translations={
     document.body.append(dialog);dialog.showModal();
     const fmt=n=>n.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
     function show(i){
+      HHPlace.put('m48',i);
       const [title,prompt,action,response]=t.steps[i],last=i===t.steps.length-1;
       const titleEl=node('h3','',title),body=node('section'),message=node('p','',prompt);
       titleEl.tabIndex=-1;message.setAttribute('role','status');
@@ -136,7 +137,9 @@ translations={
       const frame=node('div','share-frame');frame.append(scene);
       body.append(next);main.replaceChildren(frame,body);titleEl.focus({preventScroll:true});
     }
-    show(0);
+    const cp=HHPlace.get('m48',t.steps.length-1);
+    if(cp?.at)HHPlace.restart(dialog,lang,()=>show(0));
+    show(cp?.at||0);
   }
   window.HUDHUDEidAdhaSharing={open};
   window.addEventListener('load',()=>{

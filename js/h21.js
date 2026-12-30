@@ -117,6 +117,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   })
  }
  function draw(){
+  HHPlace.put('h21',step,{order,plan});
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,16))+' / '+num(16);
   bar.style.width=Math.min(100,(step+1)*100/16)+'%';
@@ -204,6 +205,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب خطّة أخرى|Anderer Plan|Try another plan',()=>{step=plan=0;order=[];draw()});
    if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h21');onComplete?.()}break}
   }
+ }
+ const checkpoint=HHPlace.get('h21',15);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"order"))order=data.order;if(Object.hasOwn(data,"plan"))plan=data.plan;
+   HHPlace.restart(d,lang,()=>{order=[];plan=0;busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

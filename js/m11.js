@@ -243,7 +243,12 @@ function draw(){if(!dlg)return;if(animationId){clearInterval(animationId);animat
 }
 function open(o={}){close();opts=o;lang=['ar','de','en'].includes(o.lang)?o.lang:document.documentElement.lang||'ar';
  character=window.HUDHUDPlayer.resolve(o.character);POSES.forEach(pose=>{const frame=new Image();frame.src=sceneSrc(pose)});complete=false;stage=0;solved=false;sub=0;status='';
- dlg=$('dialog','m11v-dialog');dlg.lang=lang;dlg.dir=lang==='ar'?'rtl':'ltr';dlg.setAttribute('aria-label',translate('أبدأ صلاتي',lang));dlg.addEventListener('cancel',e=>{e.preventDefault();back()});document.body.append(dlg);dlg.showModal();draw();return getState()}
+ dlg=$('dialog','m11v-dialog');dlg.lang=lang;dlg.dir=lang==='ar'?'rtl':'ltr';dlg.setAttribute('aria-label',translate('أبدأ صلاتي',lang));dlg.addEventListener('cancel',e=>{e.preventDefault();back()});document.body.append(dlg);let old={};try{old=JSON.parse(localStorage.getItem(SAVE))||{}}catch{}
+ if(!old.complete&&!HHPlace.done('m11')&&Number.isInteger(old.part)&&old.part>=0&&old.part<TOTAL){
+   stage=Math.min(TOTAL-1,old.part+Number(old.solved===true));
+   if(stage)HHPlace.restart(dlg,lang,()=>{stage=sub=0;status='';solved=false;save();draw()});
+ }
+ dlg.showModal();draw();return getState()}
 function getState(){return {stage,sub,solved,complete,open:!!dlg,version:VER}}
 function autoRevealPrayerLessons(){
  const observer=new MutationObserver(()=>{

@@ -80,7 +80,7 @@ copy={
       if (dialog.open) heading.focus({preventScroll:true});
     }
 
-    function play(index) {
+    function play(index) {HHPlace.put('m43',index);
       const [title,instruction,label,result]=t.scenes[index];
       const config=assets[index];
       const status=element('p',instruction);
@@ -105,7 +105,9 @@ copy={
       render(t.scenes.length,t.recap,element('p',t.summary),finish);
     }
 
-    play(0);
+    const cp=HHPlace.get('m43',t.scenes.length-1);
+    if(cp?.at)HHPlace.restart(dialog,lang,()=>play(0));
+    play(cp?.at||0);
     document.body.append(dialog);
     dialog.showModal();
   }};

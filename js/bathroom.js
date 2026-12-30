@@ -84,7 +84,13 @@
       render();
     }
 
+    const checkpoint=HHPlace.get('h14',t.cards.length-1);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put('h14',step);
       const shell = element('div', 'l05-shell');
       const header = element('header');
       const progress = element('progress', 'l04-progress');

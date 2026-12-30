@@ -98,6 +98,7 @@ function open({lang='ar',onClose,onComplete}={}){
   return put(el,x,y,w,h)
  }
  function render(){
+  HHPlace.put('l03',i);
   const [img,name,instruction,feedback,mode,opts,tip]=scenes[i];
   d.dataset.step=String(i);title.textContent=t(name);hint.textContent=t(instruction);
   frame.replaceChildren();tools.replaceChildren();note.textContent='';note.className='note';next.hidden=true;
@@ -215,7 +216,10 @@ function open({lang='ar',onClose,onComplete}={}){
   opts.forEach((s,k)=>button(tools,'choice',t(s),()=>mode==='plan'?pass(t(s)):k===mode?pass():retry(tip)))
  }
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});
- d.showModal();render()
+ d.showModal();
+ i=HHPlace.get('l03',scenes.length-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{passed=false;i=0;render()});
+ render()
 }
 window.HUDHUDL03={open};
 if(location.hash==='#l03'){

@@ -134,6 +134,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   })
  }
  function draw(){
+  HHPlace.put('guardSpeech',step,{passed,adult,kind});
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,24))+' / '+num(24);
   bar.style.width=Math.min(100,(step+1)*100/24)+'%';
@@ -263,6 +264,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب طريقاً آخر|Noch einmal anders|Try a different path',()=>{step=passed=adult=kind=0;draw()});
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('guardSpeech');onComplete?.()}break}
   }
+ }
+ const checkpoint=HHPlace.get('guardSpeech',23);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"passed"))passed=data.passed;if(Object.hasOwn(data,"adult"))adult=data.adult;if(Object.hasOwn(data,"kind"))kind=data.kind;
+   HHPlace.restart(d,lang,()=>{passed=false;adult=kind=0;busy=false;step=0;draw()});
  }
  d.showModal();draw()
 }

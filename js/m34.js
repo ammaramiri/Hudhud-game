@@ -81,7 +81,13 @@ words=[
         dialog.close();
       }
     }
+    const checkpoint=HHPlace.get(id,cases.length-1+Number(!!recap)+1);
+    if(checkpoint?.at){
+      step=checkpoint.at-1;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=-1;render()});
+    }
     function render() {
+      HHPlace.put(id,step+1);
       const current = cases[step];
       const shell = make('div','','l05-shell');
       const header = make('header');

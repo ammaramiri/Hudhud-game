@@ -64,7 +64,13 @@ copy={
     dialog.setAttribute('aria-label',t.title);
     const [inspectHint, inspectLabel, tapHint, tapLabel] = interaction[lang];
     let step = 0;
+    const checkpoint=HHPlace.get('m06',art.length-1);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put('m06',step);
       const finished = step === art.length;
       const shell = node('div','l05-shell');
       const header = node('header');

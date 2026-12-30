@@ -85,6 +85,9 @@ words={
     dialog.dir=lang==='ar'?'rtl':'ltr';
     dialog.setAttribute('aria-label',t.title);
     const visited=new Set();
+    const cp=HHPlace.get('m35',3);
+    const keep=(at,data={})=>HHPlace.put('m35',at,{...data,visited:[...visited]});
+
     function button(label, action, active=false) {
       const b=element('button',label,active?'is-playable':'');
       b.type='button';
@@ -105,7 +108,7 @@ words={
       else img.src=src;
       return img;
     }
-    function map() {
+    function map() {keep(0);
       const area=element('div','','m35-map');
       const art=element('img');
       art.src='assets/m35/hall.webp';
@@ -119,13 +122,13 @@ words={
       if(visited.size===2) main.append(button(t.check,review,true));
       main.querySelector('button')?.focus();
     }
-    function story(path) {
+    function story(path) {keep(1,{path});
       const route=routes[path];
       main.replaceChildren(element('h3',t[path]),picture(route.start),element('p',t.stories[path],'m35-copy'),
         button(t.next,()=>step(path,0,route.start),true),button(t.map,map));
       main.querySelector('button')?.focus();
     }
-    function step(path,index,pose) {
+    function step(path,index,pose) {keep(2,{path,index});
       const route=routes[path];
       if(index===route.steps.length) {
         visited.add(path);
@@ -141,7 +144,7 @@ words={
       main.replaceChildren(element('h3',t[path]),action,button(t.map,map));
       action.focus();
     }
-    function review(i=0) {
+    function review(i=0) {if(!Number.isInteger(i))i=0;keep(3,{i});
       if(typeof i!=='number')i=0;
       if(i<2){
         const key=i===0?'after':'before';
@@ -164,7 +167,14 @@ words={
       main.replaceChildren(element('h3',t.question),wrong,correct,status,finish,button(t.map,map));
       wrong.focus();
     }
-    map();
+    for(const k of cp?.data?.visited||[])if(Object.hasOwn(routes,k))visited.add(k);
+    const path=cp?.data?.path,index=cp?.data?.index;
+    if(cp?.at||visited.size)HHPlace.restart(dialog,lang,()=>{visited.clear();map()});
+    if(cp?.at===3&&Number.isInteger(cp.data.i)&&cp.data.i>=0&&cp.data.i<=2)review(cp.data.i);
+    else if(cp?.at===1&&Object.hasOwn(routes,path))story(path);
+    else if(cp?.at===2&&Object.hasOwn(routes,path)&&Number.isInteger(index)&&index>=0&&index<=routes[path].steps.length)
+      step(path,index,index?routes[path].steps[index-1][0]:routes[path].start);
+    else map();
     document.body.append(dialog);
     dialog.showModal();
   }};

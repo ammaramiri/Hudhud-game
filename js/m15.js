@@ -51,7 +51,13 @@ words={
      en:['Learn the words','Count along','I learn the words and numbers.','I count each time I say the words.','Count in this version','After three groups of 33, the tahlil makes 100.']
     }[lang];
 
+    const checkpoint=HHPlace.get('m15',lesson.length-1);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put('m15',step);
       const current = lesson[step];
       const shell = element('div', 'l05-shell');
       const header = element('header');

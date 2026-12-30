@@ -96,7 +96,7 @@ copy={
       main.replaceChildren(meter,...content);
     }
 
-    function play(index) {
+    function play(index) {HHPlace.put('m39',index);
       const [name,question,explanation] = t.scenes[index];
       const heading = node('h3',name);
       const prompt = node('p',question);
@@ -174,7 +174,9 @@ copy={
       finish.focus({preventScroll:true});
     }
 
-    play(0);
+    const cp=HHPlace.get('m39',t.scenes.length-1);
+    if(cp?.at)HHPlace.restart(dialog,lang,()=>play(0));
+    play(cp?.at||0);
     document.body.append(dialog);
     dialog.showModal();
   }};

@@ -73,6 +73,7 @@ btn(top,t('خروج|Zurück|Exit'),()=>d.close());el(top,'b',t(title));let count
 const bar=el(d,'div','','bar67'),box=el(d,'div','','box67'),pic=el(box,'div','','scene67'),body=el(box,'div','','body67');
 pic.style.backgroundImage='url("'+src+'")';
 function show(i){
+      HHPlace.put('l21',i);
 d.scrollTop=0;pic.replaceChildren();body.replaceChildren();
 const [scene,name,story,task,why]=pages[i]||[4,'تعلّمت الصبر|Geduld gelernt|Learning patience','أدعو الله عند الشدّة، وأطلب المساعدة، وأحاول من جديد. الحمد لله على نعمه.|Ich bete zu Allah, bitte um Hilfe und versuche es erneut. Alhamdulillah für Seine Gaben.|I pray to Allah, ask for help and try again. Alhamdulillah for His gifts.'];
 pic.style.backgroundPosition=(scene%2)*100+'% '+Math.floor(scene/2)*50+'%';
@@ -122,7 +123,9 @@ keys.forEach(k=>{
  if(task==='dua'){b.lang='ar';b.dir='rtl'}
 })
 }
-d.showModal();show(0)
+d.showModal();const cp=HHPlace.get('l21',pages.length-1);
+    if(cp?.at)HHPlace.restart(d,lang,()=>show(0));
+    show(cp?.at||0)
 }
 window.HUDHUDL21={open};
 if(location.hash==='#l21'){

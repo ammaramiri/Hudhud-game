@@ -227,8 +227,13 @@ function present({lang='ar',onClose,onComplete}={}){
   if(saved)btn(c,t((window.HUDHUDPlayer.address("تابع من","تابعي من")+"|Weiter bei|Resume at"))+' '+ref(saved),()=>start(true,saved),'resume');
   el(c,'small','',t('١١٤ سورة · ٣٠ جزءاً · ٦٠٤ صفحات|114 Suren · 30 Teile · 604 Seiten|114 surahs · 30 parts · 604 pages'))
  }
- function start(read,id=0){
+ function start(read,id=0,cp=null){
   free=read;step=0;done=false;mark=free?saved:0;page=id?pageOf(id):1;selected=id;tab=0;
+  if(!read&&cp?.at&&cp.data&&Number.isInteger(cp.data.page)&&p[cp.data.page]&&cp.data.page<=604){
+    step=cp.at;page=cp.data.page;tab=cp.data.tab===1?1:0;
+    selected=v[cp.data.selected]?cp.data.selected:0;mark=v[cp.data.mark]?cp.data.mark:0;
+    HHPlace.restart(d,lang,()=>{HHPlace.clear('mushafGuide');start(false)});
+  }
   body.className='mgBody';body.replaceChildren();
   const panel=el(body,'section','panel'),desk=el(body,'div','desk');
   const tip=el(panel,'div','tip'),msg=el(panel,'div','notice');msg.setAttribute('role','status');
@@ -262,6 +267,7 @@ function present({lang='ar',onClose,onComplete}={}){
   const folio=el(foot,'bdi');
   const next=btn(foot,t('التالية|Weiterblättern|Next page'),()=>turn(1),'next');
   function task(){
+   if(!free&&!done)HHPlace.put('mushafGuide',step,{page,mark,selected,tab});
    counter.textContent=free?t('قراءة|Lesen|Reading'):num(step+1)+' / '+num(12);
    tip.textContent=free?t((window.HUDHUDPlayer.address("المس آية لتحدّدها، ثم ضع الفاصل.","المسي آية لتحدّديها، ثم ضعي الفاصل.")+"|Tippe auf einen Vers und setze ein Lesezeichen.|Tap a verse, then set a bookmark.")):t(steps[step][done?1:0]);
    advance.hidden=!done;advance.textContent=step===11?t('إنهاء|Fertig|Finish'):t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
@@ -378,7 +384,8 @@ function present({lang='ar',onClose,onComplete}={}){
   render();if(selected)scrollToVerse(selected);if(free)sound=player(panel,tip,msg,jump,sheet)
  }
  d.oncancel=e=>{const box=d.querySelector('.directory');if(box){e.preventDefault();box.querySelector('.close').click()}};
- intro()
+ const resume=HHPlace.get('mushafGuide',11);
+ if(resume?.at)start(false,0,resume);else intro()
 }
 window.HUDHUDMUSHAFGUIDE={open};
 if(location.hash==='#mushafGuide'){

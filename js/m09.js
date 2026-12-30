@@ -103,6 +103,12 @@ if(complete){const fin=create('section','m09-finish');fin.append(create('h2','',
 const wrap=create('div','m09-layout'),view=create('div','m09-view'),panel=create('section','m09-panel');const [name,prompt]=t.steps[phase];panel.append(create('h2','m09-subtitle',name),create('p','m09-prompt',prompt));buildScene(view,panel);const feedback=create('p','m09-feedback',status);feedback.setAttribute('role','status');panel.append(feedback);startFinishButton(panel);wrap.append(view,panel);dlg.append(wrap);
 if(solved){dlg.querySelector('.m09-next').disabled=false;dlg.querySelector('.m09-stage')?.classList.add('is-done');}
 }
-function open(options={}){if(dlg)close();opts=options;language=Object.hasOwn(words,options.lang)?options.lang:Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'ar';character=window.HUDHUDPlayer.resolve(options.character);earned=hasEarned();complete=false;phase=PHASES[0];sub=0;solved=false;status='';moving=false;dlg=create('dialog','m09-dialog');dlg.dir=language==='ar'?'rtl':'ltr';dlg.lang=language;dlg.setAttribute('aria-label',txt().title);dlg.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(dlg);dlg.showModal();draw();return {phase,complete}}
+function open(options={}){if(dlg)close();opts=options;language=Object.hasOwn(words,options.lang)?options.lang:Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'ar';character=window.HUDHUDPlayer.resolve(options.character);earned=hasEarned();complete=false;phase=PHASES[0];sub=0;solved=false;status='';moving=false;dlg=create('dialog','m09-dialog');dlg.dir=language==='ar'?'rtl':'ltr';dlg.lang=language;dlg.setAttribute('aria-label',txt().title);dlg.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(dlg);let old={};try{old=JSON.parse(localStorage.getItem(SAVE))||{}}catch{}
+ if(!earned&&PHASES.includes(old.phase)){
+   phase=PHASES[Math.min(TOTAL-1,PHASES.indexOf(old.phase)+Number(old.solved===true))];
+
+   if(phase!==PHASES[0]||old.sub)HHPlace.restart(dlg,language,reset);
+ }
+ dlg.showModal();draw();return {phase,complete}}
 window.HUDHUDM09={open,close,getState:()=>({phase,complete,solved,open:!!dlg}),version:'0.34.5'};
 })();

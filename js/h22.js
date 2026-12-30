@@ -86,6 +86,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  }
  const chunks=['لَا بَأْسَ','طَهُورٌ','إِنْ شَاءَ اللَّهُ'];
  function draw(){
+  HHPlace.put('h22',step,{sticker,message,request});
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,18))+' / '+num(18);
   bar.style.width=Math.min(100,(step+1)*100/18)+'%';
@@ -165,6 +166,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أصنع بطاقة أخرى|Neue Karte gestalten|Make another card',()=>{step=request=message=0;sticker=3;draw()});
    if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h22');onComplete?.()}break}
   }
+ }
+ const checkpoint=HHPlace.get('h22',17);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"sticker"))sticker=data.sticker;if(Object.hasOwn(data,"message"))message=data.message;if(Object.hasOwn(data,"request"))request=data.request;
+   HHPlace.restart(d,lang,()=>{sticker=3;message=request=0;busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

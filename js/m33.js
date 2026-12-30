@@ -64,7 +64,13 @@ ui=[
       else img.src=src;
       return img;
     }
+    const checkpoint=HHPlace.get('m33',scenes.length+reviews.length-1);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put('m33',step);
       const scene = scenes[step];
       const review = reviews[step-scenes.length];
       const shell = make('div','','l05-shell');

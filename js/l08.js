@@ -94,6 +94,7 @@ function open({lang='ar',onClose,onComplete}={}){
    if(next.getBoundingClientRect().bottom>d.getBoundingClientRect().bottom)next.scrollIntoView({block:'nearest'});
  }
  function draw(){
+  HHPlace.put('l08',i);
   const [k,name,ask,mode,right,ok,no]=lessons[i];
   next.disabled=true;actions.replaceChildren();note.textContent='';note.className='note7';
   picture.replaceChildren();picture.style.backgroundImage='url("'+art(k)+'")';
@@ -134,7 +135,10 @@ function open({lang='ar',onClose,onComplete}={}){
   h.focus({preventScroll:true});d.scrollTop=0
  }
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()},{once:true});
- d.showModal();draw()
+ d.showModal();
+ i=HHPlace.get('l08',12-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{passed=false;i=0;draw()});
+ draw()
 }
 window.HUDHUDL08={open};
 if(location.hash==='#l08'){

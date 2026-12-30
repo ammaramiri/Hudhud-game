@@ -114,6 +114,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   btn(tray,'fgo',t(label),next)
  }
  function draw(){
+  HHPlace.put('h03',step,{park});
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,13))+' / '+num(13);bar.style.width=Math.min(100,(step+1)*100/13)+'%';
   switch(step){
@@ -174,6 +175,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     btn(tray,'fgo',L.exit,leave);btn(main,'again',t('رحلة أخرى|Noch ein Ausflug|Another trip'),()=>{step=0;draw()});
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h03');onComplete?.()}break}
   }
+ }
+ const checkpoint=HHPlace.get('h03',12);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"park"))park=data.park;
+   HHPlace.restart(d,lang,()=>{clearTimeout(timer);park=false;busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

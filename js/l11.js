@@ -102,6 +102,7 @@ function open({lang='ar',onClose,onComplete}={}){
    el(box,'small','',t(j?'نتعاون على الخير وطاعة الله.|Wir helfen einander, Gutes zu tun und Allah zu gehorchen.|We help one another do good and obey Allah.':'نكلّم الناس بكلام طيّب.|Wir sprechen freundlich mit den Menschen.|We speak kindly to people.'))
  }
  function draw(){
+  HHPlace.put('l11',i);
   const branch=order[i-7];
   const [k,name,ask,mode,right,ok,no]=lessons[i]||stories[branch];
   picture.classList.remove('skip11');panel.querySelector('.verse11')?.remove();
@@ -171,7 +172,10 @@ function open({lang='ar',onClose,onComplete}={}){
   h.focus({preventScroll:true});d.scrollTop=0
  }
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()},{once:true});
- d.showModal();draw()
+ d.showModal();
+ i=HHPlace.get('l11',12-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{passed=false;i=0;draw()});
+ draw()
 }
 window.HUDHUDL11={open};
 if(location.hash==='#l11'){

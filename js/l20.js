@@ -50,6 +50,7 @@ note.textContent='';b.disabled=true;b.classList.add('picked');list.insertBefore(
 },'event')})
 }
 function page(j){
+HHPlace.put('l20',j);
 i=j;if(i===18)return finale();
 let [img,label,story,question,answer]=cases[i];
 frame(title,N(i+1)+' / '+N(18),menu);layout(+img);
@@ -97,7 +98,7 @@ b.classList.add('picked');
 if(i===10)swap(19);done(why)
 },'opt')})
 }
-function finale(){
+function finale(){HHPlace.put('l20',cases.length);
 frame(title,N(18)+' / '+N(18),menu);layout(6);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('دخلوا الغار/سدّت الصخرة المخرج/دعا الأول ببرّ والديه/دعا الثاني بترك الحرام/دعا الثالث بأداء الأمانة/خرجوا يمشون|Sie betraten die Höhle/Der Fels versperrte den Weg/Der Erste erwähnte seine Eltern/Der Zweite erwähnte seinen Verzicht/Der Dritte erwähnte den Lohn/Sie gingen hinaus|They entered the cave/The boulder blocked the exit/The first mentioned caring for his parents/The second mentioned giving up wrongdoing/The third mentioned returning the wages/They walked out').split('/'),()=>{
 function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l20');onComplete?.()}
@@ -106,7 +107,8 @@ E(R,'p','',t('أبرّ والديّ، وأبتعد عن الحرام، وأؤد�
 B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
-menu()
+const checkpoint=HHPlace.get('l20',cases.length)||(!HHPlace.done('l20')&&reached?{at:reached}:null);
+if(checkpoint){HHPlace.restart(d,lang,()=>{HHPlace.clear('l20');reached=0;save();page(0)});if(checkpoint.at===cases.length)finale();else page(checkpoint.at)}else menu()
 }
 window.HUDHUDL20={open};
 if(location.hash==='#l20'){

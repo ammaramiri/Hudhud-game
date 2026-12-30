@@ -447,8 +447,9 @@ function translate(text, language) {
   }
   const character = window.HUDHUDPlayer.resolve(options.character || (root.closest('dialog') ? undefined : new URLSearchParams(location.search).get('character')));
   const saved = read(key);
-  let index = 0;
+  let index = !saved.complete&&!HHPlace.done(id)&&Number.isInteger(saved.step)&&steps[saved.step]?saved.step:0;
   let complete = false;
+  if(index)HHPlace.restart(root.closest('dialog'),language,()=>{index=0;save();render(true)});
   const imageUrl = image => 'assets/' + image.source + '/' + character + '-' + image.name + '.webp';
   function save() {
     try { localStorage.setItem(key, JSON.stringify({revision:3,step:index, complete:complete || saved.complete === true, replaying:!complete && saved.complete === true})); }

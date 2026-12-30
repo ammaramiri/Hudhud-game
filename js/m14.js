@@ -48,7 +48,13 @@ practice={
     dialog.dir = lang === 'ar' ? 'rtl' : 'ltr';
     dialog.setAttribute('aria-label', title);
     let step = 0;
+    const checkpoint=HHPlace.get('m14',steps.length-1);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put('m14',step);
       const current = steps[step];
       const shell = element('div','l05-shell');
       const header = element('header');

@@ -22,9 +22,9 @@ function present({lang='ar',onClose,onComplete}={}){
  const head=E(d,'header'),back=B(head,t('خروج|Zurück|Exit'),()=>d.close()),banner=E(head,'strong','',title);
  const progress=E(head,'bdi'),body=E(d,'div','tjBody');
  const session='hh-signs-hafs58',audio=new Audio();
- let viewed=new Set(),won=new Set(),u=0,k=0,mode='menu',quiz=[],round=0,generation=0,url,repeat=0,source=null,db;
- try{const state=JSON.parse(localStorage.getItem(session));if(state?.version===1){viewed=new Set(state.v.filter(i=>cards[i]));won=new Set(state.w.filter(i=>units[i]))}}catch{}
- function persist(){try{localStorage.setItem(session,JSON.stringify({version:1,v:[...viewed],w:[...won]}))}catch{}}
+ let viewed=new Set(),answered=new Set(),won=new Set(),u=0,k=0,mode='menu',quiz=[],round=0,generation=0,url,repeat=0,source=null,db;
+ try{const state=JSON.parse(localStorage.getItem(session));if(state?.version===1){viewed=new Set(state.v.filter(i=>cards[i]));answered=new Set((state.a||state.v).filter(i=>cards[i]));won=new Set(state.w.filter(i=>units[i]))}}catch{}
+ function persist(){try{localStorage.setItem(session,JSON.stringify({version:1,v:[...viewed],a:[...answered],w:[...won]}))}catch{}}
  function stop(){generation++;audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio.removeAttribute('src');audio.load();if(url)URL.revokeObjectURL(url);url=source=null}
  d.onclose=()=>{stop();db?.close();live=false;d.remove();onClose?.()};
  d.oncancel=e=>{if(mode!=='menu'){e.preventDefault();menu()}};
@@ -91,7 +91,7 @@ function present({lang='ar',onClose,onComplete}={}){
   });
   E(body,'small','credits56',t('قد تختلف العلامات بين الطبعات. التلاوة للحصري.|Zeichen können je nach Ausgabe abweichen. Al-Husary.|Signs may vary by edition. Al-Husary.')+' · Quran Foundation / Every Ayah')
  }
- function enter(i){u=i;k=Math.max(0,units[i].rows.findIndex(x=>!viewed.has(x.i)));if(i===5)startQuiz();else learn()}
+ function enter(i){u=i;const unread=units[i].rows.findIndex(x=>!viewed.has(x.i));k=Math.max(0,unread);if(i===5||(unread<0&&!won.has(i)))startQuiz();else learn()}
  function learn(){
   reset('study');const rows=units[u].rows,r=rows[k];
   const tabs=E(body,'div','tabs56');
@@ -131,11 +131,11 @@ function present({lang='ar',onClose,onComplete}={}){
   }
   const controls=E(right,'div','row56');
   if(k)B(controls,t('السابق|Zurück|Back'),()=>{k--;learn()});
-  B(controls,t(k===rows.length-1?'اختبرني|Zum Test|Test me':'التالي|Weiter|Next'),()=>{if(k<rows.length-1){k++;learn()}else startQuiz()},'main56');
+  B(controls,t(k===rows.length-1?'اختبرني|Zum Test|Test me':'التالي|Weiter|Next'),()=>{viewed.add(rows[k].i);persist();if(k<rows.length-1){k++;learn()}else startQuiz()},'main56');
   if(k<rows.length-1)B(right,t('إلى الاختبار|Direkt zum Test|Skip to quiz'),startQuiz,'plain56')
  }
  function startQuiz(){
-  const rows=units[u].rows,openRows=rows.filter(q=>!viewed.has(q.i));
+  const rows=units[u].rows,openRows=rows.filter(q=>!answered.has(q.i));
   quiz=shuffle(!won.has(u)&&openRows.length?openRows:rows);round=0;ask()
  }
  function ask(){
@@ -144,7 +144,7 @@ function present({lang='ar',onClose,onComplete}={}){
   let locked=false,tries=0;
   const question=E(right,'h2'),choices=E(right,'div','choice56'),feedback=E(right,'p','feedback56');feedback.setAttribute('role','status');
   function correct(){
-   if(locked)return;locked=true;viewed.add(r.i);persist();
+   if(locked)return;locked=true;viewed.add(r.i);answered.add(r.i);persist();
    feedback.textContent=t('صحيح. |Richtig. |Correct. ')+t(r.desc);
    const next=B(right,t(round+1===quiz.length?'أتمّ التدريب|Abschließen|Finish practice':'السؤال التالي|Weiter|Next question'),()=>{if(++round<quiz.length)ask();else finish()},'main56');next.scrollIntoView({block:'nearest'})
   }

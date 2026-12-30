@@ -33,7 +33,11 @@ const groups=[
  [['الأذكار والرواتب','Dhikr und Sunna','Dhikr and Sunnah'],['M15','M36']]
 ];
 const col={ar:0,de:1,en:2}[l];
-let pathEl=null;
+let pathEl=null;let nested=false;
+function up(){
+ if(nested){open({lang:l});return}
+ close();roomLang=undefined;document.getElementById('world-view')?.focus({preventScroll:true});
+}
 const additionalStages = [
   {id:'M33', point:[26,55], ar:'أركان الصلاة', de:'Säulen des Gebets', en:'Pillars of prayer'},
   {id:'M34', point:[78,78], ar:'مبطلات الصلاة', de:'Was das Gebet ungültig macht', en:'What invalidates prayer'},
@@ -41,10 +45,10 @@ const additionalStages = [
   {id:'M36', point:[62,42], ar:'السنن الرواتب', de:'Regelmäßige Sunna-Gebete', en:'Regular Sunnah prayers'}
 ];
 d.classList.add('prayer-hub');
-function showPath(){
+function showPath(){nested=true;
   if(pathEl)return;
   pathEl=element('div','prayer-path-view');
-  const back=button(t.hall,()=>open({lang:l,focusStage:'M11'}),'');
+  const back=button(t.hall,up,'');
   head.replaceChildren(back,element('h2','',t.stages[2]));
   d.replaceChildren(head,pathEl);
   addPath(pathEl,t);
@@ -54,9 +58,9 @@ const panel=element('section','hall39');
 const actions=element('div','hall39-actions');
 panel.append(actions);d.append(panel);
 const completed=id=>window.HUDHUDProgress?.isCompleted?.(id.toLowerCase());
-function groupView(group){
+function groupView(group){nested=true;
  const [title,lessons]=group;
- head.replaceChildren(button(t.hall,()=>open({lang:l})),element('h2','',title[col]));
+ head.replaceChildren(button(t.hall,up),element('h2','',title[col]));
  actions.replaceChildren();
  for(const id of lessons){
   const name=t.stages[ids.indexOf(id)]||additionalStages.find(a=>a.id===id)[l];
@@ -71,7 +75,7 @@ const primary=button(t.stages[2]+(learned?' ✓':''),showPath,'hall39-main');
 primary.dataset.stage='M11';actions.append(primary);
 const grid=element('div','hall39-grid');actions.append(grid);
 for(const group of groups)grid.append(button(group[0][col],()=>groupView(group)));
-d.addEventListener('cancel',e=>{e.preventDefault();close();roomLang=undefined;document.getElementById('world-view')?.focus({preventScroll:true});});document.body.append(d);modal=d;d.showModal();if(options.path)showPath();const current=groups.find(g=>g[1].includes(options.focusStage));if(current)groupView(current);if(options.focusStage)actions.querySelector(`[data-stage="${options.focusStage}"]`)?.focus();return true}
+d.addEventListener('cancel',e=>{e.preventDefault();up();});document.body.append(d);modal=d;d.showModal();if(options.path)showPath();const current=groups.find(g=>g[1].includes(options.focusStage));if(current)groupView(current);if(options.focusStage)actions.querySelector(`[data-stage="${options.focusStage}"]`)?.focus();return true}
 // Capture clicks on the M-3 marker and the existing map overview; existing scene geometry is unchanged.
 function intercept(e){if(window.HUDHUDWorld?.getState().active)return;const hit=e.target.closest?.('.mosque-stage-marker[data-area="mosque"][data-stage="m3"], #destinations [data-destination="m3"]');if(!hit)return;
 e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();document.getElementById('world-overview')?.close();open()}

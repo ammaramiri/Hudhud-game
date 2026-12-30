@@ -80,7 +80,13 @@ words={
       render();
     }
 
+    const checkpoint=!practiceOnly&&HHPlace.get('m12',rounds);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      if(!practiceOnly)HHPlace.put('m12',step);
       const turn=turns[step-recallEnd-1];
       const slot=step<=5?step-1:[3,0,4,2,1][step-6];
       const current=step>0&&step<=recallEnd?prayers[slot]:null;

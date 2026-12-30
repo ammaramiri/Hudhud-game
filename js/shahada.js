@@ -101,6 +101,7 @@ function open({lang='ar',onClose,onComplete}={}){
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function render(){
+  HHPlace.put('shahada',i);
   const [img,name,instruction,feedback,mode,opts,tip]=scenes[i];
   d.dataset.step=i;d.dataset.mode=mode;d.scrollTop=0;passed=false;
   title.textContent=t(name);hint.textContent=t(instruction);note.textContent='';note.className='note';
@@ -173,7 +174,10 @@ function open({lang='ar',onClose,onComplete}={}){
   title.focus({preventScroll:true})
  }
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});
- d.showModal();render()
+ d.showModal();
+ i=HHPlace.get('shahada',scenes.length-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{passed=false;i=0;render()});
+ render()
 }
 window.HUDHUDShahada={open};
 if(location.hash==='#shahada'){

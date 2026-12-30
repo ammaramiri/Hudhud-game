@@ -313,6 +313,7 @@ function open({lang='ar',onClose,onComplete}={}){
    drag(cloth,scene,()=>sweep([...crumbs][0]),e=>{for(const b of crumbs){const z=b.getBoundingClientRect();if(Math.hypot(e.clientX-z.left-z.width/2,e.clientY-z.top-z.height/2)<z.width*.94)wipe(b)}})
  }
  function draw(){
+  HHPlace.put('h07',step,{r});
    main.replaceChildren();main.className='fmain';main.dataset.step=step;held=null;
    count.textContent=num(Math.min(step+1,11))+' / '+num(11);bar.style.width=(Math.min(11,step+1)/11*100)+'%';
    done=0;
@@ -356,6 +357,13 @@ function open({lang='ar',onClose,onComplete}={}){
      btn(tray,'fgo',L.back,leave);btn(tray,'freplay',L.replay,()=>{step=0;draw()});
      if(!finished){finished=true;window.HUDHUDProgress?.mark('h07');onComplete?.()}
    }
+ }
+ const checkpoint=HHPlace.get('h07',10);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"r"))r=data.r;const recipe=recipes.findIndex(row=>row[0]===r);if(recipe<0)step=0;else{n=recipe+2;food=recipes[recipe].slice(1);items=food.filter(k=>!['bread','cheese','egg'].includes(k))}
+   HHPlace.restart(d,lang,()=>{busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

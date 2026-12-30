@@ -43,6 +43,7 @@ function open({lang='ar',onClose,onComplete}={}){
  let i=0,ready=false;
  function paint(e,n){e.style.backgroundImage='url("assets/pillars/'+['hall','time','give','fast','hajj','end'][n>>2]+'.webp")';e.style.backgroundPosition=(n%2?'100%':'0%')+' '+(n%4>=2?'100%':'0%');e.dataset.art=n}
  function render(){
+  HHPlace.put('islamPillars',i);
   const a=scenes[i];ready=false;d.dataset.step=i;count.textContent=(i+1)+' / '+scenes.length;progress.value=i;h.textContent=t(a.h);paint(art,a.art);q.textContent=t(a.q);actions.replaceChildren();feedback.textContent='';feedback.className='p43-feedback';next.disabled=true;main.scrollTop=0;next.textContent=t(i===scenes.length-1?tr('أنهي المرحلة','Abschließen','Finish'):tr(window.HUDHUDPlayer.address("أكمل","أكملي"),'Weiter','Continue'));
   function win(pic){if(ready)return;ready=true;if(pic!==undefined)paint(art,pic);progress.value=i+1;next.disabled=false;feedback.className='p43-feedback good';feedback.textContent=t(a.ok);sfx('correct')}
   function wrong(){feedback.className='p43-feedback wrong';feedback.textContent=HUDHUDQuiz.hint(feedback,'pillars',t(tr(window.HUDHUDPlayer.address("حاول مرة أخرى.","حاولي مرة أخرى."),'Versuche es noch einmal.','Try again.')),lang,i);sfx('retry')}
@@ -54,7 +55,10 @@ function open({lang='ar',onClose,onComplete}={}){
   else if(a.quiz){let k=0;q.textContent=t(a.quiz[k]);pillars.forEach((v,j)=>option(v,j,undefined,(b,n)=>{if(ready)return;if(n!==k){wrong();return}b.disabled=true;b.classList.add('selected');paint(art,a.arts[n]);sfx('tap');if(++k===a.quiz.length)win(22);else{q.textContent=t(a.quiz[k]);feedback.textContent=t(tr(window.HUDHUDPlayer.address("صحيح! اختر الركن التالي.","صحيح! اختاري الركن التالي."),'Richtig! Wähle die nächste Säule.','Correct! Choose the next pillar.'));feedback.className='p43-feedback good'}}))}
   else{ready=true;next.disabled=false;progress.value=i+1;feedback.textContent=t(a.ok)}
  }
- d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});d.showModal();render()
+ d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});d.showModal();
+ i=HHPlace.get('islamPillars',18-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{ready=false;i=0;render()});
+ render()
 }
 window.HUDHUDPillars={open};
 if(location.hash==='#pillars'){

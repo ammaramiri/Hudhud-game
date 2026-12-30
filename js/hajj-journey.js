@@ -195,10 +195,10 @@ copy={
       main.replaceChildren(meter,heading,...contents);main.scrollTop=0;dialog.scrollTop=0;
       if (dialog.open) heading.focus({preventScroll:true});
     }
-    function intro() {
+    function intro() {if(!practice)HHPlace.put('m45',0);
       render(1,t.intro,picture('arrival'),element('p',t.opening),button(t.next,()=>map(0),'m36-primary'));
     }
-    function map(index) {
+    function map(index) {if(!practice)HHPlace.put('m45',1+2*index);
       const label=t.position+' '+numbers.format(index+1)+' · '+t.stops[index][0];
       const next=button(t.next,()=>station(index),'m36-primary');
       next.disabled=true;
@@ -220,7 +220,7 @@ copy={
     function card(i,title,asset,words,advance){
       render(i+2,title,picture(asset),element('p',words),button(t.next,advance,'m36-primary'));
     }
-    function station(i){
+    function station(i){if(!practice)HHPlace.put('m45',2+2*i);
       const [title,words]=t.stops[i];
       const next=()=>i===7?recap():map(i+1);
       const review=i===2?t.arafat:i===5?t.ifadah:null;
@@ -237,7 +237,7 @@ copy={
         render(i+2,title,picture(art[i]),status,answers,go);
       });
     }
-    function rami(){
+    function rami(){if(!practice)HHPlace.put('m45',17);
       card(4,tr('ما الجمرة؟','What is a jamrah?','Was ist eine Dschamra?'),'pebbles',
         tr('الجمرة مكان نرمي فيه حصى صغيرة. نرمي طاعةً لله واقتداءً بنبيّنا ﷺ. نحن لا نرمي الشيطان.',
            'A jamrah is a place for throwing small pebbles. We obey Allah and follow the Prophet ﷺ. We are not hitting the devil.',
@@ -247,13 +247,13 @@ copy={
              'Hady is an animal offering some pilgrims must give. Men shave or trim their hair. Women trim a little.',
              'Hady ist ein Tieropfer für bestimmte Pilger. Männer rasieren oder kürzen ihr Haar. Frauen kürzen es ein wenig.'),()=>map(5))));
     }
-    function three(){
+    function three(){if(!practice)HHPlace.put('m45',19);
       card(6,tr('ثلاثة أماكن للرمي','Three places to throw','Drei Wurfstellen'),'tashriq',
         tr('نبدأ بالجمرة الصغرى، ثم الوسطى، ثم العقبة. نرمي سبع حصيات في كلّ مكان.',
            'First the small jamrah, then the middle one, then Aqabah. Seven pebbles at each place.',
            'Zuerst die kleine, dann die mittlere Dschamra, dann Aqaba. An jeder Stelle sieben Steinchen.'),()=>map(7));
     }
-    function sai(){
+    function sai(){if(!practice)HHPlace.put('m45',18);
       card(5,tr('ما السعي؟','What is sa’i?','Was ist Sa’i?'),'sai',
         tr('الصفا والمروة تَلّان صغيران. نمشي بينهما سبعة أشواط. الذهاب شوط، والعودة شوط آخر.',
            'Safa and Marwa are two small hills. We walk between them seven times. Going there counts once, coming back counts again.',
@@ -343,7 +343,7 @@ copy={
       dialog.addEventListener('close',()=>{held=false;cancelAnimationFrame(frame)},{once:true});
       render(throwing?6:7,title,field,counter,status,action,next);place(0);update();
     }
-    function recap() {
+    function recap() {if(!practice)HHPlace.put('m45',20);
       const finish=button(t.finish,()=>{
         sound('reward');
         window.HUDHUDProgress?.mark('m45');
@@ -353,7 +353,12 @@ copy={
     }
 
     if(practice==='tawaf'||practice==='sai'||practice==='rami')game(practice,()=>dialog.close());
-    else intro();
+    else {
+      const at=HHPlace.get('m45',20)?.at||0;
+      if(at)HHPlace.restart(dialog,lang,intro);
+      if(!at)intro();else if(at>=17)[rami,sai,three,recap][at-17]();
+      else if(at%2)map((at-1)/2);else station(at/2-1);
+    }
     document.body.append(dialog);
     dialog.showModal();
   }};

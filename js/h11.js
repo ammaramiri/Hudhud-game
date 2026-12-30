@@ -184,6 +184,9 @@ gestures={
     dialog.lang = lang;
     dialog.dir = lang === 'ar' ? 'rtl' : 'ltr';
     dialog.setAttribute('aria-label', t.title);
+    if(!state.complete&&!HHPlace.done(stage)&&Number.isInteger(state.step)&&state.step>first&&state.step<last){
+      step=state.step;HHPlace.restart(dialog,lang,()=>go(first));
+    }
     function go(next) {
       step = next;
       const complete = step === last || state.complete === true;

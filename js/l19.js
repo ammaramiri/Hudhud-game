@@ -50,6 +50,7 @@ note.textContent='';b.disabled=true;b.classList.add('picked');list.insertBefore(
 },'event')})
 }
 function page(j){
+HHPlace.put('l19',j);
 i=j;if(i===12)return finale();
 let [img,label,story,question,answer]=cases[i];
 frame(title,N(i+1)+' / '+N(12),menu);layout(+img);
@@ -94,7 +95,7 @@ done(why)
 },'opt')})
 }
 
-function finale(){
+function finale(){HHPlace.put('l19',cases.length);
 frame(title,N(12)+' / '+N(12),menu);layout(5);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('عطش الرجل/شرب من البئر/رأى الكلب/ملأ الخُفّ/سقى الكلب/غفر الله له|Der Mann wurde durstig/Er trank aus dem Brunnen/Er sah den Hund/Er füllte den Schuh/Er gab dem Hund Wasser/Allah vergab ihm|The man grew thirsty/He drank from the well/He saw the dog/He filled his shoe/He gave the dog water/Allah forgave him').split('/'),()=>{
 function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l19');onComplete?.()}
@@ -103,7 +104,8 @@ E(R,'p','',t('أنتبه لحاجة الحيوان، وأساعده برحمة �
 B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
-menu()
+const checkpoint=HHPlace.get('l19',cases.length)||(!HHPlace.done('l19')&&reached?{at:reached}:null);
+if(checkpoint){HHPlace.restart(d,lang,()=>{HHPlace.clear('l19');reached=0;save();page(0)});if(checkpoint.at===cases.length)finale();else page(checkpoint.at)}else menu()
 }
 window.HUDHUDL19={open};
 if(location.hash==='#l19'){

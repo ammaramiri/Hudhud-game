@@ -109,7 +109,13 @@ dragHints={
     dialog.setAttribute('aria-label', t.title);
     let step = 0;
 
+    const checkpoint=HHPlace.get(content.stage,cards.length-1);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put(content.stage,step);
       const current = cards[step];
       const shell = element('div', 'l05-shell');
       const header = element('header');

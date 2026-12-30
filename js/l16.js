@@ -111,6 +111,7 @@ const evidence={
 'أمينة المكتبة|Bibliothekarin|Librarian','«وجدت الكتاب على مكتب الإعارة وتحقّقت من رقمه. إنّه ٢٧.»|„Das Buch liegt auf dem Ausleihtisch. Ich habe die Nummer geprüft. Es ist die 27.“|“I found the book on the library desk and checked its number. It is 27.”']
 };
 function show(i){
+      HHPlace.put('l16',i);
  d.scrollTop=0;pic.replaceChildren();body.replaceChildren();under.replaceChildren();part.replaceChildren();
  const [chapter,scene,name,story,task,why]=tasks[i];
  chapters.forEach((_,j)=>el(part,'i','',j<chapter?'on':j===chapter?'now':''));
@@ -194,7 +195,9 @@ function show(i){
  if(n===need){if(!sequence)el(detail,'div',words.slice(0,need).join(' · '),'paper');done()}
  }))
 }
-d.showModal();show(0)
+d.showModal();const cp=HHPlace.get('l16',tasks.length-1);
+    if(cp?.at)HHPlace.restart(d,lang,()=>show(0));
+    show(cp?.at||0)
 }
 window.HUDHUDL16={open};
 if(location.hash==='#l16'){

@@ -80,6 +80,7 @@ function open({lang='ar',character,onComplete,onClose,muted=false}={}){
   p.innerHTML='<svg class="part" viewBox="0 0 200 126" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+lines.map((l,i)=>'<path d="'+l+'" '+(i<n?'stroke="#177b9a"':'stroke="#bba584" stroke-dasharray="4 8"')+'/>').join('')+'</svg>'
  }
  function draw(){
+  HHPlace.put('h01',step,{side});
   d.scrollTop=0;body.replaceChildren();body.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,13))+' / '+num(13);meter.style.width=Math.min(100,(step+1)*100/13)+'%';
   switch(step){
@@ -150,6 +151,13 @@ function open({lang='ar',character,onComplete,onClose,muted=false}={}){
     if(!finished){finished=true;if(!window.HUDHUDProgress.isCompleted('h01'))sound('reward');window.HUDHUDProgress.mark('h01');onComplete?.()}
    }
   }
+ }
+ const checkpoint=HHPlace.get('h01',12);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"side"))side=data.side;
+   HHPlace.restart(d,lang,()=>{clearTimeout(timer);locked=false;side=79;tries=0;step=0;draw()});
  }
  draw();d.showModal()
 }

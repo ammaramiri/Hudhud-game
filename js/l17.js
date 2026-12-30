@@ -64,6 +64,7 @@ note.textContent='';b.disabled=true;b.classList.add('picked');list.insertBefore(
 },'event')})
 }
 function page(j){
+HHPlace.put('l17',j);
 i=j;if(i===12)return finale();
 let [spec,label,story,question,answer]=cases[i],[img,a,z]=spec.split(' ').map(Number);
 frame(title,N(i+1)+' / '+N(12),menu);layout(img);
@@ -90,7 +91,7 @@ pic.onpointerdown=pic.onpointermove=e=>{let r=pic.getBoundingClientRect();move(e
 mix([0,1,2]).forEach(k=>{let b=B(R,opts[k],()=>{if(k){b.disabled=true;b.classList.add('miss');note.textContent=t((window.HUDHUDPlayer.address("اقرأ المشهد أو افتح الآيات ثم حاول مجدداً.","اقرئي المشهد أو افتحي الآيات ثم حاولي مجدداً.")+"|Lies noch einmal oder öffne die Verse.|Read again or check the verses, then retry."));return}
 b.classList.add('picked');if(i===1)swap(13);done(why)},'opt');b.disabled=i===9})
 }
-function finale(){
+function finale(){HHPlace.put('l17',cases.length);
 frame(title,N(12)+' / '+N(12),menu);layout(16);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('تفقّد الطير/عاد الهدهد بالخبر/وصل الكتاب/أرسلت الملكة الهدية/حضر العرش/أسلمت الملكة لله|Die Vögel werden überprüft/Der Wiedehopf bringt Nachricht/Der Brief kommt an/Die Königin schickt ein Geschenk/Der Thron ist da/Die Königin ergibt sich Allah|The birds are checked/The hoopoe returns with news/The letter arrives/The queen sends a gift/The throne arrives/The queen submits to Allah').split('/'),()=>{
 function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l17');onComplete?.()}
@@ -99,7 +100,8 @@ E(R,'p','',t('أتحقّق من الخبر، وأستشير قبل القرار�
 B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
-menu()
+const checkpoint=HHPlace.get('l17',cases.length)||(!HHPlace.done('l17')&&reached?{at:reached}:null);
+if(checkpoint){HHPlace.restart(d,lang,()=>{HHPlace.clear('l17');reached=0;save();page(0)});if(checkpoint.at===cases.length)finale();else page(checkpoint.at)}else menu()
 }
 window.HUDHUDL17={open};
 

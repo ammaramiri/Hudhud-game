@@ -114,6 +114,12 @@ function stepCount(current,total,language){
 }
 function render(){if(!dialog)return;dialog.replaceChildren();const t=T();const h=$('header','m10-head');h.append(btn(t.back,close,'m10-back'),$('strong','m10-title',t.title),$('span','m10-count',stepCount(complete?TOTAL:PHASES.indexOf(phase)+1,TOTAL,lang)));dialog.append(h);if(complete){const e=$('section','m10-finish');e.append($('h2','',t.done),$('p','',t.doneText),btn(t.back,close,'m10-back'),btn(t.again,replay,'m10-replay'));dialog.append(e);return}
 const layout=$('div','m10-layout'),view=$('div','m10-view'),panel=$('section','m10-panel');panel.append($('h2','m10-heading',t.steps[phase][0]),$('p','m10-prompt',t.steps[phase][1]));build(view,panel);const feedback=$('p','m10-feedback',status);feedback.setAttribute('role','status');panel.append(feedback);const next=btn(t.next,advance,'m10-next');next.disabled=!solved;panel.append(next);layout.append(view,panel);dialog.append(layout);if(solved)dialog.querySelector('.m10-stage')?.classList.add('is-complete')}
-function open(o={}){if(dialog)close();opts=o;lang=Object.hasOwn(L,o.lang)?o.lang:Object.hasOwn(L,document.documentElement.lang)?document.documentElement.lang:'ar';player=window.HUDHUDPlayer.resolve(o.character);earned=hasEarned();complete=false;phase=PHASES[0];sub=0;solved=false;angle=START[phase]??0;status='';locked=false;ticket++;const d=$('dialog','m10-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
+function open(o={}){if(dialog)close();opts=o;lang=Object.hasOwn(L,o.lang)?o.lang:Object.hasOwn(L,document.documentElement.lang)?document.documentElement.lang:'ar';player=window.HUDHUDPlayer.resolve(o.character);earned=hasEarned();complete=false;phase=PHASES[0];sub=0;solved=false;angle=START[phase]??0;status='';locked=false;ticket++;const d=$('dialog','m10-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;let old={};try{old=JSON.parse(localStorage.getItem(SAVE))||{}}catch{}
+ if(!earned&&PHASES.includes(old.phase)){
+   phase=PHASES[Math.min(TOTAL-1,PHASES.indexOf(old.phase)+Number(old.solved===true))];
+   angle=phase===old.phase&&Number.isFinite(old.angle)?old.angle:START[phase]??0;
+   if(phase!==PHASES[0]||old.sub)HHPlace.restart(d,lang,replay);
+ }
+ d.showModal();render();return state()}
 window.HUDHUDM10={open,close,getState:state,version:'0.34.7'};
 })();

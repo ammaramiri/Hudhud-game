@@ -138,6 +138,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   })}
  }
  function draw(){
+  HHPlace.put('h23',step,{story,letter,decoration});
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,22))+' / '+num(22);
   bar.style.width=Math.min(100,(step+1)*100/22)+'%';
@@ -289,6 +290,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    mark(btn(tray,'main',L.exit,leave),'exit',L.exit);action('again','أجرّب اختيارات أخرى|Anders spielen|Try another path',()=>{step=0;letter=story=false;decoration=9;draw()});
    break}
   }
+ }
+ const checkpoint=HHPlace.get('h23',21);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"story"))story=data.story;if(Object.hasOwn(data,"letter"))letter=data.letter;if(Object.hasOwn(data,"decoration"))decoration=data.decoration;
+   HHPlace.restart(d,lang,()=>{story=letter=false;decoration=9;busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

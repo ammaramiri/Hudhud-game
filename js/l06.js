@@ -73,6 +73,7 @@ function open({lang='ar',onClose,onComplete}={}){
   i++;sound('page');draw()
  });
  function draw(){
+  HHPlace.put('l06',i);
   const [art,name,ask,answer,mode,hint]=rows[i];passed=false;next.disabled=true;
   count.textContent=num(i+1)+' / '+num(rows.length);bar.style.width=100*(i+1)/rows.length+'%';
   h.textContent=t(name);p.textContent=t(ask);p.hidden=false;note.textContent='';note.className='a6note';tools.replaceChildren();pic.replaceChildren();
@@ -113,7 +114,10 @@ function open({lang='ar',onClose,onComplete}={}){
   h.focus({preventScroll:true});d.scrollTop=panel.scrollTop=0
  }
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});
- d.showModal();draw()
+ d.showModal();
+ i=HHPlace.get('l06',12-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{passed=false;i=0;draw()});
+ draw()
 }
 window.HUDHUDL06={open};
 if(location.hash==='#l06'){

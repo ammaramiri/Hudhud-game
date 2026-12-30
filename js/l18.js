@@ -64,6 +64,7 @@ note.textContent='';b.disabled=true;b.classList.add('picked');list.insertBefore(
 },'event')})
 }
 function page(j){
+HHPlace.put('l18',j);
 i=j;if(i===12)return finale();
 let [spec,label,story,question,answer]=cases[i],[img,a,z]=spec.split(' ').map(Number);
 frame(title,N(i+1)+' / '+N(12),menu);layout(img);
@@ -101,7 +102,7 @@ return
 quiz()
 }
 
-function finale(){
+function finale(){HHPlace.put('l18',cases.length);
 frame(title,N(12)+' / '+N(12),menu);layout(0);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('أقسموا على القطاف/هلك الثمر ليلاً/تنادوا صباحاً/تهامسوا في الطريق/رأوا البستان/اعترفوا ورجوا الخير|Sie schworen zu ernten/Die Ernte ging nachts verloren/Sie riefen einander morgens/Sie flüsterten unterwegs/Sie sahen den Garten/Sie gaben ihren Fehler zu und hofften auf Gutes|They swore to harvest/The crop was lost at night/They called each other at dawn/They whispered on the way/They saw the garden/They admitted fault and hoped for good').split('/'),()=>{
 function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l18');onComplete?.()}
@@ -110,7 +111,8 @@ E(R,'p','',t('أشكر الله على نعمه، وأشارك غيري، وأع
 B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
-menu()
+const checkpoint=HHPlace.get('l18',cases.length)||(!HHPlace.done('l18')&&reached?{at:reached}:null);
+if(checkpoint){HHPlace.restart(d,lang,()=>{HHPlace.clear('l18');reached=0;save();page(0)});if(checkpoint.at===cases.length)finale();else page(checkpoint.at)}else menu()
 }
 window.HUDHUDL18={open};
 if(location.hash==='#l18'){

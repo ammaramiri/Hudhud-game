@@ -54,7 +54,13 @@ words={
     dialog.dir = lang === 'ar' ? 'rtl' : 'ltr';
     dialog.setAttribute('aria-label',t.title);
     let step = -1;
+    const checkpoint=HHPlace.get('m08',art.length-1+1);
+    if(checkpoint?.at){
+      step=checkpoint.at-1;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=-1;render()});
+    }
     function render() {
+      HHPlace.put('m08',step+1);
       const done = step === art.length;
       const shell = element('div','l05-shell');
       const header = element('header');

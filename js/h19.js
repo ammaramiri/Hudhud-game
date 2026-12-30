@@ -148,6 +148,8 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   return [[59,46],[34,33],[46,62]].map(([x,y])=>item(null,x,y,26,24,null,'water'))
  }
  function draw(){
+  if(step>=2&&step<=4&&![0,1,2].includes(route))step=1;
+  HHPlace.put('h19',step,{route,fresh,apart});
   d.querySelectorAll('.ffly').forEach(copy=>copy.remove());
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(step+1,18))+' / '+num(18);
@@ -281,6 +283,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     btn(tray,'fgo',L.exit,leave);choice('again','أجرّب حلاً آخر|Anders spielen|Try another solution',()=>{step=0;draw()});
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('h19');onComplete?.()}break
   }
+ }
+ const checkpoint=HHPlace.get('h19',17);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"route"))route=data.route;if(Object.hasOwn(data,"fresh"))fresh=data.fresh;if(Object.hasOwn(data,"apart"))apart=data.apart;
+   HHPlace.restart(d,lang,()=>{clearTimeout(timer);route=fresh=apart=undefined;busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

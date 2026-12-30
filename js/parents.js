@@ -134,6 +134,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    }
  }
  function draw(){
+  HHPlace.put('honorParents',step,{clearPath,feeling,plan});
   main.replaceChildren();d.scrollTop=0;main.setAttribute('data-step',step);
   count.textContent=num(Math.min(14,step+1))+' / '+num(14);bar.style.width=Math.min(100,(step+1)*100/14)+'%';
   switch(step){
@@ -228,6 +229,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     btn(tray,'fgo',L.exit,leave);choice('again','أجرّب طريقة أخرى|Noch einmal anders|Try another way',()=>{step=0;draw()});
     if(!finished){finished=true;sound('reward');window.HUDHUDProgress?.mark('honorParents');onComplete?.()}break
   }
+ }
+ const checkpoint=HHPlace.get('honorParents',13);
+ if(checkpoint?.at){
+   step=checkpoint.at;
+   const data=checkpoint.data||{};
+   if(Object.hasOwn(data,"clearPath"))clearPath=data.clearPath;if(Object.hasOwn(data,"feeling"))feeling=data.feeling;if(Object.hasOwn(data,"plan"))plan=data.plan;
+   HHPlace.restart(d,lang,()=>{clearTimeout(timer);clearPath=feeling=plan=undefined;busy=false;step=0;draw()});
  }
  draw();d.showModal()
 }

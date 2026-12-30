@@ -74,6 +74,10 @@ const nextButton=btn(t.next,next,'hn02-next');nextButton.disabled=!solved;panel.
 layout.append(picture,panel);dialog.append(layout);
 }
 function open(opts={}){if(dialog)close();options=opts;lang=L[opts.lang]?opts.lang:'ar';player=window.HUDHUDPlayer.resolve(opts.character);const old=saved();earned ||= old?.complete===true;complete=false;step=0;solved=false;errors=0;disabled=false;lastStatus='';token++;
-const d=$('dialog','hn02-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;d.showModal();render();return state()}
+const d=$('dialog','hn02-dialog');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.setAttribute('aria-label',T().title);d.addEventListener('cancel',e=>{e.preventDefault();close()});document.body.append(d);dialog=d;if(!earned&&!HHPlace.done('n02')&&Number.isInteger(old?.step)&&old.step>=0&&old.step<MAX){
+   step=Math.min(MAX-1,old.step+Number(old.solved===true));errors=Number.isInteger(old.errors)?old.errors:0;
+   if(step||errors)HHPlace.restart(d,lang,()=>{token++;errors=step=0;solved=disabled=false;lastStatus='';persist();render()});
+ }
+ d.showModal();render();return state()}
 window.HUDHUDN02={open,close,getState:state,version:'0.34.2'};
 })();

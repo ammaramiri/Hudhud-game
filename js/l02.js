@@ -82,6 +82,7 @@ function open({lang='ar',onClose,onComplete}={}){
   frame.style.backgroundPosition=(n%2?'100%':'0%')+' '+(n%4>=2?'100%':'0%')
  }
  function render(){
+  HHPlace.put('l02',i);
   const [name,instruction,feedback,opts,mode,tip]=scenes[i];
   d.dataset.step=String(i);title.textContent=t(name);hint.textContent=t(instruction);
   frame.replaceChildren();tools.replaceChildren();note.textContent='';note.className='note';next.hidden=true;
@@ -145,7 +146,10 @@ function open({lang='ar',onClose,onComplete}={}){
   }
  }
  d.addEventListener('close',()=>{d.remove();if(active===d)active=null;onClose?.()});
- d.showModal();render()
+ d.showModal();
+ i=HHPlace.get('l02',12-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{passed=false;i=0;render()});
+ render()
 }
 window.HUDHUDL02={open};
 if(location.hash==='#l02'){

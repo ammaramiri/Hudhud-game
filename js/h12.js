@@ -86,6 +86,7 @@ copy={
     document.body.append(d);d.showModal();
     const num=x=>x.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
     function show(step){
+      HHPlace.put('h12',step);
       const i=step-1; // The bed scene precedes the original clothing sequence.
       const [title,prompt,result,hint]=t.pages[step],last=step===t.pages.length-1;
       const frame=node('div','share-frame'),scene=node('div','cloth-scene'),side=node('section');
@@ -234,7 +235,9 @@ copy={
       }
       side.append(next);main.replaceChildren(frame,side);h.focus({preventScroll:true});
     }
-    show(0);
+    const cp=HHPlace.get('h12',t.pages.length-1);
+    if(cp?.at)HHPlace.restart(d,lang,()=>show(0));
+    show(cp?.at||0);
   }
   window.HUDHUDH12={open};
   window.addEventListener('load',()=>{

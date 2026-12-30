@@ -50,7 +50,13 @@ words={
     dialog.setAttribute('aria-label', t.title);
     let step = 0;
 
+    const checkpoint=HHPlace.get('m13',scenes.length);
+    if(checkpoint?.at){
+      step=checkpoint.at;
+      HHPlace.restart(dialog,dialog.lang,()=>{step=0;render()});
+    }
     function render() {
+      HHPlace.put('m13',step);
       const match = step < scenes.length;
       const ordering = step === scenes.length;
       const shell = element('div', 'l05-shell');

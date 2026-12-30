@@ -34,6 +34,7 @@ function open({lang='ar',onClose,onComplete}={}){
  const next=btn(body,'gNext','',()=>{if(!done)return;if(++i<pages.length)render();else{window.HUDHUDProgress.mark('l01');onComplete?.();d.close()}});
  function art(n){view.style.backgroundImage='url("assets/l01/'+['senses','care','share'][Math.floor(n/4)]+'.webp")';view.style.backgroundPosition=(n%2?'100%':'0%')+' '+(n%4>=2?'100%':'0%')}
  function render(){
+  HHPlace.put('l01',i);
   clearInterval(timer);done=false;next.disabled=true;tools.replaceChildren();view.replaceChildren();
   const [n,h,p,msg]=pages[i];title.textContent=T(h);hint.textContent=T(p);hint.className='';art(n);
   num.textContent=(i+1)+' / '+pages.length;track.value=i;
@@ -101,7 +102,10 @@ function open({lang='ar',onClose,onComplete}={}){
  }
  d.oncancel=e=>{e.preventDefault();d.close()};
  d.onclose=()=>{clearTimeout(timer);clearInterval(timer);context?.close();d.remove();onClose?.()};
- document.body.append(d);d.showModal();render()
+ document.body.append(d);d.showModal();
+ i=HHPlace.get('l01',12-1)?.at||0;
+ if(i)HHPlace.restart(d,lang,()=>{clearTimeout(timer);done=false;i=0;render()});
+ render()
 }
 window.HUDHUDL01={open};
 if(['#l01','#library','#quran'].includes(location.hash)){

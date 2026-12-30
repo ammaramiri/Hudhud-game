@@ -76,10 +76,10 @@ copy={
     const lang=Object.hasOwn(copy,options.lang)?options.lang:'ar';
     const t=copy[lang];
     const label=i=>lang==='ar'?names[i]:labels[lang][i];
-    const state={...read(),step:0};
+    const state=read();if(state.complete||HHPlace.done('l04'))state.step=0;
     const dialog=document.createElement('dialog');
     dialog.className='l05-dialog l04-dialog';
-    dialog.lang=lang;
+    dialog.lang=lang;if(state.step)HHPlace.restart(dialog,lang,()=>{state.step=0;save();render()});
     dialog.dir=lang==='ar'?'rtl':'ltr';
     dialog.setAttribute('aria-label',t.title);
     const el=(tag,css,text)=>{const node=document.createElement(tag);if(css)node.className=css;if(text)node.textContent=text;return node;};
