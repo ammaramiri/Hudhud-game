@@ -5,7 +5,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  if(active?.open)return;
  if(!['ar','de','en'].includes(lang))lang='ar';
  const t=s=>s.split('|')[['ar','de','en'].indexOf(lang)],num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
- const L={title:t('أبرّ والديّ|Ich bin gut zu meinen Eltern|I treat my parents well'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t('أكمل|Weiter|Continue'),train:t('قطار|Zug|Train'),light:t('كيس الخضار|Gemüse|Vegetables'),heavy:t('كيس الماء|Wasserflaschen|Water bottles'),blocks:t('مكعبات|Bausteine|Blocks'),blanket:t('غطاء|Decke|Blanket'),remote:t('جهاز التحكم|Fernbedienung|Remote'),apple:t('تفاحة|Apfel|Apple'),cucumber:t('خيارة|Gurke|Cucumber'),basket:t('سلة|Korb|Basket')};
+ const L={title:t('أبرّ والديّ|Ich bin gut zu meinen Eltern|I treat my parents well'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue")),train:t('قطار|Zug|Train'),light:t('كيس الخضار|Gemüse|Vegetables'),heavy:t('كيس الماء|Wasserflaschen|Water bottles'),blocks:t('مكعبات|Bausteine|Blocks'),blanket:t('غطاء|Decke|Blanket'),remote:t('جهاز التحكم|Fernbedienung|Remote'),apple:t('تفاحة|Apfel|Apple'),cucumber:t('خيارة|Gurke|Cucumber'),basket:t('سلة|Korb|Basket')};
  let timer,clearPath,feeling,plan;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
@@ -56,7 +56,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(scrub||busy||e.type==='pointercancel')return;
    const z=target.getBoundingClientRect();
    if(e.clientX>=z.left-16&&e.clientX<=z.right+16&&e.clientY>=z.top-16&&e.clientY<=z.bottom+16)fn();
-   else hint.textContent=t('قرّب الغرض أكثر أو المسه.|Zieh es näher heran oder tippe darauf.|Move it closer or tap it.')
+   else hint.textContent=t((window.HUDHUDPlayer.address("قرّب الغرض أكثر أو المسه.","قرّبي الغرض أكثر أو المسيه.")+"|Zieh es näher heran oder tippe darauf.|Move it closer or tap it."))
   }
  }
  const ok='أحسنت!|Geschafft!|Well done!';
@@ -138,7 +138,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   count.textContent=num(Math.min(14,step+1))+' / '+num(14);bar.style.width=Math.min(100,(step+1)*100/14)+'%';
   switch(step){
    case 0:{
-    show('play','أمي تناديني|Mama ruft mich|Mum calls me','«هل نرتّب المشتريات معاً؟». المس القطار ليتوقّف.|„Hilfst du beim Auspacken?“ Tippe auf den Zug, um ihn anzuhalten.|“Can you help me unpack?” Tap the train to stop it.');
+    show('play','أمي تناديني|Mama ruft mich|Mum calls me',(window.HUDHUDPlayer.address("«هل نرتّب المشتريات معاً؟». المس القطار ليتوقّف.","«هل نرتّب المشتريات معاً؟». المسي القطار ليتوقّف.")+"|„Hilfst du beim Auspacken?“ Tippe auf den Zug, um ihn anzuhalten.|“Can you help me unpack?” Tap the train to stop it."));
     const train=tag(item('train',54,79,11,16.39,()=>{
      train.disabled=true;train.style.animationPlayState='paused';sound('tap');ready('سأكمل اللعب لاحقاً.|Ich spiele später weiter.|I can play again later.')
     },'train'),'stop',L.train);break}
@@ -149,7 +149,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('later','لماذا الآن؟ أريد أن ألعب!|Warum jetzt? Ich will spielen!|Why now? I want to play!',()=>{hint.textContent=t('أفهم أنّك تريد اللعب. جرّب أن تطلب مهلة بلطف.|Du möchtest spielen. Bitte freundlich um etwas Zeit.|You want to play. Try asking kindly for a moment.')});
     choice('park','لحظة يا أمي، أضع القطار جانباً وآتي.|Einen Moment, ich stelle den Zug weg und komme.|One moment, Mum. I’ll put my train away and come.',next);break;
    case 2:
-    show('play','أذهب إلى أمي|Ich gehe zu Mama|I go to Mum','المس الدائرة لأقترب من أمي.|Tippe auf den Kreis bei Mama.|Tap the circle near Mum.');
+    show('play','أذهب إلى أمي|Ich gehe zu Mama|I go to Mum',(window.HUDHUDPlayer.address("المس الدائرة لأقترب من أمي.","المسي الدائرة لأقترب من أمي.")+"|Tippe auf den Kreis bei Mama.|Tap the circle near Mum."));
     item('train',14,78,11,16.39);walk([69,98,46],[[49,67,30]]);break;
    case 3:
     show('help','يدا أبي مشغولتان|Papa hat beide Hände voll|Dad’s hands are full','ماذا أستطيع أن أفعل قبل أن يطلب أبي المساعدة؟|Wie kann ich von mir aus helfen?|How can I help without waiting to be asked?');
@@ -159,14 +159,14 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('clear','أُبعد المكعبات عن الطريق.|Ich räume den Weg frei.|I clear the path.',()=>{clearPath=true;next()});break;
    case 4:
     if(clearPath){
-     show('help','أُخلي الممرّ|Platz machen|I clear the path','اسحب المكعبات إلى جانب المقعد أو المسها.|Zieh die Steine zur Bank oder tippe sie an.|Drag the blocks beside the bench or tap them.');
+     show('help','أُخلي الممرّ|Platz machen|I clear the path',(window.HUDHUDPlayer.address("اسحب المكعبات إلى جانب المقعد أو المسها.","اسحبي المكعبات إلى جانب المقعد أو المسيها.")+"|Zieh die Steine zur Bank oder tippe sie an.|Drag the blocks beside the bench or tap them."));
      deliver('blocks',[64,82,20,26],[12,86,16,20],'صار الطريق سالكاً.|Jetzt ist der Weg frei.|The path is clear.')
     }else{
-     show('help','أحمل ما أستطيع|Ich trage, was ich kann|I carry what I can','انقل الكيس الخفيف إلى المقعد بالسحب أو اللمس.|Zieh das Gemüse auf die Bank oder tippe es an.|Drag the light bag to the bench or tap it.');
+     show('help','أحمل ما أستطيع|Ich trage, was ich kann|I carry what I can',(window.HUDHUDPlayer.address("انقل الكيس الخفيف إلى المقعد بالسحب أو اللمس.","انقلي الكيس الخفيف إلى المقعد بالسحب أو اللمس.")+"|Zieh das Gemüse auf die Bank oder tippe es an.|Drag the light bag to the bench or tap it."));
      item('heavy',41,76,23,35);deliver('light',[19,78,18,32],[32,42,16,25],'شكراً على مساعدتك!|Danke für deine Hilfe!|Thank you for helping!')
     }break;
    case 5:{
-    show('../h07/table','نرتّب معاً|Wir packen aus|We unpack together','ضع التفاحة والخيارة في السلة.|Lege Apfel und Gurke in den Korb.|Put the apple and cucumber in the basket.');
+    show('../h07/table','نرتّب معاً|Wir packen aus|We unpack together',(window.HUDHUDPlayer.address("ضع التفاحة والخيارة في السلة.","ضعي التفاحة والخيارة في السلة.")+"|Lege Apfel und Gurke in den Korb.|Put the apple and cucumber in the basket."));
     const basket=bin(50,45,43);
     let amount=0;
     ['apple','cucumber'].forEach((k,i)=>pack(k,i?70:30,81,i?18:15,basket,i?56:43,i?46:47,()=>{
@@ -182,11 +182,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      const b=tag(btn(tray,'meter',n<0?'−':'+',()=>{
       level=Math.min(4,level+n);levels();sound('tap');
       if(level===1)ready('الآن تستطيع أمي أن ترتاح.|Jetzt kann Mama sich ausruhen.|Now Mum can rest.');
-      else hint.textContent=t('اخفض الصوت حتى يبقى خط واحد.|Stell leiser, bis nur ein Balken bleibt.|Turn it down until one bar remains.')
+      else hint.textContent=t((window.HUDHUDPlayer.address("اخفض الصوت حتى يبقى خط واحد.","اخفضي الصوت حتى يبقى خط واحد.")+"|Stell leiser, bis nur ein Balken bleibt.|Turn it down until one bar remains."))
      }),n<0?'down':'up',t(n<0?'أخفض الصوت|Leiser|Quieter':'أرفع الصوت|Lauter|Louder'))
     }break}
    case 7:{
-    show('rest','أجمع ألعابي بهدوء|Leise aufräumen|I tidy up quietly','أعِد اللعبتين إلى السلّة بالسحب أو اللمس.|Zieh beide Spielsachen in den Korb oder tippe sie an.|Drag both toys into the basket or tap them.');
+    show('rest','أجمع ألعابي بهدوء|Leise aufräumen|I tidy up quietly',(window.HUDHUDPlayer.address("أعِد اللعبتين إلى السلّة بالسحب أو اللمس.","أعيدي اللعبتين إلى السلّة بالسحب أو اللمس.")+"|Zieh beide Spielsachen in den Korb oder tippe sie an.|Drag both toys into the basket or tap them."));
     const basket=item(null,9,71,19,24);
     const rim=el(scene,'div','wovenFront');
     let n=0;
@@ -194,10 +194,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      if(++n===2){basket.remove();ready('أصبح المكان مرتّباً.|Alles ist aufgeräumt.|All tidy now.')}
     }));break}
    case 8:
-    show('rest','أقرّب الغطاء|Eine Decke für Mama|A blanket for Mum','أمي تريد غطاءً. ضعه بجانبها.|Mama möchte eine Decke. Leg sie neben sie.|Mum would like a blanket. Put it beside her.');
+    show('rest','أقرّب الغطاء|Eine Decke für Mama|A blanket for Mum',(window.HUDHUDPlayer.address("أمي تريد غطاءً. ضعه بجانبها.","أمي تريد غطاءً. ضعيه بجانبها.")+"|Mama möchte eine Decke. Leg sie neben sie.|Mum would like a blanket. Put it beside her."));
     deliver('blanket',[38,85,27,26],[56,47,24,18],'صار الغطاء في متناول يدها.|Jetzt kann sie die Decke erreichen.|Now she can reach it.');break;
    case 9:
-    show('rest','أمشي بهدوء|Auf leisen Sohlen|Quiet steps','المس الدائرتين لأمشي دون إزعاج.|Tippe auf beide Kreise für leise Schritte.|Tap both circles to take quiet steps.');
+    show('rest','أمشي بهدوء|Auf leisen Sohlen|Quiet steps',(window.HUDHUDPlayer.address("المس الدائرتين لأمشي دون إزعاج.","المسي الدائرتين لأمشي دون إزعاج.")+"|Tippe auf beide Kreise für leise Schritte.|Tap both circles to take quiet steps."));
     item('blanket',56,47,24,18);walk([66,99,36],[[49,89,32],[29,71,26]]);break;
    case 10:
     show('night','حان وقت النوم|Zeit fürs Bett|Bedtime','قال أبي «نكمل اللعب غداً». كيف أشعر؟|Papa sagt: „Morgen spielen wir weiter.“ Wie fühle ich mich?|Dad says, “We’ll play again tomorrow.” How do I feel?');
@@ -214,7 +214,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('shout','لن أُرتّب شيئاً!|Ich räume gar nichts auf!|I won’t put anything away!',()=>{hint.textContent=t('يمكنني أن أنزعج وأتكلم بلطف. أجرّب مرة أخرى.|Ich darf enttäuscht sein und freundlich bleiben.|I can be upset and still speak kindly. I’ll try again.')});
     choice('sleep','حسناً يا أبي، سأضع القطار مكانه.|Gut, Papa. Ich stelle den Zug weg.|Okay, Dad. I’ll put the train away.',()=>{plan=false;next()});break;
    case 12:
-    show('night',plan?'قال أبي «نعم، بعد المدرسة».|Papa sagt: „Ja, nach der Schule.“|Dad says, “Yes, after school.”':'أستعدّ للنوم|Ich mache mich bettfertig|I get ready for bed','ضع القطار في السلّة للغد.|Lege den Zug für morgen in den Korb.|Put the train in the basket for tomorrow.');
+    show('night',plan?'قال أبي «نعم، بعد المدرسة».|Papa sagt: „Ja, nach der Schule.“|Dad says, “Yes, after school.”':'أستعدّ للنوم|Ich mache mich bettfertig|I get ready for bed',(window.HUDHUDPlayer.address("ضع القطار في السلّة للغد.","ضعي القطار في السلّة للغد.")+"|Lege den Zug für morgen in den Korb.|Put the train in the basket for tomorrow."));
     pack('train',49,81,11,bin(18,73,28),18,75,()=>ready('سأجده هنا غداً.|Hier finde ich ihn morgen.|I’ll find it here tomorrow.'));break;
    case 13:{
     show('night','أدعو لوالديّ|Ich bete für meine Eltern|I pray for my parents','أقرأ وحدي أو مع أهلي.|Ich lese allein oder mit meiner Familie.|I read on my own or with my family.');

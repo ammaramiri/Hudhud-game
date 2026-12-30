@@ -17,10 +17,12 @@
       steps:[['standing','remaining'], ['right','salam'], ['left','left'], ...practice, ['right','salamAgain'], ['left','left']]
     }
   };
-  const words = {
+  let words;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+words={
     ar:{
       title:'سجود السهو', back:'إلى قاعة الصلاة', map:'إلى خريطة الدرس',
-      intro:'إذا حدث نسيان في الصلاة، نسجد سجدتين في بعض الحالات. جرّب المثالين.',
+      intro:(isGirl?"إذا حدث نسيان في الصلاة، نسجد سجدتين في بعض الحالات. جرّبي المثالين.":"إذا حدث نسيان في الصلاة، نسجد سجدتين في بعض الحالات. جرّب المثالين."),
       before:'قبل السلام', after:'بعد السلام', next:'أتدرّب', check:'أراجع ما تعلّمت', finish:'أنهي الدرس', source:'المصدر',
       first:'أسجد السجدة الأولى', second:'أسجد السجدة الثانية',
       sit:'أرفع رأسي وأجلس', rise:'أرفع رأسي', salam:'أسلّم إلى اليمين',
@@ -31,7 +33,7 @@
         after:'سلّم المصلّي بعد ركعتين في صلاة من أربع ركعات. نبّهوه فوراً، فصلّى الركعتين الباقيتين وسلّم، ثم سجد سجدتين وسلّم مرة أخرى.'
       },
       question:'هل سجود السهو صلاة وحدها؟', yes:'نعم، صلاة جديدة', no:'لا، سجدتان تتعلّقان بالصلاة',
-      retry:'فكّر في المثالين. السجدتان تتعلّقان بالصلاة التي حصل فيها النسيان.',
+      retry:(isGirl?"فكّري في المثالين. السجدتان تتعلّقان بالصلاة التي حصل فيها النسيان.":"فكّر في المثالين. السجدتان تتعلّقان بالصلاة التي حصل فيها النسيان."),
       good:'أحسنت. قد تكون السجدتان قبل السلام أو بعده بحسب ما حصل.'
     },
     en:{
@@ -67,6 +69,8 @@
       good:'Gut gemacht. Je nach Situation folgen die Niederwerfungen vor oder nach dem Salām.'
     }
   };
+});
+
 
   function element(tag, value='', cls='') {
     return Object.assign(document.createElement(tag), {textContent:value,className:cls});

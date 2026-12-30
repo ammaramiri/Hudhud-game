@@ -4,18 +4,20 @@ const base=new URL('../assets/l09/',document.currentScript.src).href;
 const art=k=>base+k+'.webp';
 const title='الإيمان بالقدر خيره وشرّه|Allahs Bestimmung|Belief in Allah’s decree';
 const labels={paper:'ورق وعصوان وخيط|Papier, Stäbe und Schnur|Paper, sticks and string',frame:'هيكل الطائرة|Drachengerüst|Kite frame',ready:'طائرتي قرب النافذة|Drachen am Fenster|Kite by the window',rain:'مطر خلف النافذة|Regen am Fenster|Rain outside',boat:'قارب ورقي|Papierboot|Paper boat',drawing:'رسم الطائرة|Drachenbild|Kite drawing',knot:'خيط متشابك|Verwickelte Schnur|Tangled string',sky:'طائرتي تحلّق|Mein Drachen fliegt|My kite in flight'};
-const lessons=[
+let lessons;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+lessons=[
  ['paper','طائرتي الأولى|Mein erster Drachen|My first kite',
- 'أريد أن أطير بطائرتي اليوم. أستعين بالله وأبدأ بيديّ. المس العصوين لتثبيتهما على الورق.|Heute möchte ich meinen Drachen steigen lassen. Ich bitte Allah um Hilfe und lege los. Tippe auf die beiden Stäbe.|I want to fly my kite today. I ask Allah for help and get to work. Tap the two sticks to attach them.',
+ ((isGirl?"أريد أن أطير بطائرتي اليوم. أستعين بالله وأبدأ بيديّ. المسي العصوين لتثبيتهما على الورق.":"أريد أن أطير بطائرتي اليوم. أستعين بالله وأبدأ بيديّ. المس العصوين لتثبيتهما على الورق.")+"|Heute möchte ich meinen Drachen steigen lassen. Ich bitte Allah um Hilfe und lege los. Tippe auf die beiden Stäbe.|I want to fly my kite today. I ask Allah for help and get to work. Tap the two sticks to attach them."),
  'touch','ثبتُّ العصوين. بقي أن أربط الخيط في الوسط وأضيف الذيل.|Die Stäbe halten. Jetzt fehlen noch die Schnur in der Mitte und der Schwanz.|The sticks are in place. Now I need to attach the string in the middle and add the tail.'],
  ['frame','أين أربط الخيط؟|Wo befestige ich die Schnur?|Where does the string go?',
- 'المس نقطة التقاء العصوين لتربط الخيط وتُكمل الطائرة.|Tippe auf die Stelle, an der sich die Stäbe kreuzen. So machst du den Drachen fertig.|Tap where the sticks cross to tie the string and finish the kite.',
+ ((isGirl?"المسي نقطة التقاء العصوين لتربطي الخيط وتُكملي الطائرة.":"المس نقطة التقاء العصوين لتربط الخيط وتُكمل الطائرة.")+"|Tippe auf die Stelle, an der sich die Stäbe kreuzen. So machst du den Drachen fertig.|Tap where the sticks cross to tie the string and finish the kite."),
  'touch','جهزت طائرتي! بذلت جهدي، فهل أضمن أن تطير اليوم؟|Fertig! Ich habe mir Mühe gegeben. Fliegt mein Drachen heute ganz bestimmt?|Ready! I did my best. Does that mean my kite will definitely fly today?'],
  ['ready','ما الذي أستطيع فعله؟|Was kann ich selbst tun?|What can I do?',
- 'اختر الأمرين اللذين تستطيع فعلهما قبل الخروج.|Wähle zwei Dinge, die du vor dem Ausflug selbst tun kannst.|Choose two things you can do before going out.',
+ ((isGirl?"اختاري الأمرين اللذين تستطيعين فعلهما قبل الخروج.":"اختر الأمرين اللذين تستطيع فعلهما قبل الخروج.")+"|Wähle zwei Dinge, die du vor dem Ausflug selbst tun kannst.|Choose two things you can do before going out."),
  'two','أفحص طائرتي وأسأل عن الطقس. أبذل جهدي وأتوكل على الله.|Ich prüfe den Drachen und frage nach dem Wetter. Ich tue mein Bestes und vertraue auf Allah.|I check my kite and ask about the weather. I do my best and trust Allah.'],
  ['ready','قبل أن نخرج|Kurz vor dem Ausflug|Just before we leave',
- 'سمعتُ نقرات على الزجاج. المس النافذة لنرى ما تغيّر.|Es klopft leise an der Scheibe. Tippe auf das Fenster. Was hat sich verändert?|I hear a tapping sound. Tap the window to see what has changed.',
+ ((isGirl?"سمعتُ نقرات على الزجاج. المسي النافذة لنرى ما تغيّر.":"سمعتُ نقرات على الزجاج. المس النافذة لنرى ما تغيّر.")+"|Es klopft leise an der Scheibe. Tippe auf das Fenster. Was hat sich verändert?|I hear a tapping sound. Tap the window to see what has changed."),
  'touch','هطل مطر غزير فتأجّل خروجنا. لم أعرف أن المطر سيهطل، لكنّ الله كان يعلم.|Es regnet stark. Wir verschieben den Ausflug. Ich wusste nichts von dem Regen. Allah wusste es schon.|Heavy rain! We put off our outing. I did not know it would rain, but Allah knew.'],
  ['rain','ما معنى القدر؟|Was bedeutet Allahs Bestimmung?|What is Allah’s decree?',
  'الله يعلم كلّ شيء وكتب ما سيحدث. كلّ شيء يحدث بمشيئته، وهو خالق كلّ شيء. فماذا يشمل القدر؟|Allah weiß alles. Er hat aufgeschrieben, was geschehen wird. Alles geschieht nach seinem Willen. Er hat alles erschaffen. Was umfasst seine Bestimmung?|Allah knows everything and has written what will happen. Everything happens by His will. He created all things. What does His decree include?',
@@ -28,28 +30,30 @@ const lessons=[
  'يمكن أن أحزن وأصبر معاً. أقول «قَدَرُ اللهِ، وما شاءَ فَعَلَ».|Ich kann traurig und geduldig zugleich sein. Allah hat es bestimmt und getan, was er wollte.|I can be sad and patient at the same time. Allah decreed it and did what He willed.',
  'الصبر لا يعني أن أخفي حزني.|Geduld heißt nicht, dass ich meine Traurigkeit verstecken muss.|Patience does not mean hiding my sadness.'],
  ['rain','خطّة للمساء|Ein Plan für den Abend|A plan for the evening',
- 'بقي ورق ملوّن على الطاولة. ماذا تحبّ أن تصنع؟|Auf dem Tisch liegt noch buntes Papier. Was möchtest du machen?|There is coloured paper left on the table. What would you like to make?',
+ ((isGirl?"بقي ورق ملوّن على الطاولة. ماذا تحبّين أن تصنعي؟":"بقي ورق ملوّن على الطاولة. ماذا تحبّ أن تصنع؟")+"|Auf dem Tisch liegt noch buntes Papier. Was möchtest du machen?|There is coloured paper left on the table. What would you like to make?"),
  'plan',''],
  ['knot','خيط أخي|Die Schnur meines Bruders|My brother’s string',
  'استعرتُ بكرة أخي ولعبتُ بالخيط حتى تشابك. هل أقول «هذا قدر الله» وأعيدها هكذا؟|Ich habe mit der geliehenen Schnur meines Bruders gespielt. Jetzt ist sie verknotet. Darf ich sie so zurückgeben und sagen, Allah hat es bestimmt?|I played with the string I borrowed from my brother and tangled it. Can I give it back like this and say Allah decreed it?',
  ['نعم، فلا مسؤولية عليّ|Ja, ich bin nicht verantwortlich.|Yes, I am not responsible.','لا، أعتذر وأساعد في فكّ الخيط|Nein. Ich entschuldige mich und helfe beim Entwirren.|No. I apologise and help untangle it.'],1,
  'أنا مسؤول عن اختياري. لا أحتجّ بالقدر لأترك إصلاح خطئي.|Ich bin für meine Entscheidungen verantwortlich. Allahs Bestimmung ist keine Ausrede.|I am responsible for my choices. Allah’s decree is no excuse for leaving my mistake unfixed.',
- 'هل اخترتَ اللعب بالخيط؟ فكّر في حقّ أخيك.|Wer hat mit der Schnur gespielt? Denk an deinen Bruder.|Who chose to play with the string? Think of your brother.'],
+ ((isGirl?"هل اخترتِ اللعب بالخيط؟ فكّري في حقّ أخيك.":"هل اخترتَ اللعب بالخيط؟ فكّر في حقّ أخيك.")+"|Wer hat mit der Schnur gespielt? Denk an deinen Bruder.|Who chose to play with the string? Think of your brother.")],
  ['knot','نُصلحها معاً|Wir schaffen das zusammen|Let’s fix it together',
- 'اعتذرتُ لأخي. رتّب خطواتنا، وابدأ بالبحث عن طرف الخيط.|Ich habe mich entschuldigt. Ordne die Schritte. Suche zuerst das Schnurende.|I apologised. Put our steps in order, starting with finding the end of the string.',
+ ((isGirl?"اعتذرتُ لأخي. رتّبي خطواتنا، وابدئي بالبحث عن طرف الخيط.":"اعتذرتُ لأخي. رتّب خطواتنا، وابدأ بالبحث عن طرف الخيط.")+"|Ich habe mich entschuldigt. Ordne die Schritte. Suche zuerst das Schnurende.|I apologised. Put our steps in order, starting with finding the end of the string."),
  'phrase','فككنا الخيط معاً وأعدتُ البكرة لأخي. شكراً لمساعدتك!|Wir haben die Schnur entwirrt und ich habe die Spule zurückgegeben. Danke für deine Hilfe!|We untangled the string and I returned the spool. Thanks for helping!'],
  ['ready','يوم جديد|Ein neuer Tag|Another day',
- 'اليوم الجوّ مناسب. اخترنا معاً مكاناً مفتوحاً في الحديقة. المس الطائرة لنجرّب من جديد.|Heute passt das Wetter. Gemeinsam haben wir eine freie Wiese gefunden. Tippe auf den Drachen für einen neuen Versuch.|The weather is good today. Together we found an open field. Tap the kite to try again.',
+ ((isGirl?"اليوم الجوّ مناسب. اخترنا معاً مكاناً مفتوحاً في الحديقة. المسي الطائرة لنجرّب من جديد.":"اليوم الجوّ مناسب. اخترنا معاً مكاناً مفتوحاً في الحديقة. المس الطائرة لنجرّب من جديد.")+"|Heute passt das Wetter. Gemeinsam haben wir eine freie Wiese gefunden. Tippe auf den Drachen für einen neuen Versuch.|The weather is good today. Together we found an open field. Tap the kite to try again."),
  'touch','حلّقت طائرتي! أفرح وأقول الحمد لله، وأشكر من ساعدني.|Mein Drachen fliegt! Ich freue mich, sage Alhamdulillah und danke allen, die mir geholfen haben.|My kite is flying! I say Alhamdulillah and thank everyone who helped me.'],
  ['sky','ولو لم تُحلّق؟|Und wenn er nicht fliegt?|What if it had not flown?',
- 'تخيّل أن الريح سكنت وبقيت الطائرة على الأرض. هل ضاع جهدك؟|Stell dir vor, der Wind hätte aufgehört und der Drachen wäre am Boden geblieben. War deine Mühe umsonst?|Imagine the wind stopped and the kite stayed on the ground. Was your effort wasted?',
+ ((isGirl?"تخيّلي أن الريح سكنت وبقيت الطائرة على الأرض. هل ضاع جهدك؟":"تخيّل أن الريح سكنت وبقيت الطائرة على الأرض. هل ضاع جهدك؟")+"|Stell dir vor, der Wind hätte aufgehört und der Drachen wäre am Boden geblieben. War deine Mühe umsonst?|Imagine the wind stopped and the kite stayed on the ground. Was your effort wasted?"),
  ['لا، تعلّمتُ صنعها وأستطيع المحاولة مجدّداً|Nein, ich kann jetzt einen Drachen bauen und es wieder versuchen.|No. I learned to build a kite and can try again.','نعم، فالنجاح مضمون إذا اجتهدتُ|Ja, wenn ich mich anstrenge, muss es klappen.|Yes. Working hard guarantees success.'],0,
  'أبذل ما أستطيع، والنتيجة بيد الله. أشكر عند الفرح وأصبر عند الشدّة.|Ich gebe mein Bestes. Das Ergebnis liegt bei Allah. Ich bin dankbar, wenn es gut läuft, und geduldig, wenn es schwer wird.|I do my best and leave the outcome to Allah. I give thanks in good times and stay patient in hard times.',
  'هل نستطيع أن نأمر الريح أن تهبّ؟|Können wir dem Wind befehlen zu wehen?|Can we make the wind blow?'],
  ['sky','ما الذي سأتذكّره؟|Was merke ich mir?|What will I remember?',
- 'رتّب الجملة بدءاً بالإيمان بالقدر.|Beginne den Satz mit dem Glauben an Allahs Bestimmung.|Build the sentence starting with belief in Allah’s decree.',
+ ((isGirl?"رتّبي الجملة بدءاً بالإيمان بالقدر.":"رتّب الجملة بدءاً بالإيمان بالقدر.")+"|Beginne den Satz mit dem Glauben an Allahs Bestimmung.|Build the sentence starting with belief in Allah’s decree."),
  'phrase','أؤمن بالقدر خيره وشرّه. أستعين بالله وأفعل ما ينفعني.|Ich glaube an Allahs Bestimmung im Guten wie im Schlechten. Ich bitte Allah um Hilfe und tue, was mir nützt.|I believe in Allah’s decree, both good and bad. I ask Allah for help and do what benefits me.']
 ];
+});
+
 let active;
 function open({lang='ar',onClose,onComplete}={}){
  if(active?.open)return;
@@ -67,7 +71,7 @@ function open({lang='ar',onClose,onComplete}={}){
  const picture=el(main,'div','art7'),panel=el(main,'section'),h=el(panel,'h2'),text=el(panel,'p'),actions=el(panel,'div','actions7'),note=el(panel,'div','note7');
  h.tabIndex=-1;note.setAttribute('role','status');
  let plan='',i=0,passed=false;
- const next=btn(panel,t('أكمل|Weiter|Continue'),()=>{
+ const next=btn(panel,t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue")),()=>{
    if(!passed||!d.open)return;
    passed=false;next.disabled=true;
    if(i===lessons.length-1){window.HUDHUDProgress.mark('l09');onComplete?.();d.close();return}
@@ -90,7 +94,7 @@ function open({lang='ar',onClose,onComplete}={}){
    picture.setAttribute('aria-label',t(labels[key]))
   }
   show(k);
-  next.textContent=i===lessons.length-1?t('أُنهي الدرس|Abschließen|Finish'):t('أكمل|Weiter|Continue');
+  next.textContent=i===lessons.length-1?t('أُنهي الدرس|Abschließen|Finish'):t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
   count.textContent=num(i+1)+' / '+num(lessons.length);bar.style.width=100*(i+1)/lessons.length+'%';
   h.textContent=t(name);text.textContent=t(ask);
   if(mode==='touch'){
@@ -121,7 +125,7 @@ function open({lang='ar',onClose,onComplete}={}){
    const line=el(actions,'div','line7');let pos=0;
    for(const j of [2,0,1]){
     const b=btn(actions,parts[j],()=>{
-     if(j!==pos)return feedback(t('اختر الآن|Weiter mit|Next part')+' «'+parts[pos]+'»',true);
+     if(j!==pos)return feedback(t((window.HUDHUDPlayer.address("اختر الآن","اختاري الآن")+"|Weiter mit|Next part"))+' «'+parts[pos]+'»',true);
      b.disabled=true;b.hidden=true;line.textContent=parts.slice(0,++pos).join(i===8?' · ':' ');note.textContent='';
      if(pos===parts.length){if(i===8)show('ready');pass(right)}else fx('place')
     })

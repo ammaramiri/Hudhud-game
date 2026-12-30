@@ -7,12 +7,14 @@ const meanings=[
 'أُقِرُّ بأنّ الله وحده يستحقّ العبادة.|Ich bezeuge, dass nur Allah Anbetung verdient.|I bear witness that only Allah deserves worship.',
 'وأُقِرُّ بأنّ محمداً ﷺ رسولٌ أرسله الله إلينا.|Und ich bezeuge, dass Muhammad ﷺ Allahs Gesandter ist.|And I bear witness that Muhammad ﷺ is the Messenger of Allah.'
 ];
-const scenes=[
+let scenes;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+scenes=[
 [0,'دفتر له شريطان|Ein Buch mit zwei Bändern|Two ribbons, one book',
-'في جناح الإسلام والإيمان وجدتُ دفتراً له شريطان. المس الغلاف لتفتحه.|Im Regal steht ein Buch mit zwei Bändern. Tippe auf den Einband.|I found a book with two ribbons. Tap the cover to open it.',
+((isGirl?"في جناح الإسلام والإيمان وجدتُ دفتراً له شريطان. المسي الغلاف لتفتحيه.":"في جناح الإسلام والإيمان وجدتُ دفتراً له شريطان. المس الغلاف لتفتحه.")+"|Im Regal steht ein Buch mit zwei Bändern. Tippe auf den Einband.|I found a book with two ribbons. Tap the cover to open it."),
 'يقودني كلّ شريط إلى شهادة. والشهادتان معاً أوّل أركان الإسلام.|Jedes Band führt zu einem Teil des Glaubensbekenntnisses. Zusammen bilden sie die erste Säule des Islam.|Each ribbon leads to one testimony. Together they form the first pillar of Islam.','open'],
 [1,'أقرأ الشهادتين|Ich lese beide Teile|I read both testimonies',
-'المس كلّ سطر واقرأه بهدوء لتكتشف معناه.|Tippe auf beide Zeilen und entdecke ihre Bedeutung.|Tap each line and read what it means.',
+((isGirl?"المسي كلّ سطر واقرئيه بهدوء لتكتشفي معناه.":"المس كلّ سطر واقرأه بهدوء لتكتشف معناه.")+"|Tippe auf beide Zeilen und entdecke ihre Bedeutung.|Tap each line and read what it means."),
 'تبدأ كلّ شهادة بكلمة «أشهد». ماذا تعني؟|Beide Teile enthalten „Ich bezeuge“. Was heißt das?|Both parts say “I bear witness”. What does that mean?','read'],
 [2,'ماذا تعني «أشهد»؟|Was heißt „Ich bezeuge“?|What does “I bear witness” mean?',
 'يسألني سامي «عندما تقول أشهد، ماذا تفعل؟»|Sami fragt „Was tust du, wenn du sagst, dass du etwas bezeugst?“|Sami asks, “What do you do when you say you bear witness?”',
@@ -23,7 +25,7 @@ const scenes=[
 'الشمس تضيء لنا. من خلقها؟|Die Sonne schenkt uns Licht. Wer hat sie erschaffen?|The sun gives us light. Who created it?',
 'الله خلق الشمس وخلقنا. نعبده وحده، ولا نعبد شيئاً من خلقه.|Allah hat die Sonne und uns erschaffen. Wir beten nur Ihn an, nichts von dem, was Er erschaffen hat.|Allah created the sun and us. We worship Him alone, never anything He created.',0,
 ['الله خلقها.|Allah hat sie erschaffen.|Allah created it.','صنعتْ نفسها.|Sie hat sich selbst gemacht.|It made itself.'],
-'فكّر في خالق السماوات والأرض.|Denk an den Schöpfer von Himmel und Erde.|Think of the Creator of the heavens and earth.'],
+((isGirl?"فكّري في خالق السماوات والأرض.":"فكّر في خالق السماوات والأرض.")+"|Denk an den Schöpfer von Himmel und Erde.|Think of the Creator of the heavens and earth.")],
 [3,'مَن أعبد؟|Wen bete ich an?|Whom do I worship?',
 'أيّ عبارة تشرح «لا إله إلا الله»؟|Was bedeutet „Lā ilāha illā Allāh“?|What does “La ilaha illa Allah” mean?',
 '«لا إله إلا الله» تعني أنّ الله وحده يستحقّ عبادتي. له أصلّي وله أسجد.|Niemand verdient Anbetung außer Allah. Darum bete ich allein Ihn an.|No one deserves worship except Allah. So I worship Him alone.',1,
@@ -35,7 +37,7 @@ const scenes=[
 ['يا ربّ، يسّر لي يومي.|Mein Herr, mach mir den Tag leicht.|My Lord, make my day easy.','أبي، هل ترافقني إلى المدرسة؟|Papa, begleitest du mich zur Schule?|Dad, will you walk me to school?'],
 'هذه مساعدة أطلبها من أبي. أين الدعاء؟|Das ist eine Bitte an Papa. Wo ist das Bittgebet?|That asks Dad for help. Which words are a dua?'],
 [6,'الشريط الثاني|Das zweite Band|The second ribbon',
-'وجدتُ كتاباً عن سيرة النبيّ ﷺ. المس الكتاب البارز من الرفّ.|Tippe auf das vorstehende Buch über das Leben des Propheten ﷺ.|Tap the book sticking out from the shelf. It tells the life of the Prophet ﷺ.',
+((isGirl?"وجدتُ كتاباً عن سيرة النبيّ ﷺ. المسي الكتاب البارز من الرفّ.":"وجدتُ كتاباً عن سيرة النبيّ ﷺ. المس الكتاب البارز من الرفّ.")+"|Tippe auf das vorstehende Buch über das Leben des Propheten ﷺ.|Tap the book sticking out from the shelf. It tells the life of the Prophet ﷺ."),
 'أرسل الله محمداً ﷺ ليبلّغنا رسالته ويعلّمنا كيف نعبد الله.|Allah sandte Muhammad ﷺ mit Seiner Botschaft. Er lehrte uns, wie wir Allah anbeten.|Allah sent Muhammad ﷺ to deliver His message and teach us how to worship Him.','volume'],
 [7,'ماذا يعني رسول الله؟|Was bedeutet Gesandter Allahs?|What does Messenger of Allah mean?',
 'أيّ جملة تبيّن معنى الشهادة الثانية؟|Was sagt der zweite Teil aus?|What does the second testimony tell us?',
@@ -43,7 +45,7 @@ const scenes=[
 ['أرسل الله محمداً ﷺ إلينا.|Allah hat Muhammad ﷺ zu uns gesandt.|Allah sent Muhammad ﷺ to us.','تعني فقط أنّني أعرف اسمه.|Es heißt nur, dass ich seinen Namen kenne.|It only means I know his name.'],
 'مَن أرسله ليعلّمنا ديننا؟|Wer sandte ihn zu uns?|Who sent him to us?'],
 [1,'كيف أتّبع النبيّ ﷺ؟|Wie folge ich dem Propheten ﷺ?|How do I follow the Prophet ﷺ?',
-'افتح البطاقات الثلاث. تحت كلّ بطاقة مثال.|Öffne alle drei Karten. Jede zeigt ein Beispiel.|Open all three cards to discover an example under each.',
+((isGirl?"افتحي البطاقات الثلاث. تحت كلّ بطاقة مثال.":"افتح البطاقات الثلاث. تحت كلّ بطاقة مثال.")+"|Öffne alle drei Karten. Jede zeigt ein Beispiel.|Open all three cards to discover an example under each."),
 'أصدّقه فيما أخبر، وأطيعه فيما أمر، وأجتنب ما نهى عنه.|Ich glaube seinen Worten, tue, was er geboten hat, und meide, was er verboten hat.|I believe what he told us, obey his instructions and avoid what he forbade.','cards'],
 [8,'على المائدة|Am Tisch|At the table',
 'دعاني أبي إلى التمر. كيف أبدأ كما علّمنا النبيّ ﷺ؟|Papa bietet mir Datteln an. Wie beginne ich nach dem Vorbild des Propheten ﷺ?|Dad offers me dates. How do I begin as the Prophet ﷺ taught us?',
@@ -51,10 +53,10 @@ const scenes=[
 ['أنتظر حتى أنتهي لأقول بسم الله.|Erst nach dem Essen sage ich Bismillāh.|I wait until I finish to say Bismillah.','أقول بسم الله قبل أن آكل.|Ich sage vor dem Essen Bismillāh.|I say Bismillah before eating.'],
 'ماذا أقول قبل اللقمة الأولى؟|Was sage ich vor dem ersten Bissen?|What do I say before the first bite?'],
 [9,'بأيّ يد؟|Mit welcher Hand?|Which hand?',
-'اليدان كما أراهما أمامي. المس اليد اليمنى.|Du siehst deine Hände von oben. Tippe auf die rechte Hand.|These are your hands seen from above. Tap the right hand.',
+((isGirl?"اليدان كما أراهما أمامي. المسي اليد اليمنى.":"اليدان كما أراهما أمامي. المس اليد اليمنى.")+"|Du siehst deine Hände von oben. Tippe auf die rechte Hand.|These are your hands seen from above. Tap the right hand."),
 'أقول بسم الله، وآكل بيميني.|Ich sage Bismillāh und esse mit der rechten Hand.|I say Bismillah and eat with my right hand.','hand'],
 [10,'آكل ممّا يليني|Was liegt vor mir?|What is closest to me?',
-'أتشارك الطبق مع أسرتي. المس التمرة الأقرب إليّ.|Wir teilen den Teller. Tippe auf die Dattel, die dir am nächsten liegt.|We share the plate. Tap the date nearest to you.',
+((isGirl?"أتشارك الطبق مع أسرتي. المسي التمرة الأقرب إليّ.":"أتشارك الطبق مع أسرتي. المس التمرة الأقرب إليّ.")+"|Wir teilen den Teller. Tippe auf die Dattel, die dir am nächsten liegt.|We share the plate. Tap the date nearest to you."),
 'أخذتُ ممّا يليني، ولم أمدّ يدي أمام غيري. هذا من هدي النبيّ ﷺ.|Ich nehme, was vor mir liegt, ohne vor andere zu greifen. So lehrte uns der Prophet ﷺ.|I take what is near me without reaching across others. This is what the Prophet ﷺ taught us.','date'],
 [12,'تمزّقت صفحة!|Eine Seite ist eingerissen!|A torn page!',
 'تمزّقت صفحة من كتاب المكتبة وأنا أقلّبها. ماذا أفعل؟|Beim Umblättern ist eine Seite eingerissen. Was tue ich?|I tore a page while turning it. What do I do?',
@@ -68,8 +70,10 @@ const scenes=[
 'سألني سامي «كيف أعمل بالشهادتين في صلاتي؟»|Sami fragt „Wie lebe ich beide Teile im Gebet?“|Sami asks, “How do I live by both testimonies in my prayer?”',
 'هذه صفحة دفتري. أقرأ الشهادتين وأشرح معناهما بكلماتي.|Ich lese beide Teile und erkläre sie mit eigenen Worten.|I read both testimonies and explain them in my own words.',0,
 ['أصلّي لله وحده كما علّمني رسوله ﷺ.|Ich bete nur zu Allah, wie Sein Gesandter ﷺ es lehrte.|I pray to Allah alone as His Messenger ﷺ taught.','يكفيني أن أحفظ اسميهما.|Es reicht, die Überschriften zu kennen.|Just knowing their titles is enough.'],
-'فكّر فيمن تعبده وممّن تتعلّم الصلاة.|Wen betest du an und wer zeigte uns das Gebet?|Whom do you worship and who taught us to pray?']
+((isGirl?"فكّري فيمن تعبدينه وممّن تتعلّمين الصلاة.":"فكّر فيمن تعبده وممّن تتعلّم الصلاة.")+"|Wen betest du an und wer zeigte uns das Gebet?|Whom do you worship and who taught us to pray?")]
 ];
+});
+
 let active;
 function open({lang='ar',onClose,onComplete}={}){
  if(active?.open)return;
@@ -101,7 +105,7 @@ function open({lang='ar',onClose,onComplete}={}){
   d.dataset.step=i;d.dataset.mode=mode;d.scrollTop=0;passed=false;
   title.textContent=t(name);hint.textContent=t(instruction);note.textContent='';note.className='note';
   frame.replaceChildren();tools.replaceChildren();art(img);next.hidden=true;
-  next.textContent=i===14?t('أنهي المرحلة|Abschließen|Finish'):t('أكمل|Weiter|Continue');
+  next.textContent=i===14?t('أنهي المرحلة|Abschließen|Finish'):t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
   fill.style.width=(100*(i+1)/scenes.length)+'%';
   function reveal(n){
    art(n);
@@ -131,10 +135,10 @@ function open({lang='ar',onClose,onComplete}={}){
   }else if(mode==='open')target(51,50,54,83,name,()=>pass(1));
   else if(mode==='volume')target(60,47,18,57,instruction,()=>pass(7));
   else if(mode==='hand'){
-   target(30,53,32,63,'اليسرى|Links|Left',()=>retry('هذه اليسرى. جرّب اليد الأخرى.|Das ist links. Versuche die andere Hand.|That is the left hand. Try the other one.'));
+   target(30,53,32,63,'اليسرى|Links|Left',()=>retry((window.HUDHUDPlayer.address("هذه اليسرى. جرّب اليد الأخرى.","هذه اليسرى. جرّبي اليد الأخرى.")+"|Das ist links. Versuche die andere Hand.|That is the left hand. Try the other one.")));
    target(70,53,32,63,'اليمنى|Rechts|Right',()=>pass())
   }else if(mode==='date'){
-   for(const x of [30,69])target(x,33,27,34,x===30?'التمرة اليسرى|Linke Dattel|Left date':'التمرة اليمنى|Rechte Dattel|Right date',()=>retry('تخيّل أنّك تجلس أسفل الطبق. أيّ تمرة تليك؟|Du sitzt unten am Teller. Welche Dattel ist näher?|You sit at the bottom of the plate. Which date is closer?'));
+   for(const x of [30,69])target(x,33,27,34,x===30?'التمرة اليسرى|Linke Dattel|Left date':'التمرة اليمنى|Rechte Dattel|Right date',()=>retry((window.HUDHUDPlayer.address("تخيّل أنّك تجلس أسفل الطبق. أيّ تمرة تليك؟","تخيّلي أنّك تجلسين أسفل الطبق. أيّ تمرة تليك؟")+"|Du sitzt unten am Teller. Welche Dattel ist näher?|You sit at the bottom of the plate. Which date is closer?")));
    target(49,73,33,29,'التمرة السفلى|Untere Dattel|Bottom date',()=>pass(11))
   }else if(mode==='read'||mode==='cards'){
    const read=mode==='read',seen=new Set();
@@ -160,7 +164,7 @@ function open({lang='ar',onClose,onComplete}={}){
    let step=0;
    const cue=make(tools,'div','phrase',t(tasks[0][1]));cue.setAttribute('aria-live','polite');
    ['مَن أعبد؟|Wen bete ich an?|Whom do I worship?','مَن أتّبع؟|Wem folge ich?|Whom do I follow?'].forEach((q,j)=>button(tools,'choice',t(q),()=>{
-    if(tasks[step][0]!==j)return retry('هل تتحدّث الجملة عمّن تعبده أم عمّن علّمك؟|Geht es um Anbetung oder um dein Vorbild?|Is this about whom you worship or whose example you follow?');
+    if(tasks[step][0]!==j)return retry((window.HUDHUDPlayer.address("هل تتحدّث الجملة عمّن تعبده أم عمّن علّمك؟","هل تتحدّث الجملة عمّن تعبدينه أم عمّن علّمك؟")+"|Geht es um Anbetung oder um dein Vorbild?|Is this about whom you worship or whose example you follow?"));
     if(++step===tasks.length)return pass();
     sound('page');note.textContent='';note.className='note';cue.textContent=t(tasks[step][1]);reveal([9,3,5][step-1])
    }))

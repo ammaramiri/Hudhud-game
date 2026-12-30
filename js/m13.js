@@ -1,12 +1,14 @@
 (() => {
   'use strict';
   const scenes = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-  const words = {
+  let words;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+words={
     ar: {
-      title:'أوقات الصلاة', back:'إلى قاعة الصلاة', next:'أكمل', finish:'أنهي المرحلة',
+      title:'أوقات الصلاة', back:'إلى قاعة الصلاة', next:(isGirl?"أكملي":"أكمل"), finish:'أنهي المرحلة',
       names:['الفجر','الظهر','العصر','المغرب','العشاء'],
       clues:["ينتشر ضوء الصبح في الأفق قبل شروق الشمس.", "مالت الشمس عن أعلى موضع لها، وبدأ الظل يطول.", "في وقت لاحق من النهار طالت الظلال والشمس لم تغرب.", "غاب قرص الشمس كاملاً، ولا تزال الحمرة في الأفق.", "غابت حمرة الشفق وحلّ الليل."],
-      look:'انظر إلى السماء، ثم اختر الصلاة المناسبة.', order:'رتّب الصلوات من الفجر إلى العشاء', byOrder:'اختر الصلاة التالية.', correct:'اختيار صحيح.', wrong:'حاول مرة أخرى.', end:'أين أعرف الساعة؟', timetable:'أنظر إلى جدول مواقيت الصلاة في مدينتي لأعرف وقت كل صلاة اليوم.', source:'صحيح مسلم ٦١٢'
+      look:(isGirl?"انظري إلى السماء، ثم اختاري الصلاة المناسبة.":"انظر إلى السماء، ثم اختر الصلاة المناسبة."), order:(isGirl?"رتّبي الصلوات من الفجر إلى العشاء":"رتّب الصلوات من الفجر إلى العشاء"), byOrder:(isGirl?"اختاري الصلاة التالية.":"اختر الصلاة التالية."), correct:'اختيار صحيح.', wrong:(isGirl?"حاولي مرة أخرى.":"حاول مرة أخرى."), end:'أين أعرف الساعة؟', timetable:'أنظر إلى جدول مواقيت الصلاة في مدينتي لأعرف وقت كل صلاة اليوم.', source:'صحيح مسلم ٦١٢'
     },
     en: {
       title:'Prayer times', back:'Back to the prayer hall', next:'Continue', finish:'Finish',
@@ -21,6 +23,8 @@
       look:'Schau zum Himmel und wähle das passende Gebet.', order:'Ordne die Gebete von Fadschr bis Ischa', byOrder:'Wähle das nächste Gebet.', correct:'Das ist richtig.', wrong:'Versuch es noch einmal.', end:'Wo finde ich die Uhrzeit?', timetable:'Die heutigen Gebetszeiten finde ich im Gebetskalender meiner Stadt.', source:'Sahih Muslim 612'
     }
   };
+});
+
 
   function element(tag, className = '', label = '') {
     const node = document.createElement(tag);

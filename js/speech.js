@@ -5,7 +5,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  if(active?.open)return;
  if(!['ar','de','en'].includes(lang))lang='ar';
  const t=s=>s.split('|')[['ar','de','en'].indexOf(lang)],num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
- const L={title:t('أحفظ لساني|Ich achte auf meine Worte|I watch my words'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t('أكمل|Weiter|Continue')};
+ const L={title:t('أحفظ لساني|Ich achte auf meine Worte|I watch my words'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"))};
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
  const d=active=el(document.body,'dialog');d.id='wordTrip';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
@@ -107,7 +107,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(!drag||e.pointerId!==drag.pointerId)return;drag=null;if(!skip)return;
    const r=z.getBoundingClientRect();
    if(e.type==='pointerup'&&e.clientX>=r.left-14&&e.clientX<=r.right+14&&e.clientY>=r.top-14&&e.clientY<=r.bottom+14)finish();
-   else{place(b,x,y,w,w*1.5);tell('قرّب الغرض من العلامة أو المسه.|Zieh es zum Ziel oder tippe darauf.|Drag it closer or tap it.')}
+   else{place(b,x,y,w,w*1.5);tell((window.HUDHUDPlayer.address("قرّب الغرض من العلامة أو المسه.","قرّبي الغرض من العلامة أو المسيه.")+"|Zieh es zum Ziel oder tippe darauf.|Drag it closer or tap it."))}
   }
  }
  function replace(b,msg,explain,x=52,y=25){
@@ -121,7 +121,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   const live=bubble('…|…|…',50,step===19?19:22,89);let n=0;
   [1,2,0].forEach(i=>{
    const b=action('part'+i,parts[i],()=>{
-    if(n!==i){tell('جرّب بداية أخرى للجملة.|Welcher Teil kommt jetzt?|Which part comes next?');return}
+    if(n!==i){tell((window.HUDHUDPlayer.address("جرّب بداية أخرى للجملة.","جرّبي بداية أخرى للجملة.")+"|Welcher Teil kommt jetzt?|Which part comes next?"));return}
     feedback.textContent='';b.remove();live.textContent=parts.slice(0,++n).map(t).join(' ');
     if(n===3){
      if(step===6){
@@ -139,7 +139,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   bar.style.width=Math.min(100,(step+1)*100/24)+'%';
   switch(step){
    case 0:{
-    show(0,'إلى أين تذهب الكلمة؟|Wohin geht das Wort?|Where do words go?','قالت أختي مريم شيئاً عن سامر الغائب. المس الفقاعة.|Meine Schwester Mariam spricht über Samir. Er ist nicht da. Tippe auf die Blase.|My sister Mariam talks about Samir while he’s away. Tap the bubble.');
+    show(0,'إلى أين تذهب الكلمة؟|Wohin geht das Wort?|Where do words go?',(window.HUDHUDPlayer.address("قالت أختي مريم شيئاً عن سامر الغائب. المس الفقاعة.","قالت أختي مريم شيئاً عن سامر الغائب. المسي الفقاعة.")+"|Meine Schwester Mariam spricht über Samir. Er ist nicht da. Tippe auf die Blase.|My sister Mariam talks about Samir while he’s away. Tap the bubble."));
     const b=bubble('سامر يقرأ ببطء.|Samir liest langsam.|Samir reads slowly.',63,23,65,()=>{b.disabled=true;fly(b,36,23,()=>done('سمعتُها الآن. سامر يكره أن نتكلّم عنه هكذا.|Jetzt weiß ich es. Samir mag es nicht, wenn wir so über ihn reden.|Now I’ve heard it. Samir dislikes us talking about him this way.'))},'hear','right');break}
    case 1:{
     show(0,'هل أنقلها؟|Weitersagen?|Pass it on?','الكلام صحيح، لكن سامر يكره ذكره. ماذا أفعل؟|Es stimmt, aber es verletzt Samir. Was tue ich?|It’s true, but it hurts Samir. What do I do?');
@@ -156,10 +156,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     action('repair',line,()=>replace(b,line,'أحفظ كرامة سامر.|Ich respektiere Samir.|I show respect for Samir.'));
     retry('true','أكرّرها لأنها صحيحة.|Es stimmt, also wiederhole ich es.|It’s true, so I repeat it.','صدق الكلام لا يمنع أن يكون غِيبة.|Auch Wahres kann verletzen.|Even true words can hurt.');break}
    case 3:
-    show(1,'كلمة طيّبة|Ein gutes Wort|A kind word','جاء سامر. اسحب الكتاب إلى العلامة أو المسه.|Samir ist da. Zieh das Buch zum Ziel oder tippe darauf.|Samir is here. Drag the book to the mark or tap it.');
+    show(1,'كلمة طيّبة|Ein gutes Wort|A kind word',(window.HUDHUDPlayer.address("جاء سامر. اسحب الكتاب إلى العلامة أو المسه.","جاء سامر. اسحبي الكتاب إلى العلامة أو المسيه.")+"|Samir ist da. Zieh das Buch zum Ziel oder tippe darauf.|Samir is here. Drag the book to the mark or tap it."));
     bubble('هل نقرأ معاً يا سامر؟|Lesen wir zusammen, Samir?|Shall we read together, Samir?');desk(0);scene.classList.add('reading71');send(0,26,60,21,72,60,'فرح سامر بالدعوة. الكلمة الطيّبة صدقة.|Samir freut sich. Ein gutes Wort ist eine gute Spende.|Samir likes the invitation. A kind word is charity.');break;
    case 4:{
-    show(2,'ماذا قال عمر؟|Was sagte Omar?|What did Omar say?','المس كلام عمر لتعرف بقيّة الجملة.|Tippe auf Omars Worte für den ganzen Satz.|Tap Omar’s words to hear the rest.');
+    show(2,'ماذا قال عمر؟|Was sagte Omar?|What did Omar say?',(window.HUDHUDPlayer.address("المس كلام عمر لتعرف بقيّة الجملة.","المسي كلام عمر لتعرفي بقيّة الجملة.")+"|Tippe auf Omars Worte für den ganzen Satz.|Tap Omar’s words to hear the rest."));
     const b=bubble('لا أريد اللعب مع ليث…|Ich will nicht mit Laith spielen …|I don’t want to play with Laith…',50,26,84,()=>{b.disabled=true;b.textContent=t('…الآن، لأنني متعب. سألعب معه غداً.|… jetzt, weil ich müde bin. Morgen spiele ich mit ihm.|…right now because I’m tired. I’ll play with him tomorrow.');done('لو نقلتُ نصف الجملة لتغيّر المعنى.|Der halbe Satz klingt ganz anders.|Half the sentence changes the meaning.')},'more');break}
    case 5:{
     show(0,'أمنع النميمة|Keinen Streit säen|Don’t stir up trouble','قال صديق «لننقل الكلام إلى ليث كي يتخاصما».|„Sag es Laith, damit sie streiten!“|“Tell Laith so they’ll fall out!”');
@@ -169,7 +169,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      retry('spread','أوصلها إلى ليث.|Ich sage es Laith.|Tell Laith.','سيظنّ ليث أن عمر يرفضه. أعرف أنه متعب.|Laith könnte sich abgelehnt fühlen. Omar ist müde.|Laith might feel rejected. Omar is tired.')
     });break}
    case 6:
-    show(2,'أجمع بينهما|Wieder zusammen|Bring friends together','رتّب الكلمات لتقترح حلاً.|Ordne die Wörter für einen Vorschlag.|Put the words in order to suggest a plan.');
+    show(2,'أجمع بينهما|Wieder zusammen|Bring friends together',(window.HUDHUDPlayer.address("رتّب الكلمات لتقترح حلاً.","رتّبي الكلمات لتقترحي حلاً.")+"|Ordne die Wörter für einen Vorschlag.|Put the words in order to suggest a plan."));
     phrase(['ما رأيكما|Wollen wir|Shall we','أن نلعب|morgen|play together','معاً غداً؟|zusammen spielen?|tomorrow?'],'اقترحتُ موعداً دون نقل الكلام.|Ich habe ein Spiel vorgeschlagen, ohne zu tratschen.|I suggested a game without passing on gossip.');break;
    case 7:{
     show(3,'أين قلمي؟|Wo ist mein Stift?|Where’s my pencil?','قلتُ لأصدقائي إنّ ليلى أخذت قلمي. لم أرها تأخذه. فتّش المقلمة.|Ich sagte, Laila hätte meinen Stift genommen. Ich sah es nicht. Schau ins Mäppchen.|I told friends Laila took my pencil. I didn’t see her take it. Check my case.');
@@ -180,7 +180,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     retry('quiet','أكتفي بإرجاع القلم.|Ich lege nur den Stift zurück.|I just put the pencil away.','ما زال أصدقائي يظنون أنها أخذته.|Meine Freunde glauben es noch.|My friends still believe the accusation.');
     action('correct','أصحّح كلامي أمام من سمعه.|Ich berichtige es vor allen, die es gehört haben.|I correct it with everyone who heard me.',next);break}
    case 9:{
-    show(0,'أصحّح كلامي|Ich stelle es richtig|I put it right','المس الفقاعتين ليصل التصحيح إلى الصديقين.|Tippe auf beide Blasen, damit beide die Wahrheit erfahren.|Tap both bubbles so both friends hear the truth.');
+    show(0,'أصحّح كلامي|Ich stelle es richtig|I put it right',(window.HUDHUDPlayer.address("المس الفقاعتين ليصل التصحيح إلى الصديقين.","المسي الفقاعتين ليصل التصحيح إلى الصديقين.")+"|Tippe auf beide Blasen, damit beide die Wahrheit erfahren.|Tap both bubbles so both friends hear the truth."));
     let n=0;[24,76].forEach((x,i)=>{const b=bubble('أخبره|Erklären|Explain',x,22,43,()=>{b.disabled=true;b.textContent=t('ليلى لم تأخذه.|Laila war es nicht.|Laila didn’t take it.');sound('place');if(++n===2)done('وأقول لليلى «أعتذر، اتهمتُك دون دليل».|„Laila, es tut mir leid. Ich hatte keinen Beweis.“|“Laila, I’m sorry I blamed you without proof.”')},'friend'+i,i?'right':'')});break}
    case 10:
     show(3,'هل أقول الحقيقة؟|Sage ich die Wahrheit?|Do I tell the truth?','استعرتُ قلماً بإذن أختي ونسيتُ إرجاعه. سألتني عنه.|Ich durfte ihren Stift leihen und habe ihn noch. Meine Schwester fragt danach.|I borrowed my sister’s pencil with permission. I forgot to return it. She asks for it.');icon(1,35,54,22);
@@ -199,10 +199,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      action('cheer','كِدْتَ تسجّل يا زيد! جرّب مرّة أخرى.|Fast ein Tor, Zaid! Versuch’s noch mal!|So close, Zaid! Try again!',()=>{bubble('شكراً لتشجيعك!|Danke fürs Anfeuern!|Thanks for cheering me on!');done('السخرية أن أجعل غيري موضع ضحك. اخترتُ التشجيع.|Statt ihn auszulachen, habe ich ihn ermutigt.|Mocking makes someone the joke. I encouraged him instead.')})
     });break}
    case 13:{
-    show(4,'اسمي زيد|Ich heiße Zaid|My name is Zaid','قال «لا أحب لقب البطيء». المس اللقب لتغييره.|„Ich mag den Namen Schnecke nicht.“ Tippe auf den Spitznamen.|“I don’t like being called Slowpoke.” Tap the nickname.');
+    show(4,'اسمي زيد|Ich heiße Zaid|My name is Zaid',(window.HUDHUDPlayer.address("قال «لا أحب لقب البطيء». المس اللقب لتغييره.","قال «لا أحب لقب البطيء». المسي اللقب لتغييره.")+"|„Ich mag den Namen Schnecke nicht.“ Tippe auf den Spitznamen.|“I don’t like being called Slowpoke.” Tap the nickname."));
     const b=bubble('يا بطيء!|Schnecke!|Slowpoke!',46,23,60,()=>replace(b,'يا زيد!|Zaid!|Zaid!','التنابز بالألقاب أن ننادي بعضنا بما نكره. أستخدم اسمه.|Ein verletzender Spitzname tut weh. Ich nehme seinen Namen.|Hurtful nicknames upset people. I use his name.'),'rename','warm');break}
    case 14:
-    show(4,'أدعوه للعب|Ich lade ihn ein|I invite him','مرّر الكرة إلى زيد في اليمين بالسحب أو اللمس.|Spiel Zaid rechts den Ball zu. Ziehen oder tippen.|Pass to Zaid on the right. Drag or tap.');bubble('دورك يا زيد!|Du bist dran, Zaid!|Your turn, Zaid!');
+    show(4,'أدعوه للعب|Ich lade ihn ein|I invite him',(window.HUDHUDPlayer.address("مرّر الكرة إلى زيد في اليمين بالسحب أو اللمس.","مرّري الكرة إلى زيد في اليمين بالسحب أو اللمس.")+"|Spiel Zaid rechts den Ball zu. Ziehen oder tippen.|Pass to Zaid on the right. Drag or tap."));bubble('دورك يا زيد!|Du bist dran, Zaid!|Your turn, Zaid!');
     send(2,41,76,16,65,73,'استعملتُ اسمه وأشركته في اللعب.|Ich habe ihn beim Namen genannt und mitspielen lassen.|I used his name and included him.');break;
    case 15:{
     show(5,'مفاجأة لجدّتي|Für Oma|A surprise for Grandma','سنعطي جدّتي هدية مساءً. طلبت أختي ألّا أخبرها الآن.|Oma bekommt heute Abend ein Geschenk. Es soll eine Überraschung sein.|We have a gift for Grandma tonight. My sister wants it to be a surprise.');
@@ -210,7 +210,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     action('keep','أحفظ المفاجأة إلى المساء.|Ich warte bis heute Abend.|I keep the surprise until tonight.',next);
     retry('reveal','أخبر جدّتي الآن بكل شيء.|Ich verrate Oma jetzt alles.|I tell Grandma now.','هدية تفرحها وموعدها قريب. يمكن أن ننتظر.|Es ist eine schöne Überraschung. Wir können warten.|It’s a happy surprise. We can wait.');break}
    case 16:
-    show(5,'حان وقت الهدية|Zeit für das Geschenk|Gift time','جاء المساء. ضع البطاقة بجانب الهدية.|Es ist Abend. Leg die Karte zum Geschenk.|It’s evening. Put the card beside the gift.');
+    show(5,'حان وقت الهدية|Zeit für das Geschenk|Gift time',(window.HUDHUDPlayer.address("جاء المساء. ضع البطاقة بجانب الهدية.","جاء المساء. ضعي البطاقة بجانب الهدية.")+"|Es ist Abend. Leg die Karte zum Geschenk.|It’s evening. Put the card beside the gift."));
     send(3,26,69,24,64,68,'أحفظ خصوصية غيري. وإذا أقلقني سرّ، أطلب المساعدة.|Ich achte die Privatsphäre. Beunruhigt mich ein Geheimnis, hole ich Hilfe.|I respect privacy. If a secret worries me, I ask for help.');break;
    case 17:
     show(2,'هذا يؤذيني|Das tut mir weh|Someone hurts me','يدفعني طفل كل يوم ويقول «لا تخبر أحداً». ماذا أفعل؟|Ein Kind schubst mich täglich und sagt: „Sag es niemandem.“ Was tue ich?|A child pushes me every day and says, “Don’t tell anyone.” What can I do?');
@@ -223,7 +223,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     action('teacher','أخبر معلّمتي.|Ich erzähle es meiner Lehrerin.|I tell my teacher.',()=>{adult=1;next()});
     action('trusted','أخبر شخصاً كبيراً آخر أثق به.|Ich sage es einer anderen erwachsenen Vertrauensperson.|I tell another adult I trust.',()=>{adult=2;next()});break;
    case 19:
-    show([6,7,0][adult],'أطلب المساعدة|Ich bitte um Hilfe|I ask for help','رتّب الجملة. يمكنك طلب المساعدة بكلماتك.|Ordne das Beispiel. Du darfst auch eigene Worte nehmen.|Put the example in order. You can use your own words.');
+    show([6,7,0][adult],'أطلب المساعدة|Ich bitte um Hilfe|I ask for help',(window.HUDHUDPlayer.address("رتّب الجملة. يمكنك طلب المساعدة بكلماتك.","رتّبي الجملة. يمكنك طلب المساعدة بكلماتك.")+"|Ordne das Beispiel. Du darfst auch eigene Worte nehmen.|Put the example in order. You can use your own words."));
     phrase(['أحتاج إلى مساعدة.|Ich brauche Hilfe.|I need help.','طفل يدفعني|Ein Kind schubst mich|A child pushes me','كل يوم.|jeden Tag.|every day.'],'أستطيع أيضاً أن أكتب أو أرسم ما حدث.|Ich kann es auch aufschreiben oder malen.|I can also write or draw what happened.');break;
    case 20:
     show(adult===1?6:7,'وإذا لم أجد المساعدة؟|Und wenn niemand hilft?|What if I still need help?','لم يساعدني أول شخص أخبرتُه. ما زال الأذى يحدث.|Die erste Person hat nicht geholfen. Es passiert noch immer.|The first person didn’t help. It’s still happening.');
@@ -247,14 +247,14 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     action('private','لا أنشر الكلام.|Ich erzähle es nicht weiter.|I don’t spread it.',()=>pick(0));
     action('help','أخبر شخصاً كبيراً أثق به.|Ich hole Hilfe bei einer Vertrauensperson.|I tell an adult I trust.',()=>pick(1));break}
    case 22:{
-    show(0,'أُنصت أولاً|Erst zuhören|Listen first','بدأت أختي الصغيرة مريم تتكلّم. المس الفقاعة لتسمعها إلى النهاية.|Meine kleine Schwester Mariam erzählt etwas. Tippe auf die Blase und lass sie ausreden.|My little sister Mariam is speaking. Tap the bubble and let her finish.');
+    show(0,'أُنصت أولاً|Erst zuhören|Listen first',(window.HUDHUDPlayer.address("بدأت أختي الصغيرة مريم تتكلّم. المس الفقاعة لتسمعها إلى النهاية.","بدأت أختي الصغيرة مريم تتكلّم. المسي الفقاعة لتسمعيها إلى النهاية.")+"|Meine kleine Schwester Mariam erzählt etwas. Tippe auf die Blase und lass sie ausreden.|My little sister Mariam is speaking. Tap the bubble and let her finish."));
     const b=bubble('اليوم…|Heute …|Today…',62,23,68,()=>{
      b.disabled=true;b.textContent=t('قرأتُ اليوم صفحة كاملة بمفردي!|Heute habe ich eine ganze Seite allein gelesen!|Today I read a whole page by myself!');
      action('effort','ما شاء الله، أعجبني اجتهادك!|Maschallah, du hast dir viel Mühe gegeben!|MashaAllah, you worked so hard!',()=>{kind=0;next()});
      action('read','لنقرأ الصفحة التالية معاً.|Lesen wir die nächste Seite zusammen!|Let’s read the next page together!',()=>{kind=1;next()})
     },'listen','right');break}
    case 23:
-    show(0,'أثر كلمتي|Was meine Worte bewirken|What my words can do',kind?'المس الكتاب لتقرأ مع أختك مريم.|Tippe auf das Buch, um mit deiner Schwester Mariam zu lesen.|Tap the book to read with your sister Mariam.':'المس النجمة الذهبية لتقدّمها لأختك مريم.|Tippe auf den goldenen Stern, um ihn deiner Schwester Mariam zu geben.|Tap the golden star to give it to your sister Mariam.');
+    show(0,'أثر كلمتي|Was meine Worte bewirken|What my words can do',kind?(window.HUDHUDPlayer.address("المس الكتاب لتقرأ مع أختك مريم.","المسي الكتاب لتقرئي مع أختك مريم.")+"|Tippe auf das Buch, um mit deiner Schwester Mariam zu lesen.|Tap the book to read with your sister Mariam."):(window.HUDHUDPlayer.address("المس النجمة الذهبية لتقدّمها لأختك مريم.","المسي النجمة الذهبية لتقدّميها لأختك مريم.")+"|Tippe auf den goldenen Stern, um ihn deiner Schwester Mariam zu geben.|Tap the golden star to give it to your sister Mariam."));
     bubble(kind?'لنقرأ معاً!|Lesen wir zusammen!|Let’s read together!':'ما شاء الله، أعجبني اجتهادك!|Maschallah, du hast fleißig geübt!|MashaAllah, you worked so hard!',50,13,91);
     exchange(false,'الكلمة الطيبة تسعد من حولي، وأهلي أولى بحسن كلامي.|Freundliche Worte machen anderen Freude. Besonders mit meiner Familie spreche ich freundlich.|Kind words make others happy. My family deserves my kindest words.');break;
    case 24:{

@@ -6,19 +6,25 @@ const recipes=[
  ['salad','apple','banana','berry'],
  ['toast','bread','cheese','tomato','cucumber']
 ];
-const labels={
- ar:'المطبخ|أُعِدّ وجبةً لأسرتي|بيض مقليّ مع الخضار|سلطة الفواكه|شطائر الجبن|خبز|جبن|خيار|طماطم|تفاح|موز|فراولة|طبق|كوب ماء|علبة|غطاء|فوطة|سلّة|أكمل|وجبة أخرى|إلى المطبخ',
+let labels;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+labels={
+ ar:("المطبخ|أُعِدّ وجبةً لأسرتي|بيض مقليّ مع الخضار|سلطة الفواكه|شطائر الجبن|خبز|جبن|خيار|طماطم|تفاح|موز|فراولة|طبق|كوب ماء|علبة|غطاء|فوطة|سلّة|"+(isGirl?"أكملي":"أكمل")+"|وجبة أخرى|إلى المطبخ"),
  de:'Küche|Essen für meine Familie|Spiegelei mit Gemüse|Obstsalat|Käsebrote|Brot|Käse|Gurke|Tomate|Apfel|Banane|Erdbeere|Teller|Wasser|Dose|Deckel|Tuch|Korb|Weiter|Noch ein Gericht|Zur Küche',
  en:'Kitchen|A family meal|Fried eggs with vegetables|Fruit salad|Cheese sandwiches|Bread|Cheese|Cucumber|Tomato|Apple|Banana|Strawberry|Plate|Water|Box|Lid|Cloth|Basket|Next|Another meal|Back to kitchen'
 };
+});
+
 const names='exit title fried salad toast bread cheese cucumber tomato apple banana berry plate water box lid cloth basket next replay back'.split(' ');
-const story=[
+let story;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+story=[
  ['ماذا نُحضّر اليوم؟','Was machen wir heute?','What shall we make?'],
  ['أختار وجبةً بعد غسل يديّ.','Hände gewaschen? Wähle ein Gericht.','Hands washed? Choose a meal.'],
  ['أجمع المكوّنات','Ich sammle die Zutaten','I gather the ingredients'],
  ['أفتح الثلاجة','Kühlschrank öffnen','Open the fridge'],
  ['ألمس المكوّنات المطلوبة أو أسحبها إلى سطح العمل.','Tippe die Zutaten an oder ziehe sie auf die Arbeitsplatte.','Tap the listed foods or drag them to the counter.'],
- ['نترك هذا لوجبة أخرى. اختر من القائمة.','Das bleibt für später. Schau auf die Liste.','Save that for later. Check your list.'],
+ [(isGirl?"نترك هذا لوجبة أخرى. اختاري من القائمة.":"نترك هذا لوجبة أخرى. اختر من القائمة."),'Das bleibt für später. Schau auf die Liste.','Save that for later. Check your list.'],
  // Reserved indices for the removed counting screen.
  null,null,null,null,
  ['أغسل الفواكه','Ich wasche die Zutaten','I wash the produce'],
@@ -46,9 +52,11 @@ const story=[
  ['جاهزة للتقديم','Fertig zum Servieren','Ready to serve'],
  ['المائدة جاهزة','Der Tisch ist gedeckt','The table is set'],
  ['كلّ شيء نظيف','Alles sauber','All clean'],
- ['امسح هنا','Hier wischen','Wipe here'],
- ['أعد المحاولة عند المكان المحدّد.','Versuche es im markierten Bereich.','Try the marked area.']
+ [(isGirl?"امسحي هنا":"امسح هنا"),'Hier wischen','Wipe here'],
+ [(isGirl?"أعيدي المحاولة عند المكان المحدّد.":"أعد المحاولة عند المكان المحدّد."),'Versuche es im markierten Bereich.','Try the marked area.']
 ];
+});
+
 let active;
 function open({lang='ar',onClose,onComplete}={}){
  if(active?.open)return;

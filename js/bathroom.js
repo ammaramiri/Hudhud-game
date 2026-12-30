@@ -123,7 +123,7 @@
         panel.append(element('p', 'l05-text', card[1]));
         const actions = element('div', 'l05-actions h11-reading-actions');
         const motion = ({0:['door',55,40],2:['privacy',44,49],4:['flush',56,24],5:['soap',46,57]})[step];
-        const continueLabel = {ar:'أكمل',en:'Continue',de:'Weiter'}[lang];
+        const continueLabel = {ar:window.HUDHUDPlayer.address("أكمل","أكملي"),en:'Continue',de:'Weiter'}[lang];
         const next = button(step === t.cards.length - 1 ? card[2] + ' · ' + t.finish : motion ? continueLabel : card[2], advance);
         if (motion) {
           const [name,x,y] = motion;
@@ -154,7 +154,7 @@
           hotspot.style.left = x + '%';
           hotspot.style.top = y + '%';
           art.append(hotspot);
-          panel.append(element('p','l05-text',{ar:'المس العلامة داخل الصورة.',en:'Tap the marker in the picture.',de:'Tippe auf die Markierung im Bild.'}[lang]));
+          panel.append(element('p','l05-text',{ar:window.HUDHUDPlayer.address("المس العلامة داخل الصورة.","المسي العلامة داخل الصورة."),en:'Tap the marker in the picture.',de:'Tippe auf die Markierung im Bild.'}[lang]));
         }
         actions.append(next);
         if (card[3]) {

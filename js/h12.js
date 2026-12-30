@@ -1,8 +1,10 @@
 (() => {
   'use strict';
-  const copy = {
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar:{
-      title:'أرتّب سريري وأعتني بملابسي',back:'إلى غرفة النوم',next:'أكمل',end:'أنهي المرحلة',step:'الخطوة',
+      title:'أرتّب سريري وأعتني بملابسي',back:'إلى غرفة النوم',next:(isGirl?"أكملي":"أكمل"),end:'أنهي المرحلة',step:'الخطوة',
       labels:['معطف الشتاء','قميص خفيف','الكُمّ الأيسر','الكُمّ الأيمن','قميص نظيف','قميص عليه طين','أضعه في الخزانة','أنشره حتى يجفّ'],
       folds:['أسحب الكُمّ الأيسر إلى الداخل.','أطوي الكُمّ الآخر فوقه.','أرفع طرف الكنزة السفلي إلى أعلى.'],
       tap:'يمكنني أيضاً لمس الدائرة.',retry:'أحاول من جديد.',source:'سنن أبي داود ٤١٤١',source2:'آداب اللباس',
@@ -56,6 +58,8 @@
       ]
     }
   };
+});
+
   const rooms=['winter','bed','bed','floor','floor','bed','bed','closet','closet'];
   const node=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
   const sound=cue=>window.HUDHUDSfx?.play(cue);

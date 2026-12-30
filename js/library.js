@@ -756,7 +756,7 @@ function update(scene,lang){
   title.id='lib-title';close.onclick=()=>dialog.close();head.append(title,close);
   function index(){
    dialog.replaceChildren(head);
-   if(!pages.length)dialog.append(make('p',t('أكمل مرحلة لتظهر صفحتها هنا.|Schließe eine Aufgabe ab, um hier deine erste Seite zu sehen.|Finish a stage to see your first page here.')));
+   if(!pages.length)dialog.append(make('p',t((window.HUDHUDPlayer.address("أكمل مرحلة لتظهر صفحتها هنا.","أكملي مرحلة لتظهر صفحتها هنا.")+"|Schließe eine Aufgabe ab, um hier deine erste Seite zu sehen.|Finish a stage to see your first page here."))));
    for(const g in groups){
     const chapter=pages.filter(p=>p.group===g);if(!chapter.length)continue;
     const section=make('section'),banner=make('h3',t(namesByGroup[g])+' · '+chapter.length.toLocaleString(lang==='ar'?'ar-EG':lang));

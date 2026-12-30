@@ -3,13 +3,15 @@
   const actions=['face','arms','head','feet'];
   const mixed=['head','feet','face','arms'];
   const gapTasks=[{missing:'head', options:['feet','head','face']},{missing:'arms', options:['arms','head','feet']}];
-  const copy={
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar:{
-      title:'أراجع وضوئي',back:'إلى موضع الوضوء',next:'أكمل',finish:'أنهي المرحلة',source:'صفة الوضوء',
+      title:'أراجع وضوئي',back:'إلى موضع الوضوء',next:(isGirl?"أكملي":"أكمل"),finish:'أنهي المرحلة',source:'صفة الوضوء',
       headings:['أراجع وضوئي','أرتّب الصور','ما الخطوة الناقصة؟','ما الخطوة الناقصة؟','أتحقّق من العقب'],
-      hints:['أراجع أربع خطوات أساسية من الوضوء كما تعلّمتها.','المس الصور بالترتيب. ستنتقل كل صورة إلى مكانها.','انظر إلى الفراغ. اختر الصورة التي تكمل الترتيب.','لاحظ ما يأتي بعد غسل الوجه وقبل مسح الرأس.','في هذا التدريب بقي العقب جافاً. المس مؤخرة القدم لتتأكد أن الماء يصل إليها.'],
+      hints:['أراجع أربع خطوات أساسية من الوضوء كما تعلّمتها.',(isGirl?"المسي الصور بالترتيب. ستنتقل كل صورة إلى مكانها.":"المس الصور بالترتيب. ستنتقل كل صورة إلى مكانها."),(isGirl?"انظري إلى الفراغ. اختاري الصورة التي تكمل الترتيب.":"انظر إلى الفراغ. اختر الصورة التي تكمل الترتيب."),(isGirl?"لاحظي ما يأتي بعد غسل الوجه وقبل مسح الرأس.":"لاحظ ما يأتي بعد غسل الوجه وقبل مسح الرأس."),(isGirl?"في هذا التدريب بقي العقب جافاً. المسي مؤخرة القدم لتتأكدي أن الماء يصل إليها.":"في هذا التدريب بقي العقب جافاً. المس مؤخرة القدم لتتأكد أن الماء يصل إليها.")],
       labels:{face:'أغسل وجهي',arms:'أغسل ذراعيّ',head:'أمسح رأسي',feet:'أغسل قدميّ'},
-      missing:'صورة ناقصة',retry:'حاول مرة أخرى. ابحث عن',good:'أحسنت، هذا هو الترتيب.',heel:'العقب',heelDone:'أحسنت. أحرص على أن يصل الماء إلى العقب عند غسل القدم.'
+      missing:'صورة ناقصة',retry:(isGirl?"حاولي مرة أخرى. ابحثي عن":"حاول مرة أخرى. ابحث عن"),good:'أحسنت، هذا هو الترتيب.',heel:'العقب',heelDone:'أحسنت. أحرص على أن يصل الماء إلى العقب عند غسل القدم.'
     },
     en:{
       title:'Review my wudu',back:'Back to the wudu area',next:'Continue',finish:'Finish',source:'How wudu is performed',
@@ -26,6 +28,8 @@
       missing:'Fehlendes Bild',retry:'Versuche es erneut. Suche nach',good:'Gut gemacht. Das ist die Reihenfolge.',heel:'Ferse',heelDone:'Gut gemacht. Beim Waschen des Fußes achte ich darauf, dass das Wasser die Ferse erreicht.'
     }
   };
+});
+
   function el(tag,text='',cls='') {
     const node=document.createElement(tag);
     node.textContent=text;

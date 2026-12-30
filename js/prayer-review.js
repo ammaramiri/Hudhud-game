@@ -7,14 +7,16 @@
     {prayer:['المغرب','Maghrib','Maghrib'], cards:[['after',2]]},
     {prayer:['العشاء','Isha','Ischa'], cards:[['after',2]]}
   ];
-  const languages={
+  let languages;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+languages={
     ar:{
-      index:0,title:'السنن الرواتب',back:'إلى قاعة الصلاة',next:'أكمل',finish:'أنهي الدرس',source:'المصدر',
+      index:0,title:'السنن الرواتب',back:'إلى قاعة الصلاة',next:(isGirl?"أكملي":"أكمل"),finish:'أنهي الدرس',source:'المصدر',
       intro:'الراتبة صلاة سنّة أستطيع أن أصلّيها قرب وقت الفرض. أضع بطاقة السنّة في مكانها.',
       before:'قبل الفرض',after:'بعد الفرض',obligatory:'الفرض',unit:'ركعات',
-      place:'أين أضع هذه البطاقة؟',correct:'وضعت البطاقة في مكانها.',retry:'جرّب المكان الآخر.',
+      place:'أين أضع هذه البطاقة؟',correct:'وضعت البطاقة في مكانها.',retry:(isGirl?"جرّبي المكان الآخر.":"جرّب المكان الآخر."),
       asr:'في الرواتب الاثنتي عشرة التي نتعلّمها اليوم، لا توجد بطاقة للعصر.',
-      noCard:'أكمل بلا بطاقة',summary:'رتّبت ١٢ ركعة من السنن الرواتب خلال اليوم.'
+      noCard:(isGirl?"أكملي بلا بطاقة":"أكمل بلا بطاقة"),summary:'رتّبت ١٢ ركعة من السنن الرواتب خلال اليوم.'
     },
     en:{
       index:1,title:'Regular Sunnah prayers',back:'Back to prayer hall',next:'Continue',finish:'Finish lesson',source:'Source',
@@ -33,6 +35,8 @@
       noCard:'Ohne Karte weiter',summary:'Du hast die 12 regelmäßigen Sunna-Rakʿāt des Tages zugeordnet.'
     }
   };
+});
+
 
   function element(tag,text='',className='') {
     return Object.assign(document.createElement(tag),{textContent:text,className});

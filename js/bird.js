@@ -1,11 +1,15 @@
 'use strict';
 (()=>{
 const KEY='hudhud-bird-v1',assets=['garden.webp','sprites.webp','garden-filled.webp'];
-const texts={
-ar:{title:'اسقِ العصفور',garden:'الحديقة',fill:'املأ الوعاء',tap:'المس الوعاء',pour:'ينساب الماء…',drink:'يشرب العصفور…',kind:'نرحم الحيوانات ونعتني بها',again:'مرة أخرى',back:'العودة إلى الحديقة',loading:'لحظة…',retry:'أعد المحاولة',jug:'إبريق الماء',bowl:'وعاء الماء',save:'تعذّر الحفظ على هذا الجهاز'},
+let texts;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+texts={
+ar:{title:(isGirl?"اسقي العصفور":"اسقِ العصفور"),garden:'الحديقة',fill:(isGirl?"املئي الوعاء":"املأ الوعاء"),tap:(isGirl?"المسي الوعاء":"المس الوعاء"),pour:'ينساب الماء…',drink:'يشرب العصفور…',kind:'نرحم الحيوانات ونعتني بها',again:'مرة أخرى',back:'العودة إلى الحديقة',loading:'لحظة…',retry:(isGirl?"أعيدي المحاولة":"أعد المحاولة"),jug:'إبريق الماء',bowl:'وعاء الماء',save:'تعذّر الحفظ على هذا الجهاز'},
 de:{title:'Wasser für den Spatz',garden:'Garten',fill:'Fülle die Schale',tap:'Tippe auf die Schale',pour:'Das Wasser fließt…',drink:'Der Spatz trinkt…',kind:'Wir sind barmherzig zu Tieren und kümmern uns um sie.',again:'Noch einmal',back:'Zurück zum Garten',loading:'Einen Moment…',retry:'Erneut versuchen',jug:'Wasserkrug',bowl:'Wasserschale',save:'Speichern auf diesem Gerät nicht möglich'},
 en:{title:'Water for the sparrow',garden:'Garden',fill:'Fill the bowl',tap:'Tap the bowl',pour:'The water is flowing…',drink:'The sparrow is drinking…',kind:'We show mercy to animals and care for them.',again:'Play again',back:'Back to the garden',loading:'One moment…',retry:'Try again',jug:'Water pitcher',bowl:'Water bowl',save:'Unable to save on this device'}
 };
+});
+
 let dialog,lang='ar',state='loading',selected=false,drag=null,session=0,timers=[],flowFrame=0,saved=false,saveOK=true;
 const c=()=>texts[lang],q=s=>dialog.querySelector(s),reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function isComplete(){try{return saved||JSON.parse(localStorage.getItem(KEY)||'null')?.complete===true;}catch{return saved;}}

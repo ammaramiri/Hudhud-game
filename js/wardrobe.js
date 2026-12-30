@@ -10,11 +10,15 @@
     const id = group + '-' + (index+1);
     return {id, group, kind:group.endsWith('avatar')?'avatar':'outfit', character:group.split('-')[0], index, price:['boy-robe-2','boy-cloak-4'].includes(id)?8:price, art:'assets/wardrobe/'+id+'.webp'+window.HHAssetQuery};
   }));
-  const labels = {
-    ar:{title:'ركن اللاعب',name:'الاسم',save:'حفظ الاسم',shop:'المتجر',collection:'مكتبتي',outfit:'الأزياء',avatar:'الشخصيات',buy:'افتح',equip:'استخدم',worn:'مُستخدم',owned:'في مكتبتي',low:'تحتاج إلى مزيد من الريش',base:'الزي والشخصية الأساسيان',close:'إغلاق',balance:'الرصيد',saved:'تم حفظ الاسم',error:'تعذّر الحفظ',reward:'ريشات',groups:{daily:'زي يومي',coat:'سترة',robe:'جلابية أو عباءة',cloak:'جلابية أو عباءة',avatar:'شخصية'}},
+  let labels;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+labels={
+    ar:{title:'ركن اللاعب',name:'الاسم',save:'حفظ الاسم',shop:'المتجر',collection:'مكتبتي',outfit:'الأزياء',avatar:'الشخصيات',buy:(isGirl?"افتحي":"افتح"),equip:(isGirl?"استخدمي":"استخدم"),worn:'مُستخدم',owned:'في مكتبتي',low:(isGirl?"تحتاجين إلى مزيد من الريش":"تحتاج إلى مزيد من الريش"),base:'الزي والشخصية الأساسيان',close:'إغلاق',balance:'الرصيد',saved:'تم حفظ الاسم',error:'تعذّر الحفظ',reward:'ريشات',groups:{daily:'زي يومي',coat:'سترة',robe:'جلابية أو عباءة',cloak:'جلابية أو عباءة',avatar:'شخصية'}},
     en:{title:'Player corner',name:'Name',save:'Save name',shop:'Shop',collection:'My collection',outfit:'Outfits',avatar:'Characters',buy:'Unlock',equip:'Use',worn:'In use',owned:'In my collection',low:'You need more feathers',base:'Original character and outfit',close:'Close',balance:'Balance',saved:'Name saved',error:'Could not save',reward:'feathers',groups:{daily:'Everyday outfit',coat:'Jacket',robe:'Robe or cloak',cloak:'Robe or cloak',avatar:'Character'}},
     de:{title:'Spielerecke',name:'Name',save:'Name speichern',shop:'Laden',collection:'Meine Sammlung',outfit:'Kleidung',avatar:'Figuren',buy:'Freischalten',equip:'Verwenden',worn:'Aktiv',owned:'In meiner Sammlung',low:'Dir fehlen noch Federn',base:'Standardfigur und Standardkleidung',close:'Schließen',balance:'Guthaben',saved:'Name gespeichert',error:'Speichern fehlgeschlagen',reward:'Federn',groups:{daily:'Alltagskleidung',coat:'Jacke',robe:'Gewand oder Mantel',cloak:'Gewand oder Mantel',avatar:'Figur'}}
   };
+});
+
   const key = 'hudhud-wardrobe-v1';
   const profileKey = 'hudhud-home-profile-v1';
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { return {}; } };

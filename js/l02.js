@@ -1,9 +1,11 @@
 (()=>{
 'use strict';
 const text='أعبد الله وحده|Ich bete Allah allein an|I worship Allah alone';
-const scenes=[
+let scenes;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+scenes=[
 ['كتاب في المكتبة|Ein Buch in der Bibliothek|A book in the library',
-'المس الغلاف لتفتح الكتاب عند سورة الفاتحة.|Tippe auf den Einband und öffne das Buch bei der Sure Al-Fātiha.|Tap the cover to open the book at Surah Al-Fatihah.',
+((isGirl?"المسي الغلاف لتفتح الكتاب عند سورة الفاتحة.":"المس الغلاف لتفتح الكتاب عند سورة الفاتحة.")+"|Tippe auf den Einband und öffne das Buch bei der Sure Al-Fātiha.|Tap the cover to open the book at Surah Al-Fatihah."),
 'أقرأ في صلاتي من سورة الفاتحة، الآية ٥.|In meinem Gebet lese ich Al-Fātiha, Vers 5.|In my prayer I recite Al-Fatihah, verse 5.',[49,46,46,61],'فتح الكتاب|Buch öffnen|Open the book'],
 ['ماذا تعني لا إله إلا الله؟|Was bedeutet Lā ilāha illā Allāh?|What does Lā ilāha illā Allāh mean?',
 'أشهد أن لا إله إلا الله، وأشهد أن محمداً رسول الله.|Ich bezeuge, dass nur Allah Anbetung verdient und dass Muhammad Allahs Gesandter ist.|I bear witness that only Allah deserves worship and that Muhammad is His Messenger.',
@@ -20,7 +22,7 @@ const scenes=[
 'الدعاء عبادة. أدعو الله وحده.|Das Bittgebet ist Anbetung. Ich richte es nur an Allah.|Dua is worship. I direct it to Allah alone.',
 ['يا الله،|O Allah,|O Allah,','أعنّي|hilf mir|help me','على الفهم.|zu verstehen.|understand.'],'order'],
 ['أين كتاب القارب؟|Wo ist das Buch mit dem Boot?|Where’s the boat book?',
-'وعدتُ سامياً أن نقرأ معاً. المس الكتاب الأزرق على الرفّ.|Sami und ich wollen zusammen lesen. Tippe auf das blaue Buch im Regal.|Sami and I plan to read together. Tap the blue book on the shelf.',
+((isGirl?"وعدتُ سامياً أن نقرأ معاً. المسي الكتاب الأزرق على الرفّ.":"وعدتُ سامياً أن نقرأ معاً. المس الكتاب الأزرق على الرفّ.")+"|Sami und ich wollen zusammen lesen. Tippe auf das blaue Buch im Regal.|Sami and I plan to read together. Tap the blue book on the shelf."),
 'وجدتُه! لكنّ الرفّ عالٍ، ولا أصل إليه.|Da ist es! Aber ich komme nicht so hoch.|There it is! But I can’t reach that high.',[68,13,16,24],'كتاب القارب|Buch mit Boot|Boat book'],
 ['أطلب المساعدة|Ich bitte um Hilfe|Asking for help',
 'أمينة المكتبة بجانبي. ماذا أقول لها؟|Die Bibliothekarin steht neben mir. Was sage ich?|The librarian is beside me. What do I say?',
@@ -28,15 +30,15 @@ const scenes=[
 ['لو سمحتِ، هل تناولينني الكتاب؟|Kannst du mir bitte das Buch geben?|Could you please pass me the book?','لا أطلب المساعدة من أحد أبداً.|Ich darf nie jemanden um Hilfe bitten.|I must never ask anyone for help.'],0,
 'هل تستطيع أن تناولني الكتاب بيدها؟|Kann sie mir das Buch reichen?|Can she reach the book for me?'],
 ['المقعد الفارغ|Der leere Stuhl|The empty chair',
-'هذه حقيبة سامي، فأين هو؟ المس الحقيبة لأعرف الخبر.|Da ist Samis Rucksack. Wo ist er? Tippe auf den Rucksack.|That’s Sami’s backpack. Where is he? Tap the bag to find out.',
+((isGirl?"هذه حقيبة سامي، فأين هو؟ المسي الحقيبة لأعرف الخبر.":"هذه حقيبة سامي، فأين هو؟ المس الحقيبة لأعرف الخبر.")+"|Da ist Samis Rucksack. Wo ist er? Tippe auf den Rucksack.|That’s Sami’s backpack. Where is he? Tap the bag to find out."),
 'قالت أمينة المكتبة إنّ سامياً مرض وعاد إلى البيت مع أبيه.|Die Bibliothekarin sagt, Sami ist krank und mit seinem Vater nach Hause gegangen.|The librarian says Sami felt ill and went home with his dad.',[77,73,23,39],'حقيبة سامي|Samis Rucksack|Sami’s bag'],
 ['أتمنّى له الشفاء|Gute Besserung|Get well soon',
 'أيّ عبارة هي دعاء لسامي بالشفاء؟|Mit welchen Worten bitte ich Allah um Heilung für Sami?|Which words are a dua for Sami to get better?',
 'أسأل الله أن يشفي سامياً. وأستطيع أيضاً أن أُفرحه.|Ich bitte Allah, Sami gesund zu machen. Ich kann ihm auch eine Freude machen.|I ask Allah to heal Sami. I can cheer him up too.',
 ['يا سامي، هل أحضر لك كتابك؟|Sami, soll ich dir dein Buch bringen?|Sami, shall I bring your book?','اللهمّ اشفِ صديقي سامياً.|O Allah, mach meinen Freund Sami gesund.|O Allah, heal my friend Sami.'],1,
-'عرضُ المساعدة جميل. ابحث عن العبارة التي أخاطب فيها الله.|Hilfe anzubieten ist gut. Wann spreche ich zu Allah?|Offering help is kind. Which words do I say to Allah?'],
+((isGirl?"عرضُ المساعدة جميل. ابحثي عن العبارة التي أخاطب فيها الله.":"عرضُ المساعدة جميل. ابحث عن العبارة التي أخاطب فيها الله.")+"|Hilfe anzubieten ist gut. Wann spreche ich zu Allah?|Offering help is kind. Which words do I say to Allah?")],
 ['بطاقة لسامي|Eine Karte für Sami|A card for Sami',
-'يحبّ سامي شجرة البرتقال في ساحتنا. مرّر إصبعك على الورقة أو المسها لترسمها.|Sami mag unseren Orangenbaum. Wische über das Blatt oder tippe darauf, um ihn zu malen.|Sami loves our orange tree. Swipe across the paper or tap it to paint the tree.',
+((isGirl?"يحبّ سامي شجرة البرتقال في ساحتنا. مرّري إصبعك على الورقة أو المسيها لترسميها.":"يحبّ سامي شجرة البرتقال في ساحتنا. مرّر إصبعك على الورقة أو المسها لترسمها.")+"|Sami mag unseren Orangenbaum. Wische über das Blatt oder tippe darauf, um ihn zu malen.|Sami loves our orange tree. Swipe across the paper or tap it to paint the tree."),
 'رسمتُ الشجرة. بقي أن أختار كلمات البطاقة.|Der Baum ist fertig. Jetzt fehlen noch die Worte.|The tree is ready. Now I need a message.',[50,55,42,45],'أرسم الشجرة|Baum malen|Paint the tree'],
 ['ماذا أكتب؟|Was schreibe ich?|What shall I write?',
 'أختار لسامي دعاءً وكلمةً تُفرحه.|Wähle ein Bittgebet und liebe Worte für Sami.|Choose a dua and a kind message for Sami.',
@@ -44,13 +46,15 @@ const scenes=[
 ['شفاك الله يا سامي، اشتقتُ إليك!|Möge Allah dich heilen, Sami. Du fehlst mir!|May Allah heal you, Sami. I miss you!','سأنهي القصّة من دونك.|Ich lese die Geschichte ohne dich zu Ende.|I’ll finish the story without you.'],0,
 'كيف أُشعره بأنّني أتذكّره في دعائي؟|Wie merkt Sami, dass ich für ihn bete?|How can I tell Sami I’m praying for him?'],
 ['أهدي بطاقتي|Mein Geschenk|My gift',
-'أذِنَ أهل سامي بالزيارة. المس البطاقة لتُهديها إليه.|Samis Familie hat dem Besuch zugestimmt. Tippe auf die Karte, um sie ihm zu schenken.|Sami’s family agreed to a visit. Tap the card to give it to him.',
+((isGirl?"أذِنَ أهل سامي بالزيارة. المسي البطاقة لتُهديها إليه.":"أذِنَ أهل سامي بالزيارة. المس البطاقة لتُهديها إليه.")+"|Samis Familie hat dem Besuch zugestimmt. Tippe auf die Karte, um sie ihm zu schenken.|Sami’s family agreed to a visit. Tap the card to give it to him."),
 'قال سامي «شكراً! نقرأ قصّة القارب معاً حين أتحسّن».|Sami sagt „Danke! Wenn es mir besser geht, lesen wir zusammen.“|Sami says, “Thank you! Let’s read together when I feel better.”',[52,46,38,44],'إهداء البطاقة|Karte schenken|Give the card'],
 ['ماذا تعلّمتُ؟|Was habe ich gelernt?|What did I learn?',
 'أختار لكلّ عبارة معناها.|Was passt zu jedem Satz?|Match each sentence to its meaning.',
 'أعبد الله وحده وأدعوه، وأطلب من الناس المساعدة فيما يقدرون عليه.|Ich bete nur Allah an und bitte Ihn im Bittgebet. Menschen darf ich um Hilfe bitten, die sie geben können.|I worship Allah alone and make dua to Him. I can ask people for help they can give.',
 ['دعاء لله|Bittgebet an Allah|Dua to Allah','طلب مساعدة من إنسان|Bitte an einen Menschen|Asking a person for help'],'match']
 ];
+});
+
 const prompts=['أبي، هل تساعدني في حمل الصندوق؟|Papa, hilfst du mir, die Kiste zu tragen?|Dad, can you help me carry the box?','يا ربّ، اغفر لي.|Mein Herr, vergib mir.|My Lord, forgive me.','اللهمّ احفظ أسرتي.|O Allah, beschütze meine Familie.|O Allah, protect my family.','هل تُعيرني قلمك يا سامي؟|Sami, leihst du mir deinen Stift?|Sami, may I borrow your pencil?'];
 let active;
 function open({lang='ar',onClose,onComplete}={}){
@@ -81,7 +85,7 @@ function open({lang='ar',onClose,onComplete}={}){
   const [name,instruction,feedback,opts,mode,tip]=scenes[i];
   d.dataset.step=String(i);title.textContent=t(name);hint.textContent=t(instruction);
   frame.replaceChildren();tools.replaceChildren();note.textContent='';note.className='note';next.hidden=true;
-  next.textContent=i===11?t('أنهي المرحلة|Abschließen|Finish'):t('أكمل|Weiter|Continue');
+  next.textContent=i===11?t('أنهي المرحلة|Abschließen|Finish'):t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
   fill.style.width=i/12*100+'%';art(i===5?4:i);d.scrollTop=0;title.focus({preventScroll:true});
   title.setAttribute('aria-describedby','only-instruction');hint.id='only-instruction';
    function verseOnPage(){

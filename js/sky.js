@@ -1,11 +1,15 @@
 'use strict';
 (()=>{
 const KEY='hudhud-sky-v1',art=['assets/sky/day.webp','assets/sky/night.webp'];
-const texts={
- ar:{title:'الليل والنهار',garden:'الحديقة',hint:'شاهد الليل، ثم عُد للصباح',morning:'عُد إلى الصباح',done:'الله خلق الليل والنهار',day:'نهار',night:'ليل',between:'يتغيّر الوقت',time:'وقت المشهد',again:'مرة أخرى',back:'العودة إلى الحديقة',loading:'لحظة…',retry:'أعد المحاولة',save:'تعذّر الحفظ على هذا الجهاز'},
+let texts;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+texts={
+ ar:{title:'الليل والنهار',garden:'الحديقة',hint:(isGirl?"شاهدي الليل، ثم عودي للصباح":"شاهد الليل، ثم عُد للصباح"),morning:(isGirl?"عودي إلى الصباح":"عُد إلى الصباح"),done:'الله خلق الليل والنهار',day:'نهار',night:'ليل',between:'يتغيّر الوقت',time:'وقت المشهد',again:'مرة أخرى',back:'العودة إلى الحديقة',loading:'لحظة…',retry:(isGirl?"أعيدي المحاولة":"أعد المحاولة"),save:'تعذّر الحفظ على هذا الجهاز'},
  de:{title:'Tag und Nacht',garden:'Garten',hint:'Entdecke die Nacht. Kehre dann zum Morgen zurück.',morning:'Kehre zum Morgen zurück',done:'Allah hat Tag und Nacht erschaffen.',day:'Tag',night:'Nacht',between:'Die Zeit vergeht',time:'Tageszeit',again:'Noch einmal',back:'Zurück zum Garten',loading:'Einen Moment…',retry:'Erneut versuchen',save:'Speichern auf diesem Gerät nicht möglich'},
  en:{title:'Day and night',garden:'Garden',hint:'Explore the night, then return to morning',morning:'Return to morning',done:'Allah created day and night.',day:'Day',night:'Night',between:'Time is passing',time:'Time of day',again:'Play again',back:'Back to the garden',loading:'One moment…',retry:'Try again',save:'Unable to save on this device'}
 };
+});
+
 let dlg,lang='ar',state='loading',value=0,nightSeen=false,session=0,timer=0,frame=0,saved=false,saveOK=true;
 const c=()=>texts[lang],q=s=>dlg.querySelector(s);
 function isComplete(){try{return saved||JSON.parse(localStorage.getItem(KEY)||'null')?.complete===true;}catch{return saved;}}

@@ -5,7 +5,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  if(active?.open)return;
  if(!['ar','de','en'].includes(lang))lang='ar';
  const t=s=>s.split('|')[['ar','de','en'].indexOf(lang)],num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
- const L={title:t('أتحمّل مسؤوليتي|Ich übernehme Verantwortung|I take responsibility'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t('أكمل|Weiter|Continue')};
+ const L={title:t('أتحمّل مسؤوليتي|Ich übernehme Verantwortung|I take responsibility'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"))};
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
  const d=active=el(document.body,'dialog');d.id='taskTrip';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
@@ -93,7 +93,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(!drag||e.pointerId!==drag.pointerId)return;drag=null;if(!skip)return;
    const r=z.getBoundingClientRect();
    if(e.type==='pointerup'&&e.clientX>=r.left-14&&e.clientX<=r.right+14&&e.clientY>=r.top-14&&e.clientY<=r.bottom+14)finish();
-   else{place(b,x,y,w,w*1.5);tell('قرّب الغرض من العلامة أو المسه.|Zieh es zum Ziel oder tippe darauf.|Drag it closer or tap it.')}
+   else{place(b,x,y,w,w*1.5);tell((window.HUDHUDPlayer.address("قرّب الغرض من العلامة أو المسه.","قرّبي الغرض من العلامة أو المسيه.")+"|Zieh es zum Ziel oder tippe darauf.|Drag it closer or tap it."))}
   }
  }
  let chapter;
@@ -109,7 +109,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   ids.forEach((k,i)=>{
    const a=icon(k,step===0?39+i*23:29+i*24,50,21,()=>{
     if(a.disabled)return;
-    if(k===3&&n<2)return tell('وعدان قبل اللعب. المس النبتة والكتاب بأي ترتيب.|Erst beide Aufgaben. Tippe auf Pflanze und Buch.|Tap the plant and book in either order before playing.');
+    if(k===3&&n<2)return tell((window.HUDHUDPlayer.address("وعدان قبل اللعب. المس النبتة والكتاب بأي ترتيب.","وعدان قبل اللعب. المسي النبتة والكتاب بأي ترتيب.")+"|Erst beide Aufgaben. Tippe auf Pflanze und Buch.|Tap the plant and book in either order before playing."));
     a.disabled=true;a.classList.add('marked');el(a,'b','number',num(++n));sound('place');feedback.textContent='';
     if(step===1)order.push(k);
     if(n===ids.length)done(success)
@@ -125,17 +125,17 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   chapter=s<2?'لوحة مهامي|Mein Plan|My plan':s<5?'نبتة جدّتي|Omas Pflanze|Grandma’s plant':s<8?'كتاب صديقي|Das geliehene Buch|The borrowed book':s===8?'وقت اللعب|Spielzeit|Playtime':s<11?'صباح الغد|Am nächsten Morgen|Next morning':s<14?'تغيّرت خطّتي|Ein neuer Plan|A change of plan':'ثمرة العناية|Was Pflege bewirkt|Care pays off';
   switch(s){
   case 0:
-   show(2,'وعدان قبل اللعب|Zwei Versprechen|Two promises','وعدتُ جدّتي أن أفحص نبتتها، ووعدتُ سامياً أن أردّ له كتابه. المس الوعدين.|Ich habe versprochen, Omas Pflanze zu prüfen und Sami sein Buch zurückzugeben. Tippe auf beides.|I promised to check Grandma’s plant and return Sami’s book. Tap both.');
+   show(2,'وعدان قبل اللعب|Zwei Versprechen|Two promises',(window.HUDHUDPlayer.address("وعدتُ جدّتي أن أفحص نبتتها، ووعدتُ سامياً أن أردّ له كتابه. المس الوعدين.","وعدتُ جدّتي أن أفحص نبتتها، ووعدتُ سامياً أن أردّ له كتابه. المسي الوعدين.")+"|Ich habe versprochen, Omas Pflanze zu prüfen und Sami sein Buch zurückzugeben. Tippe auf beides.|I promised to check Grandma’s plant and return Sami’s book. Tap both."));
    person(0,83);person(1,16);checklist([0,4],'سأضع خطّة لأتذكّر.|Ich mache mir einen Plan.|I’ll make a plan to remember.');break;
   case 1:
-   show(0,'ماذا أفعل أولاً؟|Was zuerst?|What comes first?','المس الصور بالترتيب الذي تريده. اللعب بعد الوعدين.|Tippe in deiner Reihenfolge. Spielen kommt zuletzt.|Tap in your own order. Play comes last.');
+   show(0,'ماذا أفعل أولاً؟|Was zuerst?|What comes first?',(window.HUDHUDPlayer.address("المس الصور بالترتيب الذي تريده. اللعب بعد الوعدين.","المسي الصور بالترتيب الذي تريدينه. اللعب بعد الوعدين.")+"|Tippe in deiner Reihenfolge. Spielen kommt zuletzt.|Tap in your own order. Play comes last."));
    checklist([4,3,0],'سأتبع الترتيب الذي اخترتُه.|Ich halte mich an meinen Plan.|I’ll follow my plan.');break;
   case 2:{
-   show(1,'هل تحتاج إلى الماء؟|Braucht sie Wasser?|Does it need water?','قالت جدّتي إنّني أسقيها إذا جفّت التربة. المس التراب.|Oma sagt, ich soll nur bei trockener Erde gießen. Tippe auf die Erde.|Grandma said to water only if the soil is dry. Touch the soil.');
+   show(1,'هل تحتاج إلى الماء؟|Braucht sie Wasser?|Does it need water?',(window.HUDHUDPlayer.address("قالت جدّتي إنّني أسقيها إذا جفّت التربة. المس التراب.","قالت جدّتي إنّني أسقيها إذا جفّت التربة. المسي التراب.")+"|Oma sagt, ich soll nur bei trockener Erde gießen. Tippe auf die Erde.|Grandma said to water only if the soil is dry. Touch the soil."));
    icon(0,33,61,36);
    const soil=layer(33,56,20,10,'zone','soil','',()=>{soil.remove();bubble('التربة جافّة|Die Erde ist trocken|The soil is dry',50,14);done('أحتاج إلى قليل من الماء.|Ich brauche etwas Wasser.|I need a little water.')});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
   case 3:{
-   show(1,'أسقي برفق|Vorsichtig gießen|Water gently','المس المرشّة لتسقي النبتة قليلاً.|Tippe auf die Kanne für etwas Wasser.|Tap the can to pour a little water.');
+   show(1,'أسقي برفق|Vorsichtig gießen|Water gently',(window.HUDHUDPlayer.address("المس المرشّة لتسقي النبتة قليلاً.","المسي المرشّة لتسقي النبتة قليلاً.")+"|Tippe auf die Kanne für etwas Wasser.|Tap the can to pour a little water."));
    icon(0,33,61,36);
    const can=icon(2,79,64,32,()=>{
     can.disabled=true;fly(can,51,25,()=>{
@@ -145,11 +145,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     })
    },'water');break}
   case 4:
-   show(1,'أعيد ما استخدمتُه|Zurück an den Platz|Put it back','اسحب المرشّة إلى مكانها أو المسها.|Ziehe die Kanne an ihren Platz oder tippe sie an.|Drag the can back to its spot or tap it.');
+   show(1,'أعيد ما استخدمتُه|Zurück an den Platz|Put it back',(window.HUDHUDPlayer.address("اسحب المرشّة إلى مكانها أو المسها.","اسحبي المرشّة إلى مكانها أو المسيها.")+"|Ziehe die Kanne an ihren Platz oder tippe sie an.|Drag the can back to its spot or tap it."));
    icon(0,33,61,36);send(2,60,64,32,79,64,'غداً أفحص التربة من جديد.|Morgen prüfe ich die Erde wieder.|I’ll check the soil again tomorrow.');break;
   case 5:{
    show(2,'أين كتاب سامي؟|Wo ist Samis Buch?|Where is Sami’s book?','أين وضعتُ الكتاب بعد القراءة؟ فتّش في المشهد.|Wo ist das Buch? Suche im Zimmer.|Where did I put the book? Search the room.');
-   icon(3,24,74,16,()=>tell('جرّب الحقيبة.|Schau im Rucksack nach.|Try the backpack.'),'ball');
+   icon(3,24,74,16,()=>tell((window.HUDHUDPlayer.address("جرّب الحقيبة.","جرّبي الحقيبة.")+"|Schau im Rucksack nach.|Try the backpack.")),'ball');
    const bag=icon(5,68,65,41,()=>{bag.disabled=true;fly(bag,79,65,()=>{icon(4,45,63,13.68);done('وجدتُه! أتأكّد أنّه سليم.|Da ist es! Ich prüfe, ob es heil ist.|Found it! I’ll check it for damage.')})},'bag');break}
   case 6:
    show(2,'الكتاب أمانة|Das Buch ist geliehen|A book in my care','الكتاب سليم. طلب أخي أن يأخذه إلى المدرسة.|Das Buch ist heil. Mein Bruder möchte es zur Schule mitnehmen.|The book is fine. My brother wants to take it to school.');
@@ -159,15 +159,15 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    show(3,'جاء سامي|Sami ist da|Sami is here','أوصل الكتاب إلى صاحبه بالسحب أو اللمس.|Ziehe das Buch zu Sami oder tippe es an.|Drag the book to Sami or tap it.');
    person(1);scene.querySelector('.person').style.zIndex=1;send(4,21,78,18,67.2,76.2,'قال سامي «شكراً! أحتاجه اليوم».|Sami sagt „Danke! Ich brauche es heute.“|Sami says “Thanks! I need it today.”');break;
   case 8:{
-   show(2,'حان وقت اللعب|Jetzt spielen wir|Time to play','مرّر الكرة بينك وبين سامي ثلاث مرّات. المسها أو اسحبها.|Spiele den Ball dreimal hin und her. Tippe oder ziehe ihn.|Pass the ball back and forth three times. Tap or drag it.');
+   show(2,'حان وقت اللعب|Jetzt spielen wir|Time to play',(window.HUDHUDPlayer.address("مرّر الكرة بينك وبين سامي ثلاث مرّات. المسها أو اسحبها.","مرّري الكرة بينك وبين سامي ثلاث مرّات. المسيها أو اسحبيها.")+"|Spiele den Ball dreimal hin und her. Tippe oder ziehe ihn.|Pass the ball back and forth three times. Tap or drag it."));
    person(1);let turns=0;
    function kick(){const right=turns%2===0;
     send(3,right?18:60,82,17,right?60:18,82,()=>{if(turns===2)icon(3,60,82,11.56);sound('place');hint.textContent=num(++turns)+' / '+num(3);if(turns===3)done('وفيتُ بوعدَيّ، ولعبتُ أيضاً.|Beide Versprechen gehalten und Zeit zum Spielen!|I kept both promises and had time to play!');else kick()})}
    kick();break}
   case 9:{
-   show(1,'يوم جديد|Ein neuer Tag|A new day','هل أسقيها اليوم أيضاً؟ افحص التربة أولاً.|Heute wieder gießen? Prüfe erst die Erde.|Water again today? Check the soil first.');
+   show(1,'يوم جديد|Ein neuer Tag|A new day',(window.HUDHUDPlayer.address("هل أسقيها اليوم أيضاً؟ افحص التربة أولاً.","هل أسقيها اليوم أيضاً؟ افحصي التربة أولاً.")+"|Heute wieder gießen? Prüfe erst die Erde.|Water again today? Check the soil first."));
    icon(0,33,61,36);
-   const soil=layer(33,56,20,10,'zone','soil','',()=>{soil.remove();layer(33,56,19,3,'wet',null,'');bubble('ما زالت رطبة|Noch feucht|Still damp',50,15);done('تذكّر ما قالت جدّتي.|Denk an Omas Rat.|Remember Grandma’s advice.')});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
+   const soil=layer(33,56,20,10,'zone','soil','',()=>{soil.remove();layer(33,56,19,3,'wet',null,'');bubble('ما زالت رطبة|Noch feucht|Still damp',50,15);done((window.HUDHUDPlayer.address("تذكّر ما قالت جدّتي.","تذكّري ما قالت جدّتي.")+"|Denk an Omas Rat.|Remember Grandma’s advice."))});soil.setAttribute('aria-label',t('أفحص التربة|Erde prüfen|Check soil'));break}
   case 10:
    show(1,'التربة رطبة|Feuchte Erde|Damp soil','ماذا تحتاج النبتة اليوم؟|Was braucht die Pflanze heute?|What does the plant need today?');
    icon(0,33,61,36);layer(33,56,19,3,'wet',null,'');icon(2,79,64,32);
@@ -178,25 +178,25 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    action('myself','أفحصها قبل الخروج.|Ich schaue vor der Abfahrt nach.|I’ll check before we leave.',()=>{plan=0;next()});
    action('help','أسأل أخي إن كان يستطيع مساعدتي.|Ich frage meinen Bruder, ob er helfen kann.|I’ll ask if my brother can help.',()=>{plan=1;next()});break;
   case 12:{
-   show(0,plan?'رسالة لأخي|Für meinen Bruder|A note for my brother':'تذكير لنفسي|Zur Erinnerung|A reminder for me','رتّب الكلمات بدءاً بالوقت.|Beginne mit der Zeit. Ordne die Wörter.|Put the words in order. Start with the time.');
-   const parts=[plan?'غداً|Morgen|Tomorrow,':'قبل الخروج|Vor der Abfahrt|Before leaving,',plan?'هل تفحص|prüfst du|can you check':'أفحص|prüfe ich|I’ll check',plan?'تربة الريحان؟|die Erde im Topf?|the soil?':'تربة الريحان.|die Erde im Topf.|the soil.'];
+   show(0,plan?'رسالة لأخي|Für meinen Bruder|A note for my brother':'تذكير لنفسي|Zur Erinnerung|A reminder for me',(window.HUDHUDPlayer.address("رتّب الكلمات بدءاً بالوقت.","رتّبي الكلمات بدءاً بالوقت.")+"|Beginne mit der Zeit. Ordne die Wörter.|Put the words in order. Start with the time."));
+   const parts=[plan?'غداً|Morgen|Tomorrow,':'قبل الخروج|Vor der Abfahrt|Before leaving,',plan?(window.HUDHUDPlayer.address("هل تفحص","هل تفحصين")+"|prüfst du|can you check"):'أفحص|prüfe ich|I’ll check',plan?'تربة الريحان؟|die Erde im Topf?|the soil?':'تربة الريحان.|die Erde im Topf.|the soil.'];
    let n=0;const line=bubble('…|…|…',53,47,70);
    for(const i of [2,0,1]){const b=action('part'+i,parts[i],()=>{if(i!==n)return tell('الوقت، ثم الفعل، ثم ماذا أفحص.|Wann? Was tun? Was prüfen?|When? What action? Check what?');feedback.textContent='';b.remove();line.textContent=parts.slice(0,++n).map(t).join(' ');if(n===3)done(plan?'أنتظر جوابه.|Ich warte auf seine Antwort.|I’ll wait for his answer.':'أضع التذكير عند الحقيبة.|Die Notiz kommt an den Rucksack.|I’ll put the reminder by my bag.')})}break}
   case 13:
    if(plan){
-    show(2,'هل اتّفقنا؟|Abgemacht?|Do we have a plan?','المس الفقاعة لتقرأ جواب أخي.|Tippe auf die Blase für seine Antwort.|Tap the bubble to see his answer.');
+    show(2,'هل اتّفقنا؟|Abgemacht?|Do we have a plan?',(window.HUDHUDPlayer.address("المس الفقاعة لتقرأ جواب أخي.","المسي الفقاعة لتقرئي جواب أخي.")+"|Tippe auf die Blase für seine Antwort.|Tap the bubble to see his answer."));
     person(2,76);icon(0,23,74,23);
     const b=bubble('جواب أخي|Seine Antwort|His reply',40,23,62,()=>{b.disabled=true;b.textContent=t('نعم، سأفحصها صباحاً.|Ja, ich schaue morgens nach.|Yes, I’ll check in the morning.');done('اتّفقنا أن يسقيها إذا جفّت التربة.|Er gießt nur, wenn die Erde trocken ist.|He’ll water it only if the soil is dry.')},'reply')
    }else{
-    show(3,'صباح الرحلة|Am Ausflugstag|Trip morning','رأيتُ التذكير. المس ما أفعله قبل أخذ الحقيبة.|Die Notiz! Was kommt vor dem Rucksack? Tippe darauf.|There’s my note! Tap what comes before the bag.');
+    show(3,'صباح الرحلة|Am Ausflugstag|Trip morning',(window.HUDHUDPlayer.address("رأيتُ التذكير. المس ما أفعله قبل أخذ الحقيبة.","رأيتُ التذكير. المسي ما أفعله قبل أخذ الحقيبة.")+"|Die Notiz! Was kommt vor dem Rucksack? Tippe darauf.|There’s my note! Tap what comes before the bag."));
     icon(5,72,65,35,()=>tell('بقي فحص النبتة.|Erst die Pflanze.|Check the plant first.'),'pack');
     const pot=icon(0,26,74,23,()=>{pot.disabled=true;done('فحصتُ التربة. ما زالت رطبة. الآن أخرج.|Die Erde ist noch feucht. Jetzt kann ich los.|The soil is still damp. Now I can leave.')},'check')
    }break;
   case 14:{
-   show(1,'بعد أسابيع|Wochen später|Weeks later','واصلنا العناية بالريحان. المس النبتة لترى ما تغيّر.|Wir haben uns weiter gekümmert. Tippe auf die Pflanze.|We kept caring for the basil. Tap to see what changed.');
+   show(1,'بعد أسابيع|Wochen später|Weeks later',(window.HUDHUDPlayer.address("واصلنا العناية بالريحان. المس النبتة لترى ما تغيّر.","واصلنا العناية بالريحان. المسي النبتة لتري ما تغيّر.")+"|Wir haben uns weiter gekümmert. Tippe auf die Pflanze.|We kept caring for the basil. Tap to see what changed."));
    const p=icon(0,33,61,36,()=>{p.disabled=true;p.classList.add('grown');wait(650,()=>done('كبرت أوراق الريحان!|Das Basilikum ist gewachsen!|The basil has grown!'))},'grow');break}
   case 15:
-   show(2,'عادت جدّتي|Oma ist wieder da|Grandma is back','أرِ جدّتي نبتتها. اسحبها إلى جانبها أو المسها.|Zeig Oma die Pflanze. Ziehe sie zu ihr oder tippe sie an.|Show Grandma her plant. Drag it beside her or tap it.');
+   show(2,'عادت جدّتي|Oma ist wieder da|Grandma is back',(window.HUDHUDPlayer.address("أرِ جدّتي نبتتها. اسحبها إلى جانبها أو المسها.","أري جدّتي نبتتها. اسحبيها إلى جانبها أو المسيها.")+"|Zeig Oma die Pflanze. Ziehe sie zu ihr oder tippe sie an.|Show Grandma her plant. Drag it beside her or tap it."));
    person(0);send(1,20,74,23,53,74,plan?'أخبرتُها كيف ساعدني أخي.|Ich erzähle ihr, wie mein Bruder half.|I told her how my brother helped.':'أخبرتُها كيف تذكّرتُها قبل الرحلة.|Ich erzähle ihr von meiner Notiz.|I told her how my note helped.');break;
   case 16:{
    show(0,'وفيتُ بوعدَيّ|Beide Versprechen gehalten|Both promises kept','أخطّط، وأفي بوعدي، وأطلب المساعدة عند الحاجة.|Ich plane, halte mein Wort und bitte bei Bedarf um Hilfe.|I make a plan, keep my word and ask for help when I need it.');

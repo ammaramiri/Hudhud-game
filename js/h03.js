@@ -5,7 +5,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  if(active?.open)return;
  if(!['ar','de','en'].includes(lang))lang='ar';
  const t=s=>s.split('|')[['ar','de','en'].indexOf(lang)],num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
- const L={title:t('أدخل بيتي وأخرج منه|Kommen und Gehen|Coming and going'),exit:t('إلى المدخل|Zum Flur|Hallway'),next:t('أكمل|Weiter|Continue'),bag:t('حقيبة|Rucksack|Backpack'),shoe:t('حذاء|Schuh|Shoe'),ball:t('كرة|Ball|Ball'),hat:t('قبعة|Hut|Hat'),book:t('كتاب|Buch|Book'),water:t('ماء|Wasser|Water')};
+ const L={title:t('أدخل بيتي وأخرج منه|Kommen und Gehen|Coming and going'),exit:t('إلى المدخل|Zum Flur|Hallway'),next:t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue")),bag:t('حقيبة|Rucksack|Backpack'),shoe:t('حذاء|Schuh|Shoe'),ball:t('كرة|Ball|Ball'),hat:t('قبعة|Hut|Hat'),book:t('كتاب|Buch|Book'),water:t('ماء|Wasser|Water')};
  let park=false,timer;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
@@ -56,7 +56,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(scrub||busy||e.type==='pointercancel')return;
    const z=target.getBoundingClientRect();
    if(e.clientX>=z.left-16&&e.clientX<=z.right+16&&e.clientY>=z.top-16&&e.clientY<=z.bottom+16)fn();
-   else hint.textContent=t('قرّب الغرض أكثر أو المسه.|Zieh es näher heran oder tippe darauf.|Move it closer or tap it.')
+   else hint.textContent=t((window.HUDHUDPlayer.address("قرّب الغرض أكثر أو المسه.","قرّبي الغرض أكثر أو المسيه.")+"|Zieh es näher heran oder tippe darauf.|Move it closer or tap it."))
   }
  }
  const ok='أحسنت!|Geschafft!|Well done!';
@@ -87,7 +87,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function shoes(off){
   const sides=[t('يسار|Links|Left'),t('يمين|Rechts|Right')];
   let right=!off,remaining=2;
-  const prompt=()=>right?'المس الحذاء الأيمن.|Tippe auf den rechten Schuh.|Tap the right shoe.':'المس الحذاء الأيسر.|Tippe auf den linken Schuh.|Tap the left shoe.';
+  const prompt=()=>right?(window.HUDHUDPlayer.address("المس الحذاء الأيمن.","المسي الحذاء الأيمن.")+"|Tippe auf den rechten Schuh.|Tap the right shoe."):(window.HUDHUDPlayer.address("المس الحذاء الأيسر.","المسي الحذاء الأيسر.")+"|Tippe auf den linken Schuh.|Tap the left shoe.");
   show('steps',off?'أخلع حذائي|Ich ziehe die Schuhe aus|Shoes off':'ألبس حذائي|Ich ziehe die Schuhe an|Shoes on',prompt());
   scene.style.backgroundImage='none';scene.classList.add('mat29');
   
@@ -118,10 +118,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   count.textContent=num(Math.min(step+1,13))+' / '+num(13);bar.style.width=Math.min(100,(step+1)*100/13)+'%';
   switch(step){
    case 0:
-    show('exit','إلى أين أذهب؟|Wohin geht’s?|Where am I going?','أخبر أهلي بوجهتي. اختر رحلة.|Ich sage zu Hause Bescheid. Wähle ein Ziel.|I tell my family where I’m going. Pick a trip.');
+    show('exit','إلى أين أذهب؟|Wohin geht’s?|Where am I going?',(window.HUDHUDPlayer.address("أخبر أهلي بوجهتي. اختر رحلة.","أخبر أهلي بوجهتي. اختاري رحلة.")+"|Ich sage zu Hause Bescheid. Wähle ein Ziel.|I tell my family where I’m going. Pick a trip."));
     ['book','ball'].forEach((k,i)=>{const s=t(i?'الحديقة|Park|Park':'المدرسة|Schule|School'),b=tag(btn(tray,'route','',()=>{park=!!i;next()}),k,s);pic(b,k);el(b,'div','',s)});break;
    case 1:{
-    show('bench',park?'حقيبة الحديقة|Für den Park|Park bag':'حقيبة المدرسة|Für die Schule|School bag','اسحب أغراضي إلى الحقيبة أو المسها.|Zieh die Sachen in den Rucksack oder tippe sie an.|Drag my things into the bag or tap them.');
+    show('bench',park?'حقيبة الحديقة|Für den Park|Park bag':'حقيبة المدرسة|Für die Schule|School bag',(window.HUDHUDPlayer.address("اسحب أغراضي إلى الحقيبة أو المسها.","اسحبي أغراضي إلى الحقيبة أو المسيها.")+"|Zieh die Sachen in den Rucksack oder tippe sie an.|Drag my things into the bag or tap them."));
     const bag=item('openbag',50,42,46,68.54,null,'pack29');
     const ks=park?['ball','water','hat']:['book','water'];
     const pocket=el(bag,'div','pocket29');
@@ -151,21 +151,21 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     });break}
    case 2:case 10:shoes(step===10);break;
    case 3:say('exit','دعاء الخروج|Beim Verlassen des Hauses|Leaving home','أستعين بالله وأتوكل عليه.|Ich bitte Allah um Hilfe und vertraue Ihm.|I ask Allah for help and trust Him.','بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.','قلتُ الدعاء|Ich habe das Bittgebet gesprochen|I said the prayer');break;
-   case 4:show('exit','أخرج من بيتي|Ich gehe hinaus|I step outside','المس الدائرة لأخرج من الباب.|Tippe auf den Kreis an der Tür.|Tap the circle to walk out.');walk([45,99,51],[[46,48,25]]);break;
-   case 5:show('path',park?'إلى الحديقة|Zum Park|To the park':'إلى المدرسة|Zur Schule|To school','المس الدوائر لأمشي معك.|Tippe auf die Kreise. Ich gehe mit!|Tap the circles to guide me.');walk([41,99,40],[[56,71,31],[60,56,24],park?[75,55,22]:[52,42,16]]);break;
+   case 4:show('exit','أخرج من بيتي|Ich gehe hinaus|I step outside',(window.HUDHUDPlayer.address("المس الدائرة لأخرج من الباب.","المسي الدائرة لأخرج من الباب.")+"|Tippe auf den Kreis an der Tür.|Tap the circle to walk out."));walk([45,99,51],[[46,48,25]]);break;
+   case 5:show('path',park?'إلى الحديقة|Zum Park|To the park':'إلى المدرسة|Zur Schule|To school',(window.HUDHUDPlayer.address("المس الدوائر لأمشي معك.","المسي الدوائر لأمشي معك.")+"|Tippe auf die Kreise. Ich gehe mit!|Tap the circles to guide me."));walk([41,99,40],[[56,71,31],[60,56,24],park?[75,55,22]:[52,42,16]]);break;
    case 6:{
-    show(park?'path':'../h01/desk',park?'ألعب بالكرة|Ballzeit|Ball time':'وقت الدرس|Unterricht|Class time',park?'اسحب الكرة إلى الدائرة أو المسها.|Zieh den Ball zum Kreis oder tippe ihn an.|Drag the ball to the circle or tap it.':'ضع الكتاب على الطاولة بالسحب أو اللمس.|Zieh das Buch auf den Tisch oder tippe es an.|Drag the book to the desk or tap it.');
+    show(park?'path':'../h01/desk',park?'ألعب بالكرة|Ballzeit|Ball time':'وقت الدرس|Unterricht|Class time',park?(window.HUDHUDPlayer.address("اسحب الكرة إلى الدائرة أو المسها.","اسحبي الكرة إلى الدائرة أو المسيها.")+"|Zieh den Ball zum Kreis oder tippe ihn an.|Drag the ball to the circle or tap it."):(window.HUDHUDPlayer.address("ضع الكتاب على الطاولة بالسحب أو اللمس.","ضعي الكتاب على الطاولة بالسحب أو اللمس.")+"|Zieh das Buch auf den Tisch oder tippe es an.|Drag the book to the desk or tap it."));
     const k=park?'ball':'book',x=park?75:50,y=park?54:63,z=item(null,x,y,17,25,null,'target');
     send(k,park?[32,82,21,30]:null,z,()=>{z.remove();pop(item(k,x,y,park?12:28,park?18:37));ready('حان وقت العودة.|Zeit für den Heimweg.|Time to go home.')});break}
-   case 7:show('house','أعود إلى بيتي|Wieder zu Hause|Back home','المس باب بيتي.|Tippe auf die Haustür.|Tap my front door.');walk([44,99,48],[[50,65,30]]);break;
+   case 7:show('house','أعود إلى بيتي|Wieder zu Hause|Back home',(window.HUDHUDPlayer.address("المس باب بيتي.","المسي باب بيتي.")+"|Tippe auf die Haustür.|Tap my front door."));walk([44,99,48],[[50,65,30]]);break;
    case 8:say('house','أذكر الله عند الدخول|Beim Eintreten|Entering home','عندما أدخل أقول|Beim Eintreten sage ich|As I enter I say','بِسْمِ اللَّهِ','دخلتُ باسم الله|Im Namen Allahs trete ich ein|I enter in Allah’s name');break;
    case 9:say('../h01/hall','أسلّم على أهلي|Ich grüße meine Familie|I greet my family','أقول لأهلي بصوت لطيف|Ich sage freundlich|I say gently','السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','ألقيتُ السلام|Ich habe gegrüßt|I greeted my family');break;
    case 11:{
-    show('rack','أرتّب حذائي|Schuhe aufräumen|I put my shoes away','ضع الحذاءين على الرفّ بالسحب أو اللمس.|Zieh beide Schuhe aufs Regal oder tippe sie an.|Drag both shoes onto the shelf or tap them.');
+    show('rack','أرتّب حذائي|Schuhe aufräumen|I put my shoes away',(window.HUDHUDPlayer.address("ضع الحذاءين على الرفّ بالسحب أو اللمس.","ضعي الحذاءين على الرفّ بالسحب أو اللمس.")+"|Zieh beide Schuhe aufs Regal oder tippe sie an.|Drag both shoes onto the shelf or tap them."));
     scene.style.aspectRatio='2';let n=0;
     [40,55].forEach((x,i)=>send('shoe',[37+i*22,79,18,33],item(null,48,17,70,34),()=>{pop(item('shoe',x,17,15,27));if(++n===2)ready(ok)}));break}
    case 12:{
-    show('bench','أعلّق حقيبتي|Rucksack aufhängen|I hang up my bag','اسحب الحقيبة إلى العلّاقة أو المسها.|Zieh den Rucksack zum Haken oder tippe ihn an.|Drag the bag to the hook or tap it.');
+    show('bench','أعلّق حقيبتي|Rucksack aufhängen|I hang up my bag',(window.HUDHUDPlayer.address("اسحب الحقيبة إلى العلّاقة أو المسها.","اسحبي الحقيبة إلى العلّاقة أو المسيها.")+"|Zieh den Rucksack zum Haken oder tippe ihn an.|Drag the bag to the hook or tap it."));
     const hook=item(null,24,10,13,18,null,'target');
     send('bag',[69,43,34,48],hook,()=>{hook.remove();pop(item('bag',24,31,34,48));ready('المدخل مرتّب الآن.|Der Flur ist aufgeräumt.|The hallway is tidy.')});break}
    case 13:{

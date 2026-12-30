@@ -11,11 +11,15 @@
     {art:'dua', source:2, text:'اللهم أعني على ذكرك وشكرك وحسن عبادتك', en:'O Allah, help me to remember You, thank You and worship You well.', de:'O Allah, hilf mir, Deiner zu gedenken, Dir zu danken und Dich auf gute Weise anzubeten.'}
   ];
   const sources = ['https://sunnah.com/muslim:591','https://sunnah.com/muslim:597a','https://sunnah.com/abudawud:1522','https://sunnah.com/muslim:592b'];
-  const words = {
-    ar:{title:'أذكار بعد الصلاة', back:'إلى قاعة الصلاة', next:'أكمل', finish:'أنهي المرحلة', said:'قلت الذكر', total:'مجموع التسبيح والتحميد والتكبير والتهليل', complete:'أتممت التدريب', end:'بعد الصلاة أستغفر الله وأذكره وأدعوه.', refs:['صحيح مسلم ٥٩١','صحيح مسلم ٥٩٧','سنن أبي داود ١٥٢٢','صحيح مسلم ٥٩٢ ب'], heads:['أستغفر ثلاث مرات','أقول دعاء السلام','أسبّح','أحمد الله','أكبّر','أتمّ المئة بالتهليل','أدعو الله أن يعينني'], read:'أقرأ الذكر بهدوء.', count:'أقول الذكر ثم أضغط لأعدّ مرة واحدة.', fingers:'يمكنني العدّ على أصابعي.'},
+  let words;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+words={
+    ar:{title:'أذكار بعد الصلاة', back:'إلى قاعة الصلاة', next:(isGirl?"أكملي":"أكمل"), finish:'أنهي المرحلة', said:'قلت الذكر', total:'مجموع التسبيح والتحميد والتكبير والتهليل', complete:'أتممت التدريب', end:'بعد الصلاة أستغفر الله وأذكره وأدعوه.', refs:['صحيح مسلم ٥٩١','صحيح مسلم ٥٩٧','سنن أبي داود ١٥٢٢','صحيح مسلم ٥٩٢ ب'], heads:['أستغفر ثلاث مرات','أقول دعاء السلام','أسبّح','أحمد الله','أكبّر','أتمّ المئة بالتهليل','أدعو الله أن يعينني'], read:'أقرأ الذكر بهدوء.', count:'أقول الذكر ثم أضغط لأعدّ مرة واحدة.', fingers:'يمكنني العدّ على أصابعي.'},
     en:{title:'Remembrance after prayer', back:'Back to the prayer hall', next:'Continue', finish:'Finish', said:'I said it', total:'Total in the set of 100', complete:'Practice complete', end:'After prayer I ask Allah to forgive me, remember Him and make duʿāʾ.', refs:['Sahih Muslim 591','Sahih Muslim 597','Sunan Abi Dawud 1522','Sahih Muslim 592b'], heads:['Ask for forgiveness three times','Say the supplication of peace','Glorify Allah','Praise Allah','Magnify Allah','Complete the hundred','Ask Allah for help'], read:'Read the remembrance slowly.', count:'Say the words, then tap once to count.', fingers:'I can count on my fingers.'},
     de:{title:'Gedenken nach dem Gebet', back:'Zurück in den Gebetssaal', next:'Weiter', finish:'Abschließen', said:'Ich habe es gesagt', total:'Gesamtzahl der 100 Wiederholungen', complete:'Übung abgeschlossen', end:'Nach dem Gebet bitte ich Allah um Vergebung, gedenke Seiner und spreche Bittgebete.', refs:['Sahih Muslim 591','Sahih Muslim 597','Sunan Abi Dawud 1522','Sahih Muslim 592b'], heads:['Dreimal um Vergebung bitten','Das Friedensgebet sprechen','Allah preisen','Allah loben','Allahs Größe bekennen','Die Hundert vollenden','Allah um Hilfe bitten'], read:'Sprich die Worte in Ruhe.', count:'Sprich die Worte und tippe dann einmal, um mitzuzählen.', fingers:'Ich kann an meinen Fingern mitzählen.'}
   };
+});
+
 
   function element(tag, className = '', label = '') {
     const node = document.createElement(tag);

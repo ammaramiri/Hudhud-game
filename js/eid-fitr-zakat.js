@@ -1,15 +1,17 @@
 (() => {
   'use strict';
 
-  const copy = {
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar: {
-      title:'أساعد في تجهيز زكاة الفطر',back:'إلى عيد الفطر',next:'أكمل',finish:'أنهي المرحلة',
+      title:'أساعد في تجهيز زكاة الفطر',back:'إلى عيد الفطر',next:(isGirl?"أكملي":"أكمل"),finish:'أنهي المرحلة',
       time:'متى نُخرجها؟',question:'متى نوصل زكاة الفطر إلى من يحتاجها؟',
-      choices:['بعد صلاة العيد','قبل صلاة العيد'],retry:'تذكّر موعد صلاة العيد. جرّب مرة أخرى.',
+      choices:['بعد صلاة العيد','قبل صلاة العيد'],retry:(isGirl?"تذكّري موعد صلاة العيد. جرّبي مرة أخرى.":"تذكّر موعد صلاة العيد. جرّب مرة أخرى."),
       correct:'نوصل زكاة الفطر قبل صلاة العيد.',
-      prepare:'أجهّز الطعام',scoop:'اسحب مغرفة الأرز نحو الكيس أو المسها.',scoopLabel:'أفرغ الأرز في الكيس',
+      prepare:'أجهّز الطعام',scoop:(isGirl?"اسحبي مغرفة الأرز نحو الكيس أو المسيها.":"اسحب مغرفة الأرز نحو الكيس أو المسها."),scoopLabel:'أفرغ الأرز في الكيس',
       prepared:'الأرز في الكيس. يحدّد الكبار المقدار الواجب.',
-      deliver:'أوصل الكيس',parcel:'اسحب الكيس إلى صندوق الجمع أو المسه.',parcelLabel:'أضع الكيس في صندوق الجمع',
+      deliver:'أوصل الكيس',parcel:(isGirl?"اسحبي الكيس إلى صندوق الجمع أو المسيه.":"اسحب الكيس إلى صندوق الجمع أو المسه."),parcelLabel:'أضع الكيس في صندوق الجمع',
       delivered:'سلّمنا الكيس إلى جهة موثوقة لتوصله إلى من يحتاجه قبل الصلاة.',
       recap:'أتذكّر زكاة الفطر',summary:'زكاة الفطر واجبة عند نهاية رمضان. تساعد المحتاجين، ونحرص على إيصالها قبل صلاة العيد.',
       sources:['صحيح البخاري ١٥٠٣','سنن أبي داود ١٦٠٩'],
@@ -39,6 +41,8 @@
       sources:['Sahih al-Buchari 1503','Sunan Abi Dawud 1609'],
     }
   };
+});
+
   const links=['https://sunnah.com/bukhari:1503','https://sunnah.com/abudawud:1609'];
   const element=(tag,text='',className='')=>Object.assign(document.createElement(tag),{textContent:text,className});
   const sound=cue=>window.HUDHUDSfx?.play(cue);

@@ -5,7 +5,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  if(active?.open)return;
  if(!['ar','de','en'].includes(lang))lang='ar';
  const t=s=>s.split('|')[['ar','de','en'].indexOf(lang)],num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
- const L={title:t('أختلف وأُصلح خطئي|Streiten und Fehler wiedergutmachen|I disagree and make amends'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t('أكمل|Weiter|Continue'),car:t('السيارة|Auto|Car'),clock:t('الساعة الرملية|Sanduhr|Hourglass'),cup:t('الكوب|Becher|Cup'),cube:t('المكعب|Würfel|Cube'),beam:t('القطعة الطويلة|Langer Stein|Long block'),roof:t('السقف|Dach|Roof'),train:t('قطار|Zug|Train'),cloth:t('منديل|Tuch|Cloth')};
+ const L={title:t('أختلف وأُصلح خطئي|Streiten und Fehler wiedergutmachen|I disagree and make amends'),exit:t('غرفة الأسرة|Familienzimmer|Family room'),next:t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue")),car:t('السيارة|Auto|Car'),clock:t('الساعة الرملية|Sanduhr|Hourglass'),cup:t('الكوب|Becher|Cup'),cube:t('المكعب|Würfel|Cube'),beam:t('القطعة الطويلة|Langer Stein|Long block'),roof:t('السقف|Dach|Roof'),train:t('قطار|Zug|Train'),cloth:t('منديل|Tuch|Cloth')};
  let timer,route,fresh,apart;
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
@@ -60,7 +60,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(scrub||busy||e.type==='pointercancel')return;
    const z=target.getBoundingClientRect();
    if(e.clientX>=z.left-16&&e.clientX<=z.right+16&&e.clientY>=z.top-16&&e.clientY<=z.bottom+16)fn();
-   else hint.textContent=t('قرّب الغرض أكثر أو المسه.|Zieh es näher heran oder tippe darauf.|Move it closer or tap it.')
+   else hint.textContent=t((window.HUDHUDPlayer.address("قرّب الغرض أكثر أو المسه.","قرّبي الغرض أكثر أو المسيه.")+"|Zieh es näher heran oder tippe darauf.|Move it closer or tap it."))
   }
  }
  const ok='أحسنت!|Geschafft!|Well done!';
@@ -167,9 +167,9 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('swap','أعرض عليه قطاري مقابل السيارة.|Ich biete meinen Zug zum Tausch an.|Offer to swap my train for the car.',()=>{route=2;next()});break;
    case 2:{
     show('road','وافق أخي!|Mein Bruder ist dabei!|My brother agrees!',[
-     'اقلب الساعة بلمسة. لأخي الدور الأول.|Tippe auf die Sanduhr. Mein Bruder beginnt.|Tap to flip the timer. My brother goes first.',
-     'نبني محطة. انقل السقف إلى العلامة أو المسه.|Wir bauen eine Station. Zieh das Dach aufs Feld oder tippe darauf.|Let’s build a station. Drag the roof to the mark or tap it.',
-     'قال «أحب القطار!» اسحبه إليه أو المسه.|„Gern!“ Zieh den Zug zu ihm oder tippe darauf.|“Yes, please!” Drag the train to him or tap it.'][route]);
+     (window.HUDHUDPlayer.address("اقلب الساعة بلمسة. لأخي الدور الأول.","اقلبي الساعة بلمسة. لأخي الدور الأول.")+"|Tippe auf die Sanduhr. Mein Bruder beginnt.|Tap to flip the timer. My brother goes first."),
+     (window.HUDHUDPlayer.address("نبني محطة. انقل السقف إلى العلامة أو المسه.","نبني محطة. انقلي السقف إلى العلامة أو المسيه.")+"|Wir bauen eine Station. Zieh das Dach aufs Feld oder tippe darauf.|Let’s build a station. Drag the roof to the mark or tap it."),
+     (window.HUDHUDPlayer.address("قال «أحب القطار!» اسحبه إليه أو المسه.","قال «أحب القطار!» اسحبيه إليه أو المسيه.")+"|„Gern!“ Zieh den Zug zu ihm oder tippe darauf.|“Yes, please!” Drag the train to him or tap it.")][route]);
     road(15);
     if(!route){
      const clock=tag(item('clock',50,74,20,39,()=>{clock.disabled=true;sound('turn');
@@ -181,13 +181,13 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     else deliver('train',[80,23,20,25],[18,23,20,25],'أعطيتُ أخي القطار برضاه.|Wir haben den Tausch vereinbart.|We agreed to trade toys.');break}
    case 3:case 4:{
     const back=step===4;
-    show('road',back?['أحفظ دوري ودوره|Wir wechseln uns ab|We take turns','نعيد السيارة معاً|Zurück geht’s|Back we go','انتهى التبادل|Wir tauschen zurück|We swap back'][route]:'دوري الآن|Jetzt bin ich dran|My turn',back?'أُعيد السيارة لأخي. اسحبها أو المسها.|Bring das Auto zurück. Ziehen oder antippen.|Drag or tap the car to return it.':'حرّك السيارة نحوي بالسحب أو اللمس.|Zieh das Auto zu mir oder tippe es an.|Drag the car to me or tap it.');
+    show('road',back?['أحفظ دوري ودوره|Wir wechseln uns ab|We take turns','نعيد السيارة معاً|Zurück geht’s|Back we go','انتهى التبادل|Wir tauschen zurück|We swap back'][route]:'دوري الآن|Jetzt bin ich dran|My turn',back?(window.HUDHUDPlayer.address("أُعيد السيارة لأخي. اسحبها أو المسها.","أُعيد السيارة لأخي. اسحبيها أو المسيها.")+"|Bring das Auto zurück. Ziehen oder antippen.|Drag or tap the car to return it."):(window.HUDHUDPlayer.address("حرّك السيارة نحوي بالسحب أو اللمس.","حرّكي السيارة نحوي بالسحب أو اللمس.")+"|Zieh das Auto zu mir oder tippe es an.|Drag the car to me or tap it."));
     if(route===1){item('cube',50,29,13,19);item('roof',50,13.2,16,14)}
     if(route===2)item('train',18,23,20,25,null,'swapTrain');
     if(route===0)item('clock',50,77,15,30);
     run(back);break}
    case 5:{
-    show('rug','بنيتُ برجاً|Mein Turm|My tower','دفع أخي السيارة نحو البرج. المس السيارة لترى ما حدث.|Mein Bruder hat das Auto angestoßen. Tippe darauf.|My brother pushed the car. Tap it to see what happened.');
+    show('rug','بنيتُ برجاً|Mein Turm|My tower',(window.HUDHUDPlayer.address("دفع أخي السيارة نحو البرج. المس السيارة لترى ما حدث.","دفع أخي السيارة نحو البرج. المسي السيارة لتري ما حدث.")+"|Mein Bruder hat das Auto angestoßen. Tippe darauf.|My brother pushed the car. Tap it to see what happened."));
     const blocks=pile(tower),car=tag(item('car',13,84,17,13,()=>{
      car.disabled=true;car.style.left='32.7%';wait(500,()=>{
       sound('place');car.style.left='14%';
@@ -204,7 +204,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      })
     }),'bump',L.car);break}
    case 6:
-    show('rug','أتوقّف قبل أن أردّ|Erst mal Abstand|I pause before replying','المس الدائرة لأبتعد عن البرج قليلاً.|Tippe auf den Kreis für etwas Abstand.|Tap the circle to step away.');pile(fallen);walk([15,97,40],[[18,65,33]]);break;
+    show('rug','أتوقّف قبل أن أردّ|Erst mal Abstand|I pause before replying',(window.HUDHUDPlayer.address("المس الدائرة لأبتعد عن البرج قليلاً.","المسي الدائرة لأبتعد عن البرج قليلاً.")+"|Tippe auf den Kreis für etwas Abstand.|Tap the circle to step away."));pile(fallen);walk([15,97,40],[[18,65,33]]);break;
    case 7:{
     show('calm','أستعيذ بالله|Ich suche Schutz bei Allah|I seek refuge in Allah','أقول بهدوء، ثم آخذ وقتي.|Ich spreche in Ruhe und lasse mir Zeit.|I say these words and take my time.');
     el(tray,'div','verse','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ').lang='ar';
@@ -221,14 +221,14 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('together','نعم، لنَبْنِه معاً.|Ja, lass uns zusammen bauen.|Yes, let’s build together.',()=>{apart=false;next()});
     choice('space','شكراً، أريد أن أبنيه بنفسي الآن.|Danke, ich möchte jetzt allein bauen.|Thank you. I’d like to build alone now.',()=>{apart=true;next()});break;
    case 10:
-    show('rug',apart?'أعيد بناء البرج|Ich baue wieder auf|I rebuild':'نبني معاً|Wir bauen zusammen|We build together','اسحب القطع أو المسها.|Ziehen oder antippen.|Drag or tap the blocks.');build();break;
+    show('rug',apart?'أعيد بناء البرج|Ich baue wieder auf|I rebuild':'نبني معاً|Wir bauen zusammen|We build together',(window.HUDHUDPlayer.address("اسحب القطع أو المسها.","اسحبي القطع أو المسيها.")+"|Ziehen oder antippen.|Drag or tap the blocks."));build();break;
    case 11:{
-    show('paper','رسمة أختي|Das Bild meiner Schwester|My sister’s picture','اصطدمتُ بالكوب وأنا وحدي. المسه لترى ما حدث.|Ich bin allein und stoße den Becher um. Tippe darauf.|I’m alone and knock over the cup. Tap it to see what happened.');
+    show('paper','رسمة أختي|Das Bild meiner Schwester|My sister’s picture',(window.HUDHUDPlayer.address("اصطدمتُ بالكوب وأنا وحدي. المسه لترى ما حدث.","اصطدمتُ بالكوب وأنا وحدي. المسيه لتري ما حدث.")+"|Ich bin allein und stoße den Becher um. Tippe darauf.|I’m alone and knock over the cup. Tap it to see what happened."));
     const art=paint('good'),cup=tag(item('cup',90,41,18,26,()=>{
      cup.remove();sound('cloth');spill().forEach(b=>pop(b));art.filter((_,i)=>i!==2).forEach(b=>b.classList.add('blurred'));ready('ابتلّت الورقة! أُجفّفها بسرعة.|Das Papier ist nass! Schnell trocknen.|The paper is wet! I’ll dry it quickly.')
     }),'cup',L.cup);cup.style.rotate='-90deg';break}
    case 12:{
-    show('paper','أُجفّف الورقة|Vorsichtig trocknen|I blot the paper','المس كل بقعة أو اسحب المنديل إليها.|Tippe auf jeden Fleck oder zieh das Tuch darauf.|Tap each wet spot or drag the cloth onto it.');
+    show('paper','أُجفّف الورقة|Vorsichtig trocknen|I blot the paper',(window.HUDHUDPlayer.address("المس كل بقعة أو اسحب المنديل إليها.","المسي كل بقعة أو اسحبي المنديل إليها.")+"|Tippe auf jeden Fleck oder zieh das Tuch darauf.|Tap each wet spot or drag the cloth onto it."));
     paint('wet');const drops=spill();let pending=3;
     const cloth=tag(btn(tray,'','',()=>{}),'cloth',L.cloth);pic(cloth,'cloth');
     function blot(b){if(b.used||busy)return;b.used=true;move(cloth,b,()=>{
@@ -255,15 +255,15 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('fix','هل نُعيد تلوين رسمتك؟|Malen wir die Farben nach?|Shall we restore the colors?',()=>{fresh=false;next()});
     choice('new','هل نبدأ على ورقة جديدة؟|Nehmen wir ein neues Blatt?|Shall we start on fresh paper?',()=>{fresh=true;next()});break;
    case 16:{
-    show('paper',fresh?'قالت «نعم، ورقة جديدة».|„Ja, ein neues Blatt.“|“Yes, fresh paper.”':'قالت «نعم، نلوّنها».|„Ja, malen wir nach.“|“Yes, let’s restore it.”','اختر لوناً ثم المس الجزء الذي تريد تلوينه.|Wähle eine Farbe und tippe auf ein Motiv.|Pick a color, then tap a shape.');
+    show('paper',fresh?'قالت «نعم، ورقة جديدة».|„Ja, ein neues Blatt.“|“Yes, fresh paper.”':'قالت «نعم، نلوّنها».|„Ja, malen wir nach.“|“Yes, let’s restore it.”',(window.HUDHUDPlayer.address("اختر لوناً ثم المس الجزء الذي تريد تلوينه.","اختاري لوناً ثم المسي الجزء الذي تريدين تلوينه.")+"|Wähle eine Farbe und tippe auf ein Motiv.|Pick a color, then tap a shape."));
     const pieces=paint(fresh?'blank':'dry'),colors=['#f7ad12','#db6124','#208577','#4f9ecc'];
     let ink=null,left=fresh?4:3;
     const swatches=['أصفر|Gelb|Yellow','برتقالي|Orange|Orange','أخضر|Grün|Green','أزرق|Blau|Blue'].map((s,i)=>{
-     const b=choice('ink'+i,s,()=>{ink=colors[i];swatches.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));say('الآن المس الشكل المنقّط.|Tippe auf eine gestrichelte Form.|Tap an outlined shape.')},'swatch');b.style.borderBottom='9px solid '+colors[i];return b
+     const b=choice('ink'+i,s,()=>{ink=colors[i];swatches.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));say((window.HUDHUDPlayer.address("الآن المس الشكل المنقّط.","الآن المسي الشكل المنقّط.")+"|Tippe auf eine gestrichelte Form.|Tap an outlined shape."))},'swatch');b.style.borderBottom='9px solid '+colors[i];return b
     });
     ['الشمس|Sonne|Sun','البيت|Haus|House','العشب|Gras|Grass','السماء|Himmel|Sky'].forEach((label,i)=>{if(!fresh&&i===2)return;
      const b=tag(item(null,...[[30,29,19,27],[58,49,32,45],[47,78,56,13],[60,23,30,15]][i],()=>{
-      if(!ink){say('اختر لوناً أولاً.|Wähle erst eine Farbe.|Choose a color first.');return}
+      if(!ink){say((window.HUDHUDPlayer.address("اختر لوناً أولاً.","اختاري لوناً أولاً.")+"|Wähle erst eine Farbe.|Choose a color first."));return}
       if(ink!==colors[i]){
         say(['الشمس صفراء.|Die Sonne ist gelb.|The sun is yellow.','البيت برتقالي.|Das Haus ist orange.|The house is orange.','العشب أخضر.|Das Gras ist grün.|The grass is green.','السماء زرقاء.|Der Himmel ist blau.|The sky is blue.'][i]);return
       }

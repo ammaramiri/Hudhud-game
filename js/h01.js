@@ -1,75 +1,11 @@
 /* H01 + H02 + H20. Separate permission to enter from permission to borrow. */
 (()=>{
 'use strict';
-const strings=`الممر|Flur|Hallway
-أستأذن وأحترم الخصوصية|Ich achte auf Privatsphäre|I respect privacy
-أين أقف؟|Wo warte ich?|Where should I stand?
-باب أختي مفتوح قليلاً. أتحرّك جانباً كي لا أرى ما بالداخل.|Die Tür meiner Schwester ist einen Spalt offen. Ich gehe zur Seite, damit ich nicht hineinschaue.|My sister’s door is slightly open. I move to one side so I can’t see inside.
-إلى اليسار|Nach links|Move left
-أطرق برفق|Ich klopfe leise|I knock gently
-ألمس الدائرة على الباب. أنتظر في مكاني.|Ich tippe auf den Kreis an der Tür und bleibe draußen.|I tap the circle on the door and stay outside.
-ماذا أقول؟|Was sage ich?|What do I say?
-أريد أن أسأل أختي عن قلمها الأزرق.|Ich möchte meine Schwester nach ihrem blauen Stift fragen.|I want to ask my sister about her blue pencil.
-السلام عليكم، هل أدخل؟|Salam, darf ich reinkommen?|Salam, may I come in?
-أنا هنا، سأدخل الآن!|Ich bin da, ich komme rein!|I’m here. I’m coming in!
-أطلب الإذن أولاً وأترك لها وقتاً لتجيب.|Ich frage zuerst und lasse ihr Zeit zu antworten.|I ask first and give her time to answer.
-أنتظر الردّ|Ich warte auf die Antwort|I wait for a reply
-لم أسمع جواباً|Keine Antwort|No answer
-يمكنني الرجوع الآن أو الاستئذان مرة أخرى.|Ich kann jetzt gehen oder noch einmal fragen.|I can leave now or ask again.
-أعود لاحقاً|Ich komme später wieder|I’ll come back later
-هل أدخل؟|Darf ich rein?|May I come in?
-استأذنت ثلاث مرات. أرجع الآن.|Ich habe dreimal gefragt. Jetzt gehe ich.|I asked three times. Now I leave.
-بعد قليل عند باب أخي|Später bei meinem Bruder|Later at my brother’s door
-أريد أن أدعوه للرسم. ألمس الباب لأطرق وأستأذن.|Ich möchte mit ihm malen. Ich tippe an die Tür und frage.|I want to draw with him. I tap the door to knock and ask.
-ليس الآن، أنا أبدّل ملابسي.|Jetzt nicht, ich ziehe mich um.|Not now, I’m getting changed.
-أحترم جوابه|Ich respektiere seine Antwort|I respect his answer
-ماذا أفعل بعدما قال «ليس الآن»؟|Er hat „jetzt nicht“ gesagt. Was mache ich?|He said “not now”. What should I do?
-أنظر من فتحة الباب|Ich schaue durch den Spalt|I peek through the gap
-حسناً، سأعود لاحقاً|Gut, ich komme später wieder|Okay, I’ll come back later
-أخي يحتاج إلى الخصوصية. أبتعد عن الباب.|Mein Bruder möchte allein sein. Ich gehe weg.|My brother needs privacy. I step away.
-عدتُ إلى باب أختي|Zurück bei meiner Schwester|Back at my sister’s door
-مرّ بعض الوقت. أطرق وأطلب الإذن من جديد.|Etwas Zeit ist vergangen. Ich klopfe und frage erneut.|Some time has passed. I knock and ask again.
-وعليكم السلام، يمكنك الدخول.|Wa alaikum salam. Komm rein!|Wa alaykum salam. You can come in.
-أذنت لي بالدخول|Ich darf hinein|I can go in
-ألمس المدخل لأدخل الغرفة.|Ich tippe auf den Eingang und gehe hinein.|I tap the doorway to go inside.
-أدخل|Hineingehen|Go inside
-هذا قلم أختي|Der Stift meiner Schwester|My sister’s pencil
-سمحت لي بالدخول. هل أستطيع أخذ قلمها؟|Ich darf ins Zimmer. Darf ich auch ihren Stift nehmen?|I may enter her room. Can I take her pencil too?
-آخذه لأنني في غرفتها|Ich bin im Zimmer, ich nehme ihn|I’m in her room, so I take it
-هل تسمحين لي باستعارة قلمك؟|Darf ich deinen Stift ausleihen?|May I borrow your pencil?
-الإذن بالدخول يخصّ الغرفة. أستأذن أيضاً قبل أخذ القلم.|Ich darf hinein. Für den Stift frage ich extra.|I can come in. I still need to ask about the pencil.
-إلى اليمين|Nach rechts|Move right
-ماذا أستعمل؟|Was darf ich benutzen?|What may I use?
-ألمس القلم الذي سمحت لي به وأترك المقلمة مغلقة.|Ich tippe auf den erlaubten Stift. Das Mäppchen bleibt zu.|I tap the pencil I can use and leave the case closed.
-أفتح المقلمة|Das Mäppchen öffnen|Open the case
-أستعمل القلم الأزرق|Den blauen Stift benutzen|Use the blue pencil
-المقلمة تخصّ أختي. أستعمل القلم الأزرق فقط.|Das Mäppchen gehört ihr. Nur der blaue Stift ist erlaubt.|The case is hers. I can only use the blue pencil.
-أرسم بيتنا|Ich male unser Haus|I draw our house
-أمرّر إصبعي على الورقة أو ألمسها لرسم كلّ جزء.|Ich streiche über das Papier oder tippe für jeden Teil auf das Papier.|I swipe over the paper or tap the paper for each part.
-أرسم الجزء التالي|Weiterzeichnen|Draw the next part
-أعيد ما استعرت|Ich gebe den Stift zurück|I give it back
-أسحب القلم إلى الكوب أو ألمس القلم لإعادته.|Ich ziehe den Stift zum Becher oder tippe ihn an.|I drag the pencil to the cup or tap it to put it back.
-شكراً يا أختي!|Danke für den Stift!|Thank you for the pencil!
-والآن دوري|Jetzt bin ich dran|Now it’s my turn
-أراد أخي فتح دفتري الخاص. كيف أقول له إنني لا أريد ذلك؟|Mein Bruder möchte mein Tagebuch öffnen. Wie sage ich Nein?|My brother wants to open my diary. How can I say no?
-هذا دفتري الخاص، أرجو أن تتركه مغلقاً.|Das ist mein Tagebuch. Lass es bitte zu.|It’s my diary. Please leave it closed.
-أصرخ وأنتزع الدفتر|Ich schreie und reiße es ihm weg|I yell and snatch it away
-من حقّي أن أرفض. أستطيع قول ذلك بهدوء.|Ich darf Nein sagen. Ich kann es ruhig sagen.|I can say no. I can say it calmly.
-احترمتَ الخصوصية!|Privatsphäre beachtet!|You respected privacy!
-أستأذن، وأنتظر الردّ، وأحترم كلمة «لا».|Ich frage, warte und respektiere ein Nein.|I ask, wait and respect a no.
-أرسم|Malen|Draw
-ألعب من جديد|Noch einmal|Play again
-إغلاق|Schließen|Close
-النور ٢٧–٢٨|An-Nur 27–28|An-Nur 27–28
-البخاري ٦٢٤٥|Bukhari 6245|Bukhari 6245
-أبو داود ٥١٨٦|Abu Dawud 5186|Abu Dawud 5186
-أبتعد عن فتحة الباب|Ich gehe zur Seite|Step away from the gap
-أعيد القلم|Stift zurücklegen|Return the pencil
-أستأذن|Ich frage|I ask
-احترمتِ الخصوصية!|Privatsphäre beachtet!|You respected privacy!
-أنتظر قليلاً…|Ich warte kurz …|I wait a little…
-المقلمة مغلقة|Das Mäppchen bleibt zu|The case stays closed
-نعم، القلم الأزرق فقط.|Ja, nur den blauen Stift.|Yes, just the blue pencil.`.split('\n').map(s=>s.split('|'));
+let strings;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+strings=("الممر|Flur|Hallway\nأستأذن وأحترم الخصوصية|Ich achte auf Privatsphäre|I respect privacy\nأين أقف؟|Wo warte ich?|Where should I stand?\nباب أختي مفتوح قليلاً. أتحرّك جانباً كي لا أرى ما بالداخل.|Die Tür meiner Schwester ist einen Spalt offen. Ich gehe zur Seite, damit ich nicht hineinschaue.|My sister’s door is slightly open. I move to one side so I can’t see inside.\nإلى اليسار|Nach links|Move left\nأطرق برفق|Ich klopfe leise|I knock gently\nألمس الدائرة على الباب. أنتظر في مكاني.|Ich tippe auf den Kreis an der Tür und bleibe draußen.|I tap the circle on the door and stay outside.\nماذا أقول؟|Was sage ich?|What do I say?\nأريد أن أسأل أختي عن قلمها الأزرق.|Ich möchte meine Schwester nach ihrem blauen Stift fragen.|I want to ask my sister about her blue pencil.\nالسلام عليكم، هل أدخل؟|Salam, darf ich reinkommen?|Salam, may I come in?\nأنا هنا، سأدخل الآن!|Ich bin da, ich komme rein!|I’m here. I’m coming in!\nأطلب الإذن أولاً وأترك لها وقتاً لتجيب.|Ich frage zuerst und lasse ihr Zeit zu antworten.|I ask first and give her time to answer.\nأنتظر الردّ|Ich warte auf die Antwort|I wait for a reply\nلم أسمع جواباً|Keine Antwort|No answer\nيمكنني الرجوع الآن أو الاستئذان مرة أخرى.|Ich kann jetzt gehen oder noch einmal fragen.|I can leave now or ask again.\nأعود لاحقاً|Ich komme später wieder|I’ll come back later\nهل أدخل؟|Darf ich rein?|May I come in?\nاستأذنت ثلاث مرات. أرجع الآن.|Ich habe dreimal gefragt. Jetzt gehe ich.|I asked three times. Now I leave.\nبعد قليل عند باب أخي|Später bei meinem Bruder|Later at my brother’s door\nأريد أن أدعوه للرسم. ألمس الباب لأطرق وأستأذن.|Ich möchte mit ihm malen. Ich tippe an die Tür und frage.|I want to draw with him. I tap the door to knock and ask.\nليس الآن، أنا أبدّل ملابسي.|Jetzt nicht, ich ziehe mich um.|Not now, I’m getting changed.\nأحترم جوابه|Ich respektiere seine Antwort|I respect his answer\nماذا أفعل بعدما قال «ليس الآن»؟|Er hat „jetzt nicht“ gesagt. Was mache ich?|He said “not now”. What should I do?\nأنظر من فتحة الباب|Ich schaue durch den Spalt|I peek through the gap\nحسناً، سأعود لاحقاً|Gut, ich komme später wieder|Okay, I’ll come back later\nأخي يحتاج إلى الخصوصية. أبتعد عن الباب.|Mein Bruder möchte allein sein. Ich gehe weg.|My brother needs privacy. I step away.\nعدتُ إلى باب أختي|Zurück bei meiner Schwester|Back at my sister’s door\nمرّ بعض الوقت. أطرق وأطلب الإذن من جديد.|Etwas Zeit ist vergangen. Ich klopfe und frage erneut.|Some time has passed. I knock and ask again.\nوعليكم السلام، يمكنك الدخول.|Wa alaikum salam. Komm rein!|Wa alaykum salam. You can come in.\nأذنت لي بالدخول|Ich darf hinein|I can go in\nألمس المدخل لأدخل الغرفة.|Ich tippe auf den Eingang und gehe hinein.|I tap the doorway to go inside.\nأدخل|Hineingehen|Go inside\nهذا قلم أختي|Der Stift meiner Schwester|My sister’s pencil\nسمحت لي بالدخول. هل أستطيع أخذ قلمها؟|Ich darf ins Zimmer. Darf ich auch ihren Stift nehmen?|I may enter her room. Can I take her pencil too?\nآخذه لأنني في غرفتها|Ich bin im Zimmer, ich nehme ihn|I’m in her room, so I take it\nهل تسمحين لي باستعارة قلمك؟|Darf ich deinen Stift ausleihen?|May I borrow your pencil?\nالإذن بالدخول يخصّ الغرفة. أستأذن أيضاً قبل أخذ القلم.|Ich darf hinein. Für den Stift frage ich extra.|I can come in. I still need to ask about the pencil.\nإلى اليمين|Nach rechts|Move right\nماذا أستعمل؟|Was darf ich benutzen?|What may I use?\nألمس القلم الذي سمحت لي به وأترك المقلمة مغلقة.|Ich tippe auf den erlaubten Stift. Das Mäppchen bleibt zu.|I tap the pencil I can use and leave the case closed.\nأفتح المقلمة|Das Mäppchen öffnen|Open the case\nأستعمل القلم الأزرق|Den blauen Stift benutzen|Use the blue pencil\nالمقلمة تخصّ أختي. أستعمل القلم الأزرق فقط.|Das Mäppchen gehört ihr. Nur der blaue Stift ist erlaubt.|The case is hers. I can only use the blue pencil.\nأرسم بيتنا|Ich male unser Haus|I draw our house\nأمرّر إصبعي على الورقة أو ألمسها لرسم كلّ جزء.|Ich streiche über das Papier oder tippe für jeden Teil auf das Papier.|I swipe over the paper or tap the paper for each part.\nأرسم الجزء التالي|Weiterzeichnen|Draw the next part\nأعيد ما استعرت|Ich gebe den Stift zurück|I give it back\nأسحب القلم إلى الكوب أو ألمس القلم لإعادته.|Ich ziehe den Stift zum Becher oder tippe ihn an.|I drag the pencil to the cup or tap it to put it back.\nشكراً يا أختي!|Danke für den Stift!|Thank you for the pencil!\nوالآن دوري|Jetzt bin ich dran|Now it’s my turn\nأراد أخي فتح دفتري الخاص. كيف أقول له إنني لا أريد ذلك؟|Mein Bruder möchte mein Tagebuch öffnen. Wie sage ich Nein?|My brother wants to open my diary. How can I say no?\nهذا دفتري الخاص، أرجو أن تتركه مغلقاً.|Das ist mein Tagebuch. Lass es bitte zu.|It’s my diary. Please leave it closed.\nأصرخ وأنتزع الدفتر|Ich schreie und reiße es ihm weg|I yell and snatch it away\nمن حقّي أن أرفض. أستطيع قول ذلك بهدوء.|Ich darf Nein sagen. Ich kann es ruhig sagen.|I can say no. I can say it calmly.\n"+(isGirl?"احترمتِ الخصوصية!":"احترمتَ الخصوصية!")+"|Privatsphäre beachtet!|You respected privacy!\nأستأذن، وأنتظر الردّ، وأحترم كلمة «لا».|Ich frage, warte und respektiere ein Nein.|I ask, wait and respect a no.\nأرسم|Malen|Draw\nألعب من جديد|Noch einmal|Play again\nإغلاق|Schließen|Close\nالنور ٢٧–٢٨|An-Nur 27–28|An-Nur 27–28\nالبخاري ٦٢٤٥|Bukhari 6245|Bukhari 6245\nأبو داود ٥١٨٦|Abu Dawud 5186|Abu Dawud 5186\nأبتعد عن فتحة الباب|Ich gehe zur Seite|Step away from the gap\nأعيد القلم|Stift zurücklegen|Return the pencil\nأستأذن|Ich frage|I ask\nاحترمتِ الخصوصية!|Privatsphäre beachtet!|You respected privacy!\nأنتظر قليلاً…|Ich warte kurz …|I wait a little…\nالمقلمة مغلقة|Das Mäppchen bleibt zu|The case stays closed\nنعم، القلم الأزرق فقط.|Ja, nur den blauen Stift.|Yes, just the blue pencil.").split('\n').map(s=>s.split('|'));
+});
+
 let active;
 function open({lang='ar',character,onComplete,onClose,muted=false}={}){
  if(active?.open)return;

@@ -1,19 +1,23 @@
 (()=>{
 'use strict';
-const pages=[
-[0,'صباح جديد|Ein neuer Morgen|A new morning','افتح الستارتين لنكتشف نِعَم الله.|Öffne beide Vorhänge und entdecke Allahs Gaben.|Open both curtains to discover Allah’s gifts.','أرى ضوء الصباح وألوان التلال.|Ich sehe das Licht und die grünen Hügel.|I see morning light and green hills.'],
-[1,'نعمة البصر|Sehen|Sight','أين التفاحة الحمراء؟ المسها.|Tippe auf den roten Apfel.|Find and tap the red apple.','الحمد لله، ببصري أميّز الألوان.|Allah sei Dank! Ich kann Farben unterscheiden.|Praise be to Allah! I can tell colours apart.'],
-[2,'نعمة السمع|Hören|Hearing','جرّب الجرس والخشب. هل يختلف الصوتان؟|Probiere Glocke und Holz aus. Klingen sie gleich?|Try the bell and the wood. Do they sound alike?','للجرس رنين وللخشب طَقّة. الحمد لله على السمع.|Die Glocke klingt, Holz klopft. Danke, Allah, für mein Gehör.|A ring and a knock! Thank You, Allah, for hearing.'],
+let pages;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+pages=[
+[0,'صباح جديد|Ein neuer Morgen|A new morning',((isGirl?"افتحي الستارتين لنكتشف نِعَم الله.":"افتح الستارتين لنكتشف نِعَم الله.")+"|Öffne beide Vorhänge und entdecke Allahs Gaben.|Open both curtains to discover Allah’s gifts."),'أرى ضوء الصباح وألوان التلال.|Ich sehe das Licht und die grünen Hügel.|I see morning light and green hills.'],
+[1,'نعمة البصر|Sehen|Sight',((isGirl?"أين التفاحة الحمراء؟ المسيها.":"أين التفاحة الحمراء؟ المسها.")+"|Tippe auf den roten Apfel.|Find and tap the red apple."),'الحمد لله، ببصري أميّز الألوان.|Allah sei Dank! Ich kann Farben unterscheiden.|Praise be to Allah! I can tell colours apart.'],
+[2,'نعمة السمع|Hören|Hearing',((isGirl?"جرّبي الجرس والخشب. هل يختلف الصوتان؟":"جرّب الجرس والخشب. هل يختلف الصوتان؟")+"|Probiere Glocke und Holz aus. Klingen sie gleich?|Try the bell and the wood. Do they sound alike?"),'للجرس رنين وللخشب طَقّة. الحمد لله على السمع.|Die Glocke klingt, Holz klopft. Danke, Allah, für mein Gehör.|A ring and a knock! Thank You, Allah, for hearing.'],
 [3,'أصغي لصديقي|Ich höre zu|I listen','صديقي يروي قصة المطر. ماذا أفعل؟|Ein Freund erzählt vom Regen. Was tue ich?|My friend is telling a rain story. What do I do?','أشكر الله على السمع حين أُحسن الاستماع.|Ich zeige Allah meinen Dank, indem ich gut zuhöre.|Listening kindly is one way to thank Allah.'],
-[4,'ماء للشرب|Trinkwasser|Drinking water','ضع الكوب تحت الصنبور بلمسة.|Tippe, um den Becher unter den Hahn zu stellen.|Tap to put the glass under the tap.','الماء نعمة من الله. أحتاج إلى قليل منه.|Wasser ist ein Geschenk Allahs. Ich brauche nur wenig.|Water is a gift from Allah. I need just a little.'],
-[5,'آخذ حاجتي|Nur so viel wie nötig|Just enough','افتح الصنبور ثم أغلقه عند الخط.|Dreh den Hahn auf und am Strich wieder zu.|Turn the tap on, then off at the line.','حفظت الماء. آخذ ما أحتاج إليه.|Ich spare Wasser und nehme, was ich brauche.|I saved water by taking just enough.'],
-[6,'نبتتي عطشى|Meine Pflanze hat Durst|My thirsty plant','بقي ماء نظيف. المس المرشّة لتسقي التربة.|Sauberes Wasser ist übrig. Tippe auf die Gießkanne.|There’s clean water left. Tap the can to water the soil.','ومع العناية، أزهرت النبتة بعد أيام.|Nach einigen Tagen Pflege blüht sie.|After days of care, my plant blooms.'],
-[8,'أتقاسم الطعام|Ich teile das Essen|Sharing food','ضع تفاحة وخبزة في كل طبق. المس الطبقين.|Gib jedem Teller einen Apfel und ein Brötchen. Tippe auf beide Teller.|Give each plate an apple and a roll. Tap each plate.','لكلٍّ منّا نصيب. الحمد لله على الطعام.|Für jeden ist etwas da. Allah sei Dank für das Essen.|We both have a share. Praise be to Allah for food.'],
-[9,'أحفظ ما بقي|Ich hebe etwas auf|Saving the rest','شبعتُ. ضع البرتقالة في العلبة لوقت لاحق.|Ich bin satt. Lege die Orange für später in die Dose.|I’m full. Put the orange in the box for later.','أحفظ الطعام بدلاً من رميه.|Ich hebe Essen auf, statt es wegzuwerfen.|I keep food instead of wasting it.'],
-[11,'نعمة العافية|Gesundheit|Good health','اختر الحذاء للمشي أو البساط للتمدد.|Wähle die Schuhe zum Gehen oder die Matte zum Dehnen.|Choose shoes to walk or the mat to stretch.','أشكر الله بالحركة التي أستطيعها.|Ich danke Allah und bewege mich, wie ich kann.|I thank Allah by moving in a way I can.'],
-[10,'أساعد بيديّ|Ich helfe mit|Helping hands','أعد الكرتين إلى السلة باللمس أو السحب.|Bringe beide Bälle zum Korb. Tippe oder ziehe.|Tap or drag both balls into the basket.','استخدمت يديّ لأجعل الطريق آمناً.|Mit meinen Händen habe ich den Weg frei gemacht.|I used my hands to clear the path.'],
-[7,'شكري اليوم|Mein Dank heute|Gratitude today','أيّ عمل تختار اليوم لشكر الله؟|Wie möchtest du Allah heute danken?|How will you thank Allah today?','الحمد لله على نِعَمه. أشكره بلساني وعملي.|Allah sei Dank! Ich danke ihm mit Worten und Taten.|Praise be to Allah! I thank Him with words and actions.']
+[4,'ماء للشرب|Trinkwasser|Drinking water',((isGirl?"ضعي الكوب تحت الصنبور بلمسة.":"ضع الكوب تحت الصنبور بلمسة.")+"|Tippe, um den Becher unter den Hahn zu stellen.|Tap to put the glass under the tap."),'الماء نعمة من الله. أحتاج إلى قليل منه.|Wasser ist ein Geschenk Allahs. Ich brauche nur wenig.|Water is a gift from Allah. I need just a little.'],
+[5,'آخذ حاجتي|Nur so viel wie nötig|Just enough',((isGirl?"افتحي الصنبور ثم أغلقيه عند الخط.":"افتح الصنبور ثم أغلقه عند الخط.")+"|Dreh den Hahn auf und am Strich wieder zu.|Turn the tap on, then off at the line."),'حفظت الماء. آخذ ما أحتاج إليه.|Ich spare Wasser und nehme, was ich brauche.|I saved water by taking just enough.'],
+[6,'نبتتي عطشى|Meine Pflanze hat Durst|My thirsty plant',((isGirl?"بقي ماء نظيف. المسي المرشّة لتسقي التربة.":"بقي ماء نظيف. المس المرشّة لتسقي التربة.")+"|Sauberes Wasser ist übrig. Tippe auf die Gießkanne.|There’s clean water left. Tap the can to water the soil."),'ومع العناية، أزهرت النبتة بعد أيام.|Nach einigen Tagen Pflege blüht sie.|After days of care, my plant blooms.'],
+[8,'أتقاسم الطعام|Ich teile das Essen|Sharing food',((isGirl?"ضعي تفاحة وخبزة في كل طبق. المسي الطبقين.":"ضع تفاحة وخبزة في كل طبق. المس الطبقين.")+"|Gib jedem Teller einen Apfel und ein Brötchen. Tippe auf beide Teller.|Give each plate an apple and a roll. Tap each plate."),'لكلٍّ منّا نصيب. الحمد لله على الطعام.|Für jeden ist etwas da. Allah sei Dank für das Essen.|We both have a share. Praise be to Allah for food.'],
+[9,'أحفظ ما بقي|Ich hebe etwas auf|Saving the rest',((isGirl?"شبعتُ. ضعي البرتقالة في العلبة لوقت لاحق.":"شبعتُ. ضع البرتقالة في العلبة لوقت لاحق.")+"|Ich bin satt. Lege die Orange für später in die Dose.|I’m full. Put the orange in the box for later."),'أحفظ الطعام بدلاً من رميه.|Ich hebe Essen auf, statt es wegzuwerfen.|I keep food instead of wasting it.'],
+[11,'نعمة العافية|Gesundheit|Good health',((isGirl?"اختاري الحذاء للمشي أو البساط للتمدد.":"اختر الحذاء للمشي أو البساط للتمدد.")+"|Wähle die Schuhe zum Gehen oder die Matte zum Dehnen.|Choose shoes to walk or the mat to stretch."),'أشكر الله بالحركة التي أستطيعها.|Ich danke Allah und bewege mich, wie ich kann.|I thank Allah by moving in a way I can.'],
+[10,'أساعد بيديّ|Ich helfe mit|Helping hands',((isGirl?"أعيدي الكرتين إلى السلة باللمس أو السحب.":"أعد الكرتين إلى السلة باللمس أو السحب.")+"|Bringe beide Bälle zum Korb. Tippe oder ziehe.|Tap or drag both balls into the basket."),'استخدمت يديّ لأجعل الطريق آمناً.|Mit meinen Händen habe ich den Weg frei gemacht.|I used my hands to clear the path.'],
+[7,'شكري اليوم|Mein Dank heute|Gratitude today',((isGirl?"أيّ عمل تختارين اليوم لشكر الله؟":"أيّ عمل تختار اليوم لشكر الله؟")+"|Wie möchtest du Allah heute danken?|How will you thank Allah today?"),'الحمد لله على نِعَمه. أشكره بلساني وعملي.|Allah sei Dank! Ich danke ihm mit Worten und Taten.|Praise be to Allah! I thank Him with words and actions.']
 ];
+});
+
 function open({lang='ar',onClose,onComplete}={}){
  const T=x=>x.split('|')[['ar','de','en'].indexOf(lang)],d=document.createElement('dialog');
  d.className='gift01';d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';
@@ -33,7 +37,7 @@ function open({lang='ar',onClose,onComplete}={}){
   clearInterval(timer);done=false;next.disabled=true;tools.replaceChildren();view.replaceChildren();
   const [n,h,p,msg]=pages[i];title.textContent=T(h);hint.textContent=T(p);hint.className='';art(n);
   num.textContent=(i+1)+' / '+pages.length;track.value=i;
-  next.textContent=T(i===11?'أنهي المرحلة|Abschließen|Finish':'أكمل|Weiter|Continue');
+  next.textContent=T(i===11?'أنهي المرحلة|Abschließen|Finish':(window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
   title.focus({preventScroll:true});
   function win(){if(done)return;done=true;next.disabled=false;track.value=i+1;hint.className='gGood';hint.textContent=T(msg);sound('correct')}
   function fail(v){if(done)return;hint.textContent=T(v);hint.className='gTry';sound('retry')}
@@ -53,12 +57,12 @@ function open({lang='ar',onClose,onComplete}={}){
    a.onpointermove=e=>{if(start)set(...coords(e))};
    a.onpointercancel=()=>{start=null;set(x,y)};
    a.onpointerup=e=>{if(!start)return;let [u,v]=coords(e),tap=Math.hypot(e.clientX-start[0],e.clientY-start[1])<8;start=null;
-    if(tap||Math.hypot(u-tx,(v-ty)*.7)<21)accept(a);else{set(x,y);fail('قرّبها أكثر أو المسها.|Zieh näher heran oder tippe.|Move closer or tap it.')}};
+    if(tap||Math.hypot(u-tx,(v-ty)*.7)<21)accept(a);else{set(x,y);fail((window.HUDHUDPlayer.address("قرّبها أكثر أو المسها.","قرّبيها أكثر أو المسيها.")+"|Zieh näher heran oder tippe.|Move closer or tap it."))}};
    a.onclick=e=>{if(!e.detail&&!a.disabled&&!done)accept(a)}
   }
   switch(i){
    case 0:[25,75].forEach((x,j)=>hot(x,50,50,j?'الستارة اليمنى|Rechts|Right curtain':'الستارة اليسرى|Links|Left curtain',a=>{a.style.left=j?'119%':'-19%';sound('cloth');pair(a)},'gCurtain'));break;
-   case 1:[[28,25],[60,55],[86,37],[27,74]].forEach(([x,y],j)=>hot(x,y,18,'تفاحة|Apfel|Apple',a=>{if(j!==1)return fail('هذه خضراء. ابحث عن الحمراء.|Der ist grün. Suche den roten.|That one is green. Find the red one.');a.classList.add('gHit');win()}));break;
+   case 1:[[28,25],[60,55],[86,37],[27,74]].forEach(([x,y],j)=>hot(x,y,18,'تفاحة|Apfel|Apple',a=>{if(j!==1)return fail((window.HUDHUDPlayer.address("هذه خضراء. ابحث عن الحمراء.","هذه خضراء. ابحثي عن الحمراء.")+"|Der ist grün. Suche den roten.|That one is green. Find the red one."));a.classList.add('gHit');win()}));break;
    case 2:{
     const mute=document.getElementById('mute');
     const soundLabel=()=>mute?.getAttribute('aria-pressed')==='false'?'كتم الصوت|Ton aus|Mute':'تشغيل الصوت|Ton an|Sound on';
@@ -73,8 +77,8 @@ function open({lang='ar',onClose,onComplete}={}){
     const fill=el(view,'span','gFill'),line=el(view,'span','gLine'),stream=el(view,'span','gStream');
     let level=0;
     const tap=hot(65,20,19,'الصنبور|Hahn|Tap',a=>{
-     if(!timer){stream.hidden=false;sound('water');hint.textContent=T('أغلقه عندما يصل الماء إلى الخط.|Am Strich schließen.|Stop at the line.');timer=setInterval(()=>{level=Math.min(80,level+4);fill.style.height=level*.14+'%';if(level===80){clearInterval(timer);stream.hidden=true;hint.textContent=T('وصل الماء إلى الخط. أغلق الصنبور.|Jetzt zudrehen.|Close the tap now.')}},90)}
-     else{clearInterval(timer);timer=null;stream.hidden=true;sound('shut');if(level>=80){a.disabled=true;win()}else fail('لم يصل الماء إلى الخط. افتحه من جديد.|Noch etwas Wasser. Öffne wieder.|A little more. Turn it on again.')}
+     if(!timer){stream.hidden=false;sound('water');hint.textContent=T((window.HUDHUDPlayer.address("أغلقه عندما يصل الماء إلى الخط.","أغلقيه عندما يصل الماء إلى الخط.")+"|Am Strich schließen.|Stop at the line."));timer=setInterval(()=>{level=Math.min(80,level+4);fill.style.height=level*.14+'%';if(level===80){clearInterval(timer);stream.hidden=true;hint.textContent=T((window.HUDHUDPlayer.address("وصل الماء إلى الخط. أغلق الصنبور.","وصل الماء إلى الخط. أغلقي الصنبور.")+"|Jetzt zudrehen.|Close the tap now."))}},90)}
+     else{clearInterval(timer);timer=null;stream.hidden=true;sound('shut');if(level>=80){a.disabled=true;win()}else fail((window.HUDHUDPlayer.address("لم يصل الماء إلى الخط. افتحه من جديد.","لم يصل الماء إلى الخط. افتحيه من جديد.")+"|Noch etwas Wasser. Öffne wieder.|A little more. Turn it on again."))}
     });stream.hidden=true;timer=null;break}
    case 6:{const a=hot(79,35,31,'أسقي|Gießen|Water',b=>{b.classList.add('gPour');sound('water');b.disabled=true;timer=setTimeout(()=>{b.remove();art(7);win()},950)},'gSprite');a.style.backgroundPosition='0% 100%';break}
    case 7:[27,73].forEach(x=>hot(x,53,35,'طبق|Teller|Plate',a=>{item(0,x-6,43,20);item(1,x+6,63,22);sound('place');pair(a)}));break;

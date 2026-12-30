@@ -3,32 +3,36 @@
 const base=new URL('../assets/mushaf/',document.currentScript.src).href;
 const art=k=>base+k+'.webp';
 const title='أكتشف مصحفي|Ich entdecke meinen Koran|Explore my Quran';
-const steps=[
-['المس اسم السورة الأولى أعلى الصفحة.|Tippe oben auf den Namen der ersten Sure.|Tap the name of the first surah at the top.',
+let steps;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+steps=[
+[((isGirl?"المسي اسم السورة الأولى أعلى الصفحة.":"المس اسم السورة الأولى أعلى الصفحة.")+"|Tippe oben auf den Namen der ersten Sure.|Tap the name of the first surah at the top."),
 'الفاتحة أول سورة في المصحف. فيها سبع آيات.|Al-Fatiha ist die erste Sure. Sie hat sieben Verse.|Al-Fatihah is the first surah. It has seven verses.'],
-['المس الرقم ٢ في نهاية الآية الثانية.|Tippe auf die Zahl ٢ am Ende des zweiten Verses.|Tap the number ٢ at the end of the second verse.',
+[((isGirl?"المسي الرقم ٢ في نهاية الآية الثانية.":"المس الرقم ٢ في نهاية الآية الثانية.")+"|Tippe auf die Zahl ٢ am Ende des zweiten Verses.|Tap the number ٢ at the end of the second verse."),
 'الرقم داخل الزخرفة يدلّ على رقم الآية وينتهي عنده نصّها.|Die Zahl im Kreis steht am Ende des Verses und zeigt seine Nummer.|The number in the circle marks the end of the verse and tells you its number.'],
-['المس كلمات الآية الثالثة من الفاتحة بين الرقمين ٢ و٣.|Tippe auf die Wörter des dritten Verses zwischen ٢ und ٣.|Tap the words of verse 3 between ٢ and ٣.',
+[((isGirl?"المسي كلمات الآية الثالثة من الفاتحة بين الرقمين ٢ و٣.":"المس كلمات الآية الثالثة من الفاتحة بين الرقمين ٢ و٣.")+"|Tippe auf die Wörter des dritten Verses zwischen ٢ und ٣.|Tap the words of verse 3 between ٢ and ٣."),
 'تلوّنت الآية كاملة من أوّل كلمة حتى رقمها.|Der ganze Vers ist jetzt markiert, vom ersten Wort bis zur Nummer.|The entire verse is highlighted, from the first word to its number.'],
-['اقلب إلى الصفحة ٢ باستخدام زرّ التالية.|Gehe mit „Weiterblättern“ zu Seite 2.|Use “Next page” to turn to page 2.',
+[((isGirl?"اقلبي إلى الصفحة ٢ باستخدام زرّ التالية.":"اقلب إلى الصفحة ٢ باستخدام زرّ التالية.")+"|Gehe mit „Weiterblättern“ zu Seite 2.|Use “Next page” to turn to page 2."),
 'نقرأ المصحف من اليمين إلى اليسار. هنا تبدأ سورة جديدة.|Wir lesen von rechts nach links. Hier beginnt eine neue Sure.|We read from right to left. A new surah begins here.'],
-['المس اسم السورة التي تأتي بعد الفاتحة.|Tippe auf den Namen der Sure nach Al-Fatiha.|Tap the name of the surah after Al-Fatihah.',
+[((isGirl?"المسي اسم السورة التي تأتي بعد الفاتحة.":"المس اسم السورة التي تأتي بعد الفاتحة.")+"|Tippe auf den Namen der Sure nach Al-Fatiha.|Tap the name of the surah after Al-Fatihah."),
 'هذه سورة البقرة. يبدأ ترقيم الآيات من جديد مع كل سورة.|Das ist Al-Baqara. Die Versnummern beginnen in jeder Sure von vorn.|This is Al-Baqarah. Verse numbering starts again in each surah.'],
-['المصحف مقسّم إلى ٣٠ جزءاً. افتح الفهرس واختر الأجزاء ثم الجزء ٣٠.|Der Koran hat 30 Teile. Öffne das Verzeichnis und wähle unter „Teile“ Teil 30.|The Quran has 30 parts. Open the index, choose Parts, then part 30.',
+[((isGirl?"المصحف مقسّم إلى ٣٠ جزءاً. افتحي الفهرس واختاري الأجزاء ثم الجزء ٣٠.":"المصحف مقسّم إلى ٣٠ جزءاً. افتح الفهرس واختر الأجزاء ثم الجزء ٣٠.")+"|Der Koran hat 30 Teile. Öffne das Verzeichnis und wähle unter „Teile“ Teil 30.|The Quran has 30 parts. Open the index, choose Parts, then part 30."),
 'هنا يبدأ جزء عمّ بسورة النبأ. يضمّ الجزء الواحد أحياناً سوراً كثيرة.|Teil 30 beginnt mit An-Naba. Ein Teil kann mehrere Suren enthalten.|Part 30 begins with An-Naba. A part can contain many surahs.'],
-['افتح فهرس السور وابحث عن سورة الإخلاص، رقم ١١٢.|Suche im Verzeichnis die Sure Al-Ikhlas, Nummer 112.|In the surah index, find Al-Ikhlas, number 112.',
+[((isGirl?"افتحي فهرس السور وابحثي عن سورة الإخلاص، رقم ١١٢.":"افتح فهرس السور وابحث عن سورة الإخلاص، رقم ١١٢.")+"|Suche im Verzeichnis die Sure Al-Ikhlas, Nummer 112.|In the surah index, find Al-Ikhlas, number 112."),
 'وصلت إلى الصفحة ٦٠٤. تضمّ الإخلاص والفلق والناس.|Auf Seite 604 stehen Al-Ikhlas, Al-Falaq und An-Nas.|Page 604 contains Al-Ikhlas, Al-Falaq and An-Nas.'],
-['المس الآية الثالثة من سورة الإخلاص.|Tippe auf Vers 3 von Al-Ikhlas.|Tap verse 3 of Al-Ikhlas.',
+[((isGirl?"المسي الآية الثالثة من سورة الإخلاص.":"المس الآية الثالثة من سورة الإخلاص.")+"|Tippe auf Vers 3 von Al-Ikhlas.|Tap verse 3 of Al-Ikhlas."),
 'هذا موضع قراءتك. لنضع فاصلاً لنعود إليه.|Hier bist du jetzt. Setze gleich ein Lesezeichen.|This is your place. Let’s mark it so we can return.'],
-['اضغط «ضع الفاصل» عند الآية المحدّدة.|Tippe auf „Markieren“, um diesen Vers zu speichern.|Tap “Set bookmark” to mark this verse.',
+[((isGirl?"اضغطي «ضعي الفاصل» عند الآية المحدّدة.":"اضغط «ضع الفاصل» عند الآية المحدّدة.")+"|Tippe auf „Markieren“, um diesen Vers zu speichern.|Tap “Set bookmark” to mark this verse."),
 'حفظنا السورة والآية معاً. يمكنك العودة إلى الموضع نفسه.|Sure und Vers sind markiert. Du kannst genau hierher zurückkehren.|The surah and verse are marked so you can return to this spot.'],
-['المس اسم آخر سورة في المصحف أسفل الصفحة.|Tippe unten auf den Namen der letzten Sure.|Tap the name of the last surah near the bottom of the page.',
+[((isGirl?"المسي اسم آخر سورة في المصحف أسفل الصفحة.":"المس اسم آخر سورة في المصحف أسفل الصفحة.")+"|Tippe unten auf den Namen der letzten Sure.|Tap the name of the last surah near the bottom of the page."),
 'سورة الناس هي السورة ١١٤ والأخيرة في المصحف.|An-Nas ist die 114. und letzte Sure.|An-Nas is the 114th and final surah.'],
-['عُدنا إلى البداية. اضغط «إلى الفاصل» لتجد موضعك.|Wir sind wieder am Anfang. Tippe auf „Zum Zeichen“.|Back at the beginning. Tap “My bookmark” to return.',
+[((isGirl?"عُدنا إلى البداية. اضغطي «إلى الفاصل» لتجدي موضعك.":"عُدنا إلى البداية. اضغط «إلى الفاصل» لتجد موضعك.")+"|Wir sind wieder am Anfang. Tippe auf „Zum Zeichen“.|Back at the beginning. Tap “My bookmark” to return."),
 'ها هي الآية الثالثة من الإخلاص من جديد.|Hier ist wieder Vers 3 von Al-Ikhlas.|Here is verse 3 of Al-Ikhlas again.'],
-['تحدّي البحث. افتح سورة الكوثر من الفهرس ثم المس الآية الثانية.|Suche Al-Kawthar im Verzeichnis und tippe auf Vers 2.|Find Al-Kawthar in the index, then tap verse 2.',
+[((isGirl?"تحدّي البحث. افتحي سورة الكوثر من الفهرس ثم المسي الآية الثانية.":"تحدّي البحث. افتح سورة الكوثر من الفهرس ثم المس الآية الثانية.")+"|Suche Al-Kawthar im Verzeichnis und tippe auf Vers 2.|Find Al-Kawthar in the index, then tap verse 2."),
 'وجدتَ السورة والآية بنفسك. يمكنك الآن تصفّح المصحف وحفظ موضعك.|Du hast Sure und Vers selbst gefunden. Jetzt kannst du selbst blättern und deine Stelle markieren.|You found the surah and verse yourself. You can now browse and save your place.']
 ];
+});
+
 let active;
 function open(o={}){return HUDHUDResources.use("quran",()=>present(o),o.onClose,o.lang)}
 function present({lang='ar',onClose,onComplete}={}){
@@ -70,7 +74,7 @@ function present({lang='ar',onClose,onComplete}={}){
    })
   }
   const bar=el(panel,'div','sound55');panel.classList.add('listen55');panel.insertBefore(bar,tip);
-  const guide=el(bar,'div','guide55',t('المس كلمات الآية لسماعها أو رقمها لتحديدها.|Text zum Hören antippen, Nummer zum Markieren.|Tap the words to listen or the number to select.'));
+  const guide=el(bar,'div','guide55',t((window.HUDHUDPlayer.address("المس كلمات الآية لسماعها أو رقمها لتحديدها.","المسي كلمات الآية لسماعها أو رقمها لتحديدها.")+"|Text zum Hören antippen, Nummer zum Markieren.|Tap the words to listen or the number to select.")));
   const nav=el(bar,'div','row55');nav.dir='ltr';
   const btn55=(txt,fn,cls,label)=>{let b=btn(nav,txt,fn,cls);b.title=t(label);b.setAttribute('aria-label',b.title);return b};
   const before=btn55('‹',()=>skip(-1),'before55','الآية السابقة|Voriger Vers|Previous verse');
@@ -81,7 +85,7 @@ function present({lang='ar',onClose,onComplete}={}){
   let from=1,to=1,rangeSur=0;
   function refresh(){
    guide.hidden=!!id;before.disabled=now()===1;after.disabled=now()===6236;
-   play.textContent=id&&!paused?t('إيقاف مؤقت|Pause|Pause'):paused?t('متابعة|Weiter|Resume'):t('استمع|Anhören|Listen');
+   play.textContent=id&&!paused?t('إيقاف مؤقت|Pause|Pause'):paused?t('متابعة|Weiter|Resume'):t((window.HUDHUDPlayer.address("استمع","استمعي")+"|Anhören|Listen"));
    config.textContent=t('الخيارات والتنزيل|Optionen & Download|Options & download')+'  ›';
    tip.textContent=labels[reader]+' · '+modes[mode]+(count>1?' ×'+num(count):'')+(echo?' · '+t('أردّد|Nachsprechen|Echo'):'')
   }
@@ -106,7 +110,7 @@ function present({lang='ar',onClose,onComplete}={}){
   }
   function fail(k){
    if(k!==epoch)return;
-   stop();msg.textContent=t('تعذّر التشغيل. تحقّق من الاتصال واضغط استمع.|Verbindung prüfen und erneut starten.|Check your connection and tap Listen again.')
+   stop();msg.textContent=t((window.HUDHUDPlayer.address("تعذّر التشغيل. تحقّق من الاتصال واضغط استمع.","تعذّر التشغيل. تحقّقي من الاتصال واضغطي استمعي.")+"|Verbindung prüfen und erneut starten.|Check your connection and tap Listen again."))
   }
   function run(k){audio.play().catch(()=>{if(!paused)fail(k)})}
   function advanceAudio(){
@@ -115,7 +119,7 @@ function present({lang='ar',onClose,onComplete}={}){
    else{stop();msg.textContent=t('انتهت التلاوة|Wiedergabe beendet|Playback complete')}
   }
   function pauseForChild(){
-   waiting=true;msg.textContent=t('الآن دورك، ردّد الآية|Jetzt bist du dran|Your turn, repeat the verse');
+   waiting=true;msg.textContent=t((window.HUDHUDPlayer.address("الآن دورك، ردّد الآية","الآن دورك، ردّدي الآية")+"|Jetzt bist du dran|Your turn, repeat the verse"));
    timer=setTimeout(advanceAudio,Math.max(2500,(audio.duration||4)*1100))
   }
   async function load(i){
@@ -153,11 +157,11 @@ function present({lang='ar',onClose,onComplete}={}){
    const b=pick('إلى|Bis|To',nums,to-1,x=>{to=x+1;if(from>to){from=to;a.selectedIndex=x}});
    range.append(a.parentElement,b.parentElement);
    const times=[1,3,5,10];pick('مرات التشغيل|Durchgänge|Plays',times.map(num),times.indexOf(count),x=>count=times[x]);
-   pick('بعد كل آية|Nach jedem Vers|After each verse',['تابع|Weiter|Continue','مهلة لأردّد|Nachsprechen|Time to repeat'].map(t),+echo,x=>echo=!!x);
-   btn(card,t('استمع|Anhören|Listen'),()=>{close();begin(now())},'prime start55');
+   pick('بعد كل آية|Nach jedem Vers|After each verse',[(window.HUDHUDPlayer.address("تابع","تابعي")+"|Weiter|Continue"),'مهلة لأردّد|Nachsprechen|Time to repeat'].map(t),+echo,x=>echo=!!x);
+   btn(card,t((window.HUDHUDPlayer.address("استمع","استمعي")+"|Anhören|Listen")),()=>{close();begin(now())},'prime start55');
    const dl=el(card,'div','download55');
    el(dl,'strong','',t('دون إنترنت|Offline hören|Listen offline'));
-   el(dl,'small','',t('اترك المصحف مفتوحاً حتى يكتمل التنزيل. تُحفظ السورة في هذا المتصفح فقط.|Lass den Koran beim Laden geöffnet. Die Sure bleibt in diesem Browser.|Keep the Quran open until the download finishes. Saved in this browser only.'));
+   el(dl,'small','',t((window.HUDHUDPlayer.address("اترك المصحف مفتوحاً حتى يكتمل التنزيل. تُحفظ السورة في هذا المتصفح فقط.","اتركي المصحف مفتوحاً حتى يكتمل التنزيل. تُحفظ السورة في هذا المتصفح فقط.")+"|Lass den Koran beim Laden geöffnet. Die Sure bleibt in diesem Browser.|Keep the Quran open until the download finishes. Saved in this browser only.")));
    const info=el(dl,'small');info.setAttribute('role','status');
    const action=btn(dl,'',download,'dl55'),list=el(dl,'div');
    el(card,'small','', 'Quran Foundation · Every Ayah');
@@ -198,7 +202,7 @@ function present({lang='ar',onClose,onComplete}={}){
      }
      if(!ctrl.signal.aborted)await store('put',r+'-'+s,{clips,bytes})
     }catch{
-     if(!ctrl.signal.aborted||ctrl.signal.reason==='timeout')error=t('لم يكتمل التنزيل. راجع الاتصال والمساحة.|Verbindung und Speicherplatz prüfen.|Download failed. Check connection and space.')
+     if(!ctrl.signal.aborted||ctrl.signal.reason==='timeout')error=t((window.HUDHUDPlayer.address("لم يكتمل التنزيل. راجع الاتصال والمساحة.","لم يكتمل التنزيل. راجعي الاتصال والمساحة.")+"|Verbindung und Speicherplatz prüfen.|Download failed. Check connection and space."))
     }finally{job=null;if(!dead){if(!box.isConnected&&!id)msg.textContent=error||(clips.length===size?t('اكتمل التنزيل|Heruntergeladen|Download complete'):'');await redraw();if(error&&box.isConnected)info.textContent=error}}
    }
    redraw=show;show()
@@ -216,11 +220,11 @@ function present({lang='ar',onClose,onComplete}={}){
   body.replaceChildren();body.className='mgBody intro';counter.textContent='';
   const image=el(body,'img');image.src=art('cover');image.alt=t(title);
   const c=el(body,'section');el(c,'h2','',t('أين توقّفتُ؟|Wo war ich noch mal?|Where was I?'));
-  el(c,'p','',t('اعثر على سورة وآية، ثم ضع فاصلاً لتعود إلى موضعك.|Finde eine Sure und einen Vers. Setze ein Lesezeichen und finde die Stelle wieder.|Find a surah and a verse. Mark your place and find it again.'));
-  btn(c,t('ابدأ الاكتشاف|Entdeckung starten|Start exploring'),()=>start(false),'prime');
+  el(c,'p','',t((window.HUDHUDPlayer.address("اعثر على سورة وآية، ثم ضع فاصلاً لتعود إلى موضعك.","اعثري على سورة وآية، ثم ضعي فاصلاً لتعودي إلى موضعك.")+"|Finde eine Sure und einen Vers. Setze ein Lesezeichen und finde die Stelle wieder.|Find a surah and a verse. Mark your place and find it again.")));
+  btn(c,t((window.HUDHUDPlayer.address("ابدأ الاكتشاف","ابدئي الاكتشاف")+"|Entdeckung starten|Start exploring")),()=>start(false),'prime');
   btn(c,t('أقرأ وأستمع|Lesen & hören|Read & listen'),()=>start(true));
   if(place.i)btn(c,t('أتابع الاستماع|Weiterhören|Resume listening')+' · '+ref(place.i),()=>{start(true,place.i);sound.resume()},'resume55');
-  if(saved)btn(c,t('تابع من|Weiter bei|Resume at')+' '+ref(saved),()=>start(true,saved),'resume');
+  if(saved)btn(c,t((window.HUDHUDPlayer.address("تابع من","تابعي من")+"|Weiter bei|Resume at"))+' '+ref(saved),()=>start(true,saved),'resume');
   el(c,'small','',t('١١٤ سورة · ٣٠ جزءاً · ٦٠٤ صفحات|114 Suren · 30 Teile · 604 Seiten|114 surahs · 30 parts · 604 pages'))
  }
  function start(read,id=0){
@@ -238,8 +242,8 @@ function present({lang='ar',onClose,onComplete}={}){
   },'prime');
   const tools=el(panel,'div','tools');
   const index=btn(tools,t('الفهرس|Verzeichnis|Index'),()=>directory(),'idx');
-  const save=btn(tools,t('ضع الفاصل|Markieren|Set bookmark'),()=>{
-   if(!selected)return hint(t('المس آية أولاً.|Tippe zuerst auf einen Vers.|Tap a verse first.'));
+  const save=btn(tools,t((window.HUDHUDPlayer.address("ضع الفاصل","ضعي الفاصل")+"|Markieren|Set bookmark")),()=>{
+   if(!selected)return hint(t((window.HUDHUDPlayer.address("المس آية أولاً.","المسي آية أولاً.")+"|Tippe zuerst auf einen Vers.|Tap a verse first.")));
    if(!free&&(step!==8||selected!==6224))return retry();
    mark=selected;
    if(free||!saved){try{localStorage.setItem(key,mark);saved=mark}catch{hint(t('الفاصل لهذه الجلسة فقط.|Nur für diese Sitzung.|Saved for this session only.'));render();if(!free)pass();return}}
@@ -259,8 +263,8 @@ function present({lang='ar',onClose,onComplete}={}){
   const next=btn(foot,t('التالية|Weiterblättern|Next page'),()=>turn(1),'next');
   function task(){
    counter.textContent=free?t('قراءة|Lesen|Reading'):num(step+1)+' / '+num(12);
-   tip.textContent=free?t('المس آية لتحدّدها، ثم ضع الفاصل.|Tippe auf einen Vers und setze ein Lesezeichen.|Tap a verse, then set a bookmark.'):t(steps[step][done?1:0]);
-   advance.hidden=!done;advance.textContent=step===11?t('إنهاء|Fertig|Finish'):t('أكمل|Weiter|Continue');
+   tip.textContent=free?t((window.HUDHUDPlayer.address("المس آية لتحدّدها، ثم ضع الفاصل.","المسي آية لتحدّديها، ثم ضعي الفاصل.")+"|Tippe auf einen Vers und setze ein Lesezeichen.|Tap a verse, then set a bookmark.")):t(steps[step][done?1:0]);
+   advance.hidden=!done;advance.textContent=step===11?t('إنهاء|Fertig|Finish'):t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
    for(const b of [index,save,back,prev,next])b.disabled=!free&&done;
    prev.disabled||=page===1;next.disabled||=page===604;back.disabled||=!mark;
    index.classList.toggle('guide',!free&&!done&&[5,6,11].includes(step));
@@ -271,7 +275,7 @@ function present({lang='ar',onClose,onComplete}={}){
   function hint(s){msg.textContent=s}
   function retry(){
    if(free||done)return;
-   hint(t('جرّب مرة أخرى.|Versuch es noch einmal.|Try again.'));
+   hint(t((window.HUDHUDPlayer.address("جرّب مرة أخرى.","جرّبي مرة أخرى.")+"|Versuch es noch einmal.|Try again.")));
    if(++mistakes>=2){
     const target={0:'.titleS',1:'[data-v="2"] .number',2:'[data-v="3"] .words',4:'.titleS',7:'[data-v="6224"]',9:'[data-s="114"]',11:'[data-v="6206"]'}[step];
     const part=target&&sheet.querySelector(target);
@@ -342,7 +346,7 @@ function present({lang='ar',onClose,onComplete}={}){
    const tabs=['السور|Suren|Surahs','الأجزاء|Teile|Parts','الصفحات|Seiten|Pages'].map((l,k)=>btn(head,t(l),()=>{tab=k;field.value='';list()}));
    btn(head,'×',closeIndex,'close').setAttribute('aria-label',t('إغلاق|Schließen|Close'));
    const field=el(box,'input');field.type='search';field.dir='auto';field.autocomplete='off';
-   field.placeholder=t('ابحث بالاسم أو الرقم|Name oder Nummer|Name or number');field.setAttribute('aria-label',field.placeholder);
+   field.placeholder=t((window.HUDHUDPlayer.address("ابحث بالاسم أو الرقم","ابحثي بالاسم أو الرقم")+"|Name oder Nummer|Name or number"));field.setAttribute('aria-label',field.placeholder);
    const answer=el(box,'div','notice');answer.setAttribute('role','status');
    const grid=el(box,'div','results');
    function pick(k){
@@ -367,7 +371,7 @@ function present({lang='ar',onClose,onComplete}={}){
      if(!tab){el(b,'bdi','',n[k-1][0]);if(lang!=='ar')el(b,'small','',name(k))}
      if(tab===1)el(b,'small','',ref(j[k]))
     }
-    if(!grid.children.length)answer.textContent=t('جرّب رقماً أو اسماً آخر.|Suche eine andere Nummer oder einen Namen.|Try another number or name.')
+    if(!grid.children.length)answer.textContent=t((window.HUDHUDPlayer.address("جرّب رقماً أو اسماً آخر.","جرّبي رقماً أو اسماً آخر.")+"|Suche eine andere Nummer oder einen Namen.|Try another number or name."))
    }
    field.oninput=list;list();tabs[tab].focus()
   }

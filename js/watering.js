@@ -1,10 +1,14 @@
 'use strict';
 (()=>{
-const copy={
- ar:{title:'اسقِ النبتة',garden:'الحديقة',cloud:'الغيمة',plant:'النبتة',hint:'حرّك الغيمة نحو النبتة',tap:'المس النبتة',rain:'المس الغيمة لينزل المطر',growing:'تنتعش النبتة…',success:'الماء يساعد النبتة على النمو',again:'مرة أخرى',back:'العودة إلى الحديقة',loading:'لحظة…',retry:'أعد المحاولة'},
+let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
+ ar:{title:(isGirl?"اسقي النبتة":"اسقِ النبتة"),garden:'الحديقة',cloud:'الغيمة',plant:'النبتة',hint:(isGirl?"حرّكي الغيمة نحو النبتة":"حرّك الغيمة نحو النبتة"),tap:(isGirl?"المسي النبتة":"المس النبتة"),rain:(isGirl?"المسي الغيمة لينزل المطر":"المس الغيمة لينزل المطر"),growing:'تنتعش النبتة…',success:'الماء يساعد النبتة على النمو',again:'مرة أخرى',back:'العودة إلى الحديقة',loading:'لحظة…',retry:(isGirl?"أعيدي المحاولة":"أعد المحاولة")},
  de:{title:'Gieße die Pflanze',garden:'Garten',cloud:'Wolke',plant:'Pflanze',hint:'Ziehe die Wolke zur Pflanze',tap:'Berühre die Pflanze',rain:'Tippe auf die Wolke für Regen',growing:'Die Pflanze erholt sich…',success:'Wasser hilft der Pflanze beim Wachsen',again:'Noch einmal',back:'Zurück zum Garten',loading:'Einen Moment…',retry:'Erneut versuchen'},
  en:{title:'Water the plant',garden:'Garden',cloud:'Cloud',plant:'Plant',hint:'Move the cloud to the plant',tap:'Touch the plant',rain:'Tap the cloud to make it rain',growing:'The plant is perking up…',success:'Water helps plants grow',again:'Play again',back:'Back to the garden',loading:'One moment…',retry:'Try again'}
 };
+});
+
 let dialog,session=0,timer,lang='ar',state='loading',selected=false,drag=null,onComplete=()=>{},onNext=null;
 const q=s=>dialog.querySelector(s), c=()=>copy[lang];
 function render(){dialog.dataset.state=state;q('.water-status').textContent=state==='loading'?c().loading:state==='ready'?(selected?c().tap:c().hint):state==='placed'?c().rain:state==='raining'?c().growing:state==='error'?c().retry:c().success;q('.water-cloud').disabled=!['ready','placed'].includes(state);q('.water-plant').disabled=state!=='ready';q('.water-cloud').setAttribute('aria-pressed',String(selected));q('.water-replay').hidden=state!=='complete';q('.water-finish').hidden=state!=='complete';q('.water-retry').hidden=state!=='error';}
@@ -16,7 +20,7 @@ function open(language,complete,next){onNext=next||null;lang=copy[language]?lang
  if(!dialog){dialog=document.createElement('dialog');dialog.id='watering-dialog';dialog.className='world-dialog';dialog.setAttribute('aria-labelledby','water-title');document.body.append(dialog);dialog.addEventListener('close',()=>{session++;clearTimeout(timer);drag=null;});}
  dialog.dir=lang==='ar'?'rtl':'ltr';dialog.lang=lang;
  dialog.innerHTML='<header class="water-header"><h2 id="water-title"></h2><button class="water-back" type="button"></button></header><div class="water-stage"><button type="button" class="water-plant"><span class="water-bud"></span><span class="water-bloom"></span></button><div class="water-rain" aria-hidden="true">'+Array.from({length:14},(_,i)=>'<i style="--i:'+i+'"></i>').join('')+'</div><button type="button" class="water-cloud"><span></span></button></div><footer class="water-footer"><p class="water-status" role="status" aria-live="polite"></p><div class="water-actions"><button type="button" class="water-replay" hidden></button><button type="button" class="water-finish" hidden></button><button type="button" class="water-retry" hidden></button></div></footer>';
- q('#water-title').textContent=c().title;q('.water-back').textContent='‹ '+c().garden;q('.water-cloud').setAttribute('aria-label',c().cloud);q('.water-plant').setAttribute('aria-label',c().plant);q('.water-replay').textContent=c().again;q('.water-finish').textContent=onNext?({ar:'أكمل',de:'Weiter',en:'Continue'}[lang]):c().back;q('.water-retry').textContent=c().retry;
+ q('#water-title').textContent=c().title;q('.water-back').textContent='‹ '+c().garden;q('.water-cloud').setAttribute('aria-label',c().cloud);q('.water-plant').setAttribute('aria-label',c().plant);q('.water-replay').textContent=c().again;q('.water-finish').textContent=onNext?({ar:window.HUDHUDPlayer.address("أكمل","أكملي"),de:'Weiter',en:'Continue'}[lang]):c().back;q('.water-retry').textContent=c().retry;
  q('.water-back').onclick=()=>dialog.close();q('.water-finish').onclick=()=>{dialog.close();onNext?.();};q('.water-replay').onclick=reset;q('.water-retry').onclick=load;
  q('.water-plant').dataset.sfx='custom';
  q('.water-cloud').dataset.sfx='custom';

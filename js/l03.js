@@ -1,19 +1,21 @@
 (()=>{
 'use strict';
 const text='أتوكّل على الله وآخذ بالأسباب|Ich vertraue auf Allah und tue meinen Teil|I put my trust in Allah and do my part';
-const scenes=[
+let scenes;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+scenes=[
 [0,'فكرة من كتاب|Eine Idee aus einem Buch|An idea from a book',
-'وجدتُ في المكتبة كتاباً عن الطائرات الورقية. المس صورة الطائرة.|Ich habe ein Buch über Drachen gefunden. Tippe auf den Drachen im Buch.|I found a book about kites at the library. Tap the kite in the book.',
+((isGirl?"وجدتُ في المكتبة كتاباً عن الطائرات الورقية. المسي صورة الطائرة.":"وجدتُ في المكتبة كتاباً عن الطائرات الورقية. المس صورة الطائرة.")+"|Ich habe ein Buch über Drachen gefunden. Tippe auf den Drachen im Buch.|I found a book about kites at the library. Tap the kite in the book."),
 'سأصنع طائرة وأجرّبها مع أبي. من أين أبدأ؟|Ich baue einen Drachen und probiere ihn mit Papa aus. Wie fange ich an?|I’ll make a kite and try it with Dad. Where do I start?','book'],
 [1,'أستعين بالله|Ich bitte Allah um Hilfe|I ask Allah for help',
-'رتّب كلمات دعائي.|Ordne die Worte meines Bittgebets.|Put my dua in order.',
+((isGirl?"رتّبي كلمات دعائي.":"رتّب كلمات دعائي.")+"|Ordne die Worte meines Bittgebets.|Put my dua in order."),
 'أدعو الله وأتوكّل عليه، ثم أبدأ العمل.|Ich bitte Allah um Hilfe, vertraue auf Ihn und fange an.|I ask Allah for help, trust Him and get started.','order',
 ['يا ربّ،|Mein Herr,|My Lord,','أعنّي|hilf mir|help me','ويسّر لي أمري.|und mach es mir leicht.|and make this easy for me.']],
 [2,'أجهّز أدواتي|Was brauche ich?|What do I need?',
-'المس جسم الطائرة والذيل وبكرة الخيط. اترك اللعبة الأخرى.|Tippe auf den Drachen, den Schwanz und die Schnurrolle. Lass das andere Spielzeug liegen.|Tap the kite, its tail and the spool of string. Leave the other toy.',
+((isGirl?"المسي جسم الطائرة والذيل وبكرة الخيط. اتركي اللعبة الأخرى.":"المس جسم الطائرة والذيل وبكرة الخيط. اترك اللعبة الأخرى.")+"|Tippe auf den Drachen, den Schwanz und die Schnurrolle. Lass das andere Spielzeug liegen.|Tap the kite, its tail and the spool of string. Leave the other toy."),
 'جهّزتُ ما أحتاج إليه. بقي أن أركّب القطع.|Alles liegt bereit. Jetzt setze ich die Teile zusammen.|Everything is ready. Now I can put the pieces together.','collect'],
 [2,'أركّب طائرتي|Ich baue den Drachen|Building my kite',
-'اسحب الذيل إلى أسفل الطائرة أو المسه.|Zieh den Schwanz an die untere Spitze oder tippe ihn an.|Drag the tail to the bottom of the kite or tap it.',
+((isGirl?"اسحبي الذيل إلى أسفل الطائرة أو المسيه.":"اسحب الذيل إلى أسفل الطائرة أو المسه.")+"|Zieh den Schwanz an die untere Spitze oder tippe ihn an.|Drag the tail to the bottom of the kite or tap it."),
 'ثبتُّ الذيل وربطتُ الخيط. أتأكّد مع أبي من ثبات العقدة.|Schwanz und Schnur sind fest. Papa und ich prüfen den Knoten.|I attached the tail and string. Dad and I check the knot.','build'],
 [4,'أين نجرّبها؟|Wo lassen wir ihn steigen?|Where shall we fly it?',
 'خرجتُ مع أبي. أيّ مكان نختار؟|Papa und ich sind draußen. Welchen Ort wählen wir?|Dad and I are outside. Which spot shall we choose?',
@@ -21,12 +23,12 @@ const scenes=[
 ['بجانب الطريق ليرانا أصحابي.|Am Straßenrand, damit mich alle sehen.|Beside the road so my friends can see.','في الساحة المفتوحة مع أبي.|Auf der freien Wiese mit Papa.|In the open field with Dad.'],
 'أين نجد مساحة خالية من العوائق؟|Wo haben wir freien Platz?|Where is there space without obstacles?'],
 [5,'أراقب الشريط|Ich beobachte das Band|Watch the ribbon',
-'انظر إلى الشريط البرتقالي. ماذا تلاحظ؟|Schau dir das orange Band an. Was fällt dir auf?|Look at the orange ribbon. What do you notice?',
+((isGirl?"انظري إلى الشريط البرتقالي. ماذا تلاحظ؟":"انظر إلى الشريط البرتقالي. ماذا تلاحظ؟")+"|Schau dir das orange Band an. Was fällt dir auf?|Look at the orange ribbon. What do you notice?"),
 'الشريط يتدلّى. الهواء ساكن تقريباً.|Das Band hängt herunter. Es ist fast windstill.|The ribbon hangs down. The air is almost still.',0,
 ['يتدلّى إلى أسفل.|Es hängt herunter.|It hangs down.','يرفرف في الهواء.|Es flattert im Wind.|It flutters in the wind.'],
-'انظر إلى طرف الشريط الحرّ.|Schau auf das freie Ende.|Look at the loose end.'],
+((isGirl?"انظري إلى طرف الشريط الحرّ.":"انظر إلى طرف الشريط الحرّ.")+"|Schau auf das freie Ende.|Look at the loose end.")],
 [9,'المحاولة الأولى|Der erste Versuch|The first try',
-'ارفع الطائرة بالسحب إلى أعلى أو المسها. ماذا سيحدث؟|Zieh den Drachen hoch oder tippe ihn an. Was passiert?|Slide the kite up or tap it. What happens?',
+((isGirl?"ارفعي الطائرة بالسحب إلى أعلى أو المسيها. ماذا سيحدث؟":"ارفع الطائرة بالسحب إلى أعلى أو المسها. ماذا سيحدث؟")+"|Zieh den Drachen hoch oder tippe ihn an. Was passiert?|Slide the kite up or tap it. What happens?"),
 'ارتفعت قليلاً ثم هبطت. حزنتُ، فقد تعبتُ في صنعها.|Er steigt kurz und sinkt wieder. Ich bin enttäuscht. Ich habe mir so viel Mühe gegeben.|It rose a little and came down. I’m disappointed. I worked so hard on it.','still'],
 [6,'هل ضاع تعبي؟|War alles umsonst?|Was my work wasted?',
 'دعوتُ الله واجتهدتُ، ولم تطر. ماذا أفعل الآن؟|Ich habe gebetet und mich bemüht. Der Drache fliegt noch nicht. Was nun?|I made dua and worked hard. My kite still won’t fly. What now?',
@@ -34,14 +36,14 @@ const scenes=[
 ['لن أحاول بعد اليوم.|Ich versuche es nie wieder.|I’ll never try again.','أفحص الخيط وأنتظر النسيم.|Ich prüfe die Schnur und warte auf Wind.|I’ll check the string and wait for a breeze.'],
 'ما الذي أستطيع فحصه بنفسي؟|Was kann ich selbst prüfen?|What can I check myself?'],
 [7,'ما الذي بيدي؟|Was liegt in meiner Hand?|What can I control?',
-'صنّف كلّ عبارة. هل هذا بيدي؟|Entscheide jedes Mal: Liegt das in meiner Hand?|For each action, decide if it’s up to me.',
+((isGirl?"صنّفي كلّ عبارة. هل هذا بيدي؟":"صنّف كلّ عبارة. هل هذا بيدي؟")+"|Entscheide jedes Mal: Liegt das in meiner Hand?|For each action, decide if it’s up to me."),
 'أستطيع أن أُحسن عملي. أمّا الريح فلا أملكها. أتوكّل على الله.|Ich kann sorgfältig arbeiten. Den Wind bestimme ich nicht. Ich vertraue auf Allah.|I can work carefully. I can’t control the wind. I put my trust in Allah.','sort',
 ['أنتبه للشريط.|Das Band beobachten.|Watch the ribbon.','أجعل الريح تهبّ الآن.|Jetzt Wind machen.|Make the wind blow now.','أصلح العقدة إن ارتخت.|Einen lockeren Knoten festziehen.|Fix a loose knot.','أضمن أن تطير طائرتي.|Garantieren, dass der Drache fliegt.|Guarantee my kite will fly.']],
 [8,'تغيّر شيء!|Etwas ist anders!|Something changed!',
-'المس الشريط الذي كنّا نراقبه.|Tippe auf das Band, das wir beobachtet haben.|Tap the ribbon we were watching.',
+((isGirl?"المسي الشريط الذي كنّا نراقبه.":"المس الشريط الذي كنّا نراقبه.")+"|Tippe auf das Band, das wir beobachtet haben.|Tap the ribbon we were watching."),
 'ها هو يرفرف! هبّت نسمة، ويمكننا أن نحاول من جديد.|Jetzt flattert es! Eine Brise kommt auf. Wir versuchen es noch einmal.|It’s fluttering! There’s a breeze. We can try again.','ribbon'],
 [9,'أحاول من جديد|Noch ein Versuch|I try again',
-'اسحب الطائرة إلى أعلى أو المسها لتطير.|Zieh den Drachen hoch oder tippe ihn an.|Swipe the kite up or tap it to launch.',
+((isGirl?"اسحبي الطائرة إلى أعلى أو المسيها لتطير.":"اسحب الطائرة إلى أعلى أو المسها لتطير.")+"|Zieh den Drachen hoch oder tippe ihn an.|Swipe the kite up or tap it to launch."),
 'الحمد لله! طارت هذه المرّة. تعلّمتُ من محاولتي الأولى.|Alhamdulillah! Diesmal fliegt er. Ich habe aus dem ersten Versuch gelernt.|Alhamdulillah! It flew this time. I learned from my first try.','fly'],
 [10,'وإن لم تطِر؟|Und wenn er nicht fliegt?|What if it hadn’t flown?',
 'قال أبي «لو بقي الهواء ساكناً، هل يعني ذلك أنّنا لم نتوكّل على الله؟»|Papa fragt „Wenn es windstill geblieben wäre, hieße das, dass wir Allah nicht vertraut haben?“|Dad asks, “If the air had stayed still, would that mean we hadn’t trusted Allah?”',
@@ -54,10 +56,12 @@ const scenes=[
 ['أدعو الله وأترك الكتاب مغلقاً.|Ich bete und lasse das Buch zu.|I make dua and leave my book closed.','أستعين بالله وأراجع درسي.|Ich bitte Allah um Hilfe und lerne.|I ask Allah for help and study.'],
 'ما الخطوة التي تساعدني على الفهم؟|Was hilft mir beim Verstehen?|What helps me understand?'],
 [0,'أحمل معي من المكتبة|Das nehme ich mit|What I take home',
-'اختر عملاً تطبّق فيه التوكّل اليوم.|Wähle etwas, das du heute mit Vertrauen auf Allah tun möchtest.|Choose one way to put trust into practice today.',
+((isGirl?"اختاري عملاً تطبّق فيه التوكّل اليوم.":"اختر عملاً تطبّق فيه التوكّل اليوم.")+"|Wähle etwas, das du heute mit Vertrauen auf Allah tun möchtest.|Choose one way to put trust into practice today."),
 'أستعين بالله، وأبذل جهدي، وأرضى بما يقدّره الله.|Ich bitte Allah um Hilfe, tue mein Bestes und nehme an, was Allah bestimmt.|I ask Allah for help, do my best and accept what Allah decrees.','plan',
 ['أدعو الله وأتدرّب على القراءة.|Ich bete und übe das Lesen.|I make dua and practise reading.','أستعين بالله وأحاول حلّ مسألة صعبة.|Ich bitte Allah um Hilfe und versuche eine schwere Aufgabe.|I ask Allah for help and try a hard problem.']]
 ];
+});
+
 let active;
 function open({lang='ar',onClose,onComplete}={}){
  if(active?.open)return;
@@ -98,7 +102,7 @@ function open({lang='ar',onClose,onComplete}={}){
   d.dataset.step=String(i);title.textContent=t(name);hint.textContent=t(instruction);
   frame.replaceChildren();tools.replaceChildren();note.textContent='';note.className='note';next.hidden=true;
   const last=i===scenes.length-1;
-  next.textContent=last?t('أنهي المرحلة|Abschließen|Finish'):t('أكمل|Weiter|Continue');
+  next.textContent=last?t('أنهي المرحلة|Abschließen|Finish'):t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"));
   fill.style.width=i/scenes.length*100+'%';art(img);d.scrollTop=0;title.focus({preventScroll:true});
   hint.id='kite-instruction';title.setAttribute('aria-describedby',hint.id);
   function retry(s){note.textContent=t(s);note.className='note retry';sound('tap')}
@@ -156,7 +160,7 @@ function open({lang='ar',onClose,onComplete}={}){
    function attach(){
     if(tail.disabled)return;
     target.remove();tail.disabled=true;put(tail,45,80,10,37);
-    hint.textContent=t('المس البكرة لربط الخيط بالطائرة.|Tippe auf die Rolle, um die Schnur zu befestigen.|Tap the spool to attach the string.');
+    hint.textContent=t((window.HUDHUDPlayer.address("المس البكرة لربط الخيط بالطائرة.","المسي البكرة لربط الخيط بالطائرة.")+"|Tippe auf die Rolle, um die Schnur zu befestigen.|Tap the spool to attach the string."));
     note.textContent='';sound('place');reel.classList.add('waiting')
    }
    tail.onpointerdown=e=>{if(e.isPrimary&&!tail.disabled){tail.setPointerCapture(e.pointerId);tail.dataset.drag='yes'}};

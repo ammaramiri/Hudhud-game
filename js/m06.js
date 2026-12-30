@@ -2,16 +2,22 @@
   'use strict';
   const art = ['mat','walk','door','snack','sleep','next'];
   const hotspots = [[78,75],[66,67],[54,45],[80,57],[27,67],[49,76]];
-  const interaction = {
-    ar:['المس العلامة في الصورة لتكشف الموقف.','اكشف الموقف','المس الصنبور لتتدرّب على بدء الوضوء.','أبدأ الوضوء عند الصنبور'],
+  let interaction;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+interaction={
+    ar:[(isGirl?"المسي العلامة في الصورة لتكشفي الموقف.":"المس العلامة في الصورة لتكشف الموقف."),'اكشف الموقف',(isGirl?"المسي الصنبور لتتدرّبي على بدء الوضوء.":"المس الصنبور لتتدرّب على بدء الوضوء."),'أبدأ الوضوء عند الصنبور'],
     en:['Tap the marker in the picture to reveal the situation.','Reveal the situation','Tap the tap handle to practise starting wudu.','Start wudu at the tap'],
     de:['Tippe auf die Markierung im Bild, um die Situation zu sehen.','Situation anzeigen','Tippe auf den Wasserhahn, um den Beginn des Wudu zu üben.','Am Wasserhahn mit Wudu beginnen']
   };
+});
+
   const needsWudu = [true,false,true,false,true,false];
-  const copy = {
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar:{
-      title:'متى أحتاج إلى وضوء؟',back:'إلى موضع الوضوء',next:'أكمل',finish:'أنهي المرحلة',
-      yes:'أتوضأ',no:'وضوئي ما زال صحيحاً',retry:'فكّر مرة أخرى.',
+      title:'متى أحتاج إلى وضوء؟',back:'إلى موضع الوضوء',next:(isGirl?"أكملي":"أكمل"),finish:'أنهي المرحلة',
+      yes:'أتوضأ',no:'وضوئي ما زال صحيحاً',retry:(isGirl?"فكّري مرة أخرى.":"فكّر مرة أخرى."),
       cases:["حان وقت الصلاة ولم أتوضأ بعد.", "توضأت في البيت ومشيت إلى المسجد. لم يحدث شيء آخر.", "بعد الوضوء قضيت حاجتي. الآن أريد الصلاة.", "بعد الوضوء أكلت خبزاً وشربت ماءً فقط.", "توضأت ثم نمت نوماً عميقاً. حان وقت الصلاة.", "صلّيت الظهر، وحان العصر ولم ينتقض وضوئي."],
       why:["أتوضأ قبل الصلاة.", "المشي إلى المسجد لا ينقض وضوئي.", "أعيد الوضوء بعد قضاء الحاجة.", "أكل الخبز وشرب الماء لا ينقضان الوضوء.", "أتوضأ بعد هذا النوم العميق.", "أستطيع أن أصلّي أكثر من صلاة بالوضوء نفسه إذا لم ينتقض."],
       done:'أتممت التدريب',summary:'أصلّي على وضوء. إذا انتقض وضوئي أتوضأ من جديد، وإذا بقي صحيحاً أصلّي به.',refs:['صحيح البخاري ١٣٥','جامع الترمذي ٩٦','صحيح مسلم ٢٧٧']
@@ -31,6 +37,8 @@
       done:'Übung abgeschlossen',summary:'Ich bete mit Wudu. Wenn es ungültig geworden ist, wiederhole ich es. Wenn es noch gilt, kann ich damit beten.',refs:['Sahih al-Bukhari 135','Jamiʿ at-Tirmidhi 96','Sahih Muslim 277']
     }
   };
+});
+
 
   function node(tag, className = '', text = '') {
     const element = document.createElement(tag);
@@ -125,7 +133,7 @@
             image.src = 'assets/m06/fountain-off.webp';
             feedback.textContent = tapHint;
             const closeLabel = {
-              ar:'أغلق الصنبور', en:'Turn off the tap', de:'Wasserhahn schließen'
+              ar:window.HUDHUDPlayer.address("أغلق الصنبور","أغلقي الصنبور"), en:'Turn off the tap', de:'Wasserhahn schließen'
             }[lang];
             let flowing = false;
             const tap = hotspot(tapLabel, [71,55], () => {

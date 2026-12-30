@@ -1,11 +1,13 @@
 (() => {
   'use strict';
 
-  const copy = {
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar:{
-      title:'أتتبّع رحلة الحاج',back:'إلى مسار الحج',next:'أكمل',finish:'أنهي المرحلة',
-      intro:'محطات الرحلة',opening:"هذه رحلة واحدة من رحلات الحجّ. اتبع الأرقام لنرى أين نذهب كل يوم.",
-      move:"المس العلامة أو اسحبها إلى الرقم المضيء.",position:'المحطة',retry:'اقرأ وصف المحطّة وحاول مرة أخرى.',
+      title:'أتتبّع رحلة الحاج',back:'إلى مسار الحج',next:(isGirl?"أكملي":"أكمل"),finish:'أنهي المرحلة',
+      intro:'محطات الرحلة',opening:(isGirl?"هذه رحلة واحدة من رحلات الحجّ. اتبعي الأرقام لنرى أين نذهب كل يوم.":"هذه رحلة واحدة من رحلات الحجّ. اتبع الأرقام لنرى أين نذهب كل يوم."),
+      move:(isGirl?"المسي العلامة أو اسحبيها إلى الرقم المضيء.":"المس العلامة أو اسحبها إلى الرقم المضيء."),position:'المحطة',retry:(isGirl?"اقرئي وصف المحطّة وحاولي مرة أخرى.":"اقرأ وصف المحطّة وحاول مرة أخرى."),
       recap:'تتبّعت رحلة الحاج',summary:'مررت بمكة ومِنى وعرفات ومزدلفة، وتعرّفت إلى أعمال الحاج في كل محطة.',
       sources:['صفة حجة النبي ﷺ · مسلم','رحلة الحج · نسك','طواف الوداع · البخاري'],
       stops:[
@@ -132,6 +134,8 @@
       ifadah:['Wo mache ich den Tawaf al-Ifada?','Um die Kaaba','Um die Zelte in Mina'],
     }
   };
+});
+
 
   const art=['arrival','mina','plain','muzdalifah','basin','mataf','tashriq','farewell'];
   const points=[[14,29],[38,29],[62,29],[86,29],[86,71],[62,71],[38,71],[14,71]];
@@ -264,8 +268,8 @@
       const girl=window.HUDHUDPlayer.resolve()==='girl';
       const title=throwing?tr('أرمي جمرة العقبة','Jamrat al-Aqabah','Dschamrat al-Aqaba'):tawaf?tr('أطوف حول الكعبة','Around the Kaaba','Rund um die Kaaba'):tr('أسعى بين الصفا والمروة','Safa and Marwa','Safa und Marwa');
       const ends=[tr('الصفا','Safa','Safa'),tr('المروة','Marwa','Marwa')];
-      const hint=throwing?tr('المس الحوض لترمي حصاة. مع كلّ حصاة نقول «الله أكبر».','Tap the basin to throw one pebble. Say “Allahu akbar” with each throw.','Tippe aufs Becken. Sage bei jedem Stein „Allahu akbar“.'):
-        tawaf?tr('ابدأ عند خطّ الحجر الأسود. اجعل الكعبة عن يسارك. المس الطريق لشوط، أو استمرّ بالضغط.','Start in line with the Black Stone. Keep the Kaaba on your left. Tap for a round or hold to keep going.','Starte auf Höhe des Schwarzen Steins. Die Kaaba bleibt links. Tippe für eine Runde oder halte gedrückt.'):
+      const hint=throwing?tr(window.HUDHUDPlayer.address("المس الحوض لترمي حصاة. مع كلّ حصاة نقول «الله أكبر».","المسي الحوض لترمي حصاة. مع كلّ حصاة نقول «الله أكبر»."),'Tap the basin to throw one pebble. Say “Allahu akbar” with each throw.','Tippe aufs Becken. Sage bei jedem Stein „Allahu akbar“.'):
+        tawaf?tr(window.HUDHUDPlayer.address("ابدأ عند خطّ الحجر الأسود. اجعل الكعبة عن يسارك. المس الطريق لشوط، أو استمرّ بالضغط.","ابدئي عند خطّ الحجر الأسود. اجعل الكعبة عن يسارك. المسي الطريق لشوط، أو استمرّي بالضغط."),'Start in line with the Black Stone. Keep the Kaaba on your left. Tap for a round or hold to keep going.','Starte auf Höhe des Schwarzen Steins. Die Kaaba bleibt links. Tippe für eine Runde oder halte gedrückt.'):
         girl?tr('أمشي بهدوء بين العلامتين الخضراوين أيضاً. يسرع الرجال هنا إذا أمكن.','I keep walking between the green lights. Men go faster here if they can.','Ich gehe auch zwischen den grünen Lichtern. Männer laufen hier schneller, wenn sie können.'):
         tr('أمشي، وأسرع بين العلامتين الخضراوين إن استطعت. النساء يمشين هنا أيضاً.','I go faster between the green lights if I can. Women keep walking.','Zwischen den grünen Lichtern laufe ich schneller, wenn es geht. Frauen gehen weiter.');
       const field=button('',()=>start(false),'hj-field hj-'+kind);

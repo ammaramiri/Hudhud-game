@@ -5,16 +5,18 @@
     {art:'fajr',units:2}, {art:'dhuhr',units:4}, {art:'asr',units:4},
     {art:'maghrib',units:3}, {art:'isha',units:4}
   ];
-  const words = {
+  let words;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+words={
     ar:{
-      title:'الصلوات وعدد ركعاتها', back:'إلى قاعة الصلاة', next:'أكمل', finish:'أنهي المرحلة',
+      title:'الصلوات وعدد ركعاتها', back:'إلى قاعة الصلاة', next:(isGirl?"أكملي":"أكمل"), finish:'أنهي المرحلة',
       names:['الفجر','الظهر','العصر','المغرب','العشاء'],
-      count:'أعدّ الركعات', prompt:'كل بطاقة تمثّل ركعة كاملة. المس المجموعة لتتعرّف إلى عدد ركعات الصلاة.',
+      count:'أعدّ الركعات', prompt:(isGirl?"كل بطاقة تمثّل ركعة كاملة. المسي المجموعة لتتعرّفي إلى عدد ركعات الصلاة.":"كل بطاقة تمثّل ركعة كاملة. المس المجموعة لتتعرّف إلى عدد ركعات الصلاة."),
       choose:'كم ركعة في فرض هذه الصلاة؟', review:'أتذكّر عدد الركعات',
-      retry:'جرّب عدداً آخر.', correct:'أحسنت، هذا هو العدد.',
+      retry:(isGirl?"جرّبي عدداً آخر.":"جرّب عدداً آخر."), correct:'أحسنت، هذا هو العدد.',
       done:'عرفت عدد ركعات الصلوات الخمس', unit:'عدد ركعات الفرض',
       intro:'أعدّ ركعات الفرائض الخمس في الحال المعتادة. الركعة الواحدة فيها قيام وركوع واحد وسجدتان.',
-      start:'أكمل'
+      start:(isGirl?"أكملي":"أكمل")
     },
     en:{
       title:'The five prayers and their rakʿahs', back:'Back to the prayer hall', next:'Continue', finish:'Finish',
@@ -37,6 +39,8 @@
       start:'Weiter'
     }
   };
+});
+
 
   function element(tag, className = '', label = '') {
     const node = document.createElement(tag);
@@ -63,7 +67,7 @@
     // [prayer, completed rak'ahs, action] 0 stand, 1 first tashahhud, 2 final.
     const turns=[[0,2,2],[3,2,1],[3,3,2],[1,2,1],[1,3,0],[1,4,2],[2,3,0],[4,4,2]];
     const branch={
-     ar:['أتممت السجدة الثانية من الركعة','أقوم للركعة التالية','أقرأ التشهّد الأول ثم أقوم','أقرأ التشهّد الأخير وأصلّي على النبي ﷺ ثم أسلّم','بقيت ركعة. أقوم وأقرأ الفاتحة.','بعد الثانية أجلس للتشهّد الأول لأن الصلاة لم تنتهِ.','هذه الركعة الأخيرة. أختم الصلاة وأنا جالس.','عدد ركعات الفرض','تذكّر عدد الركعات.'],
+     ar:['أتممت السجدة الثانية من الركعة','أقوم للركعة التالية','أقرأ التشهّد الأول ثم أقوم','أقرأ التشهّد الأخير وأصلّي على النبي ﷺ ثم أسلّم','بقيت ركعة. أقوم وأقرأ الفاتحة.','بعد الثانية أجلس للتشهّد الأول لأن الصلاة لم تنتهِ.','هذه الركعة الأخيرة. أختم الصلاة وأنا جالس.','عدد ركعات الفرض',window.HUDHUDPlayer.address("تذكّر عدد الركعات.","تذكّري عدد الركعات.")],
      en:['I finished the second prostration of unit','Stand for the next unit','Say the first tashahhud, then stand','Say the final tashahhud, send blessings on the Prophet, then say salam','One unit remains. Stand and recite Al-Fatiha.','Sit after the second unit for the first tashahhud. More prayer remains.','This is the last unit. Finish seated.','Obligatory units','Think about the number of units.'],
      de:['Zweite Niederwerfung beendet in Gebetseinheit','Zur nächsten Einheit aufstehen','Ersten Taschahhud sprechen und aufstehen','Letzten Taschahhud und Segenswünsche sprechen, dann Salām','Eine Einheit fehlt. Steh auf und lies die Fatiha.','Nach der zweiten Einheit folgt der erste Taschahhud. Das Gebet geht weiter.','Letzte Einheit. Beende das Gebet im Sitzen.','Pflichteinheiten','Denke an die Anzahl der Einheiten.']
     }[lang];

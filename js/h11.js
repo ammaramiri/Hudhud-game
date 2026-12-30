@@ -7,9 +7,11 @@
     {image: 'surahs', source: 5017, words: 'الإخلاص، الفلق، الناس'},
     {image: 'tasbih-fingers', source: 5361, words: 'سُبْحَانَ اللَّهِ × ٣٣\nالْحَمْدُ لِلَّهِ × ٣٣\nاللَّهُ أَكْبَرُ × ٣٤'}
   ];
-  const lessons = {
+  let lessons;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+lessons={
     ar: {
-      title: 'سنن النوم', back: 'إلى غرفة النوم', start: 'أبدأ', next: 'أكمل',
+      title: 'سنن النوم', back: 'إلى غرفة النوم', start: 'أبدأ', next: (isGirl?"أكملي":"أكمل"),
       done: 'أكملت سنن النوم', again: 'أقرأها من جديد', intro: 'نتعلّم ما نفعله ونقوله قبل النوم.',
       source: 'صحيح البخاري', cards: [
         ['دعاء النوم', 'أذكر اسم الله حين آوي إلى فراشي.'],
@@ -36,6 +38,8 @@
       ]
     }
   };
+});
+
   const wakeDua = 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ';
   const wakeCards = [
     {image:'morning', source:6324, words:wakeDua},
@@ -48,13 +52,15 @@
     ['الفلق','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ'],
     ['الناس','قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ']
   ];
-  const waking = {
+  let waking;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+waking={
     ar:{
-      title:'سنن الاستيقاظ', back:'إلى غرفة النوم', next:'أكمل',
+      title:'سنن الاستيقاظ', back:'إلى غرفة النوم', next:(isGirl?"أكملي":"أكمل"),
       done:'أكملت سنن الاستيقاظ', finish:'أنهي المرحلة', again:'أتدرّب من جديد', source:'صحيح البخاري', abuDawud:'سنن أبي داود', readSurahs:'قرأت السور الثلاث',
       meanings:['أحمد الله لأنه أيقظني من نومي، وإليه نرجع بعد الموت.', '', '', 'باسم الله أخرج، وعلى الله أعتمد وأطلب عونه.'],
       cards:[['أحمد الله عندما أستيقظ','أقرأ الذكر بصوتي، ثم أجرّب تذكّره.'],['أتذكّر الذكر','بأي عبارة يبدأ ذكر الاستيقاظ؟'],['أقرأ الإخلاص والمعوّذتين','من أذكار الصباح والمساء. أقرأ الإخلاص والفلق والناس، كل سورة ثلاث مرات.'],['أذكر الله عند الخروج من البيت','أقول هذا الذكر عندما أخرج من باب البيت.']],
-      options:['باسمك اللهم','الحمد لله الذي أحيانا'], retry:'هذه بداية دعاء النوم. جرّب مرة أخرى.'
+      options:['باسمك اللهم','الحمد لله الذي أحيانا'], retry:(isGirl?"هذه بداية دعاء النوم. جرّبي مرة أخرى.":"هذه بداية دعاء النوم. جرّب مرة أخرى.")
     },
     en:{
       title:'Sunnahs upon waking', back:'Back to the bedroom', next:'Continue',
@@ -71,6 +77,8 @@
       options:['In Deinem Namen, o Allah','Alles Lob gebührt Allah, der uns lebendig gemacht hat'], retry:'So beginnt das Bittgebet vor dem Schlafen. Versuch es noch einmal.'
     }
   };
+});
+
   const sleepActions = [
     {art:'sleep-wudu',source:247,copy:{
       ar:['أتوضّأ قبل النوم','أتوضّأ كما أتوضّأ للصلاة قبل أن آوي إلى فراشي.'],
@@ -112,11 +120,15 @@
   };
   const motionFrame = (name,index) => `assets/h11/wake-${name}-motion-${index}.webp${window.HHAssetQuery}`;
   const bedroomArt = name => `assets/h11/${name}.webp`;
-  const gestures = {
-    ar:['اسحب العلامة فوق الفراش يميناً ويساراً.','اسحب العلامة فوق الوجه.','حرّك اليدين يميناً ويساراً.','حرّك يدك لأعلى ثم لأسفل.','اجمع الكفّين','أمسح بعد القراءة','أفرّق الكفّين','المس الحنفية داخل الصورة.'],
+  let gestures;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+gestures={
+    ar:[(isGirl?"اسحبي العلامة فوق الفراش يميناً ويساراً.":"اسحب العلامة فوق الفراش يميناً ويساراً."),(isGirl?"اسحبي العلامة فوق الوجه.":"اسحب العلامة فوق الوجه."),(isGirl?"حرّكي اليدين يميناً ويساراً.":"حرّك اليدين يميناً ويساراً."),(isGirl?"حرّكي يدك لأعلى ثم لأسفل.":"حرّك يدك لأعلى ثم لأسفل."),(isGirl?"اجمعي الكفّين":"اجمع الكفّين"),'أمسح بعد القراءة','أفرّق الكفّين',(isGirl?"المسي الحنفية داخل الصورة.":"المس الحنفية داخل الصورة.")],
     en:['Drag the marker across the bed and back.','Drag the marker over the face.','Move the hands from side to side.','Move your hand up and then down.','Cup my hands together','Wipe after reciting','Open my hands','Tap the faucet in the picture.'],
     de:['Ziehe die Markierung über das Bett und zurück.','Ziehe die Markierung über das Gesicht.','Bewege die Hände hin und her.','Bewege deine Hand nach oben und wieder nach unten.','Hände zusammenlegen','Nach dem Lesen streichen','Hände öffnen','Tippe auf den Wasserhahn im Bild.']
   };
+});
+
 
   function bindGesture(target, axis, apply) {
     let drag;

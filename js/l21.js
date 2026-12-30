@@ -3,14 +3,16 @@
 const src=new URL('../assets/l21/scenes.webp',document.currentScript.src).href;
 const title='صبر أيوب عليه السلام|Die Geduld von Ayyub|The patience of Ayyub';
 const dua=['أَنِّي','مَسَّنِيَ الضُّرُّ','وَأَنْتَ','أَرْحَمُ الرَّاحِمِينَ'];
-const pages=[
-[0,'على مائدتي|Auf meinem Tisch|At my table','في صباح عادي نِعَم كثيرة. المس الماء والفاكهة والخبز في الصورة.|Entdecke drei Gaben Allahs. Tippe auf Wasser, Obst und Brot.|Find three gifts from Allah. Tap the water, fruit and bread.','find','الحمد لله على ما نأكل ونشرب، وعلى العافية.|Alhamdulillah für Essen, Wasser und Gesundheit.|Alhamdulillah for food, water and health.'],
+let pages;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+pages=[
+[0,'على مائدتي|Auf meinem Tisch|At my table',((isGirl?"في صباح عادي نِعَم كثيرة. المسي الماء والفاكهة والخبز في الصورة.":"في صباح عادي نِعَم كثيرة. المس الماء والفاكهة والخبز في الصورة.")+"|Entdecke drei Gaben Allahs. Tippe auf Wasser, Obst und Brot.|Find three gifts from Allah. Tap the water, fruit and bread."),'find','الحمد لله على ما نأكل ونشرب، وعلى العافية.|Alhamdulillah für Essen, Wasser und Gesundheit.|Alhamdulillah for food, water and health.'],
 [1,'حين اشتدّ الألم|Als es schwer wurde|When life was hard','أصاب نبيَّ الله أيوبَ عليه السلام ضرٌّ شديد. أثنى الله على صبره. ماذا فعل أيوب حين تألّم؟|Der Prophet Ayyub litt sehr. Allah lobte seine Geduld. Was tat Ayyub in seinem Schmerz?|Prophet Ayyub suffered greatly. Allah praised his patience. What did Ayyub do in his pain?',
 'دعا ربّه ورجا رحمته/ظنّ أن الصبر يمنعه من الدعاء|Er bat Allah um Erbarmen/Er dachte, mit Geduld dürfe er nicht beten|He called on Allah for mercy/He thought patience meant he could not pray',
 'دعا أيوب ربّه وذكر له ما يؤلمه. نستطيع أن ندعو الله ونحن نتألّم.|Ayyub sagte Allah, was ihm wehtat. Auch wir dürfen das tun.|Ayyub told Allah about his pain. We can do that too.'],
-[2,'دعاء أيوب|Ayyubs Bittgebet|Ayyub’s prayer','اقرأ الدعاء، ثم اختر عباراته بالترتيب. يمكنك إظهاره من جديد.|Lies das Gebet. Ordne dann die arabischen Teile. Du kannst es erneut ansehen.|Read the prayer, then put the Arabic phrases in order. You can look again.','dua','ذكر أيوبُ ألمه ورجا رحمة الله.|Sinngemäß bedeutet es „Mich hat Leid getroffen, und Du bist der Barmherzigste aller Barmherzigen.“|It means “Harm has touched me, and You are the most merciful of those who show mercy.”'],
-[3,'ماء بارد|Kühles Wasser|Cool water','أمر الله أيوب أن يضرب الأرض برجله. المس موضع خروج الماء بين الصخور.|Allah wies Ayyub an, mit dem Fuß auf den Boden zu stampfen. Tippe auf die Quelle zwischen den Steinen.|Allah told Ayyub to strike the ground with his foot. Tap the spring between the rocks.','spring','جعل الله لأيوب ماءً بارداً يغتسل به ويشرب منه.|Allah gab Ayyub kühles Wasser zum Waschen und Trinken.|Allah gave Ayyub cool water to wash with and drink.'],
-[3,'ماذا ذُكر في الآية؟|Was steht im Vers?|What does the verse say?','اختر الأمرين اللذين ذُكرا مع الماء.|Wähle die beiden Dinge, für die das Wasser bestimmt war.|Choose the two uses of water mentioned in the verse.',
+[2,'دعاء أيوب|Ayyubs Bittgebet|Ayyub’s prayer',((isGirl?"اقرئي الدعاء، ثم اختاري عباراته بالترتيب. يمكنك إظهاره من جديد.":"اقرأ الدعاء، ثم اختر عباراته بالترتيب. يمكنك إظهاره من جديد.")+"|Lies das Gebet. Ordne dann die arabischen Teile. Du kannst es erneut ansehen.|Read the prayer, then put the Arabic phrases in order. You can look again."),'dua','ذكر أيوبُ ألمه ورجا رحمة الله.|Sinngemäß bedeutet es „Mich hat Leid getroffen, und Du bist der Barmherzigste aller Barmherzigen.“|It means “Harm has touched me, and You are the most merciful of those who show mercy.”'],
+[3,'ماء بارد|Kühles Wasser|Cool water',((isGirl?"أمر الله أيوب أن يضرب الأرض برجله. المسي موضع خروج الماء بين الصخور.":"أمر الله أيوب أن يضرب الأرض برجله. المس موضع خروج الماء بين الصخور.")+"|Allah wies Ayyub an, mit dem Fuß auf den Boden zu stampfen. Tippe auf die Quelle zwischen den Steinen.|Allah told Ayyub to strike the ground with his foot. Tap the spring between the rocks."),'spring','جعل الله لأيوب ماءً بارداً يغتسل به ويشرب منه.|Allah gab Ayyub kühles Wasser zum Waschen und Trinken.|Allah gave Ayyub cool water to wash with and drink.'],
+[3,'ماذا ذُكر في الآية؟|Was steht im Vers?|What does the verse say?',((isGirl?"اختاري الأمرين اللذين ذُكرا مع الماء.":"اختر الأمرين اللذين ذُكرا مع الماء.")+"|Wähle die beiden Dinge, für die das Wasser bestimmt war.|Choose the two uses of water mentioned in the verse."),
 'الاغتسال/الشرب/سقي الشجر/غسل الثياب|Sich waschen/Trinken/Bäume gießen/Wäsche waschen|Washing himself/Drinking/Watering trees/Washing clothes',
 'كان هذا من رحمة الله بأيوب عليه السلام.|So zeigte Allah Ayyub Seine Barmherzigkeit.|This was part of Allah’s mercy to Ayyub.'],
 [4,'بعد الشدّة|Nach der Not|After hardship','استجاب الله لأيوب وكشف عنه الضرّ، وآتاه أهله ومثلهم معهم رحمةً منه. بمَ وصف الله أيوب؟|Allah erhörte Ayyub, nahm sein Leid und gab ihm seine Familie und noch einmal so viele dazu. Wie beschrieb Allah ihn?|Allah answered Ayyub, lifted his hardship and gave him his family and as many more out of mercy. How did Allah describe him?',
@@ -19,7 +21,7 @@ const pages=[
 [0,'أشكر الله|Ich danke Allah|Giving thanks','عدنا إلى مائدتنا. بقي خبز طازج بعد الفطور. كيف أشكر الله على هذه النعمة؟|Zurück am Tisch. Vom Frühstück ist frisches Brot übrig. Wie zeige ich Dankbarkeit?|Back at our table, there is fresh bread left after breakfast. How can I show gratitude?',
 'أحمد الله وأحفظه لوقت لاحق/آخذ المزيد وأتركه يفسد|Ich danke Allah und hebe es auf/Ich nehme mehr und lasse es verderben|I thank Allah and save it for later/I take more and let it go to waste',
 'من الشكر أن أحافظ على النعمة.|Dankbarkeit zeigt sich auch im sorgsamen Umgang mit Essen.|Taking care of food is one way to show thanks.'],
-[1,'عندما أمرض|Wenn ich krank bin|When I feel ill','أشعر بألم في بطني وأريد أن أصبر. اختر شيئين أستطيع فعلهما.|Mein Bauch tut weh. Wähle zwei Dinge, die ich tun kann.|My tummy hurts. Choose two things I can do while being patient.',
+[1,'عندما أمرض|Wenn ich krank bin|When I feel ill',((isGirl?"أشعر بألم في بطني وأريد أن أصبر. اختاري شيئين أستطيع فعلهما.":"أشعر بألم في بطني وأريد أن أصبر. اختر شيئين أستطيع فعلهما.")+"|Mein Bauch tut weh. Wähle zwei Dinge, die ich tun kann.|My tummy hurts. Choose two things I can do while being patient."),
 'أخبر شخصاً كبيراً أثق به/أدعو الله أن يشفيني/أخفي ألمي عن أهلي/آخذ دواءً وحدي|Einem vertrauten Erwachsenen davon erzählen/Allah um Heilung bitten/Den Schmerz verheimlichen/Allein Medikamente nehmen|Tell an adult I trust/Ask Allah to heal me/Hide the pain from my family/Take medicine by myself',
 'أطلب المساعدة وأدعو الله، حتى لو طال الانتظار.|Ich darf Hilfe holen und beten, auch wenn es länger dauert.|I can ask for help and pray, even if it takes time.'],
 [5,'في المدرسة|In der Schule|At school','أخطأت في المسألة مرتين. ما خطوتي التالية؟|Zweimal habe ich falsch gerechnet. Was mache ich jetzt?|I got the maths problem wrong twice. What can I do next?',
@@ -28,8 +30,10 @@ const pages=[
 [5,'في البيت|Zu Hause|At home','أخذ أخي قلمي دون أن يستأذن. كيف أتصرف؟|Mein Bruder hat meinen Stift ungefragt genommen. Was tue ich?|My brother took my pencil without asking. What can I do?',
 'أطلبه بهدوء وأشرح أنني أحتاجه/أكسر قلمه/أصرخ في وجهه|Ich frage ruhig danach und sage, dass ich ihn brauche/Ich zerbreche seinen Stift/Ich schreie ihn an|Ask calmly and explain I need it/Break his pencil/Shout at him',
 'أستطيع أن أطلب حقّي بهدوء.|Ich kann ruhig für mich einstehen.|I can stand up for myself calmly.'],
-[4,'أروي القصة|Ich erzähle die Geschichte|Retell the story','اختر الأحداث من الأوّل إلى الأخير.|Wähle die Ereignisse der Reihe nach.|Choose the events from first to last.','order','دعا أيوب ربّه، فأكرمه الله برحمته.|Ayyub betete zu Allah, der ihm Barmherzigkeit schenkte.|Ayyub called on Allah, who showed him mercy.']
+[4,'أروي القصة|Ich erzähle die Geschichte|Retell the story',((isGirl?"اختاري الأحداث من الأوّل إلى الأخير.":"اختر الأحداث من الأوّل إلى الأخير.")+"|Wähle die Ereignisse der Reihe nach.|Choose the events from first to last."),'order','دعا أيوب ربّه، فأكرمه الله برحمته.|Ayyub betete zu Allah, der ihm Barmherzigkeit schenkte.|Ayyub called on Allah, who showed him mercy.']
 ];
+});
+
 const order='أصاب أيوب الضرّ/دعا ربّه/أمره الله أن يضرب الأرض برجله/كان له ماء للاغتسال والشرب/كشف الله عنه الضرّ|Ayyub litt/Er rief Allah an/Allah befahl ihm, mit dem Fuß aufzustampfen/Er bekam Wasser zum Waschen und Trinken/Allah nahm sein Leid|Ayyub suffered/He prayed to Allah/Allah told him to strike the ground with his foot/He received water to wash with and drink/Allah lifted his hardship';
 function open({lang='ar',onClose,onComplete}={}){
 if(document.querySelector('.ay67'))return;
@@ -87,7 +91,7 @@ if(task==='dua'){
  btn(body,t('أخفي الدعاء|Gebet ausblenden|Hide prayer'),b=>{
  const hide=b.dataset.hidden!=='1';b.dataset.hidden=hide?'1':'0';
  line.textContent=hide?dua.slice(0,n).join(' '):dua.join(' ');
- b.textContent=hide?t('أظهر الدعاء|Gebet anzeigen|Show prayer'):t('أخفي الدعاء|Gebet ausblenden|Hide prayer')
+ b.textContent=hide?t((window.HUDHUDPlayer.address("أظهر الدعاء","أظهري الدعاء")+"|Gebet anzeigen|Show prayer")):t('أخفي الدعاء|Gebet ausblenden|Hide prayer')
  },'hint67')
 }
 const opts=el(body,'div','','opts67'),note=el(body,'div','','note67');note.setAttribute('role','status');
@@ -110,9 +114,9 @@ let keys=words.map((_,k)=>k);for(let j=keys.length-1;j>0;j--){let r=Math.floor(M
 if(seq&&keys.every((v,k)=>v===k))keys.reverse();
 keys.forEach(k=>{
  let b=btn(opts,words[k],b=>{
- if(seq?k!==n:k>=need){note.textContent=seq?t('ما العبارة التالية؟ جرّب من جديد.|Was kommt als Nächstes? Versuche es erneut.|Which part comes next? Try again.'):t('فكّر في الموقف وجرّب اختياراً آخر.|Denk noch einmal nach. Wähle etwas anderes.|Think it over and try another choice.');return}
+ if(seq?k!==n:k>=need){note.textContent=seq?t((window.HUDHUDPlayer.address("ما العبارة التالية؟ جرّب من جديد.","ما العبارة التالية؟ جرّبي من جديد.")+"|Was kommt als Nächstes? Versuche es erneut.|Which part comes next? Try again.")):t((window.HUDHUDPlayer.address("فكّر في الموقف وجرّب اختياراً آخر.","فكّري في الموقف وجرّبي اختياراً آخر.")+"|Denk noch einmal nach. Wähle etwas anderes.|Think it over and try another choice."));return}
  n++;b.disabled=true;b.classList.add('yes67');note.textContent='';
- if(seq){line.textContent=words.slice(0,n).join(task==='dua'?' ':' · ');b.remove();let h=body.querySelector('.hint67');if(h){h.dataset.hidden='1';h.textContent=t('أظهر الدعاء|Gebet anzeigen|Show prayer')}}
+ if(seq){line.textContent=words.slice(0,n).join(task==='dua'?' ':' · ');b.remove();let h=body.querySelector('.hint67');if(h){h.dataset.hidden='1';h.textContent=t((window.HUDHUDPlayer.address("أظهر الدعاء","أظهري الدعاء")+"|Gebet anzeigen|Show prayer"))}}
  if(n===need)done()
  });
  if(task==='dua'){b.lang='ar';b.dir='rtl'}

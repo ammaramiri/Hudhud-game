@@ -23,11 +23,15 @@
     [['ماذا أفعل بين السجدتين؟','What do I do between prostrations?','Was mache ich zwischen den Niederwerfungen?'],[5,4],5],
     [['كيف أختم الصلاة بعد الصلاة على النبي ﷺ؟','How do I finish after sending blessings on the Prophet?','Wie beende ich das Gebet nach den Segenswünschen?'],[1,7],7]
   ];
-  const ui = [
-    ['إلى قاعة الصلاة','أكمل','أنهي الدرس','جرّب مرة أخرى.','أحسنت.','مرجع تصنيف الأركان','ترتيب الأركان والطمأنينة يرافقان الصلاة كلها.'],
+  let ui;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+ui=[
+    ['إلى قاعة الصلاة',(isGirl?"أكملي":"أكمل"),'أنهي الدرس',(isGirl?"جرّبي مرة أخرى.":"جرّب مرة أخرى."),'أحسنت.','مرجع تصنيف الأركان','ترتيب الأركان والطمأنينة يرافقان الصلاة كلها.'],
     ['Back to the prayer hall','Continue','Finish','Try again.','Well done.','Reference for this list','Order and calm pauses apply throughout the prayer.'],
     ['Zum Gebetssaal','Weiter','Abschließen','Versuche es erneut.','Gut gemacht.','Quelle zur Einteilung','Reihenfolge und Ruhe gehören zum ganzen Gebet.']
   ];
+});
+
   function make(tag, label, cls) {
     const node = document.createElement(tag);
     if (label) node.textContent = label;

@@ -33,11 +33,15 @@
       ['Viele Bewegungen','Ich verlasse die Gebetshaltung, laufe weiter und bewege meine Sachen wiederholt ohne Grund.','Viele aufeinanderfolgende Bewegungen ohne Grund machen das Gebet ungültig. Ich beginne es erneut.']
     ]}
   ];
-  const words = [
-    ['مبطلات الصلاة','إلى قاعة الصلاة','شاهد الموقف','أعد المشهد','تبطل الصلاة','أكمل صلاتي','أكمل','حاول مرة أخرى.','أنهي الدرس','أتدرّب على معرفة متى أُكمل الصلاة ومتى أبدأ من جديد.','مراجع المرحلة','صحيح البخاري ١٣٧'],
+  let words;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+words=[
+    ['مبطلات الصلاة','إلى قاعة الصلاة',(isGirl?"شاهدي الموقف":"شاهد الموقف"),(isGirl?"أعيدي المشهد":"أعد المشهد"),'تبطل الصلاة','أكمل صلاتي',(isGirl?"أكملي":"أكمل"),(isGirl?"حاولي مرة أخرى.":"حاول مرة أخرى."),'أنهي الدرس','أتدرّب على معرفة متى أُكمل الصلاة ومتى أبدأ من جديد.','مراجع المرحلة','صحيح البخاري ١٣٧'],
     ['What invalidates prayer','Back to the prayer hall','Show the situation','Replay','Prayer is invalid','I continue praying','Continue','Try again.','Finish','Learn when to continue praying and when to start again.','Lesson references','Sahih al-Bukhari 137'],
     ['Was das Gebet ungültig macht','Zum Gebetssaal','Situation ansehen','Wiederholen','Das Gebet wird ungültig','Ich bete weiter','Weiter','Versuche es erneut.','Abschließen','Lerne, wann du weiterbetest und wann du neu beginnst.','Quellen zur Lektion','Sahih al-Bukhari 137']
   ];
+});
+
   function make(tag, label='', cls='') {
     const node = document.createElement(tag);
     node.textContent = label;
@@ -168,7 +172,7 @@
     dialog.showModal();
     dialog.querySelector('h1').focus({preventScroll:true});
   }};}
-  window.HUDHUDM34 = createLesson(cases, words, 'm34');
+  window.HUDHUDM34 = {open(options){return createLesson(cases, words, 'm34').open(options)}};
   const wuduCases = [
     {art:'tap', path:'m06/bathroom', stops:true, copy:[
       ['قضيت حاجتي','تبولتُ أو تبرّزتُ بعد أن توضأت.','أعيد الوضوء بعد قضاء الحاجة.'],
@@ -191,15 +195,23 @@
       ['Bloßer Zweifel','Ich hatte Wudu und zweifle nur, ob mir Wind abgegangen ist.','Mein Wudu bleibt gültig. Bloßer Zweifel hebt es nicht auf.']
     ]}
   ];
-  const wuduWords = [
-    ['مبطلات الوضوء','إلى موضع الوضوء','شاهد الموقف','أعد المشهد','أعيد الوضوء','وضوئي باقٍ','أكمل','حاول مرة أخرى.','أنهي الدرس','أتعلّم أمثلة على ما ينقض الوضوء، ثم أسترجعها في جولة قصيرة.','مراجع المرحلة','صحيح البخاري ١٣٧'],
+  let wuduWords;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+wuduWords=[
+    ['مبطلات الوضوء','إلى موضع الوضوء',(isGirl?"شاهدي الموقف":"شاهد الموقف"),(isGirl?"أعيدي المشهد":"أعد المشهد"),'أعيد الوضوء','وضوئي باقٍ',(isGirl?"أكملي":"أكمل"),(isGirl?"حاولي مرة أخرى.":"حاول مرة أخرى."),'أنهي الدرس','أتعلّم أمثلة على ما ينقض الوضوء، ثم أسترجعها في جولة قصيرة.','مراجع المرحلة','صحيح البخاري ١٣٧'],
     ['What breaks wudu','Back to the wudu area','Show the situation','Replay','Make wudu again','I still have wudu','Continue','Try again.','Finish','Learn examples of what breaks wudu, then practise recalling them.','Lesson references','Sahih al-Bukhari 137'],
     ['Was das Wudu ungültig macht','Zum Waschbereich','Situation ansehen','Wiederholen','Wudu erneut machen','Mein Wudu bleibt gültig','Weiter','Versuche es erneut.','Abschließen','Lerne Beispiele dafür, was Wudu ungültig macht, und wiederhole sie.','Quellen zur Lektion','Sahih al-Bukhari 137']
   ];
-  const recall = [
-    ['اختر ثلاثة أشياء تنقض الوضوء','قضاء الحاجة','خروج الريح','النوم العميق','مجرد الشك'],
+});
+
+  let recall;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+recall=[
+    [(isGirl?"اختاري ثلاثة أشياء تنقض الوضوء":"اختر ثلاثة أشياء تنقض الوضوء"),'قضاء الحاجة','خروج الريح','النوم العميق','مجرد الشك'],
     ['Choose three things that break wudu','Using the toilet','Passing wind','Deep sleep','Just a doubt'],
     ['Wähle drei Dinge, die Wudu ungültig machen','Toilettengang','Windabgang','Tiefer Schlaf','Bloßer Zweifel']
   ];
-  window.HUDHUDM32 = createLesson(wuduCases,wuduWords,'m32',recall);
+});
+
+  window.HUDHUDM32 = {open(options){return createLesson(wuduCases,wuduWords,'m32',recall).open(options)}};
 })();

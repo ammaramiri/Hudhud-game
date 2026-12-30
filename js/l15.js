@@ -19,11 +19,11 @@ main=E(d,'section');d.scrollTop=0;d.oncancel=back?e=>{e.preventDefault();back()}
 function menu(){
 let done=stats.slice(0,6).filter(x=>x===4).length;
 frame(title,N(done)+' / '+N(6));
-let intro=E(main,'div','intro');picture(intro,6);let txt=E(intro,'div');E(txt,'h2','',t('النيّة والإخلاص|Absicht und Aufrichtigkeit|Intention and sincerity'));E(txt,'p','',t('النيّة هي ما أقصده بعملي. اختر موقفاً وجرّب.|Warum handle ich so? Wähle eine Szene.|My intention is why I act. Pick a scene.'));
+let intro=E(main,'div','intro');picture(intro,6);let txt=E(intro,'div');E(txt,'h2','',t('النيّة والإخلاص|Absicht und Aufrichtigkeit|Intention and sincerity'));E(txt,'p','',t((window.HUDHUDPlayer.address("النيّة هي ما أقصده بعملي. اختر موقفاً وجرّب.","النيّة هي ما أقصده بعملي. اختاري موقفاً وجرّبي.")+"|Warum handle ich so? Wähle eine Szene.|My intention is why I act. Pick a scene.")));
 let cards=E(main,'div','cards');
-cases.forEach((r,i)=>{let b=B(cards,'',()=>enter(i),'tile');picture(b,i);let l=E(b,'div');E(l,'strong','',t(r[0]));E(l,'small','',stats[i]===4?t('✓ أعيد الموقف|✓ Wiederholen|✓ Replay'):stats[i]?t('تابع|Weiter|Resume'):t('موقف|Szene|Scene')+' '+N(i+1));let m=E(l,'progress');m.max=4;m.value=stats[i]});
+cases.forEach((r,i)=>{let b=B(cards,'',()=>enter(i),'tile');picture(b,i);let l=E(b,'div');E(l,'strong','',t(r[0]));E(l,'small','',stats[i]===4?t('✓ أعيد الموقف|✓ Wiederholen|✓ Replay'):stats[i]?t((window.HUDHUDPlayer.address("تابع","تابعي")+"|Weiter|Resume")):t('موقف|Szene|Scene')+' '+N(i+1));let m=E(l,'progress');m.max=4;m.value=stats[i]});
 let rev=B(main,t('في يومي|Mein Alltag|In my day')+' · '+N(done===6?stats[6]:done)+' / '+N(6),()=>enter(6),'primary review');rev.disabled=done!==6;
-if(done===6)rev.scrollIntoView({block:'nearest'});if(done<6)E(main,'small','',t('أكمل المواقف الستة لفتح التحدّي.|Löse alle sechs Szenen für die letzte Runde.|Complete all six scenes to unlock the challenge.'))
+if(done===6)rev.scrollIntoView({block:'nearest'});if(done<6)E(main,'small','',t((window.HUDHUDPlayer.address("أكمل المواقف الستة لفتح التحدّي.","أكملي المواقف الستة لفتح التحدّي.")+"|Löse alle sechs Szenen für die letzte Runde.|Complete all six scenes to unlock the challenge.")))
 }
 function enter(i){idx=i;step=i===6?stats[i]:stats[i]%4;render()}
 function layout(i){let grid=E(main,'div','split');L=E(grid,'div','left');photo=picture(L,i);R=E(grid,'div','right');note=E(R,'div','note');note.setAttribute('role','status')}
@@ -58,13 +58,13 @@ if(step===1){[books,charity,prayer,recite,basket,plant][idx]();return}
 if(step===2){quiz(r[3],r[4]);return}
 
 head(t(r[5]));E(R,'p','',t([
-'لو لم يعرف أحد أنّك ساعدت، ما العمل الذي تختاره اليوم؟|Was würdest du heute tun, wenn niemand davon erfährt?|What would you do today if nobody would know you helped?',
-'كيف تساعد صديقاً من غير أن تُحرجه؟|Wie hilfst du, ohne jemanden bloßzustellen?|How could you help without embarrassing a friend?',
-'حين يأتي وقت الصلاة، لمن تصلّي؟|Für wen betest du, wenn die Gebetszeit kommt?|When it is time to pray, who do you pray for?',
-'أيّ آية تحبّ أن تتعلّم قراءتها ولو لم يسمعك أحد؟|Welchen Vers möchtest du üben, auch wenn niemand zuhört?|Which verse would you practise even if no one were listening?',
-'من تُحبّ أن تُسعده اليوم دون انتظار مقابل؟|Wem möchtest du heute ohne Gegenleistung eine Freude machen?|Who would you like to cheer up today without expecting a gift back?',
+(window.HUDHUDPlayer.address("لو لم يعرف أحد أنّك ساعدت، ما العمل الذي تختاره اليوم؟","لو لم يعرف أحد أنّك ساعدت، ما العمل الذي تختارينه اليوم؟")+"|Was würdest du heute tun, wenn niemand davon erfährt?|What would you do today if nobody would know you helped?"),
+(window.HUDHUDPlayer.address("كيف تساعد صديقاً من غير أن تُحرجه؟","كيف تساعدين صديقاً من غير أن تُحرجيه؟")+"|Wie hilfst du, ohne jemanden bloßzustellen?|How could you help without embarrassing a friend?"),
+(window.HUDHUDPlayer.address("حين يأتي وقت الصلاة، لمن تصلّي؟","حين يأتي وقت الصلاة، لمن تصلّين؟")+"|Für wen betest du, wenn die Gebetszeit kommt?|When it is time to pray, who do you pray for?"),
+(window.HUDHUDPlayer.address("أيّ آية تحبّ أن تتعلّم قراءتها ولو لم يسمعك أحد؟","أيّ آية تحبّين أن تتعلّمي قراءتها ولو لم يسمعك أحد؟")+"|Welchen Vers möchtest du üben, auch wenn niemand zuhört?|Which verse would you practise even if no one were listening?"),
+(window.HUDHUDPlayer.address("من تُحبّ أن تُسعده اليوم دون انتظار مقابل؟","من تُحبّين أن تُسعديه اليوم دون انتظار مقابل؟")+"|Wem möchtest du heute ohne Gegenleistung eine Freude machen?|Who would you like to cheer up today without expecting a gift back?"),
 'لو تمنّيتَ المديح، كيف تعود إلى قصدك الطيّب؟|Wie findest du zu deiner guten Absicht zurück, wenn du dir Lob wünschst?|If you wish for praise, how can you refocus on doing good?'
-][idx]));E(R,'small','',t('فكّر بهدوء واحتفظ بإجابتك لنفسك.|Denk in Ruhe nach. Deine Antwort bleibt bei dir.|Think quietly. Keep your answer to yourself.'));
+][idx]));E(R,'small','',t((window.HUDHUDPlayer.address("فكّر بهدوء واحتفظ بإجابتك لنفسك.","فكّري بهدوء واحتفظي بإجابتك لنفسك.")+"|Denk in Ruhe nach. Deine Antwort bleibt bei dir.|Think quietly. Keep your answer to yourself.")));
 next(t('أنهي الموقف|Szene beenden|Finish scene'))
 }
 function pin(x,y,label,fn,c='pin'){
@@ -72,7 +72,7 @@ let b=B(photo,label,fn,c);b.style.left=x+'%';b.style.top=y+'%';return b
 }
 function replaceArt(i){let old=photo;photo=picture(L,i);old.remove()}
 function books(){
-head(t('أعد الكتب إلى الرفّ. المس كلّ كتاب أو اسحبه إلى مكانه.|Tippe auf die Bücher oder ziehe sie ins Regal.|Tap the books or drag each one onto the shelf.'));
+head(t((window.HUDHUDPlayer.address("أعد الكتب إلى الرفّ. المس كلّ كتاب أو اسحبه إلى مكانه.","أعيدي الكتب إلى الرفّ. المسي كلّ كتاب أو اسحبيه إلى مكانه.")+"|Tippe auf die Bücher oder ziehe sie ins Regal.|Tap the books or drag each one onto the shelf.")));
 let n=0,bar=E(R,'progress');bar.max=3;bar.value=0;
 for(let j=0;j<3;j++){
 let b=pin(25+j*25,72,'',place,'book61 tone'+j);b.setAttribute('aria-label',t('كتاب|Buch|Book')+' '+N(j+1));
@@ -86,10 +86,10 @@ b.onpointerup=e=>{if(!drag)return;let r=photo.getBoundingClientRect(),x=(e.clien
 b.onpointercancel=home;b.onclick=e=>{if(!drag||!e.detail)place()}
 }}
 function charity(){
-head(t('اختر كيف تُوصل المساعدة برفق.|Wie kannst du behutsam helfen?|Choose how to give with care.'));
+head(t((window.HUDHUDPlayer.address("اختر كيف تُوصل المساعدة برفق.","اختاري كيف تُوصل المساعدة برفق.")+"|Wie kannst du behutsam helfen?|Choose how to give with care.")));
 let opts=t('أضعها في صندوق المدرسة/أسلّمها للمعلّم على انفراد/أعلن اسم المحتاج في الصفّ|Die Schulspendenbox nutzen/Der Lehrkraft diskret geben/Den Namen in der Klasse ausrufen|Use the school donation box/Give it to the teacher privately/Announce the child’s name in class').split('/');
 mix([0,1,2]).forEach(j=>{let b=B(R,opts[j],()=>{
-if(j===2){say(t('قد يحرجه ذلك. جرّب طريقة تحفظ خصوصيّته.|Das könnte peinlich sein. Schütze die Privatsphäre.|That could embarrass someone. Try a more private way.'));return}
+if(j===2){say(t((window.HUDHUDPlayer.address("قد يحرجه ذلك. جرّب طريقة تحفظ خصوصيّته.","قد يحرجه ذلك. جرّبي طريقة تحفظ خصوصيّته.")+"|Das könnte peinlich sein. Schütze die Privatsphäre.|That could embarrass someone. Try a more private way.")));return}
 R.querySelectorAll('.give').forEach(x=>x.disabled=true);b.classList.add('picked');
 if(j)replaceArt(10);else E(photo,'span','coin61');
 say(t('هناك طريقتان تحفظان الخصوصيّة. المهمّ أن تصل المساعدة.|Beide Wege schützen das Kind. Wichtig ist, dass die Hilfe ankommt.|Both private options work. What matters is that help reaches the child.'),true);next()
@@ -102,14 +102,14 @@ let i=0;let quote=E(R,'blockquote','',t('«ليتَهم يرونني!»|„Wenn 
 let b=B(R,labels[0],()=>{i++;if(i===1)quote.textContent=t('الخاطر مرّ. لا أجادله.|Der Gedanke darf gehen.|I let it pass without arguing with it.');if(i===2){quote.textContent=t('صلاتي لله.|Ich bete für Allah.|I pray for Allah.');replaceArt(2)}if(i===3){b.remove();say(t('أواصل دون أن أبدأ من جديد.|Ich muss nicht von vorne anfangen.|I carry on without starting over.'),true);next()}else b.textContent=labels[i]},'primary calm')
 }
 function recite(){
-head(t('العمل واحد. المس البطاقتين لتكتشف اختلاف القصد.|Dieselbe Tat. Entdecke zwei unterschiedliche Absichten.|Same action. Reveal two different intentions.'));
+head(t((window.HUDHUDPlayer.address("العمل واحد. المس البطاقتين لتكتشف اختلاف القصد.","العمل واحد. المسي البطاقتين لتكتشفي اختلاف القصد.")+"|Dieselbe Tat. Entdecke zwei unterschiedliche Absichten.|Same action. Reveal two different intentions.")));
 let seen=new Set();
 for(let i=0;i<2;i++){let b=pin(i?71:30,82,N(i+1),()=>{if(seen.has(i))return;seen.add(i);b.classList.add('picked');
 E(R,'blockquote','',N(i+1)+' · '+t(i?'أقرأ فقط ليقولوا إنّ صوتي جميل.|Ich lese nur, damit sie meine Stimme loben.|I read only so they praise my voice.':'أقرأ لله وأريد تصحيح تلاوتي.|Ich lese für Allah und möchte mich verbessern.|I read for Allah and want to improve.'));
 if(seen.size===2){say(t('هنا عرفنا القصد لأنّ الراوي أخبرنا به. لا نعرف نيّات الناس من أصواتهم.|Hier verrät uns die Geschichte die Absicht. An einer Stimme hören wir sie nicht.|The story told us the intentions. A voice alone cannot reveal them.'),true);next()}},'pin');b.setAttribute('aria-label',t('بطاقة|Karte|Card')+' '+N(i+1))}
 }
 function basket(){
-head(t('جهّز السلّة. المس الخبز والبرتقال والتمر.|Packe Brot, Orangen und Datteln ein.|Pack the bread, oranges and dates.'));
+head(t((window.HUDHUDPlayer.address("جهّز السلّة. المس الخبز والبرتقال والتمر.","جهّزي السلّة. المسي الخبز والبرتقال والتمر.")+"|Packe Brot, Orangen und Datteln ein.|Pack the bread, oranges and dates.")));
 packGift(false)
 }
 function packGift(full){
@@ -123,16 +123,16 @@ for(let i=0;i<3;i++){
  function add(){
   if(b.disabled)return;
   b.disabled=true;b.style.left=[50,30,70][i]+'%';b.style.top=[50,53,53][i]+'%';
-  if(++n===3){say(t('صارت الهدية جاهزة. أرسلها مع أهلي.|Der Korb ist fertig. Wir bringen ihn als Familie.|The basket is ready to deliver with my family.'),true);next()}
+  if(++n===3){say(t((window.HUDHUDPlayer.address("صارت الهدية جاهزة. أرسلها مع أهلي.","صارت الهدية جاهزة. أرسليها مع أهلي.")+"|Der Korb ist fertig. Wir bringen ihn als Familie.|The basket is ready to deliver with my family.")),true);next()}
  }
 }
 E(photo,'div','basketLip70')
 }
 function plant(){
-head(t('أعد توجيه نيّتك ثم اسقِ النبتة.|Richte deine Absicht neu aus und gieße dann die Pflanze.|Renew your intention, then water the plant.'));
+head(t((window.HUDHUDPlayer.address("أعد توجيه نيّتك ثم اسقِ النبتة.","أعيدي توجيه نيّتك ثم اسقي النبتة.")+"|Richte deine Absicht neu aus und gieße dann die Pflanze.|Renew your intention, then water the plant.")));
 let q=E(R,'blockquote','',t('أريد أن يذكروا اسمي.|Ich will, dass mein Name fällt.|I want them to announce my name.'));
 let b=B(R,t('أجدّد نيّتي|Neu ausrichten|Refocus'),()=>{b.remove();q.textContent=t('أعتني بالنبتة طلباً لرضا الله.|Ich pflege die Pflanze für Allah.|I care for the plant to please Allah.');
-say(t('المس إبريق الماء.|Tippe auf die Gießkanne.|Tap the watering can.'));
+say(t((window.HUDHUDPlayer.address("المس إبريق الماء.","المسي إبريق الماء.")+"|Tippe auf die Gießkanne.|Tap the watering can.")));
 pin(81,76,t('أسقي|Gießen|Water'),()=>{replaceArt(14);say(t('بعد أسابيع من الرعاية أزهرت النبتة.|Nach einigen Wochen Pflege blüht sie.|After weeks of care, flowers bloom.'),true);next()})
 },'primary renew')
 }

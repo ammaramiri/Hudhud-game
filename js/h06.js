@@ -4,9 +4,11 @@
 const base=new URL('../assets/h06/',document.currentScript.src).href;
 const src=n=>base+n+'.webp';
 const names=['breakfast','garden','soup','finished','rice-table','spoon','bite','hand'];
-const texts={
+let texts;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+texts={
 ar:[
-'آداب الطعام والشراب','تحدّي المائدة','إلى المطبخ','أكمل','من جديد','جرّب التحدّي','أحسنت!','أغسل يديّ قبل الطعام.','ماذا أقول قبل أول لقمة؟','أبدأ بذكر اسم الله.','أبدأ بصمت','أسمّي بعد الأكل',
+'آداب الطعام والشراب','تحدّي المائدة','إلى المطبخ',(isGirl?"أكملي":"أكمل"),'من جديد',(isGirl?"جرّبي التحدّي":"جرّب التحدّي"),'أحسنت!','أغسل يديّ قبل الطعام.','ماذا أقول قبل أول لقمة؟','أبدأ بذكر اسم الله.','أبدأ بصمت','أسمّي بعد الأكل',
 'الحساء ساخن جداً. ماذا أفعل؟','أنتظر حتى يبرد قليلاً','أنفخ فيه','أتذوقه فوراً','أتركه يبرد دون أن أنفخ فيه.',
 'بأيّ يد آكل وأشرب؟','اليسرى','اليمنى','آكل وأشرب بيميني.',
 'من أين آخذ لقمتي؟','آكل ممّا يليني. ألمس الأرز داخل العلامة أمامي.','آكل ممّا يليني، من جهتي أسفل الطبق.','قريب مني','بعيد عني',
@@ -15,7 +17,7 @@ ar:[
 'كيف يُفضّل أن أشرب؟','واقفاً','جالساً','يجوز الشرب واقفاً، والجلوس أفضل.',
 'أشرب بيميني على ثلاث دفعات','أرفع الكوب','أُبعد الكوب لأتنفّس','أعيد الكوب إلى المائدة','أتنفّس بعيداً عن الكوب.','أسحب الكوب أو ألمسه.','أتممت الدفعات الثلاث.',
 'انتهيت من طعامي. ماذا أقول؟','أغادر بصمت','أطلب المزيد','أحمد الله على نعمته.','دعاء آخر بعد الطعام',
-'أتممت آداب المائدة','أتممت التحدّي','أسمّي وآكل بيميني ممّا يليني. لا أعيب الطعام. أشرب بيميني وأتنفّس خارج الكوب وأحمد الله.','إلى اللعبة','تعذّر تحميل الصور.','أعد المحاولة','تعذّر حفظ التقدّم.','أشرب على ثلاث دفعات','أنتظر قليلاً','أختار موضع اللقمة','أختار اليد','أختار الجلسة','إلى المرحلة'],
+'أتممت آداب المائدة','أتممت التحدّي','أسمّي وآكل بيميني ممّا يليني. لا أعيب الطعام. أشرب بيميني وأتنفّس خارج الكوب وأحمد الله.','إلى اللعبة','تعذّر تحميل الصور.',(isGirl?"أعيدي المحاولة":"أعد المحاولة"),'تعذّر حفظ التقدّم.','أشرب على ثلاث دفعات','أنتظر قليلاً','أختار موضع اللقمة','أختار اليد','أختار الجلسة','إلى المرحلة'],
 de:[
 'Essen und Trinken','Am Tisch','Zur Küche','Weiter','Noch einmal','Zur Herausforderung','Gut gemacht!','Vor dem Essen wasche ich meine Hände.','Was sage ich vor dem ersten Bissen?','Ich beginne mit Allahs Namen.','Ich fange still an','Erst danach sage ich Bismillah',
 'Die Suppe ist sehr heiß. Was tue ich?','Ich lasse sie abkühlen','Ich puste hinein','Ich probiere sofort','Ich warte, ohne in die Suppe zu pusten.',
@@ -39,6 +41,8 @@ en:[
 'What do I say after eating?','Leave silently','Ask for more','I thank Allah.','Another prayer after eating',
 'Meal complete','Challenge complete','I say Bismillah, eat with my right hand from my side and never insult the food. I drink with my right hand, breathe away from the glass and thank Allah.','Back to game','Pictures could not load.','Retry','Could not save progress.','Drink in three sips','Wait a moment','Where do I take rice?','Which hand?','Which position?','Back to practice']
 };
+});
+
 const prayers=['بِسْمِ اللَّهِ','بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ','الْحَمْدُ لِلَّهِ'];
 const roman=['Bismillah','Bismillahi awwalahu wa akhirahu','Alhamdulillah'];
 const node=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});

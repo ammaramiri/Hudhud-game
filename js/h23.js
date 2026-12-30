@@ -5,7 +5,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  if(active?.open)return;
  if(!['ar','de','en'].includes(lang))lang='ar';
  const t=s=>s.split('|')[['ar','de','en'].indexOf(lang)],num=i=>i.toLocaleString(lang==='ar'?'ar-u-nu-arab':lang);
- const L={title:t('أستقبل ضيوفي وأصل رحمي|Gäste und Verwandte|Welcoming guests and family'),exit:t('غرفة الضيوف|Gästezimmer|Guest room'),next:t('أكمل|Weiter|Continue')};
+ const L={title:t('أستقبل ضيوفي وأصل رحمي|Gäste und Verwandte|Welcoming guests and family'),exit:t('غرفة الضيوف|Gästezimmer|Guest room'),next:t((window.HUDHUDPlayer.address("أكمل","أكملي")+"|Weiter|Continue"))};
  const sound=k=>{if(!muted)window.HUDHUDSfx?.play(k)};
  const el=(p,tag,cls='',txt='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;p.append(e);return e};
  const d=active=el(document.body,'dialog');d.id='guestTrip';d.dir=lang==='ar'?'rtl':'ltr';d.lang=lang;d.setAttribute('aria-label',L.title);
@@ -99,7 +99,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    if(!drag||e.pointerId!==drag.pointerId)return;drag=null;if(!skip)return;
    const r=z.getBoundingClientRect();
    if(e.type==='pointerup'&&e.clientX>=r.left-14&&e.clientX<=r.right+14&&e.clientY>=r.top-14&&e.clientY<=r.bottom+14)finish();
-   else{place(b,x,y,w,w*1.5);tell('قرّب الغرض من العلامة أو المسه.|Zieh es zum Ziel oder tippe darauf.|Drag it closer or tap it.')}
+   else{place(b,x,y,w,w*1.5);tell((window.HUDHUDPlayer.address("قرّب الغرض من العلامة أو المسه.","قرّبي الغرض من العلامة أو المسيه.")+"|Zieh es zum Ziel oder tippe darauf.|Drag it closer or tap it."))}
   }
  }
  let chapter;
@@ -133,7 +133,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  function assemble(parts,success){
   let n=0;const line=caption('…|…|…',50,21,91);
   for(const i of [2,0,1]){const a=action('part'+i,parts[i],()=>{
-   if(n!==i){tell('جرّب ترتيباً آخر.|Versuch eine andere Reihenfolge.|Try a different order.');return}
+   if(n!==i){tell((window.HUDHUDPlayer.address("جرّب ترتيباً آخر.","جرّبي ترتيباً آخر.")+"|Versuch eine andere Reihenfolge.|Try a different order."));return}
    feedback.textContent='';a.remove();line.textContent=parts.slice(0,++n).map(t).join(' ');if(n===3)done(success)
   })}
  }
@@ -144,7 +144,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   chapter=step<4?'أهلاً بكم|Willkommen|Welcome':step<7?'أُكرم ضيوفي|Für meine Gäste|Caring for guests':step<9?'أشكر من أحسن إليّ|Danke sagen|Giving thanks':step<14?'ألعب مع يزن|Spielzeit mit Yazan|Playtime with Yazan':step<16?'إلى اللقاء|Auf Wiedersehen|Goodbye':'أصل رحمي|In Verbindung bleiben|Keeping in touch';
   switch(step){
   case 0:
-   show(1,'مَن سيزورنا؟|Wer kommt heute?|Who is coming?','قالت أمّي إنّ أختها وابنها سيزوراننا. المس كلاً منهما.|Mamas Schwester und ihr Sohn kommen. Tippe auf beide.|Mum’s sister and her son are coming. Tap them both.');
+   show(1,'مَن سيزورنا؟|Wer kommt heute?|Who is coming?',(window.HUDHUDPlayer.address("قالت أمّي إنّ أختها وابنها سيزوراننا. المس كلاً منهما.","قالت أمّي إنّ أختها وابنها سيزوراننا. المسي كلاً منهما.")+"|Mamas Schwester und ihr Sohn kommen. Tippe auf beide.|Mum’s sister and her son are coming. Tap them both."));
    both(['هي أخت أمّي.|Sie ist Mamas Schwester.|She is Mum’s sister.','هو ابن خالتي.|Er ist mein Cousin.|He is my cousin.'],'خالتي وابنها يزن!|Meine Tante und mein Cousin Yazan!|My aunt and my cousin Yazan!');break;
   case 1:
    show(1,'سمعتُ طرقاً|Es klopft|A knock at the door','لم أرَ من بالباب بعد. ماذا أفعل؟|Ich weiß noch nicht, wer da ist.|I don’t know who is at the door yet.');
@@ -153,7 +153,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     retry('no','أفتح وحدي فوراً.|Ich öffne sofort allein.|I open the door alone.','أنتظر حتى يرافقني أحد الكبار.|Ich warte auf einen Erwachsenen.|I wait for a grown-up.');
     action('yes','أنادي أمّي ونذهب معاً.|Ich rufe Mama. Wir gehen zusammen.|I call Mum and we go together.',()=>{
      rap.remove();tray.replaceChildren();changeShot('arrival',1);
-     hint.textContent=t('تأكّدت أمّي أنّها خالتي. المس المقبض لنفتح معاً.|Mama erkennt meine Tante. Tippe auf die Klinke.|Mum knows it’s Auntie. Tap the handle to open together.');
+     hint.textContent=t((window.HUDHUDPlayer.address("تأكّدت أمّي أنّها خالتي. المس المقبض لنفتح معاً.","تأكّدت أمّي أنّها خالتي. المسي المقبض لنفتح معاً.")+"|Mama erkennt meine Tante. Tippe auf die Klinke.|Mum knows it’s Auntie. Tap the handle to open together."));
      const handle=layer(64,55,17,25,'handle30','openDoor','',()=>{
       handle.remove();sound('turn');shot('arrival',2);
       const door=el(scene,'div','door30');
@@ -161,17 +161,17 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      });handle.setAttribute('aria-label',hint.textContent)
     })}break;
   case 2:
-   show(0,'السلام عليكم!|Salam alaikum!|As-salamu alaykum!','ردّ السلام ثم رحّب بالضيفين. المس كلاً منهما.|Grüße beide zurück. Tippe auf beide Gäste.|Return the greeting. Tap both guests.');
+   show(0,'السلام عليكم!|Salam alaikum!|As-salamu alaykum!',(window.HUDHUDPlayer.address("ردّ السلام ثم رحّب بالضيفين. المس كلاً منهما.","ردّي السلام ثم رحّبي بالضيفين. المسي كلاً منهما.")+"|Grüße beide zurück. Tippe auf beide Gäste.|Return the greeting. Tap both guests."));
    caption('وعليكم السلام!|Wa alaikum salam!|Wa alaykum as-salam!');
    both(['أهلاً يا خالتي!|Willkommen, liebe Tante!|Welcome, Auntie!','أهلاً يا يزن، اشتقتُ إليك!|Schön, dass du da bist, Yazan!|Good to see you, Yazan!'],'رحّبتُ بالكبير والصغير.|Beide fühlen sich willkommen.|Both guests feel welcome.');break;
   case 3:
-   show(1,'أجهّز مكاناً مريحاً|Ein gemütlicher Platz|A comfortable seat','اسحب الوسادة من السجادة إلى المقعد أو المسها.|Ziehe das Kissen aufs Sofa oder tippe darauf.|Drag the cushion onto the sofa or tap it.');
+   show(1,'أجهّز مكاناً مريحاً|Ein gemütlicher Platz|A comfortable seat',(window.HUDHUDPlayer.address("اسحب الوسادة من السجادة إلى المقعد أو المسها.","اسحبي الوسادة من السجادة إلى المقعد أو المسيها.")+"|Ziehe das Kissen aufs Sofa oder tippe darauf.|Drag the cushion onto the sofa or tap it."));
    send(2,35,86,17,51,50,'تفضّلي يا خالتي، أين تحبّين الجلوس؟|Wo möchtest du sitzen, liebe Tante?|Where would you like to sit, Auntie?');break;
   case 4:
-   show(1,'ماذا تحبّان؟|Was möchtet ihr?|What would you like?','المس كل ضيف واقرأ طلبه.|Tippe auf beide. Merk dir ihre Wünsche.|Tap both guests. Remember their wishes.');
-   both(['بعض التمر، شكراً.|Ein paar Datteln, danke.|Some dates, thank you.','ماء فقط، من فضلك.|Nur Wasser, bitte.|Just water, please.'],'تذكّر طلب كلّ واحد.|Wer möchte was?|Who wanted what?');break;
+   show(1,'ماذا تحبّان؟|Was möchtet ihr?|What would you like?',(window.HUDHUDPlayer.address("المس كل ضيف واقرأ طلبه.","المسي كل ضيف واقرئي طلبه.")+"|Tippe auf beide. Merk dir ihre Wünsche.|Tap both guests. Remember their wishes."));
+   both(['بعض التمر، شكراً.|Ein paar Datteln, danke.|Some dates, thank you.','ماء فقط، من فضلك.|Nur Wasser, bitte.|Just water, please.'],(window.HUDHUDPlayer.address("تذكّر طلب كلّ واحد.","تذكّري طلب كلّ واحد.")+"|Wer möchte was?|Who wanted what?"));break;
   case 5:{
-   show(2,'أجهّز الصينية|Das Tablett|Prepare the tray','المس طلب خالتي أولاً ثم طلب يزن.|Tippe erst auf den Wunsch meiner Tante, dann auf den von Yazan.|Tap what Auntie wanted, then what Yazan wanted.');
+   show(2,'أجهّز الصينية|Das Tablett|Prepare the tray',(window.HUDHUDPlayer.address("المس طلب خالتي أولاً ثم طلب يزن.","المسي طلب خالتي أولاً ثم طلب يزن.")+"|Tippe erst auf den Wunsch meiner Tante, dann auf den von Yazan.|Tap what Auntie wanted, then what Yazan wanted."));
    let first=true;
    const picks=[0,1].map((k,i)=>icon(k,24+52*i,78,26,()=>{
     if(k!==(first?1:0)){tell(first?'خالتي طلبت تمراً.|Meine Tante möchte Datteln.|Auntie asked for dates.':'يزن يريد ماء فقط.|Yazan möchte nur Wasser.|Yazan wants only water.');return}
@@ -186,10 +186,10 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    serveTable();
    choose('أقول «على راحتك».|Ich sage „Wie du möchtest“.|Say “That’s fine.”','أكرّر الطلب حتى يأكل.|Ich frage, bis er isst.|Keep asking until he eats.','أحترم اختياره.|Ich respektiere seine Entscheidung.|I respect his choice.','لقد أجابني. هل أحتاج أن أسأله ثانية؟|Er hat schon geantwortet.|He already answered me.');break;
   case 7:
-   show(1,'هدية من خالتي|Ein Geschenk|A gift from Auntie','المس الهدية لتفتحها.|Tippe auf das Geschenk, um es zu öffnen.|Tap the gift to open it.');
+   show(1,'هدية من خالتي|Ein Geschenk|A gift from Auntie',(window.HUDHUDPlayer.address("المس الهدية لتفتحها.","المسي الهدية لتفتحيها.")+"|Tippe auf das Geschenk, um es zu öffnen.|Tap the gift to open it."));
    tap(5,49,66,23,'unwrap',a=>{a.remove();const book=icon(7,42,70,23);animate(book,[{scale:1,left:"55%",rotate:"-10deg"},{scale:1,left:"42%",rotate:"0deg"}],610,()=>done('كتاب قصص! تذكّرت خالتي أنّني أحبّ القراءة.|Ein Buch! Sie weiß noch, dass ich gern lese.|A storybook! Auntie remembered I love reading.'))});break;
   case 8:
-   show(1,'أشكرها على اهتمامها|Ich bedanke mich|I thank her','رتّب جملة الشكر. ابدأ بكلمة «شكراً».|Beginne den Satz mit „Danke“.|Start the sentence with “Thank you”.');
+   show(1,'أشكرها على اهتمامها|Ich bedanke mich|I thank her',(window.HUDHUDPlayer.address("رتّب جملة الشكر. ابدأ بكلمة «شكراً».","رتّبي جملة الشكر. ابدئي بكلمة «شكراً».")+"|Beginne den Satz mit „Danke“.|Start the sentence with “Thank you”."));
    icon(7,49,72,22);
    assemble(['شكراً|Danke,|Thank you,','يا خالتي،|liebe Tante,|Auntie,','لأنّك تذكّرتِ ما أحبّ!|dass du an mein Lieblingshobby gedacht hast!|for remembering what I love!'],'ثم أشكر أمّي على مساعدتها في الضيافة.|Ich danke auch Mama für ihre Hilfe.|I also thank Mum for helping me.');break;
   case 9:
@@ -197,32 +197,32 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    icon(3,42,70,16);
    choose('هل تحبّ أن نلعب معاً؟|Möchtest du mitspielen?|Would you like to play together?','يجب أن تلعب لعبتي الآن!|Du musst jetzt mitspielen!|You have to play my game now!','قال يزن «نعم، لنختر معاً».|Yazan sagt „Ja, lass uns zusammen wählen.“|Yazan says “Yes, let’s choose together.”','أترك له فرصة الاختيار.|Lass ihn entscheiden.|Let him choose.');break;
   case 10:{
-   show(3,'نختار معاً|Wir wählen zusammen|Let’s choose together','أحبّ يزن الفكرتين. المس السيارة أو كتاب خالتي.|Yazan mag beide Ideen. Tippe auf das Auto oder das Buch.|Yazan likes both ideas. Tap the car or Auntie’s book.');
+   show(3,'نختار معاً|Wir wählen zusammen|Let’s choose together',(window.HUDHUDPlayer.address("أحبّ يزن الفكرتين. المس السيارة أو كتاب خالتي.","أحبّ يزن الفكرتين. المسي السيارة أو كتاب خالتي.")+"|Yazan mag beide Ideen. Tippe auf das Auto oder das Buch.|Yazan likes both ideas. Tap the car or Auntie’s book."));
    const toys=[3,7].map((k,i)=>icon(k,39+i*23,71,20,()=>{
     story=!!i;toys.forEach(a=>a.disabled=true);toys[1-i].remove();fly(toys[i],50,70,()=>done(story?'سنؤلّف نهاية للقصة.|Wir erfinden ein Ende.|Let’s invent an ending.':'سنبني طريقاً للسيارة.|Wir bauen eine Strecke.|Let’s build a track.'))
    },'toy'+k));break}
   case 11:
    if(story){
-    show(3,'قصة النجمة|Der Stern|The star','«وجد يزن نجمة ورقيّة». ضع النجمة على الكتاب بالسحب أو اللمس.|„Yazan fand einen Papierstern.“ Ziehe ihn zum Buch oder tippe ihn an.|“Yazan found a paper star.” Drag it to the book or tap it.');
+    show(3,'قصة النجمة|Der Stern|The star',(window.HUDHUDPlayer.address("«وجد يزن نجمة ورقيّة». ضع النجمة على الكتاب بالسحب أو اللمس.","«وجد يزن نجمة ورقيّة». ضعي النجمة على الكتاب بالسحب أو اللمس.")+"|„Yazan fand einen Papierstern.“ Ziehe ihn zum Buch oder tippe ihn an.|“Yazan found a paper star.” Drag it to the book or tap it."));
     icon(7,58,72,26);send(9,33,71,13,58,71,'والآن دور يزن ليكمل القصة.|Jetzt erzählt Yazan weiter.|Now Yazan gets to continue.')
    }else{
-    show(3,'نبني جسراً|Wir bauen eine Brücke|Build a bridge','ضع الجسر في وسط الطريق بالسحب أو اللمس.|Ziehe die Brücke in die Mitte oder tippe sie an.|Drag the bridge to the middle or tap it.');
+    show(3,'نبني جسراً|Wir bauen eine Brücke|Build a bridge',(window.HUDHUDPlayer.address("ضع الجسر في وسط الطريق بالسحب أو اللمس.","ضعي الجسر في وسط الطريق بالسحب أو اللمس.")+"|Ziehe die Brücke in die Mitte oder tippe sie an.|Drag the bridge to the middle or tap it."));
     icon(3,33,75,13);send(4,67,67,20,50,65,'أنا بنيت الجسر. دور يزن ليمرّر السيارة.|Ich habe gebaut. Yazan fährt.|I built it. Yazan gets to drive.')
    }break;
   case 12:
    if(story){
-    show(3,'أُنصت إلى يزن|Ich höre zu|I listen to Yazan','المس كلام يزن لتعرف نهاية القصة.|Tippe auf Yazans Worte.|Tap Yazan’s words to read the ending.');
+    show(3,'أُنصت إلى يزن|Ich höre zu|I listen to Yazan',(window.HUDHUDPlayer.address("المس كلام يزن لتعرف نهاية القصة.","المسي كلام يزن لتعرفي نهاية القصة.")+"|Tippe auf Yazans Worte.|Tap Yazan’s words to read the ending."));
     icon(7,50,72,27);const b=bubble('وضعتُ النجمة…|Ich legte den Stern …|I put the star…',50,30,78,()=>{b.disabled=true;b.textContent=t('بين الصفحات لأعرف أين توقّفنا!|zwischen die Seiten als Lesezeichen!|between the pages as a bookmark!');icon(9,53,61,14);done('أعجبتني فكرتك يا يزن!|Gute Idee, Yazan!|Great idea, Yazan!')},'finish')
    }else{
-    show(3,'دور يزن|Yazan ist dran|Yazan’s turn','المس السيارة لتبدأ جولة يزن ثم أعدها بدورك.|Tippe für Yazans Fahrt. Dann bist du dran.|Tap for Yazan’s turn. Then drive it back.');
-    icon(4,50,64,24);let backTrip=false;const car=icon(3,32,76,13,()=>{sound('tap');fly(car,backTrip?32:68,76,()=>{if(backTrip){car.disabled=true;done('لعبنا بالتناوب.|Wir haben uns abgewechselt.|We took turns.')}else{hint.textContent=t('دورك الآن! المس السيارة.|Jetzt du! Tippe aufs Auto.|Your turn! Tap the car.');car.querySelector('.sprite').style.transform='scaleX(-1)';backTrip=true}},980)},'drive')
+    show(3,'دور يزن|Yazan ist dran|Yazan’s turn',(window.HUDHUDPlayer.address("المس السيارة لتبدأ جولة يزن ثم أعدها بدورك.","المسي السيارة لتبدأ جولة يزن ثم أعيديها بدورك.")+"|Tippe für Yazans Fahrt. Dann bist du dran.|Tap for Yazan’s turn. Then drive it back."));
+    icon(4,50,64,24);let backTrip=false;const car=icon(3,32,76,13,()=>{sound('tap');fly(car,backTrip?32:68,76,()=>{if(backTrip){car.disabled=true;done('لعبنا بالتناوب.|Wir haben uns abgewechselt.|We took turns.')}else{hint.textContent=t((window.HUDHUDPlayer.address("دورك الآن! المس السيارة.","دورك الآن! المسي السيارة.")+"|Jetzt du! Tippe aufs Auto.|Your turn! Tap the car."));car.querySelector('.sprite').style.transform='scaleX(-1)';backTrip=true}},980)},'drive')
    }break;
   case 13:
    show(1,'باب مغلق|Eine geschlossene Tür|A closed door','يريد يزن رؤية غرفة أختي. بابها مغلق ولم تردّ.|Yazan möchte das Zimmer meiner Schwester sehen. Sie antwortet nicht.|Yazan wants to see my sister’s room. Her door is closed. She hasn’t answered.');
    
    choose('نبقى في المجلس ونحترم خصوصيّتها.|Wir bleiben hier und respektieren ihre Privatsphäre.|Stay here and respect her privacy.','أفتح له لأنّه ضيف.|Ich öffne, weil er Gast ist.|Open it because he’s our guest.','أرحّب بضيفي وأحفظ خصوصيّة أهلي.|Ich achte auf alle.|I can be kind to everyone.','لم تأذن لنا بالدخول.|Sie hat uns nicht hereingebeten.|She hasn’t invited us in.');break;
   case 14:{
-   show(3,'نرتّب معاً|Wir räumen auf|Tidy up together','المس الغرضين بأيّ ترتيب ليعودا إلى السلّة.|Tippe beide Dinge an. Die Reihenfolge ist egal.|Tap both items in any order to put them away.');
+   show(3,'نرتّب معاً|Wir räumen auf|Tidy up together',(window.HUDHUDPlayer.address("المس الغرضين بأيّ ترتيب ليعودا إلى السلّة.","المسي الغرضين بأيّ ترتيب ليعودا إلى السلّة.")+"|Tippe beide Dinge an. Die Reihenfolge ist egal.|Tap both items in any order to put them away."));
    scene.classList.add('tidy49');
    const basket=el(scene,'div','toy-basket');
    basket.setAttribute('role','img');
@@ -244,18 +244,18 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
      toy.classList.add('loose')
    });break}
   case 15:{
-   show(0,'إلى اللقاء|Bis bald|See you soon','المس عبارة الوداع لترافق الضيفين إلى الباب.|Tippe auf den Abschiedsgruß.|Tap the farewell to walk your guests to the door.');
+   show(0,'إلى اللقاء|Bis bald|See you soon',(window.HUDHUDPlayer.address("المس عبارة الوداع لترافق الضيفين إلى الباب.","المسي عبارة الوداع لترافقي الضيفين إلى الباب.")+"|Tippe auf den Abschiedsgruß.|Tap the farewell to walk your guests to the door."));
 
    const bye=bubble('شكراً لزيارتكما، في أمان الله!|Danke für euren Besuch! Bis bald!|Thank you for coming! See you soon!',50,18,89,()=>{
     bye.remove();changeShot('arrival',3);
     wait(920,()=>done('قالت خالتي «جدّك يشتاق إليك».|„Opa vermisst dich“, sagt meine Tante.|“Grandpa misses you,” says Auntie.'))
    },'bye');break}
   case 16:{
-   show(1,'ما صلة الرَّحِم؟|Was heißt Familienbande pflegen?|What does keeping in touch mean?','جدّي لم يستطع الحضور. المسه لتعرف كيف أصِلُ رَحِمي.|Opa konnte nicht kommen. Tippe auf ihn.|Grandpa couldn’t come. Tap him to find out what we can do.');
+   show(1,'ما صلة الرَّحِم؟|Was heißt Familienbande pflegen?|What does keeping in touch mean?',(window.HUDHUDPlayer.address("جدّي لم يستطع الحضور. المسه لتعرف كيف أصِلُ رَحِمي.","جدّي لم يستطع الحضور. المسيه لتعرفي كيف أصِلُ رَحِمي.")+"|Opa konnte nicht kommen. Tippe auf ihn.|Grandpa couldn’t come. Tap him to find out what we can do."));
    const g=relative(2,50,59,25,()=>{g.disabled=true;fly(g,78,59,()=>{caption('أسأل عن أقاربي، وأزورهم وأساعدهم حين أستطيع.|Ich frage nach meiner Familie, besuche sie und helfe, wenn ich kann.|I check on my relatives, visit and help when I can.',34,51,60);done('أبدأ أنا بالسؤال عنهم.|Ich kann mich zuerst melden.|I can reach out first.')})});break}
   case 17:{
-   show(3,'مَن هو قريبي؟|Wer ist wer?|Who’s who?','المس أخت أمّي.|Tippe auf die Schwester meiner Mutter.|Tap my mother’s sister.');
-   const prompts=['المس أخت أمّي.|Tippe auf die Schwester meiner Mutter.|Tap my mother’s sister.','والآن والد أمّي.|Jetzt den Vater meiner Mutter.|Now my mother’s father.','ثم ابن خالتي.|Jetzt meinen Cousin.|Now my aunt’s son.'];
+   show(3,'مَن هو قريبي؟|Wer ist wer?|Who’s who?',(window.HUDHUDPlayer.address("المس أخت أمّي.","المسي أخت أمّي.")+"|Tippe auf die Schwester meiner Mutter.|Tap my mother’s sister."));
+   const prompts=[(window.HUDHUDPlayer.address("المس أخت أمّي.","المسي أخت أمّي.")+"|Tippe auf die Schwester meiner Mutter.|Tap my mother’s sister."),'والآن والد أمّي.|Jetzt den Vater meiner Mutter.|Now my mother’s father.','ثم ابن خالتي.|Jetzt meinen Cousin.|Now my aunt’s son.'];
    let n=0;
    [1,2,0].forEach((i,j)=>{const a=relative(i,24+j*26,55,21,()=>{
     if(i!==[0,2,1][n]){tell(kin[i]);return}
@@ -263,7 +263,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     if(++n===3)done('خالتي وجدّي ويزن من أقاربي.|Meine Tante, Opa und Yazan gehören zu meiner Familie.|Auntie, Grandpa and Yazan are my relatives.');else hint.textContent=t(prompts[n])
    })});break}
   case 18:{
-   show(3,'كيف أطمئنّ على جدّي؟|Wie melde ich mich bei Opa?|How can I reach Grandpa?','مع أمّي، أختار مكالمة أو رسالة. المس الهاتف أو الظرف.|Mama hilft mir. Tippe auf Telefon oder Brief.|Mum will help. Tap the phone or the envelope.');
+   show(3,'كيف أطمئنّ على جدّي؟|Wie melde ich mich bei Opa?|How can I reach Grandpa?',(window.HUDHUDPlayer.address("مع أمّي، أختار مكالمة أو رسالة. المس الهاتف أو الظرف.","مع أمّي، أختار مكالمة أو رسالة. المسي الهاتف أو الظرف.")+"|Mama hilft mir. Tippe auf Telefon oder Brief.|Mum will help. Tap the phone or the envelope."));
    const options=[11,8].map((k,i)=>icon(k,39+i*23,60,21,()=>{letter=!!i;options.forEach(a=>a.disabled=true);options[1-i].remove();fly(options[i],50,60,next)},'contact'+i));break}
   case 19:
    if(letter){
@@ -271,11 +271,11 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     icon(8,50,53,24);
     const picks=[9,10].map((k,i)=>icon(k,34+i*32,71,15,()=>{decoration=k;picks.forEach(a=>a.disabled=true);picks[1-i].remove();fly(picks[i],50,55,()=>done(story?'أخبره عن قصّتنا.|Ich erzähle von unserer Geschichte.|I’ll tell him about our story.':'أخبره عن الجسر.|Ich erzähle von der Brücke.|I’ll tell him about our bridge.'))},'seal'+i))
    }else{
-    show(1,'أختار وقتاً مناسباً|Passt es gerade?|Is now a good time?','المس الهاتف لتسأل جدّي إن كان يستطيع التحدّث.|Tippe aufs Telefon und frage, ob Opa Zeit hat.|Tap the phone to ask if Grandpa can talk.');
+    show(1,'أختار وقتاً مناسباً|Passt es gerade?|Is now a good time?',(window.HUDHUDPlayer.address("المس الهاتف لتسأل جدّي إن كان يستطيع التحدّث.","المسي الهاتف لتسألي جدّي إن كان يستطيع التحدّث.")+"|Tippe aufs Telefon und frage, ob Opa Zeit hat.|Tap the phone to ask if Grandpa can talk."));
     tap(11,50,61,24,'ring',a=>{a.remove();changeShot('family',2);bubble('الآن مناسب، كيف كان يومك؟|Ja! Wie war dein Tag?|Yes! How was your day?',42,20,78);done(story?'سأحكي له عن قصّتنا.|Ich erzähle von unserer Geschichte.|I’ll tell him about our story.':'سأحكي له عن الجسر.|Ich erzähle von der Brücke.|I’ll tell him about our bridge.')})
    }break;
   case 20:
-   show(3,letter?'أكتب لجدّي|Ich schreibe Opa|Writing to Grandpa':'أحكي لجدّي|Ich erzähle Opa|Talking to Grandpa','ابدأ بالسلام، ثم اسأل عن جدّك، ثم شاركه خبرك.|Grüße Opa, frag nach ihm und erzähle dann von dir.|Greet Grandpa, ask how he is, then share your news.');
+   show(3,letter?'أكتب لجدّي|Ich schreibe Opa|Writing to Grandpa':'أحكي لجدّي|Ich erzähle Opa|Talking to Grandpa',(window.HUDHUDPlayer.address("ابدأ بالسلام، ثم اسأل عن جدّك، ثم شاركه خبرك.","ابدئي بالسلام، ثم اسألي عن جدّك، ثم شاركيه خبرك.")+"|Grüße Opa, frag nach ihm und erzähle dann von dir.|Greet Grandpa, ask how he is, then share your news."));
    icon(story?7:4,50,74,25);
    assemble(['السلام عليك يا جدّي!|Salam, Opa!|Salam, Grandpa!','كيف حالك؟|Wie geht es dir?|How are you?',story?'ألّفتُ قصّة مع يزن.|Yazan und ich haben eine Geschichte erfunden.|Yazan and I made up a story.':'بنيتُ جسراً مع يزن.|Yazan und ich haben eine Brücke gebaut.|Yazan and I built a bridge.'],letter?'أرسلت أمّي الرسالة. وبعد أيام وصل الردّ.|Mama schickt den Brief. Tage später kommt die Antwort.|Mum sent the letter. A few days later, a reply arrived.':'والآن أستمع إليه.|Jetzt höre ich zu.|Now I listen.');break;
   case 21:

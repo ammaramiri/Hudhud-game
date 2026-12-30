@@ -44,7 +44,7 @@ function download(){
  const a=document.createElement('a');a.download='Hudhud-'+data.date.replace(/[:.]/g,'-')+'.json';
  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
-const save=button(()=>{try{download();stat.textContent=t('احفظ الملف في مكان خاص، فهو يتضمّن اسم اللاعب.|Datei privat aufbewahren. Sie enthält den Spielernamen.|Keep this file private. It contains the player name.')}catch{stat.textContent=t('تعذّر إنشاء النسخة.|Sicherung fehlgeschlagen.|Could not create backup.')}});
+const save=button(()=>{try{download();stat.textContent=t((window.HUDHUDPlayer.address("احفظ الملف في مكان خاص، فهو يتضمّن اسم اللاعب.","احفظي الملف في مكان خاص، فهو يتضمّن اسم اللاعب.")+"|Datei privat aufbewahren. Sie enthält den Spielernamen.|Keep this file private. It contains the player name."))}catch{stat.textContent=t('تعذّر إنشاء النسخة.|Sicherung fehlgeschlagen.|Could not create backup.')}});
 const input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.hidden=true;
 const load=button(()=>input.click());row.append(input,stat);
 input.onchange=async()=>{
@@ -54,9 +54,9 @@ input.onchange=async()=>{
   requireValid(file.size<5000000);
   const data=JSON.parse(await file.text());validate(data);
   const profile=JSON.parse(data.items['hudhud-home-profile-v1']||'{}');
-  if(!confirm((profile.name||'HUDHUD')+'\n'+t('ستستبدل هذه النسخة تقدّم هدهد على الجهاز. احفظ تقدّمك الحالي أولاً. هل تريد المتابعة؟|Diese Sicherung ersetzt deinen Spielstand. Sichere ihn vorher. Fortfahren?|This replaces your current HUDHUD progress. Save it first. Continue?')))return;
+  if(!confirm((profile.name||'HUDHUD')+'\n'+t((window.HUDHUDPlayer.address("ستستبدل هذه النسخة تقدّم هدهد على الجهاز. احفظ تقدّمك الحالي أولاً. هل تريد المتابعة؟","ستستبدل هذه النسخة تقدّم هدهد على الجهاز. احفظي تقدّمك الحالي أولاً. هل تريدين المتابعة؟")+"|Diese Sicherung ersetzt deinen Spielstand. Sichere ihn vorher. Fortfahren?|This replaces your current HUDHUD progress. Save it first. Continue?"))))return;
   restore(data);location.reload()
- }catch{stat.textContent=t('تعذّرت الاستعادة. تحقّق من الملف والمساحة المتاحة.|Datei und Speicherplatz prüfen.|Restore failed. Check the file and available space.')}
+ }catch{stat.textContent=t((window.HUDHUDPlayer.address("تعذّرت الاستعادة. تحقّق من الملف والمساحة المتاحة.","تعذّرت الاستعادة. تحقّقي من الملف والمساحة المتاحة.")+"|Datei und Speicherplatz prüfen.|Restore failed. Check the file and available space."))}
 };
 function labels(){save.textContent=t('تصدير تقدّمي|Spielstand sichern|Export progress');load.textContent=t('استعادة تقدّمي|Spielstand laden|Restore progress');stat.textContent=''}
 new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});labels();

@@ -1,16 +1,18 @@
 (() => {
   'use strict';
-  const copy = {
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar:{
-      title:'من السحور إلى الإفطار',back:'إلى مسار رمضان',next:'أكمل',finish:'أنهي المرحلة',
-      prep:'أجهّز السحور',before:'نأكل السحور قبل الفجر. اختر الخبز والماء للمائدة.',
+      title:'من السحور إلى الإفطار',back:'إلى مسار رمضان',next:(isGirl?"أكملي":"أكمل"),finish:'أنهي المرحلة',
+      prep:'أجهّز السحور',before:(isGirl?"نأكل السحور قبل الفجر. اختاري الخبز والماء للمائدة.":"نأكل السحور قبل الفجر. اختر الخبز والماء للمائدة."),
       food:['خبز','ماء'],ready:'السحور جاهز.',
-      timeline:'حرّك مؤشر اليوم',times:['الفجر','نهار الصيام','غروب الشمس'],
+      timeline:(isGirl?"حرّكي مؤشر اليوم":"حرّك مؤشر اليوم"),times:['الفجر','نهار الصيام','غروب الشمس'],
       scenes:['ظهر ضوء الفجر، والشمس لم تشرق بعد. هنا يبدأ الصيام.','الشمس في السماء. أنت تتدرّب مع أسرتك وتنتظر الغروب.','غربت الشمس. حان وقت الإفطار.'],
       questions:['ماذا أفعل الآن؟','متى أفطر؟','ماذا أفعل الآن؟'],
       options:[['أضع الطعام جانباً','أنتظر شروق الشمس كي أبدأ'],['عند غروب الشمس','عند الظهر'],['أجهّز الماء والتمر للإفطار','أنتظر حتى يطلع الفجر']],
       correct:['بدأ الصيام عند الفجر.','أنتظر حتى تغرب الشمس.','غربت الشمس، وحان وقت الإفطار.'],
-      retry:'انظر إلى وقت اليوم وحاول مرة أخرى.',summary:'تسحّرت قبل الفجر، وبدأت الصيام عند الفجر، وأفطرت عند الغروب.',source:'البقرة ١٨٧'
+      retry:(isGirl?"انظري إلى وقت اليوم وحاولي مرة أخرى.":"انظر إلى وقت اليوم وحاول مرة أخرى."),summary:'تسحّرت قبل الفجر، وبدأت الصيام عند الفجر، وأفطرت عند الغروب.',source:'البقرة ١٨٧'
     },
     en:{
       title:'From suhoor to iftar',back:'Back to Ramadan',next:'Continue',finish:'Finish lesson',
@@ -35,6 +37,8 @@
       retry:'Schau auf die Tageszeit und versuche es noch einmal.',summary:'Suhur vor der Morgendämmerung, Fasten ab der Morgendämmerung und Iftar bei Sonnenuntergang.',source:'Al-Baqara 187'
     }
   };
+});
+
   const assets=['suhoor','dawn','day','iftar'];
   const element=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
   function button(label,click,cls='m36-slot'){

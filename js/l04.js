@@ -29,10 +29,12 @@
     }
   };
   const finish = 10;
-  const copy = {
+  let copy;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+copy={
     ar: {
       title:'أسماء الله ومعانيها', back:'إلى جناح معرفة الله', intro:'نتعرّف اليوم إلى أربعةٍ من أسماء الله الحسنى.', choose:'أيّ اسم يدلّ على هذا المعنى؟',
-      next:'أكمل', start:'أبدأ التحدّي', retry:'حاول مرة أخرى. فكّر في المعنى الذي يذكره السؤال.', done:'تعلّمتَ أربعة أسماء من أسماء الله الحسنى.', again:'أُعيد الدرس',
+      next:(isGirl?"أكملي":"أكمل"), start:'أبدأ التحدّي', retry:(isGirl?"حاولي مرة أخرى. فكّري في المعنى الذي يذكره السؤال.":"حاول مرة أخرى. فكّر في المعنى الذي يذكره السؤال."), done:(isGirl?"تعلّمتِ أربعة أسماء من أسماء الله الحسنى.":"تعلّمتَ أربعة أسماء من أسماء الله الحسنى."), again:'أُعيد الدرس',
       lines:['الله يسمع كلَّ شيء، حتى الدعاء بصوت خافت.','الله يرى كلَّ شيء، حتى ما لا يراه الناس.','الله كثير المغفرة. يغفر لمن تاب إليه.','الله يرزق مخلوقاته، ومن رزقه لنا الطعام والماء.'],
       clues:['دعت طفلة بصوت خافت. أيّ اسم يدلّ على أن الله يسمعها؟','أعادت طفلة الكتاب ولم يرها أحد. أيّ اسم يدلّ على أن الله يراها؟','اعتذر طفل لصديقه وتاب إلى الله. أيّ اسم يدلّ على المغفرة؟','حصدت أسرة القمح. أيّ اسم يدلّ على أن الله يرزقنا الطعام؟']
     },
@@ -49,6 +51,8 @@
       clues:['Ein Kind bittet Allah leise. Welcher Name sagt uns, dass Allah das Bittgebet hört?','Ein Kind stellt ein Buch zurück, ohne dass jemand zusieht. Welcher Name sagt uns, dass Allah es sieht?','Ein Kind verletzt einen Freund, entschuldigt sich und bereut vor Allah. Welcher Name weist auf Allahs Vergebung hin?','Eine Familie sät Weizen, gießt ihn und erntet. Welcher Name sagt uns, dass Allah uns mit Essen versorgt?']
     }
   };
+});
+
   const labels = {
     en:['As-Samīʿ · The All-Hearing','Al-Baṣīr · The All-Seeing','Al-Ghafūr · The Forgiving','Ar-Razzāq · The Provider'],
     de:['As-Samīʿ · Der Allhörende','Al-Baṣīr · Der Allsehende','Al-Ghafūr · Der Vergebende','Ar-Razzāq · Der Versorgende']

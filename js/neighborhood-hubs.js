@@ -23,11 +23,15 @@ const SPOTS=[
 {id:'n3',at:[760,487],art:'assets/neighborhood/meeting-n3-zoom-v1.webp',stages:['n08','n09','n10'],positions:[[34,50],[58,52],[50,37]]},
 {id:'n4',at:[1225,704],art:'assets/neighborhood/station-n4-v2.webp',stages:['n11','n12','n13'],positions:[[22,71],[48,58],[78,72]]}
 ];
-const L={
- ar:{title:'الحي',back:'إلى الحي',soon:'قيد الإعداد',play:'العب المرحلة',ready:'جاهزة للعب',completed:'أنجزت المرحلة',names:['ممر الجيران','الطريق الآمن','ساحة اللقاء','محطة الرحلة'],stages:['أبدأ بالسلام وأردّه','أراعي جاري','أحترم خصوصية الجيران','أوصل أمانة','أرفع الأذى بأمان','أفسح الطريق','أساعد من يحتاج','أدلّ ضيفاً على الطريق','أختار وقت الزيارة','أشارك في خدمة الحي','أجهّز حقيبتي','ذكر الركوب والسفر','أراعي رفاق الرحلة'],square:'تكبير للساحة الدائرية الموجودة في الخريطة الأصلية؛ مراحلها قيد الإعداد.',available:'المرحلة المتاحة الآن في الحي: N02 — أراعي جاري (ممر الجيران).',goN02:'اذهب إلى ممر الجيران للعب N02'},
+let L;
+window.HUDHUDPlayer.bindInstructions(isGirl=>{
+L={
+ ar:{title:'الحي',back:'إلى الحي',soon:'قيد الإعداد',play:'العب المرحلة',ready:'جاهزة للعب',completed:'أنجزت المرحلة',names:['ممر الجيران','الطريق الآمن','ساحة اللقاء','محطة الرحلة'],stages:['أبدأ بالسلام وأردّه','أراعي جاري','أحترم خصوصية الجيران','أوصل أمانة','أرفع الأذى بأمان','أفسح الطريق','أساعد من يحتاج','أدلّ ضيفاً على الطريق','أختار وقت الزيارة','أشارك في خدمة الحي','أجهّز حقيبتي','ذكر الركوب والسفر','أراعي رفاق الرحلة'],square:'تكبير للساحة الدائرية الموجودة في الخريطة الأصلية؛ مراحلها قيد الإعداد.',available:'المرحلة المتاحة الآن في الحي: N02 — أراعي جاري (ممر الجيران).',goN02:(isGirl?"اذهبي إلى ممر الجيران للعب N02":"اذهب إلى ممر الجيران للعب N02")},
  de:{title:'Viertel',back:'Zurück zum Viertel',soon:'In Vorbereitung',play:'Spielen',ready:'Spielbar',completed:'Geschafft',names:['Nachbarsgasse','Sicherer Weg','Treffpunkt','Reisestation'],stages:['Grüßen und erwidern','Rücksicht auf Nachbarn','Privatsphäre der Nachbarn achten','Etwas anvertrauen','Hindernisse sicher beseitigen','Den Weg freihalten','Sicher helfen','Einem Gast den Weg zeigen','Die Besuchszeit wählen','Gemeinsam mithelfen','Meine Tasche packen','Worte vor der Reise','Rücksicht auf Mitreisende'],square:'Vergrößerung des bestehenden Platzes; diese Aufgaben sind in Vorbereitung.',available:'Jetzt spielbar im Viertel: N02 – Rücksicht auf Nachbarn.',goN02:'Zur Nachbarsgasse – N02 spielen'},
  en:{title:'Neighbourhood',back:'Back to neighbourhood',soon:'Coming later',play:'Play stage',ready:'Playable',completed:'Completed',names:['Neighbours’ lane','Safe road','Meeting place','Travel stop'],stages:['Greet and respond','Care for neighbours','Respect neighbours’ privacy','Deliver an entrusted item','Remove hazards safely','Leave the way clear','Help safely','Show a visitor the way','Choose a time to visit','Help the neighbourhood','Pack for a trip','Words for travel','Care for fellow travellers'],square:'Close-up of the existing central square; these stages are not ready yet.',available:'Currently playable in the neighbourhood: N02 – Care for neighbours.',goN02:'Go to neighbours’ lane – play N02'}
 };
+});
+
 const E=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
 let dialog=null,spots=[],lastLang='',lastVisible=null,ready=false,currentZone=null;
 function lang(){const selected=document.querySelector('.languages [data-lang][aria-pressed="true"]')?.dataset.lang;const l=selected||document.documentElement.lang;return L[l]?l:'ar'}

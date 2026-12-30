@@ -24,7 +24,7 @@ function setProfile(l,c){
 function save(s){
  if(preview)return true;
  try{store.save(s);store.refresh();return true}catch{
- if(panel?.open)el(panel,'p','error',t('تعذّر الحفظ. أعد المحاولة.|Speichern fehlgeschlagen. Versuche es erneut.|Could not save. Try again.'));
+ if(panel?.open)el(panel,'p','error',t((window.HUDHUDPlayer.address("تعذّر الحفظ. أعد المحاولة.","تعذّر الحفظ. أعيدي المحاولة.")+"|Speichern fehlgeschlagen. Versuche es erneut.|Could not save. Try again.")));
  return false}
 }
 function check(){
@@ -82,7 +82,7 @@ function entry(l,c){
 }
 function gallery(){
  reset();const s=state();
- el(panel,'h2','',t(title));el(panel,'p','',t('أكمل جميع مراحل المكان لتفوز بوسامه وهديّته.|Schließe alle Aufgaben eines Ortes ab und erhalte Medaille und Geschenk.|Finish every activity in a place to earn its medal and gift.'));
+ el(panel,'h2','',t(title));el(panel,'p','',t((window.HUDHUDPlayer.address("أكمل جميع مراحل المكان لتفوز بوسامه وهديّته.","أكملي جميع مراحل المكان لتفوزي بوسامه وهديّته.")+"|Schließe alle Aufgaben eines Ortes ab und erhalte Medaille und Geschenk.|Finish every activity in a place to earn its medal and gift.")));
  const grid=el(panel,'div','shelf');
  for(const id of ids){
   const a=s.awards[id],stats=window.HUDHUDProgress.stats(id);if(!stats)continue;
@@ -112,7 +112,7 @@ function celebrate(id,fresh){
  el(prize,'strong','',t('جائزة المبنى|Ortsbonus|Place bonus'));
  el(prize,'bdi','',t('+@ ريشات|+@ Federn|+@ feathers').replace('@',n(base)));
  if(a.gift==='cash'){
-  el(panel,'p','',t('تملك كل الشخصيات! أضفنا @ ريشة أخرى.|Alle Figuren gehören dir! @ weitere Federn erhalten.|All characters owned! You earned @ more feathers.').replace('@',n(value)))
+  el(panel,'p','',t((window.HUDHUDPlayer.address("تملك كل الشخصيات! أضفنا @ ريشة أخرى.","تملكين كل الشخصيات! أضفنا @ ريشة أخرى.")+"|Alle Figuren gehören dir! @ weitere Federn erhalten.|All characters owned! You earned @ more feathers.")).replace('@',n(value)))
  }else if(a.gift){
   const item=avatars.find(x=>x.id===a.gift);
   if(item)portrait(panel,item);
@@ -123,14 +123,14 @@ function celebrate(id,fresh){
   const available=free(s,a.character);
   if(available.length)button(panel,t('أختار شخصية مجانية|Gratisfigur wählen|Choose a free character'),()=>picker(id,a.character),'primary');
   else button(panel,t('أستلم @ ريشة إضافية|@ weitere Federn holen|Collect @ extra feathers').replace('@',n(value)),()=>{if(redeem(id,'cash'))celebrate(id,false)},'primary');
-  el(panel,'small','',t('تجد الهدية لاحقاً في ركن اللاعب ← أوسمتي.|Später unter Spielerecke → Meine Medaillen.|Find it later in Player corner → My medals.'))
+  el(panel,'small','',t((window.HUDHUDPlayer.address("تجد الهدية لاحقاً في ركن اللاعب ← أوسمتي.","تجدين الهدية لاحقاً في ركن اللاعب ← أوسمتي.")+"|Später unter Spielerecke → Meine Medaillen.|Find it later in Player corner → My medals.")))
  }
  if(preview)button(panel,t('أجرّب وساماً آخر|Andere Medaille|Try another medal'),()=>celebrate(ids[(ids.indexOf(id)+1)%ids.length],true));
  button(panel,t(fresh?(a.gift?'متابعة|Weiter|Continue':'لاحقاً|Später|Later'):title),fresh?close:gallery);
  if(!preview&&!a.seen){a.seen=true;save(s)}
 }
 function picker(id,who){
- reset();el(panel,'h2','',t('اختر هديّتك|Geschenk auswählen|Choose your gift'));
+ reset();el(panel,'h2','',t((window.HUDHUDPlayer.address("اختر هديّتك","اختاري هديّتك")+"|Geschenk auswählen|Choose your gift")));
  el(panel,'p','',t('شخصية واحدة مجاناً. لن يتغيّر مظهرك تلقائياً.|Eine Figur gratis. Dein Aussehen bleibt vorerst gleich.|One free character. Your current look won’t change.'));
  const grid=el(panel,'div','pick-grid'),choices=free(state(),who);
  let selected;

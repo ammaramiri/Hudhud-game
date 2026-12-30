@@ -34,7 +34,7 @@ function use(name,run,cancel,lang=document.documentElement.lang){
  const label=document.createElement('p');label.role='status';
  function button(title,fn){const b=document.createElement('button');b.type='button';b.textContent=t(title);b.style='background:#12645b;color:white;border:0;border-radius:12px;padding:12px 20px;margin:6px;font:inherit';b.onclick=fn;d.append(b);return b}
  d.append(label);document.body.append(d);
- const retry=button('حاول مجدداً|Erneut versuchen|Try again',start);
+ const retry=button((window.HUDHUDPlayer.address("حاول مجدداً","حاولي مجدداً")+"|Erneut versuchen|Try again"),start);
  function end(){active=null;d.close();d.remove()}
  function close(){end();cancel?.()}
  button('رجوع|Zurück|Back',close);d.oncancel=e=>{e.preventDefault();close()};
@@ -44,7 +44,7 @@ function use(name,run,cancel,lang=document.documentElement.lang){
   const timer=setTimeout(()=>{if(active===d&&!d.open)d.showModal()},160);
   load(name).then(()=>{clearTimeout(timer);if(active===d){end();run()}},()=>{
     clearTimeout(timer);if(active!==d)return;
-    label.textContent=t('تعذّر التحميل. تحقّق من الاتصال.|Verbindung prüfen und erneut versuchen.|Check your connection and try again.');
+    label.textContent=t((window.HUDHUDPlayer.address("تعذّر التحميل. تحقّق من الاتصال.","تعذّر التحميل. تحقّقي من الاتصال.")+"|Verbindung prüfen und erneut versuchen.|Check your connection and try again."));
     retry.hidden=false;if(!d.open)d.showModal()
   })
  }
