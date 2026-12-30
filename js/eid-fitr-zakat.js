@@ -85,13 +85,13 @@ copy={
     function timing() {
       const status=element('p',t.question);
       status.setAttribute('role','status');
-      const actions=element('div','','ramadan-fast-actions');
+      const actions=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(actions,'button');
       const next=button(t.next,prepare,'m36-primary');
       next.disabled=true;
       for (const [index,label] of t.choices.entries()) {
         actions.append(button(label,()=>{
           if (index!==1) {
-            status.textContent=t.retry;
+            status.textContent=HUDHUDQuiz.hint(status,'zakat',t.retry,lang,0);
             sound('retry');
             return;
           }

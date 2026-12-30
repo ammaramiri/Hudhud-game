@@ -89,10 +89,10 @@ practice={
         panel.append(element('p','l05-text',current.text));
         if (step === 0) {
           art.hidden = true;
-          const choices = element('div','m14-picture-choices');
+          const choices = element('div','m14-picture-choices');HUDHUDQuiz.mix(choices,'button');
           [[front,50,53],[gap,50,88],[away,74,99]].forEach(([label,x,y],index) => {
             const option = button('',()=>{
-              if (index !== 1) {feedback.textContent = retry;return;}
+              if (index !== 1) {feedback.textContent = HUDHUDQuiz.hint(feedback,'row',retry,lang,0);return;}
               for (const choice of choices.children) choice.disabled = true;
               option.classList.add('is-matched');
               complete();

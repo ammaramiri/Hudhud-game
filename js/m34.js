@@ -116,7 +116,7 @@ words=[
         finishButton.disabled = true;
         labels.forEach((label,index)=>{
           const choice = button(label,()=>{
-            if(index===3){feedback.textContent=retry;return;}
+            if(index===3){feedback.textContent=HUDHUDQuiz.hint(feedback,'break',retry,lang,0);return;}
             chosen.add(index);
             choice.setAttribute('aria-pressed','true');
             choice.disabled = true;
@@ -133,7 +133,7 @@ words=[
         const description = make('p',situation,'l05-text');
         const feedback = make('p','','l05-text');
         feedback.setAttribute('role','status');
-        const actions = make('div','','m34-choices');
+        const actions = make('div','','m34-choices');HUDHUDQuiz.mix(actions,'button');
         const nextButton = button(step === cases.length-1 && !recap ? finish : next,advance,'l05-primary');
         nextButton.disabled = true;
         description.hidden = actions.hidden = true;
@@ -148,7 +148,7 @@ words=[
           const choice = button(result ? invalid : continuePrayer,()=>{
             if (!nextButton.disabled) return;
             if (result !== current.stops) {
-              feedback.textContent = retry;
+              feedback.textContent = HUDHUDQuiz.hint(feedback,(id==='m32'?'break':'pray'),retry,lang,0);
               return;
             }
             feedback.textContent = reason;

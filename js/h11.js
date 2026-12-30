@@ -251,7 +251,7 @@ gestures={
           const poses = ['sleep-left','sleep-right'].map(bedroomArt);
           preload(poses);
           next.disabled = true;
-          const choices = el('div', 'l05-actions h11-side-choices');
+          const choices = el('div', 'l05-actions h11-side-choices');HUDHUDQuiz.mix(choices,'button');
           ui.side.forEach((label, index) => {
             const choice = button(label, () => {
               show(poses[index]);
@@ -314,8 +314,8 @@ gestures={
           panel.append(el('h1','',title),el('p','l05-text',description),el('p','l05-text',hint),feedback,actions);
         } else if (card.recall) {
           words.hidden = next.disabled = true;
-          const choices = el('div','l05-actions h11-reading-actions');
-          const wrong = button(t.options[0],()=>{feedback.textContent=t.retry;},'l05-back');
+          const choices = el('div','l05-actions h11-reading-actions');HUDHUDQuiz.mix(choices,'button');
+          const wrong = button(t.options[0],()=>{feedback.textContent=HUDHUDQuiz.hint(feedback,'wake',t.retry,lang,0);},'l05-back');
           const correct = button(t.options[1],()=>{
             words.hidden = false;
             feedback.textContent = '';

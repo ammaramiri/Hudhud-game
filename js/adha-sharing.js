@@ -122,11 +122,11 @@ translations={
       }else{
         scene=image(art[i],'share-photo');
         if(!last){
-          const answersEl=node('div','share-choices');
+          const answersEl=node('div','share-choices');HUDHUDQuiz.mix(answersEl,'button');
           action.forEach((label,k)=>answersEl.append(button(label,()=>{
             if(k!==answers[i]){
-              message.textContent=t.again+' '+prompt;
-              answersEl.children[k].classList.add('retry');sound('retry');return;
+              message.textContent=HUDHUDQuiz.hint(message,(i===1?'share':'gift'),t.again+' '+prompt,lang,0);
+              [...answersEl.children].find(node=>node.textContent===label).classList.add('retry');sound('retry');return;
             }
             answersEl.remove();success('correct');
           })));

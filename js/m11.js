@@ -176,7 +176,7 @@ function wrong(message){solved=false;save();const nextButton=dlg?.querySelector(
 function next(){if(!solved)return;if(stage===TOTAL-1){complete=true;save();window.HUDHUDProgress?.mark?.('m11');opts.onComplete?.();draw();return}stage++;solved=false;sub=0;status='';save();draw()}
 function back(){const o=opts;close();o.onClose?.()}
 function close(){if(animationId){clearInterval(animationId);animationId=0}if(!dlg)return;const d=dlg;dlg=null;d.close();d.remove()}
-function makeChoiceList(panel,items){const box=$('div','m11v-answers');items.forEach(([label,ok,msg])=>{box.append(btn(label,()=>ok?good(msg):wrong(msg),'m11v-answer'))});panel.append(box)}
+function makeChoiceList(panel,items){const box=$('div','m11v-answers');HUDHUDQuiz.mix(box,'button');items.forEach(([label,ok,msg])=>{box.append(btn(label,()=>ok?good(msg):wrong(msg),'m11v-answer'))});panel.append(box)}
 function gallery(panel,items){const row=$('div','m11v-gallery');items.forEach(x=>{
  const b=btn('',()=>x.ok?good(x.message||'صحيح. هذه هيئة مقبولة.'):wrong(x.message||'هذه ليست الهيئة التي نتدرّب عليها.'),'m11v-gallery-card');
  const img=figure(x.pose==='reversed'?'fold':x.pose,'',true);

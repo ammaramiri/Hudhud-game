@@ -77,19 +77,19 @@ function hasEarned(){
 }
 function state(){return {phase,solved,complete,sub,angle,open:!!dialog,version:'0.34.7'}}
 function message(s){status=s;const p=dialog?.querySelector('.m10-feedback');if(p)p.textContent=s}
-function wrong(){if(locked||solved)return;message(T().retry)}
+function wrong(){if(locked||solved)return;message(HUDHUDQuiz.hint(dialog,'direction',T().retry,lang,phase+"-"+sub))}
 function success(){if(solved||locked)return;solved=true;save();message(T().good+T().steps[phase][2]);dialog?.querySelector('.m10-next')?.removeAttribute('disabled');dialog?.querySelector('.m10-stage')?.classList.add('is-complete')}
 function close(){ticket++;if(!dialog)return;const d=dialog;dialog=null;d.close();d.remove();opts.onClose?.()}
 function advance(){if(!solved||locked)return;ticket++;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;save();window.HUDHUDProgress?.mark?.('m10');opts.onComplete?.();render();return}phase=PHASES[PHASES.indexOf(phase)+1];sub=0;solved=false;angle=START[phase]??0;status='';save();render()}
 function replay(){ticket++;phase=0;solved=false;complete=false;sub=0;angle=0;status='';save();render()}
-function choices(panel,items){const g=$('div','m10-choices');items.forEach((x,i)=>g.append(btn(x,()=>i===0?success():wrong(),'m10-choice')));panel.append(g)}
+function choices(panel,items){const g=$('div','m10-choices');HUDHUDQuiz.mix(g,'button');items.forEach((x,i)=>g.append(btn(x,()=>i===0?success():wrong(),'m10-choice')));panel.append(g)}
 function hotspot(scene,x,y,cls,label,fn){const e=btn('',fn,'m10-hotspot '+cls);e.style.left=x+'%';e.style.top=y+'%';e.setAttribute('aria-label',label);e.title=label;scene.append(e);return e}
 function label(scene,s,cls){scene.append($('span','m10-label '+cls,s))}
 function mihrab(scene,clickable,fn=success){const e=hotspot(scene,49,35,'m10-mihrab',T().point,clickable?fn:()=>{});if(!clickable)e.disabled=true;label(scene,T().point,'m10-label-mihrab');if(clickable)hotspot(scene,82,32,'m10-window',T().window,wrong);return e}
 function dress(e,gender,deg){const src=sprite(gender,deg);if(window.HUDHUDLessonLook)window.HUDHUDLessonLook.set(e,src,gender,DIR[deg]||'back');else e.src=src;}
 function character(scene,gender=player,deg=angle,x=45,y=10,extra=''){const e=img(sprite(gender,deg),'m10-avatar '+extra,T().player);e.style.left=x+'%';e.style.bottom=y+'%';e.dataset.gender=gender;dress(e,gender,deg);scene.append(e);return e}
 function orient(){if(activeCharacter)dress(activeCharacter,activeCharacter.dataset.gender||player,angle)}
-function turn(delta){if(locked||solved)return;angle=(angle+delta+360)%360;orient();save();if(angle===0){if(phase===13&&sub===1){sub++;status='';save();render()}else success()}else message(T().retry)}
+function turn(delta){if(locked||solved)return;angle=(angle+delta+360)%360;orient();save();if(angle===0){if(phase===13&&sub===1){sub++;status='';save();render()}else success()}else message(HUDHUDQuiz.hint(dialog,'direction',T().retry,lang,phase+"-"+sub))}
 function turns(panel,el){const g=$('div','m10-turns');g.append(btn(T().left,()=>turn(-90),'m10-turn'),btn(T().right,()=>turn(90),'m10-turn'));panel.append(g);
 if(!el)return;el.classList.add('m10-controllable');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',T().player+' — '+T().left+' / '+T().right);el.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','Enter',' '].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-90:90)}});let ptr=null,skipClick=false;el.addEventListener('pointerdown',e=>{if(solved||locked)return;ptr={id:e.pointerId,x:e.clientX};el.setPointerCapture?.(e.pointerId)});el.addEventListener('pointerup',e=>{if(!ptr||ptr.id!==e.pointerId)return;const d=e.clientX-ptr.x;ptr=null;if(Math.abs(d)>24){skipClick=true;turn(d>0?90:-90)}});el.addEventListener('click',e=>{if(skipClick){skipClick=false;return}turn(90)})}
 function changeSub(){sub++;status='';save();render()}

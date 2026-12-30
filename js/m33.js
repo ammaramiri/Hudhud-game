@@ -97,7 +97,7 @@ ui=[
           panel.append(make('p',summary,'l05-text'));
         }
       } else {
-        const choices = make('div','','m33-choices');
+        const choices = make('div','','m33-choices');HUDHUDQuiz.mix(choices,'button');
         const feedback = make('p','','l05-text');
         feedback.setAttribute('role','status');
         advance.disabled = true;
@@ -105,7 +105,7 @@ ui=[
           const label = scenes[id][1][loc];
           const option = button('',()=>{
             if (!advance.disabled) return;
-            feedback.textContent = id === review[2] ? good : retry;
+            feedback.textContent = id === review[2] ? good : HUDHUDQuiz.hint(feedback,'still',retry,lang,0);
             if (id !== review[2]) return;
             option.setAttribute('aria-pressed','true');
             advance.disabled = false;

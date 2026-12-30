@@ -117,7 +117,7 @@ copy={
         for(const id of mixed) {
           const option=card(id,()=>{
             if(id!==actions[placed]) {
-              feedback.textContent=t.retry+' «'+t.labels[actions[placed]]+'».';
+              feedback.textContent=HUDHUDQuiz.hint(feedback,'wash',{ar:'ما الخطوة المناسبة هنا؟',de:'Welcher Schritt passt hier?',en:'Which step fits here?'}[lang],lang,placed);
               return;
             }
             const slot=slots.children[placed++];
@@ -146,7 +146,7 @@ copy={
         }
         for(const id of choices)options.append(card(id,()=>{
           if(id!==missing) {
-            feedback.textContent=t.retry+' «'+t.labels[missing]+'».';
+            feedback.textContent=HUDHUDQuiz.hint(feedback,'wash',{ar:'ما الخطوة المناسبة هنا؟',de:'Welcher Schritt passt hier?',en:'Which step fits here?'}[lang],lang,missing);
             return;
           }
           destination.replaceChildren(picture(id),el('span',t.labels[id]));

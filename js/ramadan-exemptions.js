@@ -96,7 +96,7 @@ content={
       const [title,question,options,explanation]=t.scenes[index];
       const prompt=element('p',question);
       prompt.setAttribute('aria-live','polite');
-      const actions=element('div','','ramadan-fast-actions');
+      const actions=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(actions,'button');
       const image=picture(index);
       const next=button(t.next,()=>index===2?calendar():play(index+1),'m36-primary');
       next.disabled=true;
@@ -104,7 +104,7 @@ content={
         for (const [choice,label] of options.entries()) {
           actions.append(button(label,()=>{
             const right=choice===(index===1?1:0);
-            prompt.textContent=right?explanation:t.retry;
+            prompt.textContent=right?explanation:HUDHUDQuiz.hint(prompt,'ease',t.retry,lang,0);
             sound(right?'correct':'retry');
             if (right) {
               for (const control of actions.children) control.disabled=true;

@@ -107,7 +107,7 @@ copy={
       for (const index of [2,0,1]) {
         const card=button(t.phases[index],()=>{
           if (index!==position) {
-            status.textContent=t.retry;
+            status.textContent=HUDHUDQuiz.hint(status,'fast',t.retry,lang,position);
             sound('retry');
             return;
           }

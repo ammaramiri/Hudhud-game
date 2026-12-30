@@ -29,7 +29,7 @@ function persist(){earned ||= complete;try{localStorage.setItem(KEY,JSON.stringi
 function state(){return {step,solved,complete,errors,lang,open:!!dialog}}
 function close(){token++;if(!dialog)return;const d=dialog;dialog=null;d.close();d.remove();options.onClose?.()}
 function showStatus(message){lastStatus=message;const n=dialog?.querySelector('.hn02-feedback');if(n)n.textContent=message}
-function wrong(){if(solved||disabled)return;errors++;showStatus(T().try);persist()}
+function wrong(){if(solved||disabled)return;errors++;showStatus(HUDHUDQuiz.hint(dialog,'neighbor',T().try,lang,step));persist()}
 function success(){if(solved||disabled)return;solved=true;showStatus(T().feedback[step]);persist();const next=dialog?.querySelector('.hn02-next');if(next)next.disabled=false;dialog?.querySelector('.hn02-stage')?.classList.add('is-correct');}
 function actionChoices(index){if(solved||disabled)return;const correct={0:1,1:1,2:1,3:0,4:0,5:0,6:0,7:0,8:0,9:0}[step];if(index!==correct)return wrong();if(step===5){dialog?.querySelector('.hn02-radio')?.classList.add('hn02-muted')}success()}
 function moveObject(node,stepId){if(!node||solved||disabled)return;disabled=true;node.classList.add('hn02-placed');const marker=dialog?.querySelector('.hn02-drop');marker?.classList.add('hn02-flash');const id=++token;
@@ -64,7 +64,7 @@ function next(){if(!solved||disabled)return;token++;if(step===MAX-1){complete=tr
 function render(){if(!dialog)return;const t=T();dialog.replaceChildren();const header=$('header','hn02-header');header.append(btn(t.back,close,'hn02-back'),$('strong','hn02-title',t.title),$('span','hn02-counter',complete?`${MAX}/${MAX}`:`${step+1}/${MAX}`));dialog.append(header);
 if(complete){const done=$('section','hn02-finish');done.append($('h2','',t.done),$('p','',t.end));done.append(btn(t.back,close,'hn02-back'),btn(t.again,()=>{step=0;solved=false;complete=false;errors=0;persist();render()},'hn02-replay'));dialog.append(done);return}
 const layout=$('div','hn02-layout'),picture=$('div','hn02-picture'),panel=$('section','hn02-panel');buildScene(picture);const question=$('h2','hn02-question',t.questions[step]);question.tabIndex=-1;panel.append(question);
-const optionsWrap=$('div','hn02-choices');let opts=t.answers[step];
+const optionsWrap=$('div','hn02-choices');HUDHUDQuiz.mix(optionsWrap,'.hn02-choice');let opts=t.answers[step];
 // Stage 0/2 offer a useful action button as an accessible alternative to drag and drop.
 if([0,2].includes(step))optionsWrap.append(btn(opts[1],()=>moveObject(picture.querySelector('.hn02-prop'),step),'hn02-action'));
 else if(step===1)optionsWrap.append(btn(opts[1],()=>{picture.querySelector('.hn02-radio')?.classList.add('hn02-muted');success()},'hn02-action'));

@@ -131,7 +131,7 @@ function open({lang='ar',onClose,onComplete}={}){
     })
    }
   }else{
-   mode.forEach((label,j)=>{
+   HUDHUDQuiz.mix(actions);mode.forEach((label,j)=>{
     const a=btn(actions,t(label),()=>{
      if(j!==right)return feedback(t(no),true);
      a.classList.add('found');pass(ok)

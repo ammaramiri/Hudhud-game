@@ -97,7 +97,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    const pose=n=>leg.style.backgroundPosition=n*50+'% 50%';
    pose(off?2:0);
    const b=tag(item(null,x,off?68:31,37,60,()=>{
-    if(right!==!!i){hint.textContent=t(prompt());pop(leg);return}
+    if(right!==!!i){hint.textContent=HUDHUDQuiz.hint(hint,'shoe',t(prompt()),lang,remaining);pop(leg);return}
     b.disabled=true;sound('cloth');
     if(!reduced)leg.animate([{transformOrigin:'50% 100%',scale:1},{scale:1.04},{scale:1}],{duration:480});
     wait(145,()=>{pose(1);wait(230,()=>{

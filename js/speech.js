@@ -40,7 +40,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    scene.style.backgroundImage='url("assets/speech/friends.webp")';
    scene.style.backgroundPosition=step===4?'0% 0%':step===5?'100% 100%':'100% 0%';
   }
-  tray=el(main,'div','ftray');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
+  tray=el(main,'div','ftray');HUDHUDQuiz.mix(tray,'button:is([data-action=yes],[data-action=no],[data-action=pass],[data-action=stop])');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
  }
  function layer(x,y,w,h,cls,id,txt,fn){
   const b=fn?mark(btn(scene,'piece '+cls,txt,fn),id,txt):el(scene,'div','piece '+cls,txt);

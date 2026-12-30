@@ -127,7 +127,7 @@ copy={
       for(const stop of rounds[round]){
         const card=button('',()=>{
           if(stop!==offset+count){
-            status.textContent=t.retry;
+            status.textContent=HUDHUDQuiz.hint(status,(round?'returning':'journey'),t.retry,lang,count);
             sound('retry');
             return;
           }
@@ -167,7 +167,7 @@ copy={
       }[lang];
       const [question,labels,right,feedback]=index===2?extra:t.questions[index];
       const status=info(question);
-      const choices=element('div','','ramadan-fast-actions');
+      const choices=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(choices,'button');
       const next=button(t.next,index<2?()=>review(index+1):recap,'m36-primary');
       next.disabled=true;
       for(const [choice,label] of labels.entries()){

@@ -191,7 +191,7 @@ copy={
     function question(index,title,art,prompt,labels,correct,feedback,advance) {
       const status=element('p',prompt);
       status.setAttribute('role','status');
-      const choices=element('div','','ramadan-fast-actions');
+      const choices=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(choices,'button');
       const next=button(t.next,advance,'m36-primary');
       next.disabled=true;
       for (const [position,label] of labels.entries()) {

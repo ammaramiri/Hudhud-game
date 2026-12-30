@@ -81,7 +81,7 @@ words={
       heading.tabIndex = -1;
       panel.append(heading);
       if (match || ordering) {
-        const choices = element('div', 'l05-actions');
+        const choices = element('div', 'l05-actions');if(match)HUDHUDQuiz.mix(choices,'button');
         choices.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
         const feedback = element('p', 'l05-text');
         feedback.setAttribute('role','status');
@@ -94,7 +94,7 @@ words={
           const option = button(t.names[index], () => {
             if (index !== (match ? step : ordered)) {
               window.HUDHUDSfx?.play('retry');
-              feedback.textContent = t.wrong;
+              feedback.textContent = HUDHUDQuiz.hint(feedback,'time',t.wrong,lang,ordered);
               return;
             }
             window.HUDHUDSfx?.play('correct');

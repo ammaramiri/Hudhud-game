@@ -83,7 +83,7 @@ copy={
       progress.setAttribute('aria-label',t.title);
       header.append(button(t.back,()=>dialog.close()),el('strong',t.title),progress);
       const main=el('main','','m01-main');
-      const panel=el('section','','l05-panel');
+      const panel=el('section','','l05-panel');HUDHUDQuiz.mix(panel,'button.l05-back');
       const heading=el('h1',row[0]);
       heading.tabIndex=-1;
       const feedback=el('p','','l05-text');
@@ -100,7 +100,7 @@ copy={
         image.src=step===5?'assets/m06/next.webp'+window.HHAssetQuery:'assets/m14/standing.webp';
         art.append(image);main.append(art);
         const right=button(yes,()=>{right.disabled=wrong.disabled=true;done(why)});
-        const wrong=button(no,()=>{feedback.textContent=t.retry});
+        const wrong=button(no,()=>{feedback.textContent=HUDHUDQuiz.hint(feedback,(step>4?"iqama":step===1?"quiet":"tidy"),t.retry,lang,0)});
         if(step===5)panel.append(right,wrong);else panel.append(wrong,right);
       }else if(step<4) {
         const art=el('div','','l04-art h11-art');
@@ -134,7 +134,7 @@ copy={
             window.HUDHUDSfx?.play('tap');
             done(success);
           });
-          const wrong=button(other,()=>{feedback.textContent=t.retry;});
+          const wrong=button(other,()=>{feedback.textContent=HUDHUDQuiz.hint(feedback,(step>4?"iqama":step===1?"quiet":"tidy"),t.retry,lang,0);});
           panel.append(wrong,right);
         }
         main.append(art);

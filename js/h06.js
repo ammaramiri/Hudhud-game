@@ -89,7 +89,7 @@ function open(o={}){
    ready=true;meter.value=step+1;msg.className='meal-msg good';msg.textContent=t[n];
    opts.replaceChildren();next.hidden=false;sound('correct');next.focus({preventScroll:true});
   }
-  function quiz(q,answers,key,why){
+  function quiz(q,answers,key,why){HUDHUDQuiz.mix(opts,'button');
    h.textContent=t[q];
    const offset=(step+(challenge?1:0))%answers.length;
    for(const a of answers.slice(offset).concat(answers.slice(0,offset))){

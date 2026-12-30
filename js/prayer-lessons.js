@@ -622,7 +622,7 @@ function translate(text, language) {
         body.append(figure);
       }
       if (step.options) {
-        const choices = create('div',step.options[0].image ? 'prayer-choices prayer-visual-choices' : 'prayer-choices');
+        const choices = create('div',step.options[0].image ? 'prayer-choices prayer-visual-choices' : 'prayer-choices');HUDHUDQuiz.mix(choices,'button');
         for (const item of step.options) {
           const button = create('button','prayer-choice');
           button.type = 'button';

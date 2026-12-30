@@ -136,7 +136,7 @@ function open({lang='ar',onClose,onComplete}={}){
   }else{
    let turn=0;
    const prompt=mode==='match'?make(tools,'strong','phrase',t(prompts[0])):null;
-   opts.forEach((s,k)=>button(tools,'choice',t(s),()=>{
+   HUDHUDQuiz.mix(tools,".choice");opts.forEach((s,k)=>button(tools,'choice',t(s),()=>{
     if(mode!=='match')return k===mode?pass():retry(tip);
     if(k!==[1,0,0,1][turn])return retry('مَن أخاطب في هذه الجملة؟|Mit wem spreche ich hier?|Who am I speaking to?');
     if(++turn===prompts.length)return pass();

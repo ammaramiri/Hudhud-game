@@ -131,7 +131,7 @@ function open({lang='ar',onClose,onComplete}={}){
    Object.assign(b.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
   }
   if(typeof mode==='number'){
-   opts.forEach((s,j)=>button(tools,'choice',t(s),()=>j===mode?pass(i===12?13:null):retry(tip)))
+   HUDHUDQuiz.mix(tools,".choice");opts.forEach((s,j)=>button(tools,'choice',t(s),()=>j===mode?pass(i===12?13:null):retry(tip)))
   }else if(mode==='open')target(51,50,54,83,name,()=>pass(1));
   else if(mode==='volume')target(60,47,18,57,instruction,()=>pass(7));
   else if(mode==='hand'){

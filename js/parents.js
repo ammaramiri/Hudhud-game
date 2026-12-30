@@ -27,7 +27,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
  }
  function row(p,list){const b=el(p,'div','fmini');return list.map(k=>pic(b,k))}
  function title(i,j){const h=el(main,'div');el(h,'h2','',t(i));hint=el(h,'div','fhint',t(j));hint.setAttribute('role','status')}
- function bg(k){scene=el(main,'div','fscene');scene.style.backgroundImage='url("assets/parents/'+k+'.webp")';tray=el(main,'div','ftray')}
+ function bg(k){scene=el(main,'div','fscene');scene.style.backgroundImage='url("assets/parents/'+k+'.webp")';tray=el(main,'div','ftray');HUDHUDQuiz.mix(tray,'.answer');}
  function next(){step++;draw()}
  function ready(i,s=L.next){hint.textContent=t(i);tray.replaceChildren();btn(tray,'fgo',s,next)}
  function pop(e){if(!reduced)e.animate([{opacity:.85},{opacity:1}],{duration:340})}

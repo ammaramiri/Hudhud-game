@@ -102,7 +102,7 @@ copy={
           scene.append(spot);
           return spot;
         }
-        const choices = node('div','l05-actions');
+        const choices = node('div','l05-actions');HUDHUDQuiz.mix(choices,'button');
         choices.hidden = true;
         const inspect = hotspot(inspectLabel, hotspots[step], () => {
           inspect.remove();
@@ -117,7 +117,7 @@ copy={
         for (const answer of (step%3===0?[true,false]:[false,true])) {
           choices.append(button(answer ? t.yes : t.no,()=>{
             if (answer !== needsWudu[step]) {
-              feedback.textContent = t.retry;
+              feedback.textContent = HUDHUDQuiz.hint(feedback,'clean',t.retry,lang,0);
               return;
             }
             for (const choice of choices.children) choice.disabled = true;

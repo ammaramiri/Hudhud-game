@@ -20,7 +20,7 @@
 .m09-marker{position:absolute;transform:translate(-50%,-50%);z-index:2;max-width:26%;min-height:35px;border:2px dashed #c39855;border-radius:14px;background:#fff6e5dc;font-size:clamp(11px,1.65vw,15px)!important;font-weight:650;padding:5px 8px;box-shadow:0 2px 8px #43372525}
 .m09-marker.m09-hit{background:#dce8cf;border-color:#6f9064}
 .m09-choice-marker{border-style:solid;background:#fff6e5f0}
-.m09-wrong-marker{border-color:#bdb59d;background:#fff6e5bb}
+
 .m09-qibla{top:29%;left:49%;z-index:5}
 .m09-stage.is-done{filter:none}
 .m09-panel{background:#fff6e5;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 21px;overflow-y:auto}
@@ -664,3 +664,5 @@
 .prayer-hub .hall39 button:focus-visible{outline:3px solid #ffb34e}
 .prayer-hub .m11-route-list{list-style:none}
 @media(max-height:520px){.prayer-hub .hall39{padding-top:36px;min-height:0}}
+
+.m09-dialog .m09-choice:is(button),.m09-dialog .m09-choice-marker:is(button){background:#fffdf7;border:2px solid #d5b87c;color:#382f24;opacity:1}

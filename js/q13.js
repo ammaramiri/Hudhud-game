@@ -22,7 +22,7 @@ function init(){const old=read(KEY),legacy=read(LEGACY);s={mode:'base',step:0,so
 function fresh(challenge=false){rev++;busy=false;const best=Number(s?.best)||0,baseDone=!!s?.baseDone;s={mode:challenge?'challenge':'base',step:0,solved:false,stars:0,best,wrong:[],phone:'idle',baseDone};status='';selected='';write();render()}
 function isChallenge(){return s.mode==='challenge'}
 function task(){return isChallenge()?['blanketChoice','blanketPlace','blanketBye'][s.step]:['welcome','choice','place','give','camera','bye'][s.step]}
-function wrong(key='wrong'){if(!s.wrong.includes(s.step))s.wrong.push(s.step);status=t()[key];write();updateStatus()}
+function wrong(key='wrong'){if(!s.wrong.includes(s.step))s.wrong.push(s.step);status=HUDHUDQuiz.hint(d,(task()==='welcome'?'guest':'gift'),t()[key],lang,s.mode+"-"+s.step);write();updateStatus()}
 function complete(){if(busy)return;if(isChallenge()&&!s.wrong.includes(s.step))s.stars++;s.solved=true;status=t().good;write();render()}
 function choice(key,correct,wrongKey){if(s.solved||busy)return;key===correct?complete():wrong(wrongKey)}
 function next(){if(!s.solved||busy)return;rev++;if(isChallenge()&&s.step===2){s.mode='finish';s.best=Math.max(s.best,s.stars);write();opts.onComplete?.();render();return}if(!isChallenge()&&s.step===5){s.mode='offer';s.baseDone=true;write();opts.onComplete?.();render();return}s.step++;s.solved=false;s.phone='idle';status='';selected='';write();render()}
@@ -54,7 +54,7 @@ function render(){if(!d)return;d.replaceChildren();d.lang=lang;d.dir=lang==='ar'
  if(k==='place'||k==='blanketPlace'){const target=btn(t().quiet,()=>chooseDestination('quiet'),'hud-target hud-target-quiet');target.dataset.drop='quiet';stage.append(target);}
  const caption=E('p','hud-counter',(ch?t().challengeProgress:t().progress)+' '+(s.step+1)+(ch?t().two:t().one));const title=E('h1','',t()[k]);panel.append(caption,title);
  if(!ch&&k==='welcome')panel.append(E('p','hud-muted',t().intro));if(ch&&s.step===0)panel.append(E('p','hud-muted',t().challengeIntro));
- const controls=E('div','hud-actions');
+ const controls=E('div','hud-actions');if(['welcome','bye','blanketBye'].includes(k))HUDHUDQuiz.mix(controls,'button');
  if(k==='welcome')controls.append(btn(t().hello,()=>choice('hello','hello','wrong')),btn(t().unkind,()=>wrong('wrong')));
  if(k==='choice'||k==='blanketChoice'){const optsList=ch?['blanketPink','blanketBlue']:['bag','otherBag'];const items=E('div','hud-item-list');for(const key of optsList){const item=btn('',()=>chooseObject(key),'hud-option');item.dataset.key=key;item.setAttribute('aria-label',t()[key]);item.setAttribute('aria-pressed','false');item.append(image(asset(A[key])),E('span','',t()[key]));bindDrag(item,key);items.append(item)}controls.append(items,btn(t().confirm,()=>{if(!selected)return wrong('wrongChoice');choice(selected,ch?'blanketBlue':'bag','wrongChoice')},'hud-primary'))}
  if(k==='place'||k==='blanketPlace'){const source=btn('',()=>chooseObject(ch?'blanketBlue':'bag'),'hud-option hud-object-source');source.setAttribute('aria-label',ch?t().blanketBlue:t().bag);source.append(image(asset(ch?'blanket-blue':'bag-teal')),E('span','',ch?t().blanketBlue:t().bag));bindDrag(source,ch?'blanketBlue':'bag');controls.append(E('p','hud-muted',t().drag),source);const targets=E('div','hud-buttons');for(const dest of ['quiet','public']){const target=btn(t()[dest],()=>chooseDestination(dest),'hud-choice');target.dataset.drop=dest;targets.append(target)}controls.append(targets)}

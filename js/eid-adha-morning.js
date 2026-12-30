@@ -128,7 +128,7 @@ copy={
     function quiz(step,art,data,advance) {
       const [title,question,options,right,feedback]=data;
       const result=status(question);
-      const choices=element('div','','ramadan-fast-actions');
+      const choices=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(choices,'button');
       const next=button(t.next,advance,'m36-primary');
       next.disabled=true;
       for (const [index,label] of options.entries()) {

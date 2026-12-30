@@ -133,9 +133,9 @@ function open({lang='ar',onClose,onComplete}={}){
     })
    }
   }else{
-   mode.forEach((label,j)=>{
+   HUDHUDQuiz.mix(actions);mode.forEach((label,j)=>{
     const a=btn(actions,t(label),()=>{
-     if(j!==right)return feedback(t(no),true);
+     if(j!==right)return feedback(HUDHUDQuiz.hint(note,(i===1?'messenger':'look'),t(no),lang,i),true);
      a.classList.add('found');pass(ok)
     })
    })

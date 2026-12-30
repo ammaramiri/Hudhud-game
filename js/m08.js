@@ -89,7 +89,7 @@ words={
         const next=button(t.next,()=>{step++;render()});next.disabled=true;
         const correct=button(water,()=>{status.textContent=why;correct.disabled=wrong.disabled=true;next.disabled=false},'l05-back');
         const wrong=button(dust,()=>{status.textContent=why},'l05-back');
-        panel.append(wrong,correct,status,next);
+        panel.append(wrong,correct,status,next);HUDHUDQuiz.mix(panel,'button.l05-back');
       }else if (done) {
         const finish = button(t.finish,()=>{
           window.HUDHUDProgress?.mark('m08');

@@ -108,7 +108,7 @@ copy={
       const question=element('strong');
       const prompt=element('p','','ramadan-fast-prompt');
       prompt.append(scene,document.createTextNode(' '),question);
-      const actions=element('div','','ramadan-fast-actions');
+      const actions=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(actions,'button');
       const next=button(t.next,summary,'m36-primary');
       const done=new Set();
       let available=0;
@@ -132,7 +132,7 @@ copy={
           else next.focus();
         });
         const wrong=button(t.options[i][1],()=>{
-          status.textContent=t.retry;
+          status.textContent=HUDHUDQuiz.hint(status,'fast',t.retry,lang,0);
           prompt.hidden=true;
         });
         right.disabled=wrong.disabled=done.has(i);

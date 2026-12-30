@@ -53,7 +53,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   if(step===13)shot('family',0);
   if(step===18||step===19||step===20)shot('family',1);
   if(step===21)shot('family',letter?3:2);
-  tray=el(main,'div','ftray');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
+  tray=el(main,'div','ftray');HUDHUDQuiz.mix(tray,'button:is([data-action=yes],[data-action=no],[data-action=pass],[data-action=stop])');feedback=el(tray,'div','feedback');feedback.setAttribute('role','status')
  }
  function layer(x,y,w,h,cls,id,txt,fn){
   const b=fn?mark(btn(scene,'piece '+cls,txt,fn),id,txt):el(scene,'div','piece '+cls,txt);

@@ -78,8 +78,8 @@ function open({lang='ar',onClose,onComplete}={}){
   h.textContent=t(name);p.textContent=t(ask);p.hidden=false;note.textContent='';note.className='a6note';tools.replaceChildren();pic.replaceChildren();
   const img=add(pic,'img','a6art');img.alt=t(alt[art]);img.src='assets/l06/'+art+'.webp';
   function ok(k='place'){passed=true;next.disabled=false;p.hidden=true;note.className='a6note good';note.textContent=t(answer);sound(k);tools.querySelectorAll('button').forEach(b=>b.disabled=true);next.focus({preventScroll:true})}
-  function miss(b){note.textContent=t(hint);b.classList.remove('oops');void b.offsetWidth;b.classList.add('oops');sound('tap')}
-  if(Array.isArray(mode)){
+  function miss(b){note.textContent=HUDHUDQuiz.hint(note,(i===1?'angel':'look'),t(hint),lang,i);b.classList.remove('oops');void b.offsetWidth;b.classList.add('oops');sound('tap')}
+  if(Array.isArray(mode)){HUDHUDQuiz.mix(tools,'.a6choice');
    let left=mode.filter(x=>x.startsWith('*')).length;
    for(const a of mode){
     const b=btn(tools,'a6choice',t(a.replace(/^\*/,'')),()=>{

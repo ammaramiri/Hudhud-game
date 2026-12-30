@@ -192,7 +192,7 @@ if(a.kind==='intro'){
  }[lang];
  const flow=strong=>{state.water=true;state.excess=strong;message=strong?hint:enough;change()};
  if(!state.water||state.excess){
-  const controls=el('div','m04-water-controls');
+  const controls=el('div','m04-water-controls');HUDHUDQuiz.mix(controls,'button');
   controls.append(btn('m04-tap',state.excess?lower:t.on,()=>flow(false)));
   if(!state.water)controls.append(btn('m04-strong',high,()=>flow(true)));
   dock.append(controls);
@@ -201,7 +201,7 @@ if(a.kind==='intro'){
 if(a.kind==='finish'&&state.water)dock.append(btn('m04-tap',t.off,()=>{state.water=false;message='';change()}));
 if(a.kind==='wet'&&!state.wet)dock.append(btn('m04-wet',({ar:'أبلّل يديّ وأغلق الصنبور',en:'Wet my hands and close the tap',de:'Hände befeuchten und Hahn schließen'})[lang],()=>{state.wet=true;state.water=false;message='';change();}));
 if(a.kind==='mouth'){dock.append(btn('m04-demonstrate',state.answer?t.replayMotion:t.watch[a.choice],()=>animate(a.choice===0?'mouth':a.choice===1?'inhale':'exhale',()=>{state.answer=true;message='';save();})));}
-if(a.kind==='finish'){const choices=el('div','m04-choices');const positive=a.kind==='mouth'?t.mouth[a.choice]:t.answers[0],negative=a.kind==='mouth'?t.mouthWrong[a.choice]:t.answers[1];if(a.kind==='finish')dock.append(el('p','',t.question));for(const ok of (state.segment%2?[false,true]:[true,false])){const b=btn('m04-choice',ok?positive:negative,()=>choose(ok));b.dataset.answer=ok?'yes':'no';b.disabled=state.answer;choices.append(b);}dock.append(choices);}
+if(a.kind==='finish'){const choices=el('div','m04-choices');HUDHUDQuiz.mix(choices,'button');const positive=a.kind==='mouth'?t.mouth[a.choice]:t.answers[0],negative=a.kind==='mouth'?t.mouthWrong[a.choice]:t.answers[1];if(a.kind==='finish')dock.append(el('p','',t.question));for(const ok of (state.segment%2?[false,true]:[true,false])){const b=btn('m04-choice',ok?positive:negative,()=>choose(ok));b.disabled=state.answer;choices.append(b);}dock.append(choices);}
 if(a.points){if(a.kind==='hands'){frameBox.onclick=()=>mark(0);frameBox.style.cursor='pointer';}a.points.forEach(([x,y],i)=>{if(a.kind==='ears'&&i!==state.marks.length)return;const b=btn('m04-target','',()=>mark(i));b.style.left=x+'%';b.style.top=y+'%';b.dataset.target=String(i);b.setAttribute('aria-label',a.kind==='hands'?heading.textContent:t.hint+' '+(i+1));b.disabled=state.marks.includes(i);b.classList.toggle('is-done',b.disabled);frameBox.append(b);});frameBox.addEventListener('pointerdown',e=>{if(a.kind==='hands')return;if(a.kind!=='ears')frameBox.setPointerCapture?.(e.pointerId);scan(e);});frameBox.addEventListener('pointermove',e=>{if(e.buttons)scan(e);});}
 const help=el('details','m04-help');help.append(el('summary','',t.more));help.append(el('p','',a.kind==='intro'?t.details.intro+' '+t.details.once:a.kind==='finish'?t.details.continuity:t.details.notes[a.note]));dock.append(help);
 const status=el('p','m04-status',message||(ready()?t.good:''));status.setAttribute('role','status');status.setAttribute('aria-live','polite');dock.append(status);const next=btn('m04-next',a.kind==='finish'?t.finish:t.next,advance);next.disabled=!ready();if(a.kind!=='hands')dock.append(next);if(!storageOK)dock.append(el('p','m04-small',t.saved));}

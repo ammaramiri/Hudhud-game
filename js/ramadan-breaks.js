@@ -102,14 +102,14 @@ copy={
       const prompt = node('p',question);
       const feedback = node('p');
       feedback.setAttribute('role','status');
-      const actions = node('div','','ramadan-fast-actions');
+      const actions = node('div','','ramadan-fast-actions');HUDHUDQuiz.mix(actions,'button');
       const image = picture(pictures[index]);
       const next = button(t.next,()=>index+1<t.scenes.length?play(index+1):recap(),'m36-primary');
       next.disabled=true;
 
       function answer(valid) {
         if (!valid) {
-          feedback.textContent=t.retry;
+          feedback.textContent=HUDHUDQuiz.hint(feedback,'intent',t.retry,lang,0);
           prompt.hidden=true;
           sound('retry');
           return;

@@ -114,7 +114,7 @@ let keys=words.map((_,k)=>k);for(let j=keys.length-1;j>0;j--){let r=Math.floor(M
 if(seq&&keys.every((v,k)=>v===k))keys.reverse();
 keys.forEach(k=>{
  let b=btn(opts,words[k],b=>{
- if(seq?k!==n:k>=need){note.textContent=seq?t((window.HUDHUDPlayer.address("ما العبارة التالية؟ جرّب من جديد.","ما العبارة التالية؟ جرّبي من جديد.")+"|Was kommt als Nächstes? Versuche es erneut.|Which part comes next? Try again.")):t((window.HUDHUDPlayer.address("فكّر في الموقف وجرّب اختياراً آخر.","فكّري في الموقف وجرّبي اختياراً آخر.")+"|Denk noch einmal nach. Wähle etwas anderes.|Think it over and try another choice."));return}
+ if(seq?k!==n:k>=need){note.textContent=seq?t((window.HUDHUDPlayer.address("ما العبارة التالية؟ جرّب من جديد.","ما العبارة التالية؟ جرّبي من جديد.")+"|Was kommt als Nächstes? Versuche es erneut.|Which part comes next? Try again.")):HUDHUDQuiz.hint(note,i===1?"patience":"blessing",t((window.HUDHUDPlayer.address("فكّر في الموقف وجرّب اختياراً آخر.","فكّري في الموقف وجرّبي اختياراً آخر.")+"|Denk noch einmal nach. Wähle etwas anderes.|Think it over and try another choice.")),lang,i);return}
  n++;b.disabled=true;b.classList.add('yes67');note.textContent='';
  if(seq){line.textContent=words.slice(0,n).join(task==='dua'?' ':' · ');b.remove();let h=body.querySelector('.hint67');if(h){h.dataset.hidden='1';h.textContent=t((window.HUDHUDPlayer.address("أظهر الدعاء","أظهري الدعاء")+"|Gebet anzeigen|Show prayer"))}}
  if(n===need)done()

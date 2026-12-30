@@ -227,7 +227,7 @@ copy={
       const after=i===4?rami:i===5?()=>game('tawaf',sai):i===6?three:next;
       if(!review)return card(i,title,art[i],words,after);
       card(i,title,art[i],words,()=>{
-        const status=element('p',review[0]),answers=element('div','','ramadan-fast-actions');
+        const status=element('p',review[0]),answers=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(answers,'button');
         const go=button(t.next,after,'m36-primary');go.disabled=true;
         status.setAttribute('role','status');
         review.slice(1).forEach((label,k)=>answers.append(button(label,()=>{

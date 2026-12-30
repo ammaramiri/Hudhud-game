@@ -134,7 +134,7 @@ copy={
         panel.append(el('h1','',heading),el('p','l05-text',clue),actions,feedback,next);
         const distractor=[1,0,3,2][answer];
         const choices=state.step%2===0?[distractor,answer]:[answer,distractor];
-        for(const choice of choices){
+        HUDHUDQuiz.mix(actions,'.l04-choice');for(const choice of choices){
           const b=button(label(choice),()=>{
             for (const action of actions.children) action.classList.remove('l05-wrong');
             if(choice!==answer){b.classList.add('l05-wrong');feedback.textContent=t.retry;return;}

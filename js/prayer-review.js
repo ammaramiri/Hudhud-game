@@ -110,7 +110,7 @@ languages={
       function place(side){
         const [expected,count]=cards[current];
         if(side!==expected){
-          feedback.textContent=t.retry;
+          feedback.textContent=HUDHUDQuiz.hint(feedback,'sunna',t.retry,lang,current);
           return;
         }
         placed[side]=true;

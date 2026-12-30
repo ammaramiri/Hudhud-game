@@ -49,10 +49,10 @@ if(st.phase>=3)scene.classList.add('is-my-turn');
 const me=el('img','s03-me');me.src=window.HUDHUDWardrobe?.activeArt(player)||'assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp'+window.HHAssetQuery;me.alt=t().you;scene.append(me);
 if(st.round>0)panel.append(el('p','s03-progress',t().challenge+' '+st.round+' / 3'));const title=el('h1','',st.phase<2?t().watch:st.phase===2?t().end:st.phase===3?t().myturn:st.phase===4?t().pass:t().good);title.tabIndex=-1;panel.append(title);
 if(st.round===0&&st.phase===0)panel.append(el('p','s03-note',t().lesson));if(st.round===1&&st.phase===0)panel.append(el('p','s03-note',t().rule));
-const actions=el('div','s03-actions');
+const actions=el('div','s03-actions');HUDHUDQuiz.mix(actions,'button:not([data-action=manner-next])');
 if(st.phase<2){actions.append(btn('wait',t().wait,advance));const ask=btn('ask',st.queued?t().requested:t().ask,request);ask.disabled=st.queued;actions.append(ask,btn('interrupt',t().interrupt,()=>wrong('retry')))}
 if(st.phase===2)actions.append(btn('take-turn',st.queued?t().you:t().ask,advance));
-if(st.phase===3){const cards=el('div','s03-cards');[...ITEMS.slice(st.round),...ITEMS.slice(0,st.round)].reverse().forEach(name=>{const b=btn(name,'',()=>name===ITEMS[st.round]?advance():wrong('wrong'));b.append(pic(name),el('span','',t()[name]));cards.append(b)});actions.append(cards,btn('review',t().review,()=>{reviewing=true;wrong('wrong')}))}
+if(st.phase===3){const cards=el('div','s03-cards');HUDHUDQuiz.mix(cards,'button');[...ITEMS.slice(st.round),...ITEMS.slice(0,st.round)].reverse().forEach(name=>{const b=btn(name,'',()=>name===ITEMS[st.round]?advance():wrong('wrong'));b.append(pic(name),el('span','',t()[name]));cards.append(b)});actions.append(cards,btn('review',t().review,()=>{reviewing=true;wrong('wrong')}))}
 if(st.phase===4)actions.append(btn('give',t().give,advance),btn('keep',t().keep,()=>wrong('passHint')));
 if(st.phase===5)actions.append(btn('next',t().next,()=>{if(st.round===0){st.phase=6;st.mannerSolved=false;feedback='';save();render();return;}if(st.round>0&&!st.mistakes.includes(st.round))st.stars++;st.round++;st.phase=0;st.queued=false;feedback='';save();render();if(st.round===4)opts.onComplete?.();}));
 
@@ -62,7 +62,7 @@ if(st.round===0&&st.phase>=6){
  panel.querySelectorAll('.s03-note').forEach(n=>n.remove());
  panel.prepend(el('p','s03-progress',(lang==='ar'?'آداب الصف':lang==='de'?'Klassenregeln':'Classroom manners')+' '+(st.phase-5)+' / 5'));
  const choices=[2,3];if(st.phase%2===0)choices.reverse();
- choices.forEach(i=>{const a=btn('manner-'+i,m[i],()=>{if(i===2){st.mannerSolved=true;feedback=m[4];save();render()}else{feedback=m[4];save();render()}});a.disabled=!!st.mannerSolved;actions.append(a)});
+ choices.forEach(i=>{const a=btn('manner-'+i,m[i],()=>{if(i===2){st.mannerSolved=true;feedback=({ar:'أحسنت! ',de:'Richtig! ',en:'Well done! '})[lang]+m[4];save();render()}else{feedback=({ar:'لنحاول مجدداً. ',de:'Versuch es noch einmal. ',en:'Try again. '})[lang]+m[4];save();render()}});a.disabled=!!st.mannerSolved;actions.append(a)});
  const next=btn('manner-next',t().next,()=>{if(st.phase===10){st.baseDone=true;st.offer=true;save();render();opts.onComplete?.()}else{st.phase++;st.mannerSolved=false;feedback='';save();render()}});next.disabled=!st.mannerSolved;actions.append(next);
 }
 const status=el('p','s03-feedback',feedback);status.setAttribute('role','status');panel.append(actions,status);if(failed)panel.append(el('p','s03-note',t().save));body.append(scene,panel);d.append(body)}

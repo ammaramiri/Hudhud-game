@@ -45,7 +45,7 @@ function hasEarned(){
 }
 function report(s){status=s;const e=dlg?.querySelector('.m09-feedback');if(e)e.textContent=s}
 function approve(){if(moving||solved)return;solved=true;cache();report(txt().okay+txt().steps[phase][2]);dlg?.querySelector('.m09-next')?.removeAttribute('disabled');dlg?.querySelector('.m09-stage')?.classList.add('is-done')}
-function fail(){report(txt().retry)}
+function fail(){report(HUDHUDQuiz.hint(dlg,(phase===8?'space':'prep'),txt().retry,language,phase))}
 function close(){if(!dlg)return;const d=dlg;dlg=null;d.close();d.remove();opts.onClose?.()}
 function reset(){phase=PHASES[0];solved=false;complete=false;sub=0;status='';cache();draw()}
 function advance(){if(!solved||moving)return;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;cache();window.HUDHUDProgress?.mark?.('m09');opts.onComplete?.();draw();return}phase=PHASES[PHASES.indexOf(phase)+1];solved=false;sub=0;status='';cache();draw()}
@@ -58,7 +58,7 @@ node.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id||moving)return
 node.addEventListener('pointerup',e=>{if(!p)return;p=null;node.style.transform='';if(travelled){const r=target.getBoundingClientRect();if(e.clientX>=r.left-42&&e.clientX<=r.right+42&&e.clientY>=r.top-42&&e.clientY<=r.bottom+42)put(node,target,success);else report(txt().tap);}else put(node,target,success)});
 node.addEventListener('pointercancel',()=>{p=null;node.style.transform=''}) ;node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();put(node,target,success)}});
 }
-function choices(panel,entries,correct){const list=create('div','m09-choices');[0,1].map(i=>(phase%2?i:1-i)).forEach(i=>list.append(button(entries[i],()=>{if(solved||moving)return;i===correct?approve():fail()},'m09-choice')));panel.append(list)}
+function choices(panel,entries,correct){const list=create('div','m09-choices');HUDHUDQuiz.mix(list,'button');[0,1].map(i=>(phase%2?i:1-i)).forEach(i=>list.append(button(entries[i],()=>{if(solved||moving)return;i===correct?approve():fail()},'m09-choice')));panel.append(list)}
 function startFinishButton(panel,n){const b=button(txt().next,advance,'m09-next');b.disabled=!solved;panel.append(b)}
 function buildScene(host,panel){const s=create('div','m09-stage');host.append(s);s.append(img('hall-v1.webp','m09-art'));
 const original=`assets/prayer-avatars/${character}-front.webp`;
@@ -77,8 +77,8 @@ switch(phase){
  case 5:{const tile=create('figure','m09-wudu-card');const station=img('assets/m04/station-wide-v1.webp','');station.alt='';tile.append(station,create('figcaption','',({ar:'مكان الوضوء',de:'Platz für Wudu',en:'Wudu area'})[language]));s.append(tile);choices(panel,txt().options.wudu,0);break;}
  case 6:{const paper=create('button','m09-paper','');paper.type='button';paper.style.left='55%';paper.style.top='72%';paper.append(create('span','m09-paper-surface'));s.append(paper);const target=marker(s,84,80,txt().move,'m09-destination');prop(s,'basket-v1.webp','basket',79,73,17);const action=()=>put(paper,target,approve);paper.onclick=action;drag(paper,target,approve);panel.append(button(txt().motion[4],action,'m09-action'));break;}
  case 7:{prop(s,'rug-rolled-v1.webp','rug',48,72,24);choices(panel,txt().options.mat,0);break;}
- case 8:{const correct=marker(s,43,63,txt().options.place[0],'m09-choice-marker');const wrong=marker(s,48,88,txt().options.place[1],'m09-choice-marker m09-wrong-marker');correct.onclick=()=>{user.classList.add('m09-avatar-ready');approve()};wrong.onclick=fail;choices(panel,txt().options.place,0);break;}
- case 9:{const correct=marker(s,49,29,txt().options.qibla[0],'m09-choice-marker m09-qibla');const wrong=marker(s,79,25,txt().options.qibla[1],'m09-choice-marker m09-wrong-marker');correct.onclick=approve;wrong.onclick=fail;choices(panel,txt().options.qibla,0);break;}
+ case 8:{const correct=marker(s,43,63,txt().options.place[0],'m09-choice-marker');const wrong=marker(s,48,88,txt().options.place[1],'m09-choice-marker');correct.onclick=()=>{user.classList.add('m09-avatar-ready');approve()};wrong.onclick=fail;choices(panel,txt().options.place,0);break;}
+ case 9:{const correct=marker(s,49,29,txt().options.qibla[0],'m09-choice-marker m09-qibla');const wrong=marker(s,79,25,txt().options.qibla[1],'m09-choice-marker');correct.onclick=approve;wrong.onclick=fail;choices(panel,txt().options.qibla,0);break;}
  case 11:{
   const names={
     ar:['جدول مواقيت المسجد','الفجر','الظهر','العصر','المغرب','العشاء'],

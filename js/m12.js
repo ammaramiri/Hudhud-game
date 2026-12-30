@@ -114,7 +114,7 @@ words={
         show('m24/:c-prostrate');
         const status=element('p','l05-text');
         status.setAttribute('role','status');
-        const choices=element('div','l05-actions');
+        const choices=element('div','l05-actions');HUDHUDQuiz.mix(choices,'button');
         const next=button(step===rounds?t.finish:t.next,advance);
         next.disabled=true;
         const prompt=element('p','l05-text',branch[0]+' '+number.format(unit)+'.');
@@ -132,13 +132,13 @@ words={
         feedback.setAttribute('role','status');
         const next = button(step === rounds ? t.finish : t.next, advance);
         next.disabled = true;
-        const choices = element('div', 'l05-actions');
+        const choices = element('div', 'l05-actions');HUDHUDQuiz.mix(choices,'button');
         panel.append(element('p','l05-text', recall ? t.choose : t.prompt));
         const values = recall ? [2,3,4] : [current.units];
         for (const units of values) {
           const option = button(recall ? number.format(units) : t.unit + ' · ' + number.format(units), () => {
             const correct = units === current.units;
-            feedback.textContent = correct ? t.unit + ' · ' + number.format(units) : t.retry;
+            feedback.textContent = correct ? t.unit + ' · ' + number.format(units) : HUDHUDQuiz.hint(feedback,'units',t.retry,lang,0);
             if (!correct) return;
             for (const choice of choices.children) choice.disabled = true;
             option.classList.add('is-matched');

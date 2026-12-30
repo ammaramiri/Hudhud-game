@@ -47,7 +47,7 @@ async function crossFriend(second=false){if(busy||s.solved)return;feedback=t().i
 async function crossPlayer(){if(busy||s.solved)return;feedback=t().crossing;renderStatus();const n=d.querySelector('.hud-p08-player');if(await walk(n,way(),2000))done()}
 function renderStatus(){const n=d?.querySelector('.hud-p08-feedback');if(n)n.textContent=feedback}
 function objectItem(name,at,to){const node=btn('',()=>moveItem(node,to,done),'hud-p08-toy');node.setAttribute('aria-label',t().help+' '+t().tray);node.append(img('assets/p08/'+(name==='ball'?'ball.webp':'toy-train-v1.webp')));setPos(node,at);draggable(node,to,done);return node}
-function choiceRow(options){const wrapper=E('div','hud-p08-options');for(const [label,correct] of options)wrapper.append(btn(label,()=>choose(correct),correct?'hud-p08-primary':'hud-p08-secondary'));return wrapper}
+function choiceRow(options){const wrapper=E('div','hud-p08-options');HUDHUDQuiz.mix(wrapper,'button');for(const [label,correct] of options)wrapper.append(btn(label,()=>choose(correct),'hud-p08-secondary'));return wrapper}
 function stage(){const scene=E('section','hud-p08-scene');scene.append(img('assets/p08/course.webp','hud-p08-background'));const k=task();const friend=actor('friend',k==='playerCross'?[90,66]:k==='secondCross'?[89,66]:k==='friendCross'?[18,73]:k==='lookAgain'?[89,66]:[20,70]);scene.append(friend);const me=actor('player',k==='playerCross'?[18,73]:k==='secondCross'?[18,82]:[13,82]);scene.append(me);
  if(['train','ball','ballAgain','c1','c3'].includes(k)){const useBall=['ball','ballAgain','c3'].includes(k);const at=k==='train'?[44,57]:k==='ball'?[58,46]:k==='ballAgain'?[68,54]:k==='c1'?[59,58]:[45,55];const dest=[17,28];const toy=objectItem(useBall?'ball':'train',s.solved?dest:at,dest);scene.append(toy);const tray=E('div','hud-p08-tray');tray.setAttribute('aria-label',t().tray);tray.append(E('span','',t().tray));scene.append(tray)}
  if(['spot','priority','friendCross','lookAgain','secondCross'].includes(k)){const circle=E('div','hud-p08-circle');setPos(circle,[12,82]);circle.setAttribute('aria-label',t().wait);scene.append(circle)}
@@ -60,7 +60,7 @@ function render(){if(!d)return;d.replaceChildren();d.dir=lang==='ar'?'rtl':'ltr'
  if(kind==='friendCross')actions.append(btn(t().friendCrossBtn,()=>crossFriend(false),'hud-p08-primary'));
  if(kind==='playerCross')actions.append(btn(t().playerCrossBtn,crossPlayer,'hud-p08-primary'));
  if(kind==='lookAgain')actions.append(choiceRow([[t().checkAgain,true],[t().rush,false]]));
- if(kind==='secondCross')actions.append(btn(t().secondWait,()=>crossFriend(true),'hud-p08-primary'),btn(t().secondRush,fail,'hud-p08-secondary'));
+ if(kind==='secondCross'){actions.append(btn(t().secondWait,()=>crossFriend(true),'hud-p08-secondary'),btn(t().secondRush,fail,'hud-p08-secondary'));HUDHUDQuiz.mix(actions,'.hud-p08-secondary')};
  if(kind==='final'||kind==='c2')actions.append(choiceRow([[t().single,true],[t().crowd,false]]));
  if(['train','ball','spot','ballAgain','c1','c3'].includes(kind))actions.append(E('p','hud-p08-muted',t().help));
  if(s.solved){actions.querySelectorAll('button').forEach(n=>n.disabled=true);actions.append(btn(t().next,next,'hud-p08-primary'))}

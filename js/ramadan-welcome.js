@@ -116,7 +116,7 @@ content={
         story.hidden=true;
         status.textContent=message;
       }
-      const wrong=button(t.choices[0],()=>{showFeedback(t.retry);},'m36-slot');
+      const wrong=button(t.choices[0],()=>{showFeedback(HUDHUDQuiz.hint(status,'fast',t.retry,lang,0));},'m36-slot');
       const correct=button(t.choices[1],()=>{
         showFeedback(t.good);
         wrong.disabled=correct.disabled=true;
@@ -127,7 +127,7 @@ content={
       art.src='assets/ramadan/before-iftar.webp';
       art.alt='';
       const note=element('p',t.lesson+' ');
-      const choices=element('div','','ramadan-fast-actions');
+      const choices=element('div','','ramadan-fast-actions');HUDHUDQuiz.mix(choices,'button');
       choices.append(wrong,correct);
       render(3,art,story,choices,status,note,finish);
       wrong.focus({preventScroll:true});
