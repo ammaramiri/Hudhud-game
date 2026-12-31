@@ -40,3 +40,15 @@ dialog.gift01{position:fixed;inset:0;margin:auto;padding:0;width:min(100vw,720px
 @media(max-height:610px){.gift01 .gView{width:min(100%,63dvh)}.gift01 .gMain{gap:4px}.gift01 .gBody{padding:5px;gap:4px}}
 @media(orientation:landscape) and (max-height:520px){.gift01 .gMain{display:grid;grid-template-columns:52% 1fr;grid-template-rows:auto auto auto;gap:4px}.gift01 .gView{grid-area:1/1/4/2;width:min(100%,88dvh)}.gift01 h2{font-size:1.05em}.gift01 .gTools button{padding:2px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.gift01 *{animation:none!important;transition:none!important}}
+
+/* Keep the visible ball independent of the minimum finger target. */
+.gift01 .gView{container-type:inline-size}
+.gift01 button.gHot.gBall{
+  min-width:48px;min-height:48px;aspect-ratio:1;display:grid;place-items:center;
+  border:0;background:transparent;box-shadow:none;padding:0;overflow:visible;
+  appearance:none;border-radius:0
+}
+.gift01 .gBall .gSprite{
+  display:block;width:100%;width:8.5cqw;aspect-ratio:1;border-radius:50%;pointer-events:none
+}
+.gift01 .gBall:disabled .gSprite{filter:none}

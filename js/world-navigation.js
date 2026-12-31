@@ -112,7 +112,9 @@ layouts.knowledge.nodes.leftFront=[419,782];
 masks.home.push({id:'guest-back',line:[[1018,481],[1500,481]],d:'M1018 438 Q1028 425 1050 425 L1309 425 L1333 405 L1490 405 L1490 476 L1056 476 Z'});
 function depthScale(scene,y){
  const depth=Math.max(0,Math.min(1,y/1024));
- return scene==='world'?.40+.35*depth:.48+.44*depth;
+ if(scene==='world')return .40+.35*depth;
+ const base=.48+.44*depth;
+ return scene==='home'?base*1.25:base;
 }
 window.HUDHUDNavigation={version:2,layouts,masks,nearest,path,behind,configure,depthScale};
 })();

@@ -41,12 +41,12 @@ function close(){save();d.close();d.remove();d=null;opts.onClose?.()}
 function render(){d.replaceChildren();d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';const header=el('header','s03-header');header.append(btn('close',t().back,close),el('strong','',t().title));d.append(header);
 if(st.offer){const end=el('section','s03-end');end.append(el('h1','',t().done),pic('house'),el('p','',t().ending),btn('challenge',TRY[lang],challenge),btn('close',t().back,close),btn('replay',t().replay,fresh));d.append(end);return;}
 if(st.round===4){st.best=Math.max(st.best,st.stars);save();const end=el('section','s03-end');end.append(el('h1','',t().done),pic('flowers'),el('p','',t().ending),el('p','s03-score',t().stars+': '+st.stars+' / 3'),el('p','',t().best+': '+st.best+' / 3'),btn('close',t().back,close),btn('replay',t().replay,fresh));d.append(end);return}
-const body=el('div','s03-body'),scene=el('section','s03-scene'),panel=el('section','s03-panel');const bg=el('img','s03-bg');bg.src='assets/s03/presentation-v2.webp';bg.alt='';scene.append(bg);scene.dataset.phase=String(st.phase);
-const board=el('div','s03-board');board.append(el('span','s03-turn',st.phase<3?t().speaker:t().you));if(st.phase<2||reviewing)board.append(pic(ITEMS[st.round]));else board.append(el('p','',st.phase===2?t().finishTalk:t().you));scene.append(board);
-const person=el('img','s03-person');person.src='assets/HUDHUD_HOME_'+(st.round%2?'GIRL':'BOY')+'_CUTOUT_v001.webp'+window.HHAssetQuery;person.alt=t().speaker;scene.append(person);
-const bubble=el('p','s03-bubble',st.phase===0?t().show[st.round]:st.phase===1?t().more[st.round]:t().finishTalk);scene.append(bubble);if(st.queued&&st.phase<3)scene.append(el('span','s03-requested',t().requested));
+const body=el('div','s03-body'),scene=el('section','s03-scene'),panel=el('section','s03-panel');const frame=el('div','s03-frame'),caption=el('div','s03-caption');caption.dir=lang==='ar'?'rtl':'ltr';scene.append(frame,caption);const bg=el('img','s03-bg');bg.src='assets/s03/presentation-v2.webp';bg.alt='';frame.append(bg);scene.dataset.phase=String(st.phase);
+const board=el('div','s03-board');caption.append(el('span','s03-turn',st.phase<3?t().speaker:t().you));if(st.phase<2||reviewing)board.append(pic(ITEMS[st.round]));else board.append(el('p','',st.phase===2?t().finishTalk:t().you));frame.append(board);
+const person=el('img','s03-person');person.src='assets/HUDHUD_HOME_'+(st.round%2?'GIRL':'BOY')+'_CUTOUT_v001.webp'+window.HHAssetQuery;person.alt=t().speaker;frame.append(person);
+const bubble=el('p','s03-bubble',st.phase===0?t().show[st.round]:st.phase===1?t().more[st.round]:t().finishTalk);caption.append(bubble);if(st.queued&&st.phase<3)caption.append(el('span','s03-requested',t().requested));
 if(st.phase>=3)scene.classList.add('is-my-turn');
-const me=el('img','s03-me');me.src='assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp'+window.HHAssetQuery;me.alt=t().you;scene.append(me);
+const me=el('img','s03-me');me.src='assets/HUDHUD_HOME_'+player.toUpperCase()+'_CUTOUT_v001.webp'+window.HHAssetQuery;me.alt=t().you;frame.append(me);
 if(st.round>0)panel.append(el('p','s03-progress',t().challenge+' '+st.round+' / 3'));const title=el('h1','',st.phase<2?t().watch:st.phase===2?t().end:st.phase===3?t().myturn:st.phase===4?t().pass:t().good);title.tabIndex=-1;panel.append(title);
 if(st.round===0&&st.phase===0)panel.append(el('p','s03-note',t().lesson));if(st.round===1&&st.phase===0)panel.append(el('p','s03-note',t().rule));
 const actions=el('div','s03-actions');HUDHUDQuiz.mix(actions,'button:not([data-action=manner-next])');
@@ -58,7 +58,7 @@ if(st.phase===5)actions.append(btn('next',t().next,()=>{if(st.round===0){st.phas
 
 if(st.round===0&&st.phase>=6){
  const m=MANNERS[lang][st.phase-6];
- title.textContent=m[1];bubble.textContent=m[0];board.replaceChildren(pic(m[5]));
+ title.textContent=m[1];caption.querySelector('.s03-turn')?.remove();bubble.textContent=m[0];board.replaceChildren(pic(m[5]));
  panel.querySelectorAll('.s03-note').forEach(n=>n.remove());
  panel.prepend(el('p','s03-progress',(lang==='ar'?'آداب الصف':lang==='de'?'Klassenregeln':'Classroom manners')+' '+(st.phase-5)+' / 5'));
  const choices=[2,3];if(st.phase%2===0)choices.reverse();

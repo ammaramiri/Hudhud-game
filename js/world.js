@@ -365,6 +365,8 @@ function playerScale(area,y){
 }
 // Stable label positions in map space. Do not move touch targets while the child walks.
 const roomLabels={
+ // Keep the central hallway clear along the entire walking path.
+ home:{h1:[632,862],h2:[486,195],h3:[850,177],h4:[1200,180],h5:[417,465],h6:[1200,466]},
  library:{l1:[294,112],l2:[768,108],l3:[1240,126],l4:[354,668],l5:[1182,668]},
  wudu:{m04:[378,122],m05:[943,186],m32:[762,406],m06:[1150,508],m08:[315,513]},
  faith:{shahada:[187,296],islamPillars:[212,495],l05:[769,394],l06:[473,309],l07:[1122,296],l08:[1028,514],l09:[1340,457]},

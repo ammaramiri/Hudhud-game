@@ -40,3 +40,7 @@
 #world-avatar{transform-origin:50% 93%}
 
 #world-avatar.world-avatar-dressed-ready #world-avatar-image{visibility:hidden}
+/* The hallway card sits to the left of the central walking lane. */
+#world-screen #world-stage .home-stage-marker[data-area="home"][data-stage="h1"]{
+  width:136px;max-width:136px;overflow-wrap:anywhere;padding-inline:6px
+}
