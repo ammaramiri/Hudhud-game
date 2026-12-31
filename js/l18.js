@@ -105,10 +105,10 @@ quiz()
 function finale(){HHPlace.put('l18',cases.length);
 frame(title,N(12)+' / '+N(12),menu);layout(0);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('أقسموا على القطاف/هلك الثمر ليلاً/تنادوا صباحاً/تهامسوا في الطريق/رأوا البستان/اعترفوا ورجوا الخير|Sie schworen zu ernten/Die Ernte ging nachts verloren/Sie riefen einander morgens/Sie flüsterten unterwegs/Sie sahen den Garten/Sie gaben ihren Fehler zu und hofften auf Gutes|They swore to harvest/The crop was lost at night/They called each other at dawn/They whispered on the way/They saw the garden/They admitted fault and hoped for good').split('/'),()=>{
-function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l18');onComplete?.()}
+function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l18',false,{notes:Array.from(R.querySelectorAll('h1,h2,h3,blockquote,p'),e=>e.textContent)});onComplete?.()}
 frame(title,'✓',finish);layout(17);E(R,'h2','',t('وسام ثمرة العطاء|Medaille des Teilens|Fruit of generosity medal'));
 E(R,'p','',t('أشكر الله على نعمه، وأشارك غيري، وأعترف بخطئي وأُصلحه.|Ich danke Allah, teile mit anderen und mache meine Fehler wieder gut.|I thank Allah, share with others and make up for my mistakes.'));
-B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
+if(window.HUDHUDFinish){finish();return}B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
 const checkpoint=HHPlace.get('l18',cases.length)||(!HHPlace.done('l18')&&reached?{at:reached}:null);

@@ -80,7 +80,7 @@ pic.style.backgroundPosition=(scene%2)*100+'% '+Math.floor(scene/2)*50+'%';
 count.textContent=num(Math.min(i+1,pages.length))+' / '+num(pages.length);bar.style.width=100*i/pages.length+'%';
 el(body,'h2',t(name));el(body,'p',t(story));
 if(!task){
- if(window.HUDHUDFinish){d.close();window.HUDHUDProgress.mark('l21');onComplete?.();return}
+ if(window.HUDHUDFinish){window.HUDHUDProgress.mark('l21');onComplete?.()}
  btn(body,t('إنهاء|Fertig|Finish'),()=>d.close(),'main67');return
 }
 const verse=s=>{let v=el(body,'div',s,'verse67');v.dir='rtl';v.lang='ar';return v};

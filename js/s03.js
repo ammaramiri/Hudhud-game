@@ -54,7 +54,7 @@ if(st.phase<2){actions.append(btn('wait',t().wait,advance));const ask=btn('ask',
 if(st.phase===2)actions.append(btn('take-turn',st.queued?t().you:t().ask,advance));
 if(st.phase===3){const cards=el('div','s03-cards');HUDHUDQuiz.mix(cards,'button');[...ITEMS.slice(st.round),...ITEMS.slice(0,st.round)].reverse().forEach(name=>{const b=btn(name,'',()=>name===ITEMS[st.round]?advance():wrong('wrong'));b.append(pic(name),el('span','',t()[name]));cards.append(b)});actions.append(cards,btn('review',t().review,()=>{reviewing=true;wrong('wrong')}))}
 if(st.phase===4)actions.append(btn('give',t().give,advance),btn('keep',t().keep,()=>wrong('passHint')));
-if(st.phase===5)actions.append(btn('next',t().next,()=>{if(st.round===0){st.phase=6;st.mannerSolved=false;feedback='';save();render();return;}if(st.round>0&&!st.mistakes.includes(st.round))st.stars++;st.round++;st.phase=0;st.queued=false;feedback='';save();render();if(st.round===4)opts.onComplete?.();}));
+if(st.phase===5)actions.append(btn('next',t().next,()=>{if(st.round===0){st.phase=6;st.mannerSolved=false;feedback='';save();render();return;}if(st.round>0&&!st.mistakes.includes(st.round))st.stars++;st.round++;st.phase=0;st.queued=false;feedback='';save();render();if(st.round===4)opts.onComplete?.({stars:st.stars,bestStars:st.best,challenge:opts.retryChallenge});}));
 
 if(st.round===0&&st.phase>=6){
  const m=MANNERS[lang][st.phase-6];
@@ -63,7 +63,7 @@ if(st.round===0&&st.phase>=6){
  panel.prepend(el('p','s03-progress',(lang==='ar'?'آداب الصف':lang==='de'?'Klassenregeln':'Classroom manners')+' '+(st.phase-5)+' / 5'));
  const choices=[2,3];if(st.phase%2===0)choices.reverse();
  choices.forEach(i=>{const a=btn('manner-'+i,m[i],()=>{if(i===2){st.mannerSolved=true;feedback=({ar:'أحسنت! ',de:'Richtig! ',en:'Well done! '})[lang]+m[4];save();render()}else{feedback=({ar:'لنحاول مجدداً. ',de:'Versuch es noch einmal. ',en:'Try again. '})[lang]+m[4];save();render()}});a.disabled=!!st.mannerSolved;actions.append(a)});
- const next=btn('manner-next',t().next,()=>{if(st.phase===10){st.baseDone=true;st.offer=true;save();render();opts.onComplete?.()}else{st.phase++;st.mannerSolved=false;feedback='';save();render()}});next.disabled=!st.mannerSolved;actions.append(next);
+ const next=btn('manner-next',t().next,()=>{if(st.phase===10){st.baseDone=true;st.offer=true;save();render();opts.onComplete?.({challenge:opts.retryChallenge})}else{st.phase++;st.mannerSolved=false;feedback='';save();render()}});next.disabled=!st.mannerSolved;actions.append(next);
 }
 const status=el('p','s03-feedback',feedback);status.setAttribute('role','status');panel.append(actions,status);if(failed)panel.append(el('p','s03-note',t().save));body.append(scene,panel);d.append(body)}
 function open(o={}){if(d)return;opts=o;player=window.HUDHUDPlayer.resolve(o.character);lang=C[o.lang]?o.lang:'ar';st=initialState();feedback='';reviewing=false;d=el('dialog','s03-dialog');d.setAttribute('aria-label',t().title);document.body.append(d);d.oncancel=e=>{e.preventDefault();close()};d.showModal();if(o.challenge)return challenge();

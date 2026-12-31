@@ -77,6 +77,9 @@ function gallery(){
   medal(tile,id);el(tile,'strong','',t(places[id]));
   el(tile,'bdi','',n(stats.done)+' / '+n(stats.total));
  }
+ for(const [id,label] of Object.entries(window.HUDHUDFinish?.badges||{})){
+  if(window.HUDHUDFinish.earned(id))el(panel,'p','practice-badge','✓ '+t(label));
+ }
  button(panel,t('إغلاق|Schließen|Close'),close,'primary')
 }
 function celebrate(id,fresh){

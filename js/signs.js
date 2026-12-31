@@ -205,7 +205,7 @@ function present({lang='ar',onClose,onComplete}={}){
   won.add(u);persist();reset('end56');const all=won.size===units.length;
   const card=E(body,'div','final56');E(card,'div','seal56','✓');E(card,'h2','',t(all?'أتممت علامات التلاوة|Alle Lektionen geschafft|All lessons complete':'أتممت التدريب|Übung geschafft|Practice complete'));
   E(card,'p','',t((window.HUDHUDPlayer.address("طبّق ما تعلّمته واقرأ على معلّمك ليتأكّد من نطقك.","طبّقي ما تعلّمته واقرئي على معلّمك ليتأكّد من نطقك.")+"|Lies deiner Lehrkraft vor und lass deine Aussprache prüfen.|Read to your teacher for feedback on pronunciation.")));
-  if(all){const complete=()=>{if(!d.open)return;d.oncancel=null;localStorageSafe();d.close();window.HUDHUDProgress.mark('recitationSigns');onComplete?.()};back.onclick=complete;d.oncancel=e=>{e.preventDefault();complete()};B(card,t('إنهاء|Fertig|Finish'),complete,'main56')}
+  if(all){const complete=()=>{if(!d.open)return;d.oncancel=null;localStorageSafe();d.close();window.HUDHUDProgress.mark('recitationSigns',false,{notes:Array.from(card.querySelectorAll('h1,h2,h3,blockquote,p'),e=>e.textContent)});onComplete?.()};if(window.HUDHUDFinish){complete();return}back.onclick=complete;d.oncancel=e=>{e.preventDefault();complete()};B(card,t('إنهاء|Fertig|Finish'),complete,'main56')}
   else B(card,t('الدرس التالي|Nächste Lektion|Next lesson'),()=>enter(units.findIndex((a,i)=>!won.has(i))),'main56');
   if(!all)B(card,t('أعيد التدريب|Wiederholen|Try again'),startQuiz);
   function localStorageSafe(){try{localStorage.removeItem(session)}catch{}}

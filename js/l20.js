@@ -101,10 +101,10 @@ if(i===10)swap(19);done(why)
 function finale(){HHPlace.put('l20',cases.length);
 frame(title,N(18)+' / '+N(18),menu);layout(6);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('دخلوا الغار/سدّت الصخرة المخرج/دعا الأول ببرّ والديه/دعا الثاني بترك الحرام/دعا الثالث بأداء الأمانة/خرجوا يمشون|Sie betraten die Höhle/Der Fels versperrte den Weg/Der Erste erwähnte seine Eltern/Der Zweite erwähnte seinen Verzicht/Der Dritte erwähnte den Lohn/Sie gingen hinaus|They entered the cave/The boulder blocked the exit/The first mentioned caring for his parents/The second mentioned giving up wrongdoing/The third mentioned returning the wages/They walked out').split('/'),()=>{
-function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l20');onComplete?.()}
+function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l20',false,{notes:Array.from(R.querySelectorAll('h1,h2,h3,blockquote,p'),e=>e.textContent)});onComplete?.()}
 frame(title,'✓',finish);layout(8);E(R,'h2','',t('وسام نور الغار|Licht der Höhle|Light of the cave medal'));
 E(R,'p','',t('أبرّ والديّ، وأبتعد عن الحرام، وأؤدّي الأمانة، وأقصد بعملي رضا الله.|Ich sorge für meine Eltern, meide Verbotenes und bin ehrlich. Damit möchte ich Allah gefallen.|I care for my parents, avoid wrongdoing and return what others entrust to me to please Allah.'));
-B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
+if(window.HUDHUDFinish){finish();return}B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
 const checkpoint=HHPlace.get('l20',cases.length)||(!HHPlace.done('l20')&&reached?{at:reached}:null);

@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const known=/^(?:hudhud-place-v1-[a-zA-Z0-9]{2,36}|hudhud-(?:[a-z][0-9]{2}|home-profile|home-settings|mobile-world|plant-chapter|aq01|bird|sky|medals|challenges|completions|map-help|wake|mushaf-place)-v[12]|hh(?:55-listen|-reflect-59|-reflect-medal|-intent61|-inquiry60|-signs-hafs58|-tajwid-hafs56|-story6[2-5]))$/;
+const known=/^(?:hudhud-place-v1-[a-zA-Z0-9]{2,36}|hudhud-(?:[a-z][0-9]{2}|home-profile|home-settings|mobile-world|plant-chapter|aq01|bird|sky|medals|practice|challenges|completions|map-help|wake|mushaf-place)-v[12]|hh(?:55-listen|-reflect-59|-reflect-medal|-intent61|-inquiry60|-signs-hafs58|-tajwid-hafs56|-story6[2-5]))$/;
 const keys=()=>Object.keys(localStorage).filter(k=>known.test(k)).sort();
 let restoring=false;
 const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -39,6 +39,7 @@ function check(k,v){
  else if(/^hh-(intent|reflect-59|inquiry)/.test(k))requireValid(Array.isArray(val)&&val.every(Number.isInteger));
  else requireValid(record(val));
  if(k.startsWith('hudhud-place-v1-'))requireValid(Number.isInteger(val.at)&&val.at>=0&&val.at<100&&record(val.data));
+ if(k==='hudhud-practice-v1')requireValid(record(val)&&Object.keys(val).every(id=>['m15','l05'].includes(id)&&val[id]===true));
  if(k==='hudhud-home-profile-v1'){
    requireValid(typeof val.name==='string'&&val.name.length<100&&['boy','girl'].includes(val.character)&&['ar','de','en'].includes(val.language));
  }

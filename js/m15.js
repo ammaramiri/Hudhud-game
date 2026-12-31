@@ -87,7 +87,7 @@ words={
         if (lang !== 'ar') panel.append(element('p', 'l05-text', current[lang]));
         const next = button(step === lesson.length - 1 ? t.finish : t.next, () => {
           step++;
-          if (step === lesson.length) window.HUDHUDProgress?.mark('m15');
+          if (step === lesson.length) window.HUDHUDProgress?.mark('m15',false,{practice:full});
           render();
         });
         if(step===0){

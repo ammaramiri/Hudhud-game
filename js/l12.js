@@ -154,8 +154,8 @@ if(!(step%2)){b.dir='rtl';b.lang='ar';b.classList.add('arabic');hear(box,j,true)
 }
 function medal(){
 frame(title,N(8)+' / '+N(8),finish);layout(17);heading(t('وسام المتدبّر|Medaille fürs Nachdenken|Reflection medal'));E(R,'p','',t((window.HUDHUDPlayer.address("أنهيتَ الرحلات الثماني. أيّ عمل طيّب ستفعله اليوم؟","أنهيتِ الرحلات الثماني. أيّ عمل طيّب ستفعله اليوم؟")+"|Acht Reisen geschafft. Was Gutes tust du heute?|Eight journeys complete. What good deed will you do today?")));
-B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish');
-function finish(){if(!d.open)return;try{localStorage.removeItem(key);localStorage.setItem('hh-reflect-medal','1')}catch{}d.close();window.HUDHUDProgress.mark('l12');onComplete?.()}
+if(window.HUDHUDFinish){finish();return}B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish');
+function finish(){if(!d.open)return;try{localStorage.removeItem(key);localStorage.setItem('hh-reflect-medal','1')}catch{}d.close();window.HUDHUDProgress.mark('l12',false,{notes:Array.from(R.querySelectorAll('h1,h2,h3,blockquote,p'),e=>e.textContent)});onComplete?.()}
 }
 if(stats[8]===8)medal();else menu()
 }

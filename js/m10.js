@@ -80,7 +80,7 @@ function message(s){status=s;const p=dialog?.querySelector('.m10-feedback');if(p
 function wrong(){if(locked||solved)return;message(HUDHUDQuiz.hint(dialog,'direction',T().retry,lang,phase+"-"+sub))}
 function success(){if(solved||locked)return;solved=true;save();message(T().good+T().steps[phase][2]);dialog?.querySelector('.m10-next')?.removeAttribute('disabled');dialog?.querySelector('.m10-stage')?.classList.add('is-complete')}
 function close(){ticket++;if(!dialog)return;const d=dialog;dialog=null;d.close();d.remove();opts.onClose?.()}
-function advance(){if(!solved||locked)return;ticket++;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;save();window.HUDHUDProgress?.mark?.('m10');opts.onComplete?.();render();return}phase=PHASES[PHASES.indexOf(phase)+1];sub=0;solved=false;angle=START[phase]??0;status='';save();render()}
+function advance(){if(!solved||locked)return;ticket++;if(phase===PHASES.at(-1)){complete=earned=true;phase=TOTAL;save();window.HUDHUDProgress?.mark?.('m10');render();opts.onComplete?.();return}phase=PHASES[PHASES.indexOf(phase)+1];sub=0;solved=false;angle=START[phase]??0;status='';save();render()}
 function replay(){ticket++;phase=0;solved=false;complete=false;sub=0;angle=0;status='';save();render()}
 function choices(panel,items){const g=$('div','m10-choices');HUDHUDQuiz.mix(g,'button');items.forEach((x,i)=>g.append(btn(x,()=>i===0?success():wrong(),'m10-choice')));panel.append(g)}
 function hotspot(scene,x,y,cls,label,fn){const e=btn('',fn,'m10-hotspot '+cls);e.style.left=x+'%';e.style.top=y+'%';e.setAttribute('aria-label',label);e.title=label;scene.append(e);return e}

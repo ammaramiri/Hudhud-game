@@ -173,7 +173,7 @@ function figure(key='rest',cls='',detail=false){
 function feedback(message,good){status=message;const p=dlg?.querySelector('.m11v-feedback');if(p){p.textContent=translate(status,lang);p.classList.toggle('bad',!good)}}
 function good(message){solved=true;save();feedback(message||'أحسنت.',true);const n=dlg?.querySelector('.m11v-next');if(n)n.disabled=false}
 function wrong(message){solved=false;save();const nextButton=dlg?.querySelector('.m11v-next');if(nextButton)nextButton.disabled=true;feedback(message||'أعد المحاولة. لاحظ حركة اليدين جيداً.',false)}
-function next(){if(!solved)return;if(stage===TOTAL-1){complete=true;save();window.HUDHUDProgress?.mark?.('m11');opts.onComplete?.();draw();return}stage++;solved=false;sub=0;status='';save();draw()}
+function next(){if(!solved)return;if(stage===TOTAL-1){complete=true;save();window.HUDHUDProgress?.mark?.('m11');draw();opts.onComplete?.();return}stage++;solved=false;sub=0;status='';save();draw()}
 function back(){const o=opts;close();o.onClose?.()}
 function close(){if(animationId){clearInterval(animationId);animationId=0}if(!dlg)return;const d=dlg;dlg=null;d.close();d.remove()}
 function makeChoiceList(panel,items){const box=$('div','m11v-answers');HUDHUDQuiz.mix(box,'button');items.forEach(([label,ok,msg])=>{box.append(btn(label,()=>ok?good(msg):wrong(msg),'m11v-answer'))});panel.append(box)}

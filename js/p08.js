@@ -22,7 +22,7 @@ function task(){return s.mode==='challenge'?CHALLENGE[s.step]:STEPS[s.step]}
 function fail(){if(!s.misses.includes(s.step))s.misses.push(s.step);feedback=t().wrong;persist();const el=d.querySelector('.hud-p08-feedback');if(el)el.textContent=feedback}
 function done(){if(busy||s.solved)return;if(s.mode==='challenge'&&!s.misses.includes(s.step))s.stars++;s.solved=true;feedback=t().good;persist();render()}
 function choose(ok){if(busy||s.solved)return;ok?done():fail()}
-function next(){if(!s.solved||busy)return;rev++;const last=s.mode==='challenge'?2:10;if(s.step===last){if(s.mode==='base'){s.mode='offer';s.completed=true;opt.onComplete?.()}else{s.mode='finish';s.best=Math.max(s.best,s.stars);opt.onComplete?.()}persist();render();return}s.step++;s.solved=false;feedback='';persist();render()}
+function next(){if(!s.solved||busy)return;rev++;const last=s.mode==='challenge'?2:10;if(s.step===last){if(s.mode==='base'){s.mode='offer';s.completed=true;opt.onComplete?.({challenge:opt.retryChallenge})}else{s.mode='finish';s.best=Math.max(s.best,s.stars);opt.onComplete?.({stars:s.stars,bestStars:s.best,challenge:opt.retryChallenge})}persist();render();return}s.step++;s.solved=false;feedback='';persist();render()}
 function close(){rev++;busy=false;persist();d?.close();d?.remove();d=null;opt.onClose?.()}
 function setPos(n,p){n.style.left=p[0]+'%';n.style.top=p[1]+'%'}
 function actor(name,start){const n=E('div','hud-p08-actor '+(name==='player'?'hud-p08-player':'hud-p08-friend'));n.dataset.actor=name;const sprite=E('span','hud-p08-sprite');const kind=name==='player'?player:player==='girl'?'boy':'girl';sprite.style.backgroundImage='url("assets/walk-directional/'+kind+'-smooth-v1.webp'+window.HHAssetQuery+'")';sprite.style.backgroundPosition='0% 100%';

@@ -94,10 +94,10 @@ b.classList.add('picked');if(i===1)swap(13);done(why)},'opt');b.disabled=i===9})
 function finale(){HHPlace.put('l17',cases.length);
 frame(title,N(12)+' / '+N(12),menu);layout(16);E(R,'h2','',t('أروي الحكاية بالترتيب|Was geschah zuerst?|Retell the story in order'));
 order(t('تفقّد الطير/عاد الهدهد بالخبر/وصل الكتاب/أرسلت الملكة الهدية/حضر العرش/أسلمت الملكة لله|Die Vögel werden überprüft/Der Wiedehopf bringt Nachricht/Der Brief kommt an/Die Königin schickt ein Geschenk/Der Thron ist da/Die Königin ergibt sich Allah|The birds are checked/The hoopoe returns with news/The letter arrives/The queen sends a gift/The throne arrives/The queen submits to Allah').split('/'),()=>{
-function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l17');onComplete?.()}
+function finish(){if(!d.open)return;try{localStorage.removeItem(key)}catch{}d.close();window.HUDHUDProgress.mark('l17',false,{notes:Array.from(R.querySelectorAll('h1,h2,h3,blockquote,p'),e=>e.textContent)});onComplete?.()}
 frame(title,'✓',finish);layout(17);E(R,'h2','',t('وسام ريشة الهدهد|Die Feder des Wiedehopfs|Hoopoe feather medal'));
 E(R,'p','',t('أتحقّق من الخبر، وأستشير قبل القرار، وأشكر الله على نعمه.|Ich prüfe Nachrichten, frage um Rat und danke Allah für seine Gaben.|I check news, seek advice and thank Allah for His gifts.'));
-B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
+if(window.HUDHUDFinish){finish();return}B(R,t('إنهاء|Fertig|Finish'),finish,'primary finish')
 })
 }
 const checkpoint=HHPlace.get('l17',cases.length)||(!HHPlace.done('l17')&&reached?{at:reached}:null);

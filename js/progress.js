@@ -44,11 +44,11 @@ function refreshChecks(){
    }
  }
 }
-function mark(id,quiet=false){
+function mark(id,quiet=false,detail={}){
  if(typeof id!=='string'||!id)return;
  id=canonical(id);
  Object.assign(earned,readEarned());
- if(!quiet)window.HUDHUDFinish?.(id);
+ if(!quiet)window.HUDHUDFinish?.(id,detail);
  if(completed(id)){if(pending)save();refreshChecks();return}
  earned[id]=true;save();
  refreshChecks();
@@ -85,7 +85,7 @@ function stats(area){
   return {done:ids.filter(completed).length,total:ids.length};
 }
 function render(area,lang='ar'){const host=document.querySelector('.world-heading');if(!host)return;let n=document.getElementById('world-progress');if(!n){n=document.createElement('span');n.id='world-progress';n.setAttribute('role','status');host.append(n)}const s=stats(area);n.hidden=!s;if(!s)return;const num=x=>new Intl.NumberFormat(lang==='ar'?'ar-u-nu-arab':lang).format(x);n.textContent=lang==='ar'?'أنجزت '+num(s.done)+' من '+num(s.total):lang==='de'?num(s.done)+' von '+num(s.total)+' geschafft':num(s.done)+' of '+num(s.total)+' completed';n.title=lang==='ar'?'يشمل العدد جميع مراحل المكان في الأطلس، ومنها مراحل قيد الإعداد. التحدّي اختياري.':lang==='de'?'Enthält geplante Aufgaben. Herausforderungen sind freiwillig.':'Includes planned activities. Challenges are optional.';n.style.setProperty('--earned',s.done/s.total*100+'%')}
-for(const id of ['g01','g04','m04','h06','l04','l05','q13','s03','p08']){const api=window['HUDHUD'+id.toUpperCase()];if(!api?.open)continue;const open=api.open;api.open=function(o={}){const done=o.onComplete;return open.call(this,{...o,onComplete:(...a)=>{mark(id);done?.(...a)}})}}
+for(const id of ['g01','g04','m04','h06','l04','l05','q13','s03','p08']){const api=window['HUDHUD'+id.toUpperCase()];if(!api?.open)continue;const open=api.open;api.open=function(o={}){const done=o.onComplete;return open.call(this,{...o,retryChallenge:()=>api.open({...o,challenge:true}),onComplete:(...a)=>{mark(id,false,a[0]);done?.(...a)}})}}
 importOld();window.HUDHUDProgress={wings,mark,stats,render,refreshChecks,isCompleted:id=>!!completed(id)};
 })();
 

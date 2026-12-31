@@ -92,7 +92,7 @@ copy={
       } catch {}
     }
     function close(){dialog.close();}
-    function advance(){state.step++;if(state.step===finish)state.complete=true;save();if(state.step===finish)options.onComplete?.();render();}
+    function advance(){state.step++;if(state.step===finish)state.complete=true;save();render();if(state.step===finish)options.onComplete?.();}
     function render(){
       const shell=el('div','l05-shell'), head=el('header'), main=el('main'), art=el('div','l04-art'), panel=el('section','l05-panel');
       const progress=el('progress','l04-progress');progress.max=finish;progress.value=state.step;progress.setAttribute('aria-label',t.title);
