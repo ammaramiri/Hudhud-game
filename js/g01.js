@@ -35,7 +35,7 @@ function save(){earned ||= s.completed;try{localStorage.setItem(KEY,JSON.stringi
 const text=()=>L[lang];
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function button(cls,txt,action){const n=el('button',cls,txt);n.type='button';n.onclick=action;return n;}
-function sound(){}
+function sound(){if(!muted)window.HUDHUDSfx?.play('seed',true)}
 const assetFile=name=>BASE+name+(['tools','growth','bench-square'].includes(name)?'-v2.webp':'-v1.webp');
 const specs={planting:[3,2],growth:[2,2],care:[2,2],roots:[2,2],tools:[3,2]};
 function sprite(sheet,index,cls=''){

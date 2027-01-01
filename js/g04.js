@@ -21,7 +21,7 @@ function save(){earned ||= state.completed;memory=structuredClone({...state,comp
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 function btn(text,fn,cls='g04-button'){const n=el('button',cls,text);n.type='button';n.onclick=fn;return n;}
 function pic(name,cls=''){const n=el('img',cls);n.src=BASE+name+'.webp';n.alt='';n.draggable=false;return n;}
-function ping(){}
+function ping(){if(!muted)window.HUDHUDSfx?.play('place',true)}
 function say(s){feedback.textContent=s;}
 function ready(){const s=state.step;return s===0?new Set(state.seen).size===3:s===1?true:s===2?new Set(state.parts).size===5:s===4?state.taps===3:state.answers.includes(s);}
 function changed(message){save();render();if(message)say(message);ping();}

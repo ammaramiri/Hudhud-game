@@ -310,30 +310,41 @@ if(scene==='wudu'&&key==='m32')action=()=>window.HUDHUDM32.open({lang,onClose:()
 if(scene==='wudu'&&key==='m06')action=()=>window.HUDHUDM06.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='wudu'&&key==='m08')action=()=>window.HUDHUDM08.open({lang,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true});}});
 if(scene==='mosque'&&key==='m5')action=portal('seasons',maps.seasons.nodes.gate,'entry');
-if(scene==='seasons'&&key!=='gate')action=()=>window.HUDHUDSeasons.open(lang,key,mosqueNames[lang][key]);
+if(scene==='seasons'&&key!=='gate')action=()=>HUDHUDResources.use('mosque',()=>{
+ if(active&&scene==='seasons')window.HUDHUDSeasons.open(lang,key,mosqueNames[lang][key])
+},null,lang);
 if(scene==='mosque'&&key==='m3')action=()=>HUDHUDResources.use('mosque',()=>window.HUDHUDPrayerHall.open({lang}),null,lang);
 move(maps[scene].nodes[key],action,mosqueNames[lang][key]);return;}travelBase(key);}
 
 function setScene(next,point,arrivalNode=null){
  const group=next==='world'?'world':mosqueKeys[next]?'mosque':null;
- if(group) HUDHUDResources.load(group).catch(()=>{
-   if(active&&scene===next)HUDHUDResources.use(group,()=>{});
- });
+ HUDHUDResources.leaveScene();
 
  sceneRequest++;
  entryScale=null;
  if(scene!==next && active && !matchMedia('(prefers-reduced-motion: reduce)').matches)
    $('world-stage').animate([{opacity:.25},{opacity:1}],{duration:250,easing:'ease-out'});
  scene=next;route=[];onArrival=null;pos=nearestForScene(point);
- const current=$('world-art');
- const prepared=mapImages.get(next);
- if(prepared?.decoded){
-  const image=prepared.image;
+ // A retry must fetch failed artwork as well as missing scripts/styles.
+ function displayMap(item){
+  const current=$('world-art'),image=item.image;
   if(image!==current){
    image.id=current.id;image.alt='';image.draggable=false;
    current.replaceWith(image);
   }
- }else current.src=maps[scene].art;
+ }
+ const prepared=prepareMap(next);
+ displayMap(prepared);
+ if(!prepared.decoded||(group&&!HUDHUDResources.ready(group))){
+  let first=prepared;
+  HUDHUDResources.sceneLoad(group,async()=>{
+   if(!active||scene!==next)return;
+   const item=first||prepareMap(next);first=null;
+   displayMap(item);
+   const [decoded,loaded]=await Promise.allSettled([item.ready,group?HUDHUDResources.load(group):true]);
+   if(decoded.status!=='fulfilled'||!decoded.value||loaded.status==='rejected')throw Error('Map unavailable');
+  },lang)
+ }
  buildOcclusion();$('world-target').hidden=true;following=true;updateLabels();resize();
  if(arrivalNode){
   move(maps[scene].nodes[arrivalNode]);
@@ -621,7 +632,7 @@ document.querySelectorAll('[data-world-lang]').forEach(b=>b.onclick=()=>{
  document.querySelector('[data-lang="'+b.dataset.worldLang+'"]')?.click();
 });
 $('world-sound').onclick=()=>{muted=!muted;document.querySelector('#mute').click();updateLabels();if(!muted)ping();};
-$('world-home').onclick=()=>{save();active=false;sceneRequest++;route=[];onArrival=null;$('world-settings').close();$('world-screen').hidden=true;document.body.classList.remove('world-active');document.body.classList.add('opening-active');$('opening-screen').hidden=false;$('game-shell').hidden=true;document.querySelector('[data-opening-lang="'+lang+'"]').click();window.scrollTo(0,0);};
+$('world-home').onclick=()=>{save();active=false;HUDHUDResources.leaveScene();sceneRequest++;route=[];onArrival=null;$('world-settings').close();$('world-screen').hidden=true;document.body.classList.remove('world-active');document.body.classList.add('opening-active');$('opening-screen').hidden=false;$('game-shell').hidden=true;document.querySelector('[data-opening-lang="'+lang+'"]').click();window.scrollTo(0,0);};
 function showPathHint(p){
  const dot=document.createElement('i');dot.className='hh-path-hint';
  const left=p[0]-(camera.x),top=p[1]-camera.y;
@@ -748,10 +759,10 @@ window.addEventListener('hudhud:challenge-progress',()=>{if(active)updateChallen
 // Read-only snapshot aids QA without mutating game state.
 function replayPage(id,area,challenge=false){
  const group=id==='n02'?'world':mosqueKeys[area]?'mosque':null;
- if(group&&!HUDHUDResources.ready(group))return HUDHUDResources.use(group,()=>replayPage(id,area,challenge),null,lang);
+ if(group&&!HUDHUDResources.ready(group))return HUDHUDResources.use(group,()=>{if(active)replayPage(id,area,challenge)},null,lang);
  const map=maps[area],point=map.nodes[id]||map.nodes[map.spawn]||map.nodes.gate||Object.values(map.nodes)[0];
  if(scene!==area||route.length)setScene(area,point);
- const o={lang,character:profile.character,muted,stage:id,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true})},onComplete:updateLabels};
+ const o={lang,character:HUDHUDPlayer.resolve(profile?.character),muted,stage:id,onClose:()=>{updateLabels();$('world-view').focus({preventScroll:true})},onComplete:updateLabels};
  if(challenge&&['g01','g04','h06','m04'].includes(id))return HUDHUDChallenges.open(id,o);
  o.challenge=challenge;
  if(area==='seasons')return window.HUDHUDSeasons.replay(id,lang);

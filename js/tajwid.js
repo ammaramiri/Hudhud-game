@@ -104,7 +104,7 @@ function present({lang='ar',onClose,onComplete}={}){
    audio.onerror=()=>error(g);audio.onended=()=>{if(--repeat){audio.currentTime=0;audio.play().catch(()=>error(g))}else{stop();label()}};
    audio.src=source;audio.play().catch(()=>error(g))
   }
-  function error(g){if(g===generation){stop();label();status.textContent=t((window.HUDHUDPlayer.address("راجع الاتصال أو نزّل السورة بصوت الحصري من المصحف.","راجعي الاتصال أو نزّلي السورة بصوت الحصري من المصحف.")+"|Verbindung prüfen oder Sure mit Al-Husary herunterladen.|Check connection or download this surah with Al-Husary in the reader."))}}
+  function error(g){if(g===generation){stop();label();status.textContent=t('التلاوة غير متاحة الآن. يمكنك متابعة القراءة والمحاولة لاحقاً.|Die Wiedergabe ist gerade nicht möglich. Lies weiter und versuche es später erneut.|Audio is unavailable. You can keep reading and try again later.')}}
  }
  function fig(p,r,blind=false){
   let i=r.i;const frame=E(p,'div','atlas57'),a=E(frame,'div','figure56'),caption=E(frame,'small','caption56');

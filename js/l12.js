@@ -14,7 +14,8 @@ function B(p,s,f,c=''){let b=E(p,'button',c,s);b.type='button';b.onclick=f;retur
 function mix(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function picture(p,i,c=''){let e=E(p,'div','art '+c);e.style.backgroundImage='url("'+art[Math.floor(i/9)]+'")';e.style.backgroundPosition=(i%3*50)+'% '+(Math.floor(i%9/3)*50)+'%';return e}
 const d=E(document.body,'dialog','ref59');d.lang=lang;d.dir=lang==='ar'?'rtl':'ltr';d.showModal();
-function stop(){audio.onended=audio.onerror=null;audio.pause();audio.removeAttribute('src');audio.load()}
+const reciter=HUDHUDResources.recitation(audio,d);
+function stop(){reciter.stop()}
 d.onclose=()=>{stop();d.remove();onClose?.()};
 const key='hh-reflect-59',title=t('أتدبّر معنى آية|Über einen Vers nachdenken|Reflect on a verse');
 let stats=Array(9).fill(0);
@@ -39,14 +40,14 @@ function ref(i){let [s,a]=data[i][0];return n[s-1][lang==='ar'?0:1]+' · '+N(a)}
 function words(i){let [s,a]=data[i][0];return v[n[s-1][2]+a-1][2].split(' ')}
 function piece(i){let [,,a,b]=data[i][0];return words(i).slice(a-1,b).join(' ')}
 function play(i,b){
-stop();let [s,a]=data[i][0],pad=x=>String(x).padStart(3,'0');
+stop();let [s,a]=data[i][0];
 d.querySelectorAll('.playing').forEach(el=>{el.textContent=el.dataset.label;el.classList.remove('playing')});
 if(b.dataset.active==='1'){b.dataset.active='';return}
 d.querySelectorAll('[data-active]').forEach(x=>x.dataset.active='');
 b.dataset.label=b.textContent;b.dataset.active='1';b.textContent=t('إيقاف|Stopp|Stop');b.classList.add('playing');
 const end=()=>{b.dataset.active='';b.textContent=b.dataset.label;b.classList.remove('playing')};
 const fail=()=>{end();feedback.textContent=t((window.HUDHUDPlayer.address("تعذّر الصوت. تحقّق من الاتصال أو تابع القراءة.","تعذّر الصوت. تحقّقي من الاتصال أو تابعي القراءة.")+"|Ton nicht verfügbar. Lies weiter oder prüfe die Verbindung.|Audio unavailable. Check your connection or keep reading."))};
-audio.onended=end;audio.onerror=fail;audio.src='https://everyayah.com/data/Husary_64kbps/'+pad(s)+pad(a)+'.mp3';audio.play().catch(e=>{if(e.name!=='AbortError'&&b.isConnected)fail()})
+reciter.play(s,a,end,fail)
 }
 function hear(p,i,short=false){let b=B(p,short?t((window.HUDHUDPlayer.address("استمع","استمعي")+"|Hören|Listen")):t((window.HUDHUDPlayer.address("استمع للآية كاملة · الحصري","استمعي للآية كاملة · الحصري")+"|Ganzer Vers · Al-Husary|Full verse · Al-Husary")),()=>play(i,b),'listen')}
 function verse(p,i){
