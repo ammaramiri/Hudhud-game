@@ -124,7 +124,7 @@ function show(i){
  if(i===5||i===13){
  const recap=el(under,'div');
  btn(under,t('أراجع الأدلّة|Hinweise ansehen|Review the clues'),()=>{
- if(recap.firstChild)recap.replaceChildren();else evidence[i-1].forEach((a,j)=>{if(j%2)el(recap,'div',t(a),'paper')})
+ if(recap.firstChild)recap.replaceChildren();else evidence[i-1].forEach((a,j)=>{if(j%2){const card=el(recap,'div','','paper');el(card,'strong',t(evidence[i-1][j-1]));el(card,'div',t(a))}})
  },'foot')
  }
  let n=0,finished=false;

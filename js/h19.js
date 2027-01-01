@@ -257,7 +257,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     choice('fix','هل نُعيد تلوين رسمتك؟|Malen wir die Farben nach?|Shall we restore the colors?',()=>{fresh=false;next()});
     choice('new','هل نبدأ على ورقة جديدة؟|Nehmen wir ein neues Blatt?|Shall we start on fresh paper?',()=>{fresh=true;next()});break;
    case 16:{
-    show('paper',fresh?'قالت «نعم، ورقة جديدة».|„Ja, ein neues Blatt.“|“Yes, fresh paper.”':'قالت «نعم، نلوّنها».|„Ja, malen wir nach.“|“Yes, let’s restore it.”',(window.HUDHUDPlayer.address("اختر لوناً ثم المس الجزء الذي تريد تلوينه.","اختاري لوناً ثم المسي الجزء الذي تريدين تلوينه.")+"|Wähle eine Farbe und tippe auf ein Motiv.|Pick a color, then tap a shape."));
+    show('paper',fresh?'قالت «نعم، ورقة جديدة».|„Ja, ein neues Blatt.“|“Yes, fresh paper.”':'قالت «نعم، نلوّنها».|„Ja, malen wir nach.“|“Yes, let’s restore it.”',(window.HUDHUDPlayer.address("أعِد ألوان الرسمة الأصلية. اختر لوناً ثم المس الشكل.","أعيدي ألوان الرسمة الأصلية. اختاري لوناً ثم المسي الشكل.")+"|Gib dem Bild seine ursprünglichen Farben zurück. Wähle eine Farbe und tippe auf die Form.|Restore the drawing’s original colors. Pick a color, then tap the shape."));
     const pieces=paint(fresh?'blank':'dry'),colors=['#f7ad12','#db6124','#208577','#4f9ecc'];
     let ink=null,left=fresh?4:3;
     const swatches=['أصفر|Gelb|Yellow','برتقالي|Orange|Orange','أخضر|Grün|Green','أزرق|Blau|Blue'].map((s,i)=>{
