@@ -76,6 +76,12 @@ function gallery(){
   const tile=button(grid,'',()=>celebrate(id,false),a?'won':'locked');tile.disabled=!a;
   medal(tile,id);el(tile,'strong','',t(places[id]));
   el(tile,'bdi','',n(stats.done)+' / '+n(stats.total));
+  if(!a&&stats.done<stats.total&&window.HUDHUDProgress.availableNow[id]){
+   if(window.HUDHUDProgress.finishedAvailable(id)){
+    el(tile,'span','available-done',t('أنجزت كل المتاح الآن|Du hast alle verfügbaren Aufgaben geschafft|You finished everything available now'));
+   }
+   el(tile,'span','coming-next',t('مراحل جديدة قادمة|Neue Aufgaben kommen bald|More activities are coming'));
+  }
  }
  for(const [id,label] of Object.entries(window.HUDHUDFinish?.badges||{})){
   if(window.HUDHUDFinish.earned(id))el(panel,'p','practice-badge','✓ '+t(label));

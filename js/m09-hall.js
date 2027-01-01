@@ -107,7 +107,7 @@ window.HUDHUDPrayerHall={open,close,getState:()=>({open:!!modal,version:'0.38.39
   grid.append(btn(pick('أتعلّم الصلاة','Learn to pray','Beten lernen'),()=>window.HUDHUDPrayerHall.open({lang,path:true})));
   direct('M12','الركعات والتشهّد','Units and tashahhud','Rakʿāt und Taschahhud');
   direct('M04','كيف أتوضأ؟','Wudu','Gebetswaschung');
-  direct('M31','سنن الوضوء','Sunnah of wudu','Sunna beim Wudu');
+  direct('M31','سنن الوضوء · مرحلة إضافية','Sunnah of wudu · Optional activity','Sunna beim Wudu · Freiwillige Aufgabe');
   direct('M05','أراجع وضوئي','Review wudu','Wudu wiederholen');
   direct('M06','متى أتوضأ؟','When do I need wudu?','Wann brauche ich Wudu?');
   direct('M32','مبطلات الوضوء','What breaks wudu?','Was bricht Wudu?');

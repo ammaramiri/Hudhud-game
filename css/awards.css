@@ -30,3 +30,8 @@
 @keyframes medalRain{to{transform:translateY(90vh) rotate(650deg);opacity:0}}
 @keyframes medalIn{0%{scale:.45;rotate:-15deg}70%{scale:1.08;rotate:4deg}100%{scale:1;rotate:0deg}}
 @media(prefers-reduced-motion:reduce){.hud-medals *{animation:none!important}.hud-medals .burst{display:none}}
+
+.hud-medals .shelf .locked:has(.coming-next){opacity:1}
+.hud-medals .shelf :is(.available-done,.coming-next){display:block;max-width:100%;font-size:1rem;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+.hud-medals .shelf .available-done{color:#15584f;font-weight:700}
+.hud-medals .shelf .coming-next{color:#694822;font-weight:500}

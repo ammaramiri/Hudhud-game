@@ -71,6 +71,15 @@ const wings={"knowledge": ["l01", "l04", "l02", "l03"], "faith": ["shahada", "is
 const market=['q01','q02','q03','honestTrade','q07','q08','q09','q10','q11','q12','q13','wealthZakat'];
 const school=[...Array.from({length:16},(_,i)=>'s'+String(i+1).padStart(2,'0')),'stopBullying','s18','truthfulWitness'];
 const library=Object.values(wings).flat();
+// Available activities never replace the full medal requirements.
+const availableNow=Object.freeze({
+ school:Object.freeze(['s03']),market:Object.freeze(['q13']),garden:Object.freeze(['g01','g04']),
+ play:Object.freeze(['p08']),world:Object.freeze(['n02'])
+});
+function finishedAvailable(area){
+ const ids=availableNow[area];
+ return !!ids?.length&&ids.every(completed)
+}
 function stats(area){
   const seasons=window.HUDHUDSeasons?.ids || [];
   const kitchen=['h06','h07'];
@@ -86,7 +95,7 @@ function stats(area){
 }
 function render(area,lang='ar'){const host=document.querySelector('.world-heading');if(!host)return;let n=document.getElementById('world-progress');if(!n){n=document.createElement('span');n.id='world-progress';n.setAttribute('role','status');host.append(n)}const s=stats(area);n.hidden=!s;if(!s)return;const num=x=>new Intl.NumberFormat(lang==='ar'?'ar-u-nu-arab':lang).format(x);n.textContent=lang==='ar'?'أنجزت '+num(s.done)+' من '+num(s.total):lang==='de'?num(s.done)+' von '+num(s.total)+' geschafft':num(s.done)+' of '+num(s.total)+' completed';n.title=lang==='ar'?'يشمل العدد جميع مراحل المكان في الأطلس، ومنها مراحل قيد الإعداد. التحدّي اختياري.':lang==='de'?'Enthält geplante Aufgaben. Herausforderungen sind freiwillig.':'Includes planned activities. Challenges are optional.';n.style.setProperty('--earned',s.done/s.total*100+'%')}
 for(const id of ['g01','g04','m04','h06','l04','l05','q13','s03','p08']){const api=window['HUDHUD'+id.toUpperCase()];if(!api?.open)continue;const open=api.open;api.open=function(o={}){const done=o.onComplete;return open.call(this,{...o,retryChallenge:()=>api.open({...o,challenge:true}),onComplete:(...a)=>{mark(id,false,a[0]);done?.(...a)}})}}
-importOld();window.HUDHUDProgress={wings,mark,stats,render,refreshChecks,isCompleted:id=>!!completed(id)};
+importOld();window.HUDHUDProgress={wings,availableNow,finishedAvailable,mark,stats,render,refreshChecks,isCompleted:id=>!!completed(id)};
 })();
 
 

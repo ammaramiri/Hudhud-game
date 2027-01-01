@@ -44,3 +44,11 @@
 #world-screen #world-stage .home-stage-marker[data-area="home"][data-stage="h1"]{
   width:136px;max-width:136px;overflow-wrap:anywhere;padding-inline:6px
 }
+
+/* Text labels on the three unfinished garden entrances stay upright. */
+#world-screen .garden-region-marker.is-planned{
+ transform:translate(-50%,-100%);box-sizing:border-box;width:max-content;max-width:245px;
+ height:auto;min-height:48px;padding:8px 14px;border:2px solid #fff8e9;border-radius:15px;
+ background:#f4e8ca;color:#4c5141;font:700 17px/1.3 system-ui;white-space:normal;
+ text-align:center;overflow-wrap:anywhere;box-shadow:0 3px 7px #21392b55
+}
