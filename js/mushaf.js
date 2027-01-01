@@ -291,6 +291,26 @@ function present({lang='ar',onClose,onComplete}={}){
   function pass(){if(done||free)return;sheet.querySelectorAll(".help54").forEach(e=>e.classList.remove("help54"));done=true;hint('');task();window.HUDHUDSfx?.play('correct',true)}
   function scrollToVerse(id){const a=sheet.querySelector('[data-v="'+id+'"]');if(a)sheet.scrollTop+=a.getBoundingClientRect().top-sheet.getBoundingClientRect().top-sheet.clientHeight*.32}
   function jump(id){page=pageOf(id);selected=id;render();scrollToVerse(id);sound?.refresh()}
+  // Transparent hit regions are measured per line, never across wrap gaps.
+  function nearestVersePart(x,y){
+   let best=null,score=Infinity;
+   for(const node of sheet.querySelectorAll('.number,.words')){
+    for(const r of node.getClientRects()){
+     if(!r.width||!r.height)continue;
+     const dx=Math.abs(x-(r.left+r.right)/2),dy=Math.abs(y-(r.top+r.bottom)/2);
+     if(dx>Math.max(24,r.width/2)||dy>Math.max(24,r.height/2))continue;
+     const distance=dx*dx+dy*dy;
+     if(distance<score){score=distance;best=node}
+    }
+   }
+   return best
+  }
+  sheet.addEventListener('click',e=>{
+   if(!e.detail||e.defaultPrevented||e.target.closest('.titleS,.pageTop,.basmala,a,input')||window.getSelection()?.isCollapsed===false)return;
+   const hit=nearestVersePart(e.clientX,e.clientY);
+   if(!hit||hit.contains(e.target))return;
+   e.preventDefault();e.stopPropagation();hit.click()
+  },true);
   let finger;
   sheet.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true});
   sheet.addEventListener('touchend',e=>{

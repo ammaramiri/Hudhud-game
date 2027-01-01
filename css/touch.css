@@ -1,0 +1,27 @@
+/* Only undersized controls receive a floor. A larger minimum stays in force. */
+@layer hudhudTouch {
+ dialog [data-hh-w48],dialog .hn02-drop,dialog .m09-marker,dialog .m09-prop[role=button],dialog:is(#family7,#parentsGame) .ftarget{min-width:48px!important}
+ dialog [data-hh-h48],dialog .hn02-drop,dialog .m09-marker,dialog .m09-prop[role=button],dialog:is(#family7,#parentsGame) .ftarget{min-height:48px!important}
+ dialog label:has(input:is([type=checkbox],[type=radio])){min-height:48px;min-width:48px;display:inline-flex;align-items:center}
+ dialog summary{cursor:pointer;align-content:center}
+ dialog .m09-prop[role=button]{object-fit:contain}
+ dialog :is(.m04-target,.m31-targets button){min-width:48px!important;min-height:48px!important}
+ .tj56 .tjBody button[lang="ar"]{min-width:48px!important;min-height:48px!important}
+ dialog :is(.listen,.play56){scroll-margin-block:16px}
+ dialog .tjBody .units56,dialog .tjBody.menu{scroll-padding-bottom:36px}
+ dialog.h11-dialog .l05-panel:has(details){justify-content:flex-start}
+ dialog.h11-dialog .l05-panel:has(details)>*{flex-shrink:0}
+ dialog.h11-dialog :is(main,.l05-panel){scroll-padding-bottom:36px}
+}
+/* Keep the visible artwork and the original percentage coordinates. */
+:is(#family7,#parentsGame) button.fitem:enabled::after,.heart61 button.book61:enabled::after{
+ content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%);pointer-events:inherit;
+}
+:is(#family7,#parentsGame) button.fitem:disabled::after,.heart61 button.book61:disabled::after{pointer-events:none}
+dialog .hh-more-below{
+ position:fixed;z-index:1000;pointer-events:none;user-select:none;display:grid;place-items:center;
+ background:#fff8e9;color:#15584f;border:1px solid #b98c46;border-radius:20px;
+ width:32px;height:28px;line-height:1;font:700 21px/1 system-ui;box-shadow:0 2px 6px #38231630
+}
+dialog .hh-more-below[hidden]{display:none}
+dialog [data-hh-inline48]{display:inline-block}
