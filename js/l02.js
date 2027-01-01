@@ -90,7 +90,7 @@ function open({lang='ar',onClose,onComplete}={}){
   fill.style.width=i/12*100+'%';art(i===5?4:i);d.scrollTop=0;title.focus({preventScroll:true});
   title.setAttribute('aria-describedby','only-instruction');hint.id='only-instruction';
    function verseOnPage(){
-    const verse=make(frame,'div','verse','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ');verse.dir='rtl';verse.lang='ar';
+    const verse=make(frame,'div','verse hh-sacred','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ');verse.dir='rtl';verse.lang='ar';
     if(lang!=='ar')make(verse,'small','',t('|Dir allein dienen wir, und Dich allein bitten wir um Hilfe.|You alone we worship, and You alone we ask for help.')).lang=lang
    }
   if(i===1)verseOnPage();

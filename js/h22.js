@@ -124,7 +124,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    choose('السلام عليك يا سامي، سُررتُ برؤيتك.|Salam, Sami! Schön, dich zu sehen.|Salam, Sami! It’s good to see you.','لماذا لم تردّ على رسالتي فوراً؟|Warum hast du nicht sofort geantwortet?|Why didn’t you reply right away?','أُفرحه بكلام طيّب.|Ich mache ihm keinen Vorwurf.|I didn’t blame him.','كان يحتاج إلى النوم.|Er brauchte Schlaf.|He needed sleep.');break;
   case 9:{
    show(2,'من هدي النبي ﷺ|Worte des Propheten ﷺ|The Prophet’s words ﷺ',(window.HUDHUDPlayer.address("رتّب الكلمات. ابدأ بـ «لا بأس».","رتّبي الكلمات. ابدئي بـ «لا بأس».")+"|Ordne die Worte. Beginne mit „Lā ba’s“.|Put the words in order. Start with “Lā ba’s”."));
-   const b=note('…|…|…',50,17,93,'letters');b.dir='rtl';b.lang='ar';let n=0;
+   const b=note('…|…|…',50,17,93,'letters');b.classList.add('hh-sacred');b.dir='rtl';b.lang='ar';let n=0;
    for(const i of [1,2,0]){const a=action('part'+i,[chunks[i],...Array(2).fill(chunks[i]+' · '+['Lā ba’s','Ṭahūr','In shā’ Allāh'][i])].join('|'),()=>{
     if(n!==i){feedback.textContent=t('التالية|Als Nächstes|Next')+' · '+chunks[n];return}
     a.remove();feedback.textContent='';b.textContent=chunks.slice(0,++n).join('، ');if(n===3)done('أقولها برفق لأُطمئنه.|Ich sage es leise, um ihn zu trösten.|I say it gently to comfort him.')

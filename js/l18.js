@@ -37,17 +37,69 @@ let cards=E(main,'div','chapters');
 cases.forEach((c,j)=>{let b=B(cards,'',()=>page(j),'tile');picture(b,+c[0].split(' ')[0]);E(b,'span','',(j<reached?'✓ ':N(j+1)+' · ')+t(c[1]));b.disabled=j>reached});
 E(main,'small','',t('الرسوم للتخيّل. النص القرآني في تبويب الآيات.|Die Bilder sind Illustrationen. Den Korantext findest du unter Verse.|The pictures are illustrations. Open Verses for the Quran text.'))
 }
+/* Tanzil Quran Text (Simple 1.0.2) · https://tanzil.net/
+https://github.com/rizaumami/quran-epub/blob/master/src/quran/quran-simple.txt
+Git blob 5fef7cd38d506248be7b1a3db379e7611a7a4b3f
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Simple, version 1.0.2)
+#  Copyright (C) 2008-2010 Tanzil.net
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This quran text can be used in any website or application, 
+#    provided its source (Tanzil.net) is clearly indicated, and 
+#    a link is made to http://tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+# 
+#====================================================================
+ */
+const simpleVerses=Object.freeze({
+  "17": "إِنَّا بَلَوْنَاهُمْ كَمَا بَلَوْنَا أَصْحَابَ الْجَنَّةِ إِذْ أَقْسَمُوا لَيَصْرِمُنَّهَا مُصْبِحِينَ",
+  "18": "وَلَا يَسْتَثْنُونَ",
+  "19": "فَطَافَ عَلَيْهَا طَائِفٌ مِنْ رَبِّكَ وَهُمْ نَائِمُونَ",
+  "20": "فَأَصْبَحَتْ كَالصَّرِيمِ",
+  "21": "فَتَنَادَوْا مُصْبِحِينَ",
+  "22": "أَنِ اغْدُوا عَلَى حَرْثِكُمْ إِنْ كُنْتُمْ صَارِمِينَ",
+  "23": "فَانْطَلَقُوا وَهُمْ يَتَخَافَتُونَ",
+  "24": "أَنْ لَا يَدْخُلَنَّهَا الْيَوْمَ عَلَيْكُمْ مِسْكِينٌ",
+  "25": "وَغَدَوْا عَلَى حَرْدٍ قَادِرِينَ",
+  "26": "فَلَمَّا رَأَوْهَا قَالُوا إِنَّا لَضَالُّونَ",
+  "27": "بَلْ نَحْنُ مَحْرُومُونَ",
+  "28": "قَالَ أَوْسَطُهُمْ أَلَمْ أَقُلْ لَكُمْ لَوْلَا تُسَبِّحُونَ",
+  "29": "قَالُوا سُبْحَانَ رَبِّنَا إِنَّا كُنَّا ظَالِمِينَ",
+  "30": "فَأَقْبَلَ بَعْضُهُمْ عَلَى بَعْضٍ يَتَلَاوَمُونَ",
+  "31": "قَالُوا يَا وَيْلَنَا إِنَّا كُنَّا طَاغِينَ",
+  "32": "عَسَى رَبُّنَا أَنْ يُبْدِلَنَا خَيْرًا مِنْهَا إِنَّا إِلَى رَبِّنَا رَاغِبُونَ",
+  "33": "كَذَلِكَ الْعَذَابُ وَلَعَذَابُ الْآخِرَةِ أَكْبَرُ لَوْ كَانُوا يَعْلَمُونَ"
+});
 function verses(a,z){
 let box=E(L,'details','verses');E(box,'summary','',t('آيات القصة وتلاوة الحصري|Verse und Rezitation von Al-Husary|Verses and Al-Husary recitation')+' · '+N(a)+(a===z?'':'–'+N(z)));
 box.ontoggle=()=>{if(!box.open){stop();return}box.scrollIntoView({block:'nearest'})};
 for(let k=a;k<=z;k++){
-let p=E(box,'p','ayah',window.HHMushafData.v[window.HHMushafData.n[67][2]+k-1][2]+' ﴿'+k.toLocaleString('ar-EG')+'﴾');p.dir='rtl';p.lang='ar';
+let p=E(box,'p','ayah hh-sacred',simpleVerses[k]+' ﴿'+k.toLocaleString('ar-EG')+'﴾');p.dir='rtl';p.lang='ar';
 let b=B(box,t((window.HUDHUDPlayer.address("استمع للآية","استمعي للآية")+"|Vers hören|Play verse"))+' '+N(k),()=>{let same=player===b;stop();if(same)return;
 player=b;b.textContent=t('إيقاف|Stopp|Stop');status.textContent='';
 const fail=()=>{if(player!==b)return;stop();status.textContent=t((window.HUDHUDPlayer.address("تعذّر الصوت. تابع القراءة أو تحقّق من الاتصال.","تعذّر الصوت. تابعي القراءة أو تحقّقي من الاتصال.")+"|Ton fehlt. Lies weiter oder prüfe die Verbindung.|Audio unavailable. Read on or check the connection."))};
 audio.onended=stop;audio.onerror=fail;audio.src='https://everyayah.com/data/Husary_64kbps/0680'+k+'.mp3';audio.play().catch(e=>{if(e.name!=='AbortError')fail()})
 },'listen');b.dataset.txt=b.textContent;let status=E(box,'small')
 }
+const link=E(box,'a','verse-credit','Tanzil.net · Simple');link.href='https://tanzil.net/';link.target='_blank';link.rel='noopener noreferrer';
 return box
 }
 function done(s){

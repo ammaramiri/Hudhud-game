@@ -209,7 +209,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
     show('rug','أتوقّف قبل أن أردّ|Erst mal Abstand|I pause before replying',(window.HUDHUDPlayer.address("المس الدائرة لأبتعد عن البرج قليلاً.","المسي الدائرة لأبتعد عن البرج قليلاً.")+"|Tippe auf den Kreis für etwas Abstand.|Tap the circle to step away."));pile(fallen);walk([15,97,40],[[18,65,33]]);break;
    case 7:{
     show('calm','أستعيذ بالله|Ich suche Schutz bei Allah|I seek refuge in Allah','أقول بهدوء، ثم آخذ وقتي.|Ich spreche in Ruhe und lasse mir Zeit.|I say these words and take my time.');
-    el(tray,'div','verse','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ').lang='ar';
+    el(tray,'div','verse hh-sacred','أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ').lang='ar';
     if(lang!=='ar')el(tray,'div','',t('|Ich suche bei Allah Schutz vor dem verfluchten Satan.|I seek refuge in Allah from the accursed Satan.'));
     choice('pause','أحتاج لحظة أخرى.|Ich brauche noch Zeit.|I need a moment.',()=>{say('لا بأس، أتكلم حين أكون مستعدّاً.|Ich darf mir Zeit lassen.|I can take my time.');pop(scene)});
     choice('talk','يمكنني الكلام الآن.|Jetzt kann ich reden.|I can talk now.',next,'fgo');break}

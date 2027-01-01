@@ -1,6 +1,6 @@
 .shahadaLesson .hit{position:absolute;transform:translate(-50%,-50%);background:transparent;border:0;box-shadow:none;padding:0;min-width:44px}
 .shahadaLesson .hit:focus-visible,.shahadaLesson .hit:active{outline:3px solid ivory;box-shadow:0 0 0 6px #9f6027}
-.shahadaLesson .ribbon{border:1px solid #dfcfac;border-inline-start:7px solid #158776;color:#184d45;background:#fffdf6;border-radius:13px;font:700 1.08em/1.65 serif;padding:6px}
+.shahadaLesson .ribbon{border:1px solid #dfcfac;border-inline-start:7px solid #158776;color:#184d45;background:#fffdf6;border-radius:13px;font:inherit;padding:6px}
 .shahadaLesson .ribbon+.ribbon{border-inline-start-color:#ce841d}
 .shahadaLesson .three{grid-template-columns:repeat(3,1fr)}
 .shahadaLesson .study{padding:6px 2px;font-size:.91em}

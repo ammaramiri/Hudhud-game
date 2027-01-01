@@ -70,7 +70,7 @@ dialog.check68{margin:auto;inset:0;box-sizing:border-box;padding:0;width:min(94v
 .check68 .hot68 span{background:#fffaf0;border:3px solid white;box-shadow:0 1px 5px #48270088;border-radius:50%;width:21px;height:21px;color:transparent;background-color:#16685699}
 .check68 .hot68.yes68 span{width:auto;height:auto;border-radius:12px;padding:3px 8px;background:#12685b;color:white;font-size:16px}
 .check68 .note68{color:#136253}
-.check68 .verse68{font:normal 1.28em/1.9 serif;background:#f8edd3;padding:6px;border-radius:12px;margin:6px 0;color:#43301b}
+.check68 .verse68{font:inherit;background:#f8edd3;padding:6px;border-radius:12px;margin:6px 0;color:#43301b}
 .check68 .verse68:empty{display:none}
 .check68 .bar68{height:5px;background:#168276}
 @media(min-width:780px) and (orientation:landscape){.check68 .box68{grid-template-columns:1.15fr 1fr}.check68 .scene68{aspect-ratio:2.25}.check68 .opts68 button{flex-basis:160px}}
@@ -91,7 +91,7 @@ el(d,'style',`
 .check68 .rail{width:100%;height:44px;accent-color:#14685b;direction:ltr}
 .check68 .scene68{background-color:#f4d9a6}
 .check68 .foot{font-size:.85em;background:none;box-shadow:none;border:0;text-decoration:underline}
-.check68 .arabic{font:normal 1.32em/1.7 serif}
+.check68 .arabic{font:inherit}
 .check68 .part{display:flex;gap:6px;margin:0 auto 10px;justify-content:center;direction:ltr}
 .check68 .part i{flex:1;height:6px;border-radius:6px;background:#e6d9bb}
 .check68 .part .on{background:#147564}
@@ -133,7 +133,7 @@ function show(i){
  bar.style.width=100*(i+1)/tasks.length+'%';
  if(task!=='clues')opts.remove();
  note.textContent=t(why);
- if(i===0){const v=el(under,'div','﴿ فَتَبَيَّنُوا ﴾','arabic paper');v.dir='rtl';v.lang='ar'}
+ if(i===0){const v=el(under,'div','﴿ فَتَبَيَّنُوا ﴾','arabic paper hh-sacred');v.dir='rtl';v.lang='ar'}
  const last=i===tasks.length-1;
  const b=btn(info,last?t('أنهي التحقيق|Fall abschließen|Finish the case'):t('التالي|Weiter|Next'),()=>{
  if(!last)return show(i+1);

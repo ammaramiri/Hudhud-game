@@ -220,7 +220,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
    case 13:{
     show('night','أدعو لوالديّ|Ich bete für meine Eltern|I pray for my parents','أقرأ وحدي أو مع أهلي.|Ich lese allein oder mit meiner Familie.|I read on my own or with my family.');
     pack('train',49,81,11,bin(18,73,28),18,75,null,true);
-    el(tray,'div','verse','رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا').lang='ar';
+    el(tray,'div','verse hh-sacred','رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا').lang='ar';
     if(lang!=='ar')el(tray,'div','',t('|Mein Herr, erbarme Dich ihrer, wie sie mich als kleines Kind aufgezogen haben.|My Lord, have mercy on them as they raised me when I was little.'));
     choice('prayer','دعوتُ لهما|Ich habe für sie gebetet|I prayed for them',next,'fgo');break}
    case 14:

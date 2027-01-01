@@ -62,7 +62,7 @@ dialog.ay67{margin:auto;inset:0;box-sizing:border-box;padding:0;width:min(94vw,9
 .ay67 .hot67 span{background:#fffaf0;border:3px solid white;box-shadow:0 1px 5px #48270088;border-radius:50%;width:21px;height:21px;color:transparent;background-color:#16685699}
 .ay67 .hot67.yes67 span{width:auto;height:auto;border-radius:12px;padding:3px 8px;background:#12685b;color:white;font-size:16px}
 .ay67 .note67{color:#136253}
-.ay67 .verse67{font:normal 1.28em/1.9 serif;background:#f8edd3;padding:6px;border-radius:12px;margin:6px 0;color:#43301b}
+.ay67 .verse67{font:inherit;background:#f8edd3;padding:6px;border-radius:12px;margin:6px 0;color:#43301b}
 .ay67 .verse67:empty{display:none}
 .ay67 .bar67{height:5px;background:#168276}
 @media(min-width:780px) and (orientation:landscape){.ay67 .box67{grid-template-columns:1fr 1fr}.ay67 .scene67{aspect-ratio:2.25}.ay67 .opts67 button{flex-basis:160px}}
@@ -83,7 +83,7 @@ if(!task){
  if(window.HUDHUDFinish){window.HUDHUDProgress.mark('l21');onComplete?.()}
  btn(body,t('إنهاء|Fertig|Finish'),()=>d.close(),'main67');return
 }
-const verse=s=>{let v=el(body,'div',s,'verse67');v.dir='rtl';v.lang='ar';return v};
+const verse=s=>{let v=el(body,'div',s,'verse67 hh-sacred');v.dir='rtl';v.lang='ar';return v};
 if(i===4)verse('ارْكُضْ بِرِجْلِكَ ۖ هَٰذَا مُغْتَسَلٌ بَارِدٌ وَشَرَابٌ');
 let seq=task==='dua'||task==='order',line=seq?verse(''):null;
 if(task==='order'){line.dir=d.dir;line.lang=lang;line.className='note67'}

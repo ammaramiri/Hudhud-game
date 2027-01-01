@@ -110,7 +110,7 @@ function open({lang='ar',character,muted=false,onClose,onComplete}={}){
   })
  }
  function say(k,a,b,words,label){
-  show(k,a,b);const verse=el(tray,'div','verse',words);verse.lang='ar';
+  show(k,a,b);const verse=el(tray,'div','verse hh-sacred',words);verse.lang='ar';
   btn(tray,'fgo',t(label),next)
  }
  function draw(){

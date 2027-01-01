@@ -219,7 +219,7 @@ copy={
       next.disabled=true;
       const show=button(t.show,()=>{
         const words=element('p','لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ. إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ.','hajj-talbiyah');
-        words.lang='ar';
+        words.classList.add('hh-sacred');words.lang='ar';
         words.dir='rtl';
         words.setAttribute('role','status');
         show.replaceWith(words,element('p',t.meaning));

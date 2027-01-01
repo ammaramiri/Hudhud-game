@@ -117,7 +117,7 @@ function open({lang='ar',onClose,onComplete}={}){
    hint.textContent=t(feedback);
    if(extra)make(tools,'strong','phrase',extra);
    if(last){
-    const quote=make(tools,'div','source','﴿فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾');
+    const quote=make(tools,'div','source hh-sacred','﴿فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾');
     quote.dir='rtl';quote.lang='ar';
     make(tools,'small','',t('آل عمران، من الآية ١٥٩|Wenn du dich entschieden hast, vertraue auf Allah. · 3,159|Once you decide, put your trust in Allah. · 3:159'))
    }

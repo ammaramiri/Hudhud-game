@@ -152,7 +152,7 @@ copy={
         const words=status('اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ.');
         words.lang='ar';
         words.dir='rtl';
-        words.className='adha-takbir';
+        words.className='adha-takbir hh-sacred';
         show.replaceWith(words,element('p',t.meaning));
         enable(next,'page');
       },'m36-slot');

@@ -179,7 +179,7 @@ copy={
           scene.classList.add('m31-target-scene','m31-drop-scene');
           scene.append(options);
         } else {
-          const verse=el('p',dhikr,'h11-words');
+          const verse=el('p',dhikr,'h11-words hh-sacred');
           verse.lang='ar';verse.dir='rtl';
           verse.hidden=true;
           const note=el('p',lang==='ar'?'':instruction,'l05-text');

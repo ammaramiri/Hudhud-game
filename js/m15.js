@@ -80,7 +80,7 @@ words={
       heading.tabIndex = -1;
       panel.append(heading);
       if (current) {
-        const phrase = element('p', 'l05-text', current.text);
+        const phrase = element('p', 'l05-text hh-sacred', current.text);
         phrase.lang = 'ar';
         phrase.dir = 'rtl';
         panel.append(phrase);

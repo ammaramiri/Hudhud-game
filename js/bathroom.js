@@ -120,7 +120,7 @@
       panel.append(heading);
       if (card) {
         if (words[step]) {
-          const dua = element('p', 'h11-words', words[step]);
+          const dua = element('p', 'h11-words hh-sacred', words[step]);
           dua.lang = 'ar';
           dua.dir = 'rtl';
           panel.append(dua);

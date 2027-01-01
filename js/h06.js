@@ -99,7 +99,7 @@ function open(o={}){
      pass(why);opts.append(node('strong','meal-answer',label));
      if(i===8){
       const more=node('details'),dua=node('p','','الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة');
-      dua.dir='rtl';dua.lang='ar';more.append(node('summary','',t[51]),dua);
+      dua.classList.add('hh-sacred');dua.dir='rtl';dua.lang='ar';more.append(node('summary','',t[51]),dua);
       if(lang!=='ar')more.append(node('small','',lang==='de'?'Allah sei Dank. Er gab mir dieses Essen ohne meine eigene Kraft oder Macht.':'Praise be to Allah who provided this food without any power or strength of my own.'));
       opts.append(more);
      }

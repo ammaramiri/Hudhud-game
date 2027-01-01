@@ -110,7 +110,7 @@ copy={
         const [,,label,success,other]=row;
         panel.append(el('p',row[1],'l05-text'));
         if(prayers[step]) {
-          const prayer=el('p',prayers[step],'h11-words');
+          const prayer=el('p',prayers[step],'h11-words hh-sacred');
           prayer.lang='ar';prayer.dir='rtl';prayer.hidden=true;
           const translation=el('p',lang==='ar'?'':other,'l05-text');
           translation.hidden=true;

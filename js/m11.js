@@ -207,7 +207,7 @@ function renderCurrent(scene,panel){
  else if(p===5||p===6){
   scene.classList.add('m11v-motion-scene');
   if(p===5){
-   const phrase=$('p','m11v-verses','اللَّهُ أَكْبَرُ');
+   const phrase=$('p','m11v-verses hh-sacred','اللَّهُ أَكْبَرُ');
    phrase.lang='ar';
    phrase.dir='rtl';
    if(lang!=='ar'){
@@ -228,7 +228,7 @@ function renderCurrent(scene,panel){
  {name:'على الصدر',pose:'fold2',ok:true,message:'هيئة معتبرة في الفقه.'},
  {name:'فوق السرّة',pose:'fold',ok:true,message:'توجد هيئات فقهية معتبرة في موضع اليدين.'},
  {name:'أشبك أصابعي وأعبث بها',pose:'rest',ok:false,message:'لا نعبث باليدين أثناء القيام.'}]);
- else if(p>=10&&p<=12){const verses=$('div','m11v-verses',FAT[p-10]);verses.lang='ar';verses.dir='rtl';panel.append(verses);panel.append(btn('قرأت المقطع وراجعته',()=>good('أحسنت. تعلّم التلاوة الصحيحة على معلّم متقن.'),'m11v-motion-button'))}
+ else if(p>=10&&p<=12){const verses=$('div','m11v-verses hh-sacred',FAT[p-10]);verses.lang='ar';verses.dir='rtl';panel.append(verses);panel.append(btn('قرأت المقطع وراجعته',()=>good('أحسنت. تعلّم التلاوة الصحيحة على معلّم متقن.'),'m11v-motion-button'))}
  else if(p===13){setPose(hero,sceneSrc(['rest','rest','up','lower','fold','fold'][sub]));const box=$('div','m11v-answers');[2,0,4,1,3].forEach(i=>{const b=btn(seq[i],()=>{if(i!==sub){wrong('حاول ترتيب البداية بالخطوات الصحيحة.');return}sub++;status='';solved=sub===seq.length;save();draw()},'m11v-answer'+(i<sub?' done':''));b.disabled=i<sub;box.append(b)});panel.append($('div','m11v-sequence-count',`${translate('الخطوة ',lang)}${Math.min(sub+1,5)}${translate(' من 5',lang)}`),box)}
 }
 function stepCount(current,total,language){

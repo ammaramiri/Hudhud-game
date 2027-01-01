@@ -520,7 +520,7 @@ function translate(text, language) {
       body.append(create('p','prayer-instruction',step.text));
       if (step.words) {
         const words = create('p','prayer-words');
-        const arabic = create('span','prayer-arabic');
+        const arabic = create('span','prayer-arabic hh-sacred');
         arabic.textContent = step.words;
         arabic.lang = 'ar';
         arabic.dir = 'rtl';

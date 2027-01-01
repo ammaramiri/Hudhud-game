@@ -225,7 +225,7 @@ gestures={
       if (card) {
         const original = (wake ? wakeCards : cards).indexOf(card);
         const [title, description] = card.copy?.[lang] || t.cards[original];
-        const words = el('p', 'h11-words', card.words);
+        const words = el('p', 'h11-words hh-sacred', card.words);
         words.lang = 'ar';
         words.dir = 'rtl';
         const actions = el('div', 'l05-actions h11-reading-actions');
@@ -342,7 +342,7 @@ gestures={
             const section = el('details');
             section.lang = 'ar';
             section.dir = 'rtl';
-            section.append(el('summary', 'l05-text', name), el('p', 'h11-words', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n' + verses));
+            section.append(el('summary', 'l05-text', name), el('p', 'h11-words hh-sacred', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n' + verses));
             panel.append(section);
           }
           panel.append(count);

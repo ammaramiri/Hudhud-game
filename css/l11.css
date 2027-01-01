@@ -58,7 +58,7 @@ dialog.leaf11{--pine:#165f54;--ink:#403022;--line:#dbc6a0;background:#fff9ec;col
 .leaf11 header strong{line-height:1.26}
 
 .leaf11 .verse11{background:#f8efda;border-inline-start:4px solid #bf8d35;border-radius:12px;padding:8px}
-.leaf11 .arabic11{font:600 clamp(22px,2.4vw,30px)/1.7 "Noto Naskh Arabic",serif;color:#124e42}
+.leaf11 .arabic11{font:inherit;color:#124e42}
 .leaf11 small{display:block;font-size:.92em;line-height:1.35}
 .leaf11 .art7 button.ribbon11{position:absolute;top:7%;transform:translateX(-50%);width:22%;height:84%;padding:0;font-size:0;background:transparent;border:none;box-shadow:none}
 .leaf11 .art7 button.ribbon11:disabled{background:#fff8dfc9;color:#155a48;font-size:26px}

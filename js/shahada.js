@@ -114,7 +114,7 @@ function open({lang='ar',onClose,onComplete}={}){
   }
   function line(s,fn){
    const el=fn?button(tools,'ribbon',s,fn):make(tools,'div','ribbon',s);
-   el.lang='ar';el.dir='rtl';return el
+   el.lang='ar';el.dir='rtl';if(fn){el.replaceChildren();make(el,'span','hh-sacred',s)}else el.classList.add('hh-sacred');return el
   }
   function pass(n){
    if(passed)return;

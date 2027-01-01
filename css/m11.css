@@ -3,7 +3,7 @@
 .m11v-dialog::backdrop{background:#261c17a6;backdrop-filter:blur(5px)}
 .m11v-head{position:sticky;top:0;z-index:12;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;background:#fff9efee;padding:11px 14px;border-bottom:1px solid #d0b17c;min-height:62px}
 .m11v-back{border:1px solid #c2ab79;border-radius:13px;background:#fffdf7;padding:9px;color:#322b26;font:600 14px system-ui;cursor:pointer}.m11v-title{font-size:clamp(18px,2.4vw,25px);text-align:center}.m11v-count{font-size:15px;color:#655843;white-space:nowrap;direction:ltr}
-.m11v-layout{display:grid;grid-template-columns: minmax(0, 1.13fr) minmax(300px, .87fr);direction:ltr;min-height:min(610px,82dvh)}
+.m11v-layout{display:grid;grid-template-columns: minmax(0, 1.13fr) minmax(300px, .87fr);direction:inherit;min-height:min(610px,82dvh)}
 .m11v-scene{position:relative;width:100%;aspect-ratio:4/3;min-width:0;overflow:hidden;direction:ltr;background:#ebe3c6}
 .m11v-scene::after{display:none}
 .m11v-avatar{display:block;object-fit:contain;object-position:bottom center;min-height:0;max-width:100%}

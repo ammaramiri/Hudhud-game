@@ -54,7 +54,7 @@ HHPlace.put('l19',j);
 i=j;if(i===12)return finale();
 let [img,label,story,question,answer]=cases[i];
 frame(title,N(i+1)+' / '+N(12),menu);layout(+img);
-if(i===8){let v=E(L,'p','saying','«فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ»');v.dir='rtl';v.lang='ar'}
+if(i===8){let v=E(L,'p','saying hh-sacred','«فِي كُلِّ كَبِدٍ رَطْبَةٍ أَجْرٌ»');v.dir='rtl';v.lang='ar'}
 E(R,'small','',t(i>=10?'من حياتي اليوم|Mein Alltag|In my life today':i===9?'أراجع الكلمات|Wortspiel|Word game':'من الحديث الشريف|Aus dem Hadith|From the hadith'));
 E(R,'h2','',t(label));E(R,'p','story',t(story));
 let [q,...opts]=t(question).split('/'),why=t(answer);

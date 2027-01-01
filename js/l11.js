@@ -98,7 +98,7 @@ function open({lang='ar',onClose,onComplete}={}){
    if(next.getBoundingClientRect().bottom>d.getBoundingClientRect().bottom)next.scrollIntoView({block:'nearest'});
  }
  function quote(box,j){
-   const q=el(box,'div','arabic11','﴿'+verses[j]+'﴾');q.dir='rtl';q.lang='ar';
+   const q=el(box,'div','arabic11 hh-sacred','﴿'+verses[j]+'﴾');q.dir='rtl';q.lang='ar';
    el(box,'small','',t(j?'نتعاون على الخير وطاعة الله.|Wir helfen einander, Gutes zu tun und Allah zu gehorchen.|We help one another do good and obey Allah.':'نكلّم الناس بكلام طيّب.|Wir sprechen freundlich mit den Menschen.|We speak kindly to people.'))
  }
  function draw(){

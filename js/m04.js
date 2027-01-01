@@ -206,7 +206,7 @@ if(a.points){if(a.kind==='hands'){frameBox.onclick=()=>mark(0);frameBox.style.cu
 const help=el('details','m04-help');help.append(el('summary','',t.more));help.append(el('p','',a.kind==='intro'?t.details.intro+' '+t.details.once:a.kind==='finish'?t.details.continuity:t.details.notes[a.note]));dock.append(help);
 const status=el('p','m04-status',message||(ready()?t.good:''));status.setAttribute('role','status');status.setAttribute('aria-live','polite');dock.append(status);const next=btn('m04-next',a.kind==='finish'?t.finish:t.next,advance);next.disabled=!ready();if(a.kind!=='hands')dock.append(next);if(!storageOK)dock.append(el('p','m04-small',t.saved));}
 if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(fit);observer.observe(scene);}fit();}
-function duaText(){const n=el('p','m04-dua');const words=el('span','prayer-arabic','أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.');
+function duaText(){const n=el('p','m04-dua');const words=el('span','prayer-arabic hh-sacred','أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.');
 words.lang='ar';words.dir='rtl';n.append(words);
 const meaning={
  en:'I bear witness that none is worthy of worship except Allah alone, with no partner, and that Muhammad is His servant and Messenger.',
