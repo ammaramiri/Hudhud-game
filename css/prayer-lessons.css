@@ -50,3 +50,23 @@ body.prayer-document,.prayer-lesson-dialog{margin:0;background:#fff6e5;color:#32
 .m11v-verses .prayer-meaning:lang(en),.m11v-verses .prayer-meaning:lang(de){direction:ltr}
 .prayer-repeat{display:inline-block;margin-block-start:.25em;padding:0 .55em;border-radius:1em;background:#fff6e5;font-size:.75em}
 .prayer-choice span{overflow-wrap:anywhere}
+
+/* M28 – one unit, read in the page direction. */
+.prayer-page .unit-review{overflow:auto;padding:3px;gap:10px}
+.unit-strip,.unit-deck{display:grid;gap:5px;margin:0;padding:0;grid-template-columns:repeat(6,minmax(0,1fr))}
+.unit-strip{list-style:none;padding:5px;background:#f7e7c7;border-radius:14px}
+.unit-strip li{display:grid;place-items:center;min-height:44px;background:#fffdf7;border-radius:9px;color:#725532;font-weight:700}
+.unit-strip .unit-target{outline:2px dashed #237d6b;outline-offset:-2px}
+.unit-strip .unit-filled{background:#e6eedb}
+.unit-strip img,.unit-card img{width:100%;height:clamp(44px,11dvh,100px);object-fit:contain;pointer-events:none}
+.unit-deck{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prayer-page .unit-card{position:relative;touch-action:none;user-select:none;display:grid;justify-items:center;align-content:center;overflow-wrap:anywhere;padding:4px;font-size:clamp(14px,2vmin,17px)}
+.unit-card img{height:clamp(62px,15dvh,155px)}
+.unit-card:disabled{opacity:.32;cursor:default}
+.unit-strip{position:sticky;top:0;z-index:1}
+@media(orientation:landscape) and (max-height:560px){
+ .unit-deck{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .prayer-page .unit-review{gap:4px}
+ .unit-card img{height:13dvh}
+ .unit-strip img{height:42px}
+}

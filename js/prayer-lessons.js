@@ -471,6 +471,83 @@ function translate(text, language) {
     img.height = 1086;
     return img;
   }
+  function orderUnit(body,heading,feedback,next) {
+    const phrase=(ar,en,de)=>({ar,en,de})[language];
+    const girl=character==='girl';
+    heading.textContent=phrase('حركات ركعة واحدة','One rak‘ah in order','Eine Gebetseinheit ordnen');
+    const help=phrase(girl?'المسي الصور بالترتيب أو اسحبيها إلى الشريط.':'المس الصور بالترتيب أو اسحبها إلى الشريط.','Tap the pictures in order or drag them to the strip.','Tippe die Bilder der Reihe nach an oder zieh sie auf die Leiste.');
+    const labels=phrase(['القيام والقراءة','الركوع','الاعتدال','السجود','الجلوس'],['Standing to recite','Bowing','Standing upright','Prostrating','Sitting'],['Stehen und lesen','Verbeugung','Aufrichten','Niederwerfung','Sitzen']);
+    const poses=[shared.standing,shared.bow,shared.upright,shared.prostrate,shared.sit];
+    const order=[0,1,2,3,4,3];
+    const hints=phrase(['كيف نقرأ في بداية الركعة؟','بعد القراءة ننحني.','نستقيم بعد الركوع.','نضع الجبهة على الأرض.','ماذا نفعل بين السجدتين؟','بقيت سجدة أخرى.'],
+      ['How do we stand to recite?','We bow after reciting.','We stand upright after bowing.','Our forehead touches the ground.','What comes between the two prostrations?','One more prostration.'],
+      ['Wie stehen wir beim Lesen?','Nach dem Lesen verbeugen wir uns.','Nach der Verbeugung richten wir uns auf.','Die Stirn berührt den Boden.','Was kommt zwischen den Niederwerfungen?','Noch eine Niederwerfung.']);
+    const deck=order.slice();
+    for(let i=deck.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [deck[i],deck[j]]=[deck[j],deck[i]];
+    }
+    if(deck.every((v,i)=>v===order[i]))deck.push(deck.shift());
+    const strip=create('ol','unit-strip'),grid=create('div','unit-deck');
+    const slots=order.map((_,i)=>{
+      const slot=create('li','',String(i+1));
+      strip.append(slot);return slot;
+    });
+    let cursor=0,active=null;
+    next.disabled=true;
+    slots[0].className='unit-target';
+    body.classList.add('unit-review');
+    body.append(create('p','',help),strip,grid);
+    for(const key of deck){
+      const card=create('button','unit-card');
+      card.type='button';
+      const img=makeImage(poses[key],'');
+      img.draggable=false;
+      card.append(img,create('span','',labels[key]));
+      grid.append(card);
+      function choose(){
+        if(card.disabled||cursor===order.length)return;
+        if(key!==order[cursor]){feedback.textContent=hints[cursor];return}
+        card.disabled=true;
+        const slot=slots[cursor++];
+        slot.className='unit-filled';
+        slot.replaceChildren(makeImage(poses[key],labels[key]));
+        if(cursor===order.length){
+          next.disabled=false;
+          feedback.textContent=phrase('اكتمل ترتيب الركعة.','The sequence is complete.','Die Reihenfolge stimmt.');
+          next.focus({preventScroll:true});
+        }else{
+          slots[cursor].className='unit-target';
+          feedback.textContent=labels[key]+' · '+cursor+' / '+order.length;
+        }
+      }
+      let suppress=false;
+      card.onclick=e=>{if(!suppress||!e?.detail)choose()};
+      card.onpointerdown=e=>{
+        if(active||e.button!==0||card.disabled)return;
+        suppress=false;
+        active={card,id:e.pointerId,x:e.clientX,y:e.clientY};
+        card.setPointerCapture(e.pointerId);
+      };
+      card.onpointermove=e=>{
+        if(active?.card!==card||active.id!==e.pointerId)return;
+        const x=e.clientX-active.x,y=e.clientY-active.y;
+        if(!suppress&&Math.hypot(x,y)<9)return;
+        suppress=true;
+        card.style.transform='translate('+x+'px,'+y+'px)';
+        card.style.zIndex='2';
+      };
+      function release(e){
+        if(active?.card!==card||active.id!==e.pointerId)return;
+        active=null;
+        card.style.transform=card.style.zIndex='';
+        if(!suppress||e.type!=='pointerup')return;
+        const r=strip.getBoundingClientRect();
+        if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)choose();
+      }
+      card.onpointerup=card.onpointercancel=card.onlostpointercapture=release;
+    }
+  }
   function render(focus = false) {
     const step = steps[index];
     const heading = create('h2', '', complete ? 'أنهيت الدرس' : step.title);
@@ -484,6 +561,7 @@ function translate(text, language) {
     next.type = 'button';
     next.disabled = !complete && Boolean(step.options);
     next.onclick = () => {
+      if(id==='m28'&&(next.disabled||!root.contains(next)))return;
       if (complete) {
         saved.complete = true;
         complete = false;
@@ -516,6 +594,8 @@ function translate(text, language) {
         };
         body.append(nextLesson);
       }
+    } else if(id==='m28' && index===steps.length-1){
+      orderUnit(body,heading,feedback,next);
     } else {
       body.append(create('p','prayer-instruction',step.text));
       if (step.words) {
